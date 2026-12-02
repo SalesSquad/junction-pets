@@ -171,6 +171,41 @@ scope changes, stable identities, invalid dates and missing ownership. Exact pac
 verification: 30/30 tests; existing 18-case frozen benchmark outcomes unchanged.
 No hosted task consumer, live legal analysis or authenticated assignment is qualified.
 
+### Professional Services Studio persistence
+
+Use `@salessquad/evidence-kit/studio-checklist` in the authorized owning host.
+`prepareStudioChecklist` runs the existing checklist method and emits a content-addressed
+evidence file (maximum 64 KiB), exact draft task records and stable operation IDs.
+The caller supplies the authorized product, independently verified engine commit and admitted
+corpus. The file is a source-linked checklist projection, not an archive of original documents.
+
+1. Read the file by ID; upload only on confirmed absence using the original operation ID and
+   expected revision 0. Download and pass the actual bytes and provider metadata through
+   `verifyStudioEvidenceFile`.
+2. Read each exact task by its stable ID. Pass explicit null only on confirmed absence,
+   never on uncertain reads. `planStudioChecklistTask` returns the existing Studio
+   `task.save` command with expected revision 0 for a new task; submit only that command.
+3. Independently read the resulting record and use `verifyStudioTaskReadback`. An ambiguous
+   effect requires reconciliation through the original operation ID before any retry.
+4. Existing same-basis tasks are left intact, including human status and titles. Changed
+   evidence, legacy/manual tasks and conflicting records return held; the owner reviews
+   the change separately. Do not silently overwrite, assign, close or reopen a task.
+   A missing task in a later page is not evidence that it should be deleted or closed.
+
+The host owns the authenticated connection and authorizations; this module has no provider
+credentials or network calls. Recheck permissions before access; hashes are not authentication.
+`node examples/studio-checklist-pilot.mjs EXACT_ENGINE_COMMIT` produces a synthetic proposal,
+not an assertion that anything was saved. The host can submit it through the existing
+Workspace Studio runtime file/task APIs. Use the existing owner pilot, not another registry.
+
+Verification on candidate `b9d42826869789380bc8901b8aa632d8bc9cc329`: 33/33 package tests
+and 18/18 frozen benchmark outcomes. The actual private Studio owner-pilot test uploaded
+and downloaded 1,634 exact bytes, created one source-linked task, independently read it back,
+then replayed its original operation ID. The replay retained revision 1 and one matching task
+in a complete five-task list. Existing tasks were unchanged. This tests live cloud persistence
+and idempotency for one synthetic proposal, not automated product UI/agent execution,
+multi-tenant authorization, real-document analysis, complete source-file storage or release.
+
 ## CLI and history migration
 
 ```sh
