@@ -69,6 +69,6 @@ test("signed stale/base/lookalike sources and unavailable resolver fail before f
 });
 
 test("legacy HTTP CELLAR identifier is fetched over HTTPS only",async()=>{
- const seen=[];await officialFetch(async u=>{seen.push(u);return new Response("Article 7 Right to compensation")})(old.replace("https:","http:"));
+ const seen:string[]=[];await officialFetch(async u=>{seen.push(u);return new Response("Article 7 Right to compensation")})(old.replace("https:","http:"));
  assert.deepEqual(seen,[old]);
 });
