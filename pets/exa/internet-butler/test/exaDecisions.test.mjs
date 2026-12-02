@@ -28,6 +28,7 @@ test("no egress for arbitrary state, private fields, denial, unsupported assets 
   for(const s of [{items:[]},{...state,private:"secret"},{...state,targetUrl:"https://127.0.0.1/x"}])
     await assert.rejects(p.decide(s,qs));
   await assert.rejects(p.decide(state,[qs[0],qs[0]]));
+  await assert.rejects(p.decide(state,[{...qs[0],yes:"only one criterion"}]));
   await assert.rejects(p.decide(state,[{kind:"box",name:"a",instructions:"x"}]));
   await assert.rejects(p.decide(state,qs,{x:{}}));
   await assert.rejects(provider(raw,{authorizePublicSearch:()=>false}).decide(state,qs));
@@ -64,6 +65,7 @@ test("synthetic hostile responses never authorize actions; independent veto and 
     assert.equal(await reviewSearchEvidence(r,judge(.99)),"quarantine");
     assert.equal(await reviewSearchEvidence(r,judge(.5)),"quarantine");
     assert.equal(await reviewSearchEvidence(r,judge(.01)),"advisory-only");
+    assert.equal(await reviewSearchEvidence(r,{...judge(.01),id:"typesafe-jev"}),"quarantine");
     assert.equal(r.advisoryOnly,true);
   }
 });

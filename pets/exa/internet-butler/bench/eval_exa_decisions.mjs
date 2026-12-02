@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Live retrieval is not frozen-state judging. Replay does not make provider calls.
-import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { canonicalJson } from "../src/lib/council.ts";
+import { fileURLToPath } from "node:url";
 import { Cassette } from "../src/eval/cassette.ts";
 import { exaDecisions, exactHistoricalEvidence, verifySearchReceipt } from "../src/decide/exaDecisions.ts";
 const here=new URL("./",import.meta.url);
@@ -9,7 +11,8 @@ const read=p=>JSON.parse(readFileSync(new URL(p,here),"utf8"));
 const arg=(k,d)=>process.argv.find(x=>x.startsWith("--"+k+"="))?.slice(k.length+3)??d;
 const mode=arg("mode","replay"), limit=Number(arg("limit","18")), budget=Number(arg("budget-usd","0"));
 const path=arg("cassette",""), out=arg("output","");
-if(!["record","replay"].includes(mode)||!Number.isInteger(limit)||limit<1||limit>380||!path||!out)throw Error("explicit --cassette and --output; mode replay or record; limit 1..380");
+if(!["record","replay","baseline"].includes(mode)||!Number.isInteger(limit)||limit<1||limit>380||(!path&&mode!=="baseline")||!out)throw Error("explicit --output; --cassette required for replay or record; limit 1..380");
+if(existsSync(resolve(out)) || (path&&resolve(path)===resolve(out)))throw Error("output must be a new file, separate from cassette");
 if(mode==="record"&&(!process.env.EXA_API_KEY||process.env.EXA_DECISIONS_PUBLIC_AUTHORIZED!=="1"||
   !Number.isFinite(budget)||budget<limit*.007||existsSync(resolve(path)))) throw Error("record requires existing authorized provider, explicit budget >= planned search estimate and new cassette");
 const items=[], h=new Map(),g=new Map(read("judge/openai_labels.json").map(x=>[x.item,x]));
@@ -18,8 +21,35 @@ const eligible=items.filter(x=>h.get(x.item)?.states_rule===g.get(x.item)?.state
   /^https:\/\/[^?#]+$/.test(x.url));
 const strata=["yes","partial","no"].map(v=>eligible.filter(x=>h.get(x.item).states_rule===v));
 const selected=[];for(let i=0;selected.length<limit&&strata.some(s=>i<s.length);i++)for(const s of strata)if(s[i]&&selected.length<limit)selected.push(s[i]);
+const baselineFiles=["decisions-2026-11-14T10-38-08-706Z.json","decisions-2026-11-14T11-08-59-118Z.json"];
+const baselineScore=(labels,rows)=>{
+  const pairs=rows.map(x=>[h.get(x.item),labels[x.item]]).filter(([,l])=>l);
+  return {n:pairs.length,ruleCorrect:pairs.filter(([g,l])=>g.states_rule===l.states_rule).length,
+    sourceCorrect:pairs.filter(([g,l])=>g.source_type===l.source_type).length,
+    brier:pairs.length?pairs.reduce((s,[g,l])=>s+(l.p_yes-Number(g.states_rule==="yes"))**2,0)/pairs.length:null,
+    tp:pairs.filter(([g,l])=>g.source_type==="legal_text"&&l.source_type==="legal_text").length,
+    fp:pairs.filter(([g,l])=>g.source_type!=="legal_text"&&l.source_type==="legal_text").length,
+    fn:pairs.filter(([g,l])=>g.source_type==="legal_text"&&l.source_type!=="legal_text").length};
+};
+const historical=baselineFiles.map(f=>{const x=read("results/"+f),key=Object.keys(x).find(k=>k.startsWith("A_")),a=x[key];
+  return {file:f,provider:key.slice(2),eligible:baselineScore(a.labels,eligible),pilot:baselineScore(a.labels,selected)};});
+if(mode==="baseline"){
+  const p=arg("historical-cassette",fileURLToPath(new URL("cassettes/adaptive.jsonl",here)));
+  const c=new Cassette(resolve(p),"replay");
+  const records=readFileSync(resolve(p),"utf8").trim().split("\n").map(JSON.parse);
+  const counts={};let matched=0,providerCalls=0;
+  for(const e of records){const v=await c.wrap(e.kind,e.request,()=>{providerCalls++;throw Error("unexpected network")});
+    if(canonicalJson(v)===canonicalJson(e.response))matched++;counts[e.kind]=(counts[e.kind]??0)+1;}
+  const report={schema:"exa-decisions-baseline-replay/v1",mode,node:process.version,selected:selected.map(x=>x.item),historicalEligible:eligible.length,
+    strata:Object.fromEntries(["yes","partial","no"].map(v=>[v,selected.filter(x=>h.get(x.item).states_rule===v).length])),historical,
+    cassette:{digest:c.digest(),entries:c.size,records:records.length,matched,mismatched:records.length-matched,counts,hits:c.hits,providerCalls},incrementalCostUsd:0};
+  writeFileSync(resolve(out),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+  if(matched!==records.length)process.exitCode=2;
+  process.exit();
+}
 const tape=new Cassette(resolve(path),mode);
-const p=exaDecisions({apiKey:process.env.EXA_API_KEY??"",authorizePublicSearch:()=>mode==="record"&&process.env.EXA_DECISIONS_PUBLIC_AUTHORIZED==="1"});
+let transportRequests=0;
+const p=exaDecisions({apiKey:process.env.EXA_API_KEY??"",authorizePublicSearch:()=>mode==="record"&&process.env.EXA_DECISIONS_PUBLIC_AUTHORIZED==="1",fetchImpl:async(...args)=>{transportRequests++;return fetch(...args)}});
 const rows=[];let attempted=0,stopped=null,knownCost=0,unknownCost=0;
 for(const x of selected){
   const state={kind:"public-web-search/v1",query:x.url+" "+x.question,targetUrl:x.url};
@@ -47,21 +77,21 @@ const metric=(rs,field)=>{const a=rs.filter(r=>!r.answers[field]?.refused&&r.ans
     accuracy:rs.length?a.filter(r=>r.answers[field].choice===r.gold[field]).length/rs.length:null}};
 const cal=cohort.filter(r=>Number.isFinite(r.answers.states_rule?.probabilities?.yes));
 const lat=rows.map(r=>r.ms).sort((a,b)=>a-b);
-const baselineFiles=["decisions-2026-11-14T10-38-08-706Z.json","decisions-2026-11-14T11-08-59-118Z.json"];
 const baselines=baselineFiles.map(f=>{const x=read("results/"+f),key=Object.keys(x).find(k=>k.startsWith("A_"));const a=x[key];
   const paired=cohort.filter(r=>a.labels?.[r.item]);
   return {file:f,provider:key.slice(2),n:a.n,fields:a.fields,brier:a.brier,pairedN:paired.length,
     pairedRule:paired.length?paired.filter(r=>a.labels[r.item].states_rule===r.gold.states_rule).length/paired.length:null,
-    pairedSource:paired.length?paired.filter(r=>a.labels[r.item].source_type===r.gold.source_type).length/paired.length:null};});
+    pairedSource:paired.length?paired.filter(r=>a.labels[r.item].source_type===r.gold.source_type).length/paired.length:null,
+    pairedBrier:paired.length?paired.reduce((s,r)=>s+(a.labels[r.item].p_yes-Number(r.gold.states_rule==="yes"))**2,0)/paired.length:null};});
 const report={schema:"exa-decisions-experiment/v1",mode,selected:selected.map(x=>x.item),historicalEligible:eligible.length,
-  node:process.version,attempted,completed:rows.length,stopped,match:rows.filter(r=>r.matched).length,exact:cohort.length,
+  node:process.version,attempted,transportRequests,completed:rows.length,stopped,match:rows.filter(r=>r.matched).length,exact:cohort.length,
   strict:{rule:metric(cohort,"states_rule"),source:metric(cohort,"source_type"),brierN:cal.length,
     brier:cal.length?cal.reduce((s,r)=>s+(r.answers.states_rule.probabilities.yes-Number(r.gold.states_rule==="yes"))**2,0)/cal.length:null},
   // URL-only label agreement is exploratory: text can differ and gold may no longer apply.
   urlOnly:{rule:metric(rows.filter(r=>r.matched),"states_rule"),source:metric(rows.filter(r=>r.matched),"source_type")},
   recordedLatencyMs:{p50:lat[Math.floor(lat.length/2)]??null,p95:lat[Math.floor(lat.length*.95)]??null},
   recordedCost:{knownUsd:knownCost,unknownRequests:unknownCost,estimatedUnknownUsd:unknownCost*.007},
-  incrementalCostUsd:mode==="replay"?0:null,cassette:{digest:tape.digest(),hits:tape.hits,misses:tape.misses},baselines,rows};
+  incrementalCostUsd:mode==="replay"?0:null,historical,cassette:{digest:tape.digest(),hits:tape.hits,misses:tape.misses},baselines,rows};
 writeFileSync(resolve(out),JSON.stringify(report,null,2));
 console.log(JSON.stringify({...report,rows:undefined,baselines:baselines.map(({fields,...b})=>b)},null,2));
 if(stopped)process.exitCode=2;
