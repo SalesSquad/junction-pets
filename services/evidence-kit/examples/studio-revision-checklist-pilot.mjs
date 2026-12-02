@@ -6,10 +6,10 @@ import {createHash} from 'node:crypto';
 import {prepareTextCorpus} from '../methods/corpus.mjs';
 import {reviewCorpusRevision} from '../components/revision-review.mjs';
 import {replayStudioChecklist} from '../components/studio-replay.mjs';
-import {prepareStudioRevisionChecklist,verifyStudioTaskReadback} from '../components/studio-checklist.mjs';
+import {prepareStudioChecklist,prepareStudioRevisionChecklist,verifyStudioEvidenceFile,verifyStudioTaskReadback} from '../components/studio-checklist.mjs';
 
 const input=JSON.parse(await readFile(process.argv[2],'utf8')),engineCommit=process.argv[3];
-const {replay,impact,originalTask,pins}=input;
+const {replay,impact,originalEvidence,originalTask,pins}=input;
 const bytes=(download,pin)=>{
  assert.equal(download.sha256,pin);assert.equal(download.productId,'professional-service-delivery');
  const b=Buffer.from(download.base64,'base64');assert.equal(b.length,download.size);
@@ -25,7 +25,6 @@ assert.equal(historical.schema,'evidence-kit.synthetic-revision-pilot/v1');
 const original=await replayStudioChecklist({productId:p.productId,engineCommit:p.engineCommit,expectedSha256:pins.replay,metadata:replay,downloadBytes:new Uint8Array(replayBytes)});
 assert.equal(historical.originalChecklistDigest,original.delivery.page.digest);
 assert.equal(original.delivery.proposals.length,1);
-const oldTask=verifyStudioTaskReadback(original.delivery.proposals[0],originalTask);
 const source=p.occurrences.map(({base64,...o})=>({...o,bytes:base64===null?null:new Uint8Array(Buffer.from(base64,'base64'))}));
 assert.equal(new TextDecoder().decode(source[0].bytes),'Payment: 90 days');
 const lateBytes=new Uint8Array(Buffer.from(historical.lateSourceBase64,'base64'));
@@ -34,6 +33,16 @@ const late={id:'pilot-payment-late-account',revision:'r1',filename:'late-account
 const corpus=occurrences=>prepareTextCorpus({scopeId:p.scopeId,occurrences});
 const groups=c=>c.documents.map(d=>({documentId:d.id,subjectId:'synthetic-contract-A'}));
 const historicalFirst=await corpus(source),historicalCurrent=await corpus([...source,late]);
+// A later replay capsule can reproduce the same task basis under a different
+// engine pin. Rebuild the exact original persisted evidence instead of
+// weakening the create/readback check or rewriting the existing task.
+const originalNotes=JSON.parse(originalTask.data.notes);
+assert.equal(originalNotes.checklistDigest,original.delivery.page.digest);
+assert.equal(originalNotes.evidenceSha256,pins.originalEvidence);
+const originalDelivery=await prepareStudioChecklist({productId:p.productId,engineCommit:originalNotes.engineCommit,corpus:historicalFirst,questions:p.questions,rules:p.rules,continuation:p.continuation,limit:p.limit});
+assert.equal(originalDelivery.file.sha256,pins.originalEvidence);
+await verifyStudioEvidenceFile(originalDelivery,originalEvidence,new Uint8Array(bytes(originalEvidence,pins.originalEvidence)));
+const oldTask=verifyStudioTaskReadback(originalDelivery.proposals[0],originalTask);
 const old=await reviewCorpusRevision({corpus:historicalFirst,questions:p.questions,engineCommit:historical.engineCommit,subjectGroups:groups(historicalFirst)});
 assert.deepEqual(old.snapshot,historical.previous);assert.equal(old.digest,historical.previousDigest);
 const prior=await reviewCorpusRevision({corpus:historicalCurrent,questions:p.questions,engineCommit:historical.engineCommit,subjectGroups:groups(historicalCurrent),prior:{snapshot:old.snapshot,expectedDigest:old.digest}});
