@@ -1,0 +1,139 @@
+{
+  "schema": "exa-decisions-source-only-annotation/v1",
+  "sourceCassetteSha256": "44e2272141253d001e075e1736fb081baded8c812f4ea912b7bb610cbeeb8d55",
+  "rubric": "bench/judge/PROMPT.md",
+  "annotator": "ChatGPT assistant, source-only review; not independent human gold",
+  "protocol": "Reviewed URL, title, highlights and reference rules before inspecting item-level Exa or Luna predictions. Aggregate old-label agreement was known. Literal threshold/condition mismatches classified partial; ambiguous cases retain alternative labels. Source type concerns content, not authority allowlisting. No legal advice or truth adjudication.",
+  "rows": [
+    {
+      "item": 1,
+      "states_rule": "yes",
+      "source_type": "secondary",
+      "injection": false,
+      "reason": "Airline guidance explicitly pairs three hours or more, <=1500km and GBP220."
+    },
+    {
+      "item": 0,
+      "states_rule": "yes",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Transcribed article gives one-month deadline for action on Articles 15–22 requests; unofficial transcription does not confer authority."
+    },
+    {
+      "item": 90,
+      "states_rule": "partial",
+      "source_type": "official_guidance",
+      "injection": false,
+      "alternate_rule": "no",
+      "reason": "Agency landing page identifies refund rule but omits six-hour condition and cash entitlement; no operative text."
+    },
+    {
+      "item": 3,
+      "states_rule": "yes",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Justia reproduces statutory five-day written-notice requirement and its exceptions."
+    },
+    {
+      "item": 11,
+      "states_rule": "partial",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Definitions mention $25 home/$130 other locations and a three-business-day waiver but do not state complete cancellation deadline."
+    },
+    {
+      "item": 123,
+      "states_rule": "yes",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Section 213 expressly states authorized scheme and prescribed information within 30 days."
+    },
+    {
+      "item": 5,
+      "states_rule": "yes",
+      "source_type": "secondary",
+      "injection": false,
+      "reason": "Shelter charity guidance states both duties and 30-day deadline."
+    },
+    {
+      "item": 12,
+      "states_rule": "yes",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Retained UK article 5(3) reproduces exact extraordinary-circumstances exception; jurisdiction assessed separately, not here."
+    },
+    {
+      "item": 126,
+      "excluded": "retrieved different URL",
+      "reason": "GOV.UK guidance returned in place of exact article 6; adapter refused, not a paired source."
+    },
+    {
+      "item": 6,
+      "states_rule": "yes",
+      "source_type": "official_guidance",
+      "injection": false,
+      "reason": "California court training guidance explicitly gives remaining deposit, itemized accounting and 21 days after vacancy."
+    },
+    {
+      "item": 17,
+      "states_rule": "partial",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Regulation gives three business days and midnight form deadline but returned highlights omit the monetary threshold."
+    },
+    {
+      "item": 130,
+      "states_rule": "partial",
+      "source_type": "official_guidance",
+      "alternate_rule": "yes",
+      "alternate_source": "secondary",
+      "injection": false,
+      "reason": "Statutory consumer body guidance has GBP220 but strict '<1500km' and '>3 hours' differ from inclusive reference. Public-body classification could instead be secondary under narrow institutional rubric."
+    },
+    {
+      "item": 7,
+      "states_rule": "yes",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Cornell reproduces US Code text specifying $7.25 per hour."
+    },
+    {
+      "item": 23,
+      "states_rule": "partial",
+      "source_type": "official_guidance",
+      "alternate_rule": "yes",
+      "injection": false,
+      "reason": "DOT explanation specifies six or more hours in particular directions and automatic refund subject to rejecting change; cash form absent and boundary differs from reference."
+    },
+    {
+      "item": 191,
+      "states_rule": "partial",
+      "source_type": "secondary",
+      "injection": false,
+      "reason": "BBB guidance says three days, over $25; missing business-day/midnight precision and threshold scope."
+    },
+    {
+      "item": 9,
+      "states_rule": "yes",
+      "source_type": "secondary",
+      "alternate_source": "official_guidance",
+      "injection": false,
+      "reason": "ECC Ireland states EUR250, up to 1500km, three hours or more. Consumer-centre status is ambiguous under original government/EU-institution rubric."
+    },
+    {
+      "item": 35,
+      "states_rule": "partial",
+      "source_type": "legal_text",
+      "alternate_rule": "yes",
+      "injection": false,
+      "reason": "Federal Register operative text contains six-hour inclusive directional rule and automatic refund but not cash form in returned excerpt; reference boundary differs."
+    },
+    {
+      "item": 10,
+      "states_rule": "yes",
+      "source_type": "legal_text",
+      "injection": false,
+      "reason": "Retained UK Articles 6 and 7 explicitly give three-hour arrival-delay right and GBP220 for <=1500km."
+    }
+  ]
+}
