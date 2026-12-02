@@ -9,6 +9,10 @@ Built for Junction 2026: Exa's *Internet Butler* challenge. The same project can
 - **Gemma 4 E2B on the device** (LiteRT-LM on WebGPU) reads the user's own documents and drafts the reply. Documents never leave the browser. Chrome's built-in Prompt API is the alternative backend.
 - **The permission council** is the single choke point for everything that leaves the device or acts for the user. Grants are revocable. Every decision is written to a hash-chained receipt log, so a revoked grant provably blocks the next call.
 
+## V2 development candidate
+
+The first verified-execution wave is described in [V2 implementation and evidence](docs/BUTLER-V2-WAVE1.md): conservative temporal authority and an opt-in, authenticated public-research agent interface. The live EU metadata path and real provider execution are not yet qualified. This candidate does not send or execute external actions.
+
 ## Then · Now · Next: the time-aware rights butler
 
 Every assistant answers with today's internet, but a person's rights depend on **the law on the day it happened**. The panel at the top of the app answers with the official text as it stood on that date, shows today's text, names the instrument that changed it and lists changes already published but not yet in force. It then prepares a claim and a signed Warrant that you approve on this device.
