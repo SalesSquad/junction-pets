@@ -114,6 +114,21 @@ proposals are not approved policy. Explicit allowed values remain separate from 
 candidates. Conflicting claims never imply whole-cell approval. Review state is in memory;
 export packets before replacing the corpus. No remote upload or model calls occur.
 
+The workbench also opens portable `evidence-kit.evidence-matrix-file/v2` `.json` files through
+`@salessquad/evidence-kit/matrix-file-adapter`. Opening requires the exact SHA-256 retained
+outside the file, verifies the embedded matrix page, and may additionally require the expected
+corpus, matrix, replay-capsule, engine and file revision identities. Files are canonical JSON
+capped at 1 MiB; unknown versions, extra fields, invalid UTF-8, tampering and stale bindings fail
+closed. The preview exposes only those bindings, page coverage/counts and proposal count.
+
+`proposeMatrixFileEdit` appends at most 100 inert cell-value proposals to replacement bytes. Each
+proposal binds the page digest and exact cell index, document/revision/generation and question.
+It does not change the evidence page, overwrite a selected file, approve a value, replay original
+source bytes, request filesystem permission, or perform network/credential operations. The host
+must retain and recheck the corpus/replay contract and reconcile a proposal against authorized
+original bytes before adoption. The browser downloads replacement bytes only after local input;
+the package never writes them itself.
+
 For consumers, use `@salessquad/evidence-kit/playbook` for `derivePlaybookCandidates` and
 `screenMatrixPage`; use `studioMatrixData` from the existing Studio bridge for a bounded
 host-side table projection. `verifyMatrixPage` checks identity and coverage, not signatures
