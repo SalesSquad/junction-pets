@@ -55,6 +55,55 @@ const replay = await replayPacket(packet, {
 | Browser UI | `components/review-element.mjs` | Framework-neutral `<evidence-review>` with inspection, review and export. |
 | Workspace Studio | `components/workspace-studio.mjs` | Host-side source/result/head checking for a captured Studio form. |
 
+## Corpus evidence-matrix review
+
+The additive `@salessquad/evidence-kit/matrix` export implements a bounded, model-independent
+Tabular Review baseline inspired by the [OpenAI Legora case study](https://openai.com/fi-FI/index/legora/).
+Each row is a caller-admitted document revision (or an explicit unavailable row); columns are
+versioned questions. Exact claim citations reuse the canonical source and generation contract.
+The built-in method extracts explicit case-sensitive `Label: value` lines only; it is **not**
+a general legal, PDF, OCR or semantic extraction engine.
+
+```js
+import {ingestReviewText, reviewMatrix} from '@salessquad/evidence-kit/matrix';
+const dataset = await ingestReviewText(bytes, {
+  filename: 'example.txt', expectedSha256: trustedDigest,
+  rights: {kind: 'user_supplied', attribution: 'Original source rights apply'}
+});
+const request = {
+  documents: [{id:'contract-1', revision:'r1', dataset}],
+  questions: [{id:'payment', question:'What is the stated period?', label:'Payment', ruleRevision:'v1'}],
+  engineRevision:'labelled-field@1.0.0'
+};
+const page = await reviewMatrix(request);
+if (page.nextOffset !== null) {
+  const next = await reviewMatrix({...request, offset:page.nextOffset, expectedMatrixId:page.matrixId});
+  // Persist and combine consecutive pages in the authorized host.
+}
+```
+
+A cell distinguishes supported claims, conflicting values and unknowns (missing or unavailable
+source, no supported claim, or method/validation failure). Supported means the trusted method
+supplied a structurally valid cited claim, **not** semantic truth or approval. Conflicts retain all
+distinct validated claims. Review an individual claim with existing `createReview`; do not
+automatically confirm contradictory results. A host-supplied method may use the same contract,
+but must be separately qualified for question/rule semantics, resource bounds, privacy and model
+use. No provider, authentication, deployment or authorization is added.
+
+Page limits: 5,000 document IDs × 100 question IDs, up to 200 cells per call, concurrency 1–16
+and existing canonical JSON limits. Every declared cell in a returned page is accounted for.
+The matrix digest binds document revisions, extraction generations, questions and the declared
+engine revision. It is not a trusted signature or proof that a nondeterministic model was replayed.
+A later page requires the same matrix identity; a complete corpus needs every consecutive page.
+Never equate a page count with complete-corpus or semantic accuracy. Unknown inputs remain
+explicit; source permissions and durable checkpoint persistence belong to the host.
+
+Focused check: `node --test tests/matrix.test.mjs` on Node 24.22.3, five tests covering source pins,
+missing and conflicting fields, inaccessible source, canonical citation resolution, wrong source/
+question/forged reference, duplicate IDs, bounds, deterministic concurrency and stale resume.
+Only the exact changed-scope source subset was tested; full root/package benchmark, representative
+documents, hosted Studio and MCP invocation are not qualified by this check.
+
 ## CLI and history migration
 
 ```sh
