@@ -31,7 +31,8 @@ test('changed sources, engine and questions invalidate old cache; missing and fa
  const old=await reviewCorpusRevision(input(a));
  const b=await corpus([occurrence('a','Payment: 90','r2'),occurrence('b','Other: no'),occurrence('c','Payment: 30','r2')]);
  const cur=await reviewCorpusRevision(input(b,{prior:previous(old)}));
- assert.equal(cur.report.execution.methodCalls,2);assert.equal(cur.report.execution.priorHits,1);
+ // Newly available c is byte-identical to old a, so current authorization permits reuse.
+ assert.equal(cur.report.execution.methodCalls,1);assert.equal(cur.report.execution.priorHits,2);
  assert.equal(cur.report.counts.finding_changed,2);
  const changed=await reviewCorpusRevision(input(b,{prior:previous(cur),questions:[{...questions[0],ruleRevision:'v2'}]}));
  assert.equal(changed.report.execution.priorHits,0);assert.equal(changed.report.counts.evidence_changed,3);
