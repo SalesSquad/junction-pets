@@ -22,6 +22,8 @@ test('late contradiction, removed occurrence, and evidence-only changes; same pa
  const fresh=await reviewCorpusRevision(input(b,{subjectGroups:b.documents.map(d=>({documentId:d.id,subjectId:'contract-A'})),prior:previous(old)}));
  assert.deepEqual(fresh.report.execution,{methodCalls:1,priorHits:1,currentHits:1});
  assert.deepEqual(fresh.report.counts,{added:1,removed:1,finding_changed:0,evidence_changed:1,unchanged:2});
+ const cold=await reviewCorpusRevision(input(b,{subjectGroups:b.documents.map(d=>({documentId:d.id,subjectId:'contract-A'})),prior:previous(old),reusePrior:false}));
+ assert.equal(cold.digest,fresh.digest);assert.deepEqual(cold.report.counts,fresh.report.counts);assert.deepEqual(cold.report.groupChanges,fresh.report.groupChanges);assert.equal(cold.report.execution.methodCalls,2);
  assert.equal(fresh.report.groups[0].status,'conflicting_values');assert.deepEqual(fresh.report.groupChanges.map(x=>[x.previousStatus,x.currentStatus]),[['one_reported_value','conflicting_values']]);
  let offset=0,matrixId=null;
  for(const p of fresh.snapshot.pages){const full=await reviewMatrix({documents:b.documents,questions,engineRevision:'labelled-field@1.0.0',offset,limit:2,expectedMatrixId:matrixId});assert.deepEqual(p,full);offset=p.nextOffset;matrixId=p.matrixId;}
