@@ -1,5 +1,5 @@
 import {canonical, encode, exact, fail, freeze, hashJson, isHash, jsonCopy, sha256, text} from '../src/json.mjs';
-import {projectChecklist} from '../methods/checklist.mjs';
+import {projectChecklist,projectRevisionChecklist} from '../methods/checklist.mjs';
 
 const id=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$/.test(v);
 const equal=(a,b)=>canonical(a)===canonical(b);
@@ -8,8 +8,29 @@ const FORMAT='evidence-kit.studio-task/v1';
 // The host admits the corpus, independently pins the engine, and owns the product connection.
 // This creates a content-addressed evidence file and exact create-only task records.
 export async function prepareStudioChecklist({productId,engineCommit,corpus,questions,rules,continuation=null,limit=20}){
-  if(!id(productId)||typeof engineCommit!=='string'||!/^[a-f0-9]{40}$/.test(engineCommit))fail('INVALID_BINDING','Supply the owning product and exact engine Git commit.');
+  checkBinding(productId,engineCommit);
   const page=await projectChecklist({corpus,questions,rules,continuation,limit});
+  return studioDelivery(productId,engineCommit,page);
+}
+
+function checkBinding(productId,engineCommit){
+  if(!id(productId)||typeof engineCommit!=='string'||!/^[a-f0-9]{40}$/.test(engineCommit))fail('INVALID_BINDING','Supply the owning product and exact engine Git commit.');
+}
+
+/** Complete synthetic/host-admitted review-to-task preparation. Reuses all
+ * current revision-review pages; produces exactly the existing per-page
+ * evidence files and create-only proposals. Persist through the original
+ * verified-file/plan/readback APIs. Removed or newly within-policy findings
+ * never authorize closing a previously persisted task. */
+export async function prepareStudioRevisionChecklist({productId,engineCommit,corpus,questions,rules,subjectGroups=[],prior=null,reusePrior=true,limit=20,concurrency=4}){
+  checkBinding(productId,engineCommit);
+  const {review,pages}=await projectRevisionChecklist({corpus,questions,rules,engineCommit,subjectGroups,prior,reusePrior,limit,concurrency});
+  const deliveries=[];
+  for(const page of pages)deliveries.push(await studioDelivery(productId,engineCommit,page));
+  return freeze({review,deliveries});
+}
+
+async function studioDelivery(productId,engineCommit,page){
   const evidence={schema:'evidence-kit.studio-checklist-evidence/v1',productId,engineCommit,page};
   const contents=canonical(evidence),bytes=encode(contents);
   if(bytes.length>64*1024)fail('RESOURCE_EXHAUSTED','Reduce page size for the Studio file tool (64 KiB).');
