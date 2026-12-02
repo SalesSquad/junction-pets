@@ -128,6 +128,27 @@ local browser: review confirmations, playbook candidates, exception screening an
 These are synthetic mechanics results, not legal-accuracy, authenticated collaboration,
 hosted Studio or live MCP qualification.
 
+### Corpus occurrence preservation
+
+Use `@salessquad/evidence-kit/corpus` and `prepareTextCorpus({scopeId, occurrences})` to
+validate each available occurrence's independently supplied SHA-256, extract identical text once
+within a single matter and rights class, and preserve distinct original source references,
+filenames and revisions. Each occurrence supplies `id, revision, filename, sourceRef, bytes,
+expectedSha256, rights`; missing bytes are explicitly null. Unreadable sources remain unavailable.
+The returned `documents` feed `reviewMatrix`; `resolveOccurrence(id, ref)` resolves the canonical
+line through that occurrence. Keep the corpus ID alongside the matrix in the owning host: a
+matrix identity alone is not a tenant binding, and identical canonical records can occur across
+corpora. The scope ID is not a credential; admission, permission rechecks and retention remain
+the host's responsibility. The invocation has no shared cache or provider effects. Copies never
+constitute independent corroboration, and no event identity or semantic fact inference follows
+from identical bytes. Max 1,000 occurrences, 16 MiB per file, 32 MiB total occurrence bytes.
+
+Prior art: [Legora Fact Intelligence engineering account, November 27, 2026](https://legora.com/blog/reasoning-across-millions-of-documents).
+This is a deterministic text-only deduplication baseline, not Legora's semantic extraction,
+reconciliation or million-document scale. Reuse SAMPO's existing temporal claim projection
+rather than creating a parallel facts authority. The three added unit tests cover duplicate
+source pins, occurrence resolution, rights separation, scope identity, and unreadable inputs.
+
 ## CLI and history migration
 
 ```sh
