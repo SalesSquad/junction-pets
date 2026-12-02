@@ -56,7 +56,7 @@ export async function prepareClientDeliveryDraft({replay,evidence,records,select
   const values=rows.map(r=>[r.label,r.summary,r.source,r.location,r.finding,r.taskStatus]);
   const notice='DRAFT — selected findings only. Owner review required; no release or professional approval.';
   const report=['# '+md(titleText),'',notice,'', '| '+columns.join(' | ')+' |','| '+columns.map(()=> '---').join(' | ')+' |',...values.map(row=>'| '+row.map(md).join(' | ')+' |'),''].join('\n');
-  const sheet=[columns,...values].map(row=>row.map(csv).join(',')).join('\r\n')+'\r\n';
+  const sheet=[['Draft notice',...columns],...values.map(row=>[notice,...row])].map(row=>row.map(csv).join(',')).join('\r\n')+'\r\n';
   const files=[await artifact('delivery','md.txt',report),await artifact('delivery','csv.txt',sheet)];
   const manifest={schema:KIND,productId,authority:'owner-draft-not-shared',engineCommit,sourceEvidenceSha256:expectedSha256,replaySha256:current.verification.capsuleSha256,checklistDigest:page.digest,selected:bindings,unselectedFindings:page.tasks.length-rows.length,files:files.map(({contents,...f})=>f)};
   const ownerManifest=await artifact('delivery-manifest','json.txt',canonical(manifest));
