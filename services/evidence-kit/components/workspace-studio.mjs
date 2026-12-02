@@ -16,13 +16,14 @@ export function studioData(dataset, claim, review) {
 }
 
 /** Projection for a host-held page. No browser widget or hash establishes authorization. */
+const displayBound=(value,overflow)=>value.length>6000?overflow:value;
 export async function studioMatrixData(page, expectedMatrixId) {
   const p=await verifyMatrixPage(page,expectedMatrixId);
   if(p.cells.length>100)fail('RESOURCE_EXHAUSTED','Use matrix pages of at most 100 cells for Studio Table.');
   return {title:'Corpus evidence review',rows:p.cells.map(c=>({
     document:c.documentId,question:c.questionId,status:c.status,
-    answer:c.claims.map(x=>x.value).join(' | ').slice(0,6000)||'Unknown',
-    evidence:c.claims.map(x=>x.refs.map(r=>r.id).join(', ')).join(' | ').slice(0,6000)||c.reason
+    answer:displayBound(c.claims.map(x=>x.value).join(' | '),'Multiple values exceed display limit; inspect original page')||'Unknown',
+    evidence:displayBound(c.claims.map(x=>x.refs.map(r=>r.id).join(', ')).join(' | '),'References exceed display limit; inspect original page')||c.reason
   })),status:`Cells ${p.offset+1}–${p.offset+p.processedOnPage} of ${p.totalCells}; supported ${p.counts.supported}, conflicts ${p.counts.contradicted}, unknown ${p.counts.unknown}. Host review and method replay required.`,
     matrixId:p.matrixId,pageSha256:p.pageSha256,nextOffset:p.nextOffset};
 }
