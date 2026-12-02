@@ -22,7 +22,7 @@ const pet = (slug, company, role) => ({
   slug, displayName: `${company} companion`, version: '1.0.0', tagline: `Explore ${company}`,
   introduction: `Independent ${company} companion`, company: {name: company, role},
   capabilities: [{id: 'analyze', title: 'Analyze public inputs', description: 'A declared capability.', requiresConnection: false}],
-  sources: [{title: `${company} documentation`, url: `https://example.com/${slug}`, checkedAt: '2026-11-13'}],
+  sources: [{id: 'official-docs', title: `${company} documentation`, publisher: company, url: `https://example.com/${slug}`, checkedAt: '2026-11-13'}],
 });
 function harness(options = {}) {
   const tools = new Map();
@@ -46,18 +46,49 @@ test('unsupported document and server render do not register or fail', () => {
   }
 });
 
-test('three public tools register once, cleanup aborts all, next lifecycle can register', () => {
+test('five public tools register once, cleanup aborts all, next lifecycle can register', () => {
   const h = harness();
-  assert.deepEqual([...h.tools.keys()], ['list_junction_companions', 'read_junction_companion', 'select_junction_companion']);
+  assert.deepEqual([...h.tools.keys()], ['list_junction_companions', 'read_junction_companion', 'select_junction_companion', 'autocomplete_junction_resources', 'select_junction_resource']);
   registerCatalogTools(h.config).dispose();
-  assert.equal(h.signals.length, 3);
+  assert.equal(h.signals.length, 5);
   assert.ok(h.signals.every(signal => !signal.aborted));
   h.registration.dispose();
   assert.ok(h.signals.every(signal => signal.aborted));
   assert.throws(() => h.call('list_junction_companions', {}), /catalog_tools_inactive/);
   const next = registerCatalogTools(h.config);
-  assert.equal(h.signals.length, 6);
+  assert.equal(h.signals.length, 10);
   next.dispose();
+});
+
+test('resource autocomplete exposes stable companion and source identifiers', () => {
+  const h = harness();
+  const all = h.call('autocomplete_junction_resources', {query: 'aíven', limit: 10});
+  assert.equal(all.total, 2);
+  assert.deepEqual(all.resources.map(resource => resource.id), [
+    'junction-catalog://companions/junction-aiven',
+    'junction-catalog://sources/junction-aiven/official-docs',
+  ]);
+  assert.equal(all.resources[1].sourceId, 'official-docs');
+  const sources = h.call('autocomplete_junction_resources', {query: 'official-docs', kind: 'source', limit: 1});
+  assert.equal(sources.total, 2);
+  assert.equal(sources.resources.length, 1);
+  for (const input of [{kind: 'private'}, {limit: 21}, {limit: 1.5}, {query: 4}, {extra: true}]) {
+    assert.throws(() => h.call('autocomplete_junction_resources', input), /invalid_input/);
+  }
+  h.registration.dispose();
+});
+
+test('resource selection uses exact autocomplete identifiers and visible navigation', async () => {
+  const h = harness();
+  const resourceId = 'junction-catalog://sources/junction-mariadb/official-docs';
+  const result = await h.call('select_junction_resource', {resourceId});
+  assert.equal(result.resource.id, resourceId);
+  assert.equal(result.resource.sourceId, 'official-docs');
+  assert.equal(result.profileVisible, true);
+  assert.equal(h.config.getSelectedSlug(), 'junction-mariadb');
+  await assert.rejects(h.call('select_junction_resource', {resourceId: 'junction-catalog://sources/junction-mariadb/missing'}), /catalog_resource_not_found/);
+  await assert.rejects(h.call('select_junction_resource', {resourceId, extra: true}), /invalid_input/);
+  h.registration.dispose();
 });
 
 test('listing filters, limits results and contains no private operational fields', () => {
@@ -128,4 +159,23 @@ test('sync and async registration failures abort previously registered tools', a
     assert.deepEqual(errors, ['catalog_tool_registration_failed']);
     h.registration.dispose();
   }
+});
+
+test('resource projections cannot mutate the routing index; ambiguous IDs are excluded', async () => {
+  const h = harness();
+  const result = h.call('autocomplete_junction_resources', {query:'aiven'});
+  result.resources[0].companionSlug='junction-mariadb';
+  await h.call('select_junction_resource',{resourceId:'junction-catalog://companions/junction-aiven'});
+  assert.equal(h.config.getSelectedSlug(),'junction-aiven');
+  let getterInvoked=false;
+  const input={get query(){getterInvoked=true;return 'aiven';}};
+  assert.throws(()=>h.call('autocomplete_junction_resources',input),/invalid_input/);
+  assert.equal(getterInvoked,false);
+  h.registration.dispose();
+  const duplicate=pet('junction-aiven','Aiven','technology');
+  duplicate.sources.push({...duplicate.sources[0]});
+  const h2=harness({catalogue:{pets:[duplicate]}});
+  assert.equal(h2.call('autocomplete_junction_resources',{kind:'source'}).total,0);
+  await assert.rejects(h2.call('select_junction_resource',{resourceId:'junction-catalog://sources/junction-aiven/official-docs'}),/catalog_resource_not_found/);
+  h2.registration.dispose();
 });

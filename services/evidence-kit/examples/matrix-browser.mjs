@@ -2,6 +2,7 @@ import {sha256} from '../src/json.mjs';
 import {createReview} from '../src/review.mjs';
 import {ingestReviewText,reviewMatrix} from '../methods/matrix.mjs';
 import {screenMatrixPage,derivePlaybookCandidates} from '../methods/playbook.mjs';
+import {openMatrixFile,proposeMatrixFileEdit} from '../components/matrix-file-adapter.mjs';
 import '../components/review-element.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,content)=>{const e=document.createElement(tag);if(content!==undefined)e.textContent=content;return e;};
@@ -13,6 +14,7 @@ const sample=[
   ['Agreement E','Jurisdiction: Norway']
 ];
 let documents=[],questions=[],page=null,offset=0,pageSize=100,busy=false,selection=0;
+let openedMatrix=null,selectedImportedCell=null,matrixSelection=0;
 const reviews=new Map(),names=new Map(),exceptions=new Map();
 const editor=document.querySelector('evidence-review');
 function controls(){
@@ -21,6 +23,10 @@ function controls(){
   $('next').disabled=busy||!page||page.nextOffset===null;
   $('export').disabled=busy||!page;
   $('screen').disabled=busy||!page;$('learn').disabled=busy||!page;
+  $('open-matrix').disabled=busy;$('propose-matrix').disabled=busy||!openedMatrix||selectedImportedCell===null;
+}
+function download(name,contents,type='application/json'){
+  const url=URL.createObjectURL(new Blob([contents],{type})),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function clearDetail(){
   selection++;editor.context=null;$('claims').replaceChildren();$('detail-title').textContent='Inspect source';$('detail-status').textContent='Select a cell.';
@@ -125,5 +131,32 @@ $('learn').addEventListener('click',async()=>{
 });
 $('export').addEventListener('click',()=>{
   if(!page)return;const url=URL.createObjectURL(new Blob([JSON.stringify(page,null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='matrix-'+page.matrixId.slice(0,12)+'-'+page.offset+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+for(const id of ['matrix-file','matrix-sha'])$(id).addEventListener('input',()=>{
+  matrixSelection++;openedMatrix=null;selectedImportedCell=null;
+  $('matrix-file-status').textContent='Selection changed. Open and verify again.';controls();
+});
+$('open-matrix').addEventListener('click',async()=>{
+  if(busy)return;const file=$('matrix-file').files[0],generation=++matrixSelection;
+  openedMatrix=null;selectedImportedCell=null;busy=true;controls();
+  try{
+    const result=await openMatrixFile({file,expectedSha256:$('matrix-sha').value.trim().toLowerCase()});
+    if(generation!==matrixSelection)return;
+    openedMatrix=result;
+    selectedImportedCell=openedMatrix.document.page.cells[0]?.index??null;
+    const p=openedMatrix.preview;
+    $('matrix-file-status').textContent=`Verified v2 revision ${p.revision}: ${p.cellCount} cells (${p.counts.supported} supported, ${p.counts.contradicted} conflicts, ${p.counts.unknown} unknown), ${p.proposalCount} proposals. Matrix ${p.matrixId.slice(0,12)}…; corpus ${p.corpusId.slice(0,12)}…; replay ${p.replaySha256.slice(0,12)}…. First page cell selected for an optional proposal.`;
+  }catch(e){if(generation!==matrixSelection)return;openedMatrix=null;selectedImportedCell=null;$('matrix-file-status').textContent=`Rejected: ${e.code??'INVALID_FILE'} — ${e.message}`;}finally{busy=false;controls();}
+});
+$('propose-matrix').addEventListener('click',async()=>{
+  if(!openedMatrix||selectedImportedCell===null||busy)return;
+  const value=prompt('Proposed value for the selected first page cell (not an approval):');if(value===null)return;
+  const reason=prompt('Reason for proposing source review:');if(reason===null)return;
+  const generation=matrixSelection;busy=true;controls();
+  try{
+    const output=await proposeMatrixFileEdit(openedMatrix,{expectedRevision:openedMatrix.document.revision,id:`local-${Date.now()}`,cellIndex:selectedImportedCell,value,reason});
+    if(generation!==matrixSelection)return;
+    download(output.name,output.contents);$('matrix-file-status').textContent=`Downloaded revision ${output.document.revision} proposal bytes (${output.sha256}). The original file and evidence page were not changed.`;
+  }catch(e){if(generation!==matrixSelection)return;$('matrix-file-status').textContent=`Proposal rejected: ${e.code??'INVALID_EDIT'} — ${e.message}`;}finally{busy=false;controls();}
 });
 run();
