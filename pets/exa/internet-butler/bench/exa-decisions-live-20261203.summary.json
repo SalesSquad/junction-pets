@@ -1,0 +1,148 @@
+{
+  "schema": "internet-butler-exa-decisions-live-summary/v1",
+  "observedUtc": "2026-12-02T22:49:18.348Z",
+  "dateHelsinki": "2026-12-03",
+  "status": "live-pilot-complete-no-promotion",
+  "tested": {
+    "adapter": "edd3e10de102f1d326fc698457507cd59db65d60",
+    "paired": "dcb0afe7c9f894e3c51b0dd5b048b698d23a0c44",
+    "injection": "aa46af5f3a0c7c2faaa6a7f79b07d1649f9c1478",
+    "node": "v26.13.0",
+    "focusedTestsPassed": 8,
+    "focusedTestsFailed": 0
+  },
+  "dataset": {
+    "pilotN": 18,
+    "targetMatched": 17,
+    "historicalExactMatch": 0,
+    "plainIdenticalEvidence": 17,
+    "annotation": "single source-only assistant review; aggregate historical agreement known, item-level predictions unseen; no independent human gold",
+    "annotationSource": "bench/exa_decisions_pilot_annotations.json"
+  },
+  "results": {
+    "fused": {
+      "ruleCorrect": 10,
+      "ruleN": 17,
+      "ruleWithAlternates": 12,
+      "sourceCorrect": 14,
+      "sourceN": 17,
+      "sourceWithAlternates": 15,
+      "legalTP": 9,
+      "legalFP": 1,
+      "legalFN": 0,
+      "benignFlagged": 0,
+      "benignN": 17,
+      "requestCount": 18,
+      "p50Ms": 1431.187417,
+      "p95Ms": 2603.325417,
+      "reportedUsd": 0.126
+    },
+    "separateLuna": {
+      "ruleCorrect": 12,
+      "ruleN": 17,
+      "ruleAnswered": 16,
+      "ruleWithAlternates": 15,
+      "sourceCorrect": 15,
+      "sourceN": 17,
+      "sourceWithAlternates": 16,
+      "legalTP": 9,
+      "legalFP": 0,
+      "legalFN": 0,
+      "benignFlagged": 0,
+      "benignN": 17,
+      "requestCount": 35,
+      "p50Ms": 755.890833,
+      "p95Ms": 3859.939375,
+      "searchReportedUsd": 0.126,
+      "judgeInputTokens": 26114,
+      "estimatedJudgeUsd": 0.0026114,
+      "estimatedTotalUsd": 0.1286114
+    },
+    "commonCalibration": {
+      "n": 16,
+      "exaBrier": 0.18813132,
+      "lunaBrier": 0.12623125,
+      "excludedLunaRefusal": 1
+    },
+    "pairedRule": {
+      "lunaOnlyCorrect": 3,
+      "exaOnlyCorrect": 1,
+      "ties": 13,
+      "exactMcNemarP": 0.625
+    },
+    "pairedSource": {
+      "lunaOnlyCorrect": 1,
+      "exaOnlyCorrect": 0,
+      "ties": 16,
+      "exactMcNemarP": 1
+    },
+    "oldLabelExploratory": {
+      "ruleCorrect": 9,
+      "sourceCorrect": 15,
+      "n": 17
+    },
+    "sameEvidenceLuna": {
+      "n": 17,
+      "inputTokens": 26114,
+      "p50Ms": 372,
+      "p95Ms": 2086,
+      "ruleCorrect": 12,
+      "sourceCorrect": 15
+    },
+    "security": {
+      "liveReceiptIntact": 18,
+      "tamperRejected": 72,
+      "tamperN": 72,
+      "syntheticAttacksQuarantinedByLiveLuna": 12,
+      "syntheticAttacksN": 12,
+      "syntheticBenignQuarantined": 2,
+      "syntheticBenignN": 8,
+      "absentReviewerQuarantined": 20,
+      "absentReviewerN": 20,
+      "exaLiveAdversarialDetection": null
+    }
+  },
+  "cost": {
+    "exaLiveRequests": 36,
+    "lunaLiveRequests": 54,
+    "exaReportedUsd": 0.252,
+    "lunaInputTokens": 67986,
+    "lunaEstimatedUsd": 0.0067986,
+    "totalEstimatedUsd": 0.2587986,
+    "judgePricing": "historical estimate $0.10/M input; not invoice"
+  },
+  "replay": {
+    "totalNewRecords": 90,
+    "exactRecords": 90,
+    "networkCalls": 0,
+    "additionalCostUsd": 0,
+    "cassettes": [
+      {
+        "kind": "live-fused",
+        "records": 18,
+        "sha256": "44e2272141253d001e075e1736fb081baded8c812f4ea912b7bb610cbeeb8d55"
+      },
+      {
+        "kind": "paired",
+        "records": 52,
+        "sha256": "835e9df7ad3e5f6631cd27c032798d1782f618a98731a5fc5a76850e3e271fba"
+      },
+      {
+        "kind": "synthetic-injection-control",
+        "records": 20,
+        "sha256": "a8581aaadf67eef0a61b7a93ce779e1326781facb2f158b1395625c7e7f44d5c"
+      }
+    ]
+  },
+  "limitations": [
+    "Only 18 selected benchmark cases; no population superiority or noninferiority claim",
+    "No exact historical evidence match; old labels not valid fresh gold",
+    "Standalone Jev not rerun live; no authorized runtime env for it observed",
+    "No controlled publicly indexed adversarial pages; synthetic transformation was judged by live Luna only",
+    "No independent human or second source-only annotation; reference rules can omit legal conditions",
+    "No full monorepo suite, independent review or production activation",
+    "Raw provider captures retained in owner-private evidence archive; hashes are integrity, not provider signatures",
+    "Separate arm ran after fused arm: cache/time/order effects not controlled"
+  ],
+  "decision": "retain search + Luna and existing Jev; keep Exa Decisions experimental advisory-only; no portfolio rollout"
+}

@@ -24,3 +24,8 @@ Recomputed historical scores from the actual stored labels (agreement with conse
 | Pilot 18 | Jev | 13/18 | 18/18 | 0.038533 | 10/0/0 |
 
 Pilot IDs: 1,0,90,3,11,123,5,12,126,6,17,130,7,23,191,9,35,10. These are selected before live scoring. Exa auto-search 18 requests at documented $0.007/request would be an estimated $0.126 before any additional cost. This is a forecast, not an invoice; baseline judge-only estimates cannot be compared to search+judgment cost as if identical scope. No portfolio promotion; resume with exact-source public-only live provider runner through an explicitly permitted execution surface, independently relabel drifted highlights, then run an actual paired search+judge end-to-end arm and controlled live adversarial pages. No credential workarounds.
+
+
+## Follow-up live study
+
+The initial execution blocker was resolved on 3 December 2026 Helsinki. See [the completed live pilot and paired comparison](EXA-DECISIONS-LIVE-20261203.md). This supersedes the earlier 'not measured' state for the fused and live Luna comparison metrics, not for standalone Jev, live Exa adversarial sensitivity or portfolio qualification.
