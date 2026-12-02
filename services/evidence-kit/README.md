@@ -149,6 +149,28 @@ reconciliation or million-document scale. Reuse SAMPO's existing temporal claim 
 rather than creating a parallel facts authority. The three added unit tests cover duplicate
 source pins, occurrence resolution, rights separation, scope identity, and unreadable inputs.
 
+### Source-linked draft checklists
+
+Use `@salessquad/evidence-kit/checklist` with `projectChecklist({corpus,questions,rules})`.
+It re-runs the trusted local text extraction and declared policy screening on the host's
+current prepared corpus. Each rule supplies the matching question ID and revision,
+explicit permitted values, suggested owner (or null), and due date (or null).
+Every conflict, unavailable answer or out-of-policy value yields a proposed task with
+original source occurrence, revision, exact citations when available, and a reason.
+A stable matter/document/question task ID supports idempotent downstream reconciliation;
+a separate basis digest changes when that task's source or rule changes. New work must
+not silently inherit an old approval. Results within declared values are screening
+outcomes, never approvals. Null owner/deadline stays unknown.
+
+Continue with the returned continuation object; changing the corpus or policy invalidates
+the old continuation. The existing host owns the durable task, authorization, assignment,
+completion, and history. No new task registry, provider action or notification is created.
+See [Legora Lists](https://legora.com/product/lists) for the product comparator.
+The three synthetic tests cover source links, conflicts, missing evidence, policy and
+scope changes, stable identities, invalid dates and missing ownership. Exact package
+verification: 30/30 tests; existing 18-case frozen benchmark outcomes unchanged.
+No hosted task consumer, live legal analysis or authenticated assignment is qualified.
+
 ## CLI and history migration
 
 ```sh
