@@ -1,9 +1,10 @@
 import {exact, fail, freeze, hashJson, isHash, jsonCopy, text} from '../src/json.mjs';
 import {reviewMatrix} from './matrix.mjs';
 import {screenMatrixPage} from './playbook.mjs';
+import {reviewCorpusRevision} from '../components/revision-review.mjs';
 
-// Draft projection only. Existing task owner controls assignment, persistence and sign-off.
-export async function projectChecklist({corpus,questions,rules,continuation=null,limit=100,concurrency=4}){
+// Shared rule binding. No caller-supplied matrix page can enter task projection.
+async function checklistContext(corpus,questions,rules){
   if(!corpus?.manifest||!isHash(corpus.corpusId)||await hashJson(corpus.manifest)!==corpus.corpusId||typeof corpus.resolveOccurrence!=='function')fail('INVALID_CORPUS','Use the current host-admitted corpus.');
   const qs=jsonCopy(questions),rs=jsonCopy(rules);
   if(!Array.isArray(qs)||!qs.length||qs.length>100||!Array.isArray(rs)||rs.length!==qs.length)fail('INVALID_RULES','Provide exactly one explicit rule per question.');
@@ -21,12 +22,35 @@ export async function projectChecklist({corpus,questions,rules,continuation=null
   }
   for(const q of qs)if(!byRule.has(q.id)||byRule.get(q.id).ruleRevision!==q.ruleRevision)fail('INVALID_RULES','Questions must bind matching rule revisions.');
   const checklistId=await hashJson({schema:'evidence-kit.checklist/v1',corpusId:corpus.corpusId,questions:qs,rules:rs.sort((a,b)=>a.questionId<b.questionId?-1:1),engineRevision:'labelled-field@1.0.0'});
+  return {qs,rs,byRule,checklistId};
+}
+
+// Draft projection only. Existing task owner controls assignment, persistence and sign-off.
+export async function projectChecklist({corpus,questions,rules,continuation=null,limit=100,concurrency=4}){
+  const ctx=await checklistContext(corpus,questions,rules);
+  const {qs,checklistId}=ctx;
   if(continuation!==null){
     exact(continuation,['checklistId','matrixId','offset'],'checklist continuation');
     if(continuation.checklistId!==checklistId||!isHash(continuation.matrixId)||!Number.isSafeInteger(continuation.offset)||continuation.offset<=0)fail('STALE_CHECKLIST','Restart after source or rule changes.');
   }
   // Re-run the trusted local method rather than accepting externally supplied claims.
   const page=await reviewMatrix({documents:corpus.documents,questions:qs,engineRevision:'labelled-field@1.0.0',offset:continuation?.offset??0,expectedMatrixId:continuation?.matrixId??null,limit,concurrency});
+  return projectCurrentPage(corpus,ctx,page);
+}
+
+/** One bounded, trusted revision review supplies both impact and the existing draft
+ * checklist. The prior pin has exactly the original revision-review trust boundary.
+ * Only pages produced by that in-process review reach the private projection.
+ * No external page import, approval, durable task mutation or new authority. */
+export async function projectRevisionChecklist({corpus,questions,rules,engineCommit,subjectGroups=[],prior=null,reusePrior=true,limit=100,concurrency=4}){
+  const ctx=await checklistContext(corpus,questions,rules);
+  const review=await reviewCorpusRevision({corpus,questions:ctx.qs,engineCommit,subjectGroups,prior,reusePrior,pageSize:limit,concurrency});
+  const pages=[];
+  for(const page of review.snapshot.pages)pages.push(await projectCurrentPage(corpus,ctx,page));
+  return freeze({review,pages});
+}
+
+async function projectCurrentPage(corpus,{qs,rs,byRule,checklistId},page){
   const occurrences=new Map(corpus.manifest.occurrences.map(o=>[o.id,o]));
   const screening=new Map();
   for(const rule of rs){
