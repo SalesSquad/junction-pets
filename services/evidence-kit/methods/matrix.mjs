@@ -5,6 +5,7 @@ import {createClaim, validateClaim} from '../src/claim.mjs';
 // Deliberately narrow original-text adapter. Offsets are 1-based line numbers.
 export async function ingestReviewText(bytes, {filename, expectedSha256, rights}) {
   if (!expectedSha256) fail('PIN_REQUIRED', 'Supply a separately trusted source digest.');
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength>16*1024*1024) fail('INVALID_BYTES','Use at most 16 MiB of bytes.');
   const owned = new Uint8Array(bytes);
   const source = await admitSource(owned, {filename, mediaType:'text/plain', adapter:{id:'review-lines',version:'1.0.0'}, units:null, frame:null, rights}, {expectedSha256});
   const lines = new TextDecoder('utf-8',{fatal:true}).decode(owned).split(/\r\n|\n|\r/);
@@ -73,4 +74,22 @@ export async function reviewMatrix({documents,questions,engineRevision,offset=0,
   // Enforce existing canonical JSON limits before returning; do not silently truncate.
   canonical(page);
   return freeze({...page,pageSha256:await hashJson(page)});
+}
+
+/** Consistency only. A digest is not a signature, nor does it replace method replay. */
+export async function verifyMatrixPage(input, expectedMatrixId) {
+  const page=jsonCopy(input),{pageSha256,...body}=page;
+  if (!expectedMatrixId || body.matrixId!==expectedMatrixId || pageSha256!==await hashJson(body)) fail('STALE_OR_INVALID_PAGE','Matrix identity or page digest differs.');
+  const {offset,totalCells,processedOnPage,nextOffset,cells,counts}=body;
+  if (![offset,totalCells,processedOnPage].every(Number.isSafeInteger)||offset<0||totalCells<1||processedOnPage<1||processedOnPage>200||offset+processedOnPage>totalCells||!Array.isArray(cells)||cells.length!==processedOnPage||nextOffset!==(offset+processedOnPage<totalCells?offset+processedOnPage:null)) fail('INVALID_PAGE','Invalid page coverage.');
+  const expected={supported:0,contradicted:0,unknown:0};
+  for(let i=0;i<cells.length;i++){
+    const c=cells[i];
+    if(c.index!==offset+i||!Object.hasOwn(expected,c.status)||!Array.isArray(c.claims))fail('INVALID_PAGE','Invalid cell index or status.');
+    if(c.status==='unknown'&&c.claims.length)fail('INVALID_PAGE','Unknown cell contains claims.');
+    if(c.status!=='unknown'&&!c.claims.length)fail('INVALID_PAGE','Answered cell has no claims.');
+    expected[c.status]++;
+  }
+  if(canonical(expected)!==canonical(counts))fail('INVALID_PAGE','Status counts differ.');
+  return freeze(page);
 }
