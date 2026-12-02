@@ -77,11 +77,13 @@ export function officialFetch(raw: RawFetch = fetch, fallback?: (url: string) =>
       if (!fallback) throw new Error(`not an official point-in-time URL: ${url}`);
       return fallback(url);
     }
-    const eu = url.includes("publications.europa.eu");
+    const eu = cellarBaseCelex(url) !== null;
+    // Legacy warrants used http CELLAR identifiers; fetch their exact version over HTTPS.
+    const target = eu ? url.replace(/^http:/, "https:") : url;
     // Official endpoints rate-limit (eCFR answers 429 under load): wait as told, or back off, up to 3 times.
     const get = async (accept?: string) => {
       for (let i = 0; ; i++) {
-        const r = await raw(url, { headers: { "user-agent": "internet-butler-warrant/0.1", "accept-encoding": "gzip", ...(accept ? { accept, "accept-language": "eng" } : {}) } });
+        const r = await raw(target, { headers: { "user-agent": "internet-butler-warrant/0.1", "accept-encoding": "gzip", ...(accept ? { accept, "accept-language": "eng" } : {}) } });
         if ((r.status !== 429 && r.status < 500) || i >= 3) return r;
         const wait = Number(r.headers?.get?.("retry-after")) * 1000 || 1000 * 2 ** i;
         await new Promise((res) => setTimeout(res, Math.min(wait, 15_000)));

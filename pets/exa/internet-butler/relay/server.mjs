@@ -390,7 +390,7 @@ export function createRelay(options = {}) {
       if (url.pathname === "/api/official/resolve") {
         if (typeof body.celex !== "string" || !/^3\d{4}[A-Z]\d{4}$/.test(body.celex) || !validLawDate(body.date))
           return send(res,400,{error:"base CELEX and real YYYY-MM-DD date required"});
-        try { return send(res,200,{url:await eurlexUrlOn(body.celex,body.date),date:body.date}); }
+        try { return send(res,200,{url:await eurlexUrlOn(body.celex,body.date,(url,init)=>fetch(url,init)),date:body.date}); }
         catch { return send(res,422,{error:"EU temporal authority unresolved; review required"}); }
       }
       if (url.pathname === "/api/official") {

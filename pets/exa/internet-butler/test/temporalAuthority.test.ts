@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {eurlexUrlOn,lawOn,validLawDate,sameCellarVersion} from "../src/warrant/pointInTime.ts";
+import {eurlexUrlOn,lawOn,validLawDate,sameCellarVersion,officialFetch} from "../src/warrant/pointInTime.ts";
 import {buildArtifact,generateDeviceKey,verifyArtifact} from "../src/warrant/artifact.ts";
 import type {TwoLaneResult} from "../src/warrant/compile.ts";
 const CELEX="32004R0261", root="https://publications.europa.eu/resource/celex/";
@@ -66,4 +66,9 @@ test("signed stale/base/lookalike sources and unavailable resolver fail before f
  const good=await verifyArtifact(await signed(current),policy);
  assert.equal(good.decision,"ACCEPT",good.reasons.join(";"));
  assert.equal(count,1);
+});
+
+test("legacy HTTP CELLAR identifier is fetched over HTTPS only",async()=>{
+ const seen=[];await officialFetch(async u=>{seen.push(u);return new Response("Article 7 Right to compensation")})(old.replace("https:","http:"));
+ assert.deepEqual(seen,[old]);
 });

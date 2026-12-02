@@ -1,5 +1,5 @@
 import { markFabricated } from "./citations.ts";
-import { strictSourceJudgments, strictCitationJudgments, validPublicEvidence, validRouteAnswers } from "./strictResearch.ts";
+import { strictSourceJudgments, strictCitationJudgments, validPublicEvidence, validRouteAnswers, bindStrictQuotes } from "./strictResearch.ts";
 import type { Council, Receipt } from "./council.ts";
 import { EgressBlocked, ServiceUnavailable, type Egress, type RelayHealth } from "./egress.ts";
 import { SYNTHETIC_ERRAND, SYNTHETIC_EVIDENCE } from "./fixtures.ts";
@@ -122,7 +122,9 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
   let routeAnswers = routeDeterministic(errand);
   let routeProv: Provenance = "OFFLINE_DETERMINISTIC";
   if (routed && "answers" in routed) [routeAnswers, routeProv] = [routed.answers, routed.provenance];
-  const route = decideRoute(routeAnswers);
+  // In strict mode, do not interpret malformed model labels or missing distributions.
+  const strictRouteValid = !deps.strictEvidence || !!(routed && "answers" in routed && validRouteAnswers(routed.answers));
+  const route = decideRoute(strictRouteValid ? routeAnswers : routeDeterministic(errand));
   emit({
     at: now(),
     step: "Route",
@@ -131,7 +133,7 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
     status: route.accepted ? "ok" : "warn",
   });
   const run: ButlerRun = { errand, handler: route.handler, facts, evidence: [], dropped: [] };
-  if (deps.strictEvidence && (!(routed && "answers" in routed) || !validRouteAnswers(routed.answers) || !route.accepted)) {
+  if (deps.strictEvidence && (!strictRouteValid || !route.accepted)) {
     run.stoppedReason = "Public research routing not confidently verified.";
     return run;
   }
@@ -275,7 +277,7 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
   let claims: Claim[] = markFabricated(draft.claims, kept);
   let cited: Awaited<ReturnType<typeof judge>> = null;
   if (deps.strictEvidence) {
-    claims = await strictCitationJudgments(claims.slice(0, 5), async (state, questions) => {
+    claims = await strictCitationJudgments(bindStrictQuotes(claims.slice(0, 5), kept), async (state, questions) => {
       const r = await judge(deps, state, questions, "Check one citation");
       return r && "answers" in r ? r.answers : null;
     });

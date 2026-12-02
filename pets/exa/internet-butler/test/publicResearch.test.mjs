@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createPublicResearch } from "../relay/public-research.mjs";
+import { createHash } from "node:crypto";
+import { bindStrictQuotes, validPublicEvidence } from "../src/lib/strictResearch.ts";
 const token="synthetic-research-test-token-000000000000";
 const request=(t=token,remoteAddress="127.0.0.1",origin=undefined)=>({socket:{remoteAddress,localPort:8787},headers:{authorization:"Bearer "+t,...(origin?{origin}:{})}});
 const input={dataScope:"public",question:"Find the public opening hours for a museum"};
@@ -41,7 +43,10 @@ test("public request reuses per-source judging, citations and council; never ret
  const {h,calls}=fixture();
  const r=await h.run(request(),input);
  assert.equal(r.status,200);assert.equal(r.body.status,"research_ready",JSON.stringify(r.body));
- assert.equal(r.body.claims.length,1);assert.equal(r.body.sources[0].id,"ok");assert.equal(r.body.droppedSourceCount,1);
+ assert.equal(r.body.claims.length,1); const c=r.body.claims[0]; assert.ok(c.evidence.highlight.includes(c.quote));
+ assert.equal(c.evidence.quoteSha256,createHash("sha256").update(c.quote).digest("hex"));
+ assert.equal(c.evidence.highlightSha256,createHash("sha256").update(c.evidence.highlight).digest("hex"));
+ assert.equal(r.body.sources[0].id,"ok");assert.equal(r.body.droppedSourceCount,1);
  assert.equal(r.body.receiptChainVerified,true);assert.equal(r.body.externalActionExecuted,false);
  assert.equal(r.body.proposal.executed,false);assert.equal(r.body.proposal.recipient,null);
  assert.ok(r.body.receipts.every(x=>x.capability!=="action.send"&&x.kind!=="approved"));
@@ -65,4 +70,23 @@ test("a contradictory citation or unverified route is never promoted",async()=>{
 test("provider unavailable returns 503 without egress",async()=>{
  const {transport}=fixture();const h=createPublicResearch({token,health:{exa:true,typesafe:false},fetchRelay:transport});
  assert.equal((await h.run(request(),input)).status,503);
+});
+
+test("strict quotes cannot bridge separate highlights; duplicate IDs and invalid URLs fail admission",()=>{
+ const e={id:"a",title:"A",url:"https://museum.example.org",domain:"museum.example.org",highlights:["The museum is open","every weekday from ten."],provenance:"LIVE"};
+ assert.equal(bindStrictQuotes([{text:"x",sourceId:"a",quote:"The museum is open every weekday from ten."}],[e])[0].verdict,"fabricated");
+ assert.equal(bindStrictQuotes([{text:"x",sourceId:"a",quote:"The museum is open"}],[e])[0].verdict,undefined);
+ assert.equal(validPublicEvidence([e,{...e},{...e,id:"b",url:"https://127.0.0.1/"},{...e,id:"c",url:"javascript:alert(1)"}]).length,0);
+});
+test("request concurrency is bounded without a second provider call",async()=>{
+ const {transport}=fixture();
+ let release,entered;
+ const gate=new Promise(r=>release=r),ready=new Promise(r=>entered=r);
+ let calls=0;
+ const h=createPublicResearch({token,health:{exa:true,typesafe:true},fetchRelay:async(path,init)=>{
+   calls++; if(calls===1){entered();await gate;} return transport(path,init);
+ }});
+ const first=h.run(request(),input);await ready;
+ assert.equal((await h.run(request(),input)).status,429);assert.equal(calls,1);
+ release();assert.equal((await first).status,200);
 });

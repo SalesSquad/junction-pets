@@ -66,3 +66,13 @@ export async function strictCitationJudgments(claims:Claim[],ask:Ask):Promise<Cl
    return {...c,verdict,probability:x.probability,needsReview:!(verdict==="supported"&&x.probability>=THRESHOLDS.citationAccept)};
  });
 }
+
+/** A quote must exist in one exact captured highlight, not a normalized join of unrelated excerpts. */
+export function bindStrictQuotes(claims:Claim[],evidence:Evidence[]):Claim[]{
+ return claims.map(c=>{
+   const e=evidence.find(x=>x.id===c.sourceId);
+   if(c.verdict==="fabricated"||typeof c.quote!=="string"||c.quote.trim().length<8||
+      !e?.highlights.some(h=>h.includes(c.quote)))return {...c,verdict:"fabricated",needsReview:true};
+   return c;
+ });
+}

@@ -1,6 +1,6 @@
 /** Opt-in loopback-only, authenticated public research. No documents, actions or user grants. */
 import { timingSafeEqual } from "node:crypto";
-import { Council, MemoryCouncilStore } from "../src/lib/council.ts";
+import { Council, MemoryCouncilStore, canonicalJson, sha256Hex } from "../src/lib/council.ts";
 import { createEgress } from "../src/lib/egress.ts";
 import { runErrand } from "../src/lib/butler.ts";
 import { LocalModel } from "../src/lib/localModel.ts";
@@ -44,12 +44,19 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
    const result=await runErrand({council,egress,model:new LocalModel(),health:{...health,writer:writer&&!!health.writer},outcomes:{bonus:()=>0,record:async()=>{}},emit:e=>timeline.push({step:e.step,status:e.status,provenance:e.provenance}),strictEvidence:true},body.question.trim(),"");
    if(await council.verifyChain()!==null)return {status:500,error:"receipt chain integrity failure"};
    const claims=(result.draft?.claims??[]).filter(c=>c.verdict==="supported"&&c.needsReview===false);
+   const boundClaims=await Promise.all(claims.map(async c=>{
+     const source=result.evidence.find(e=>e.id===c.sourceId);
+     const highlightIndex=source?.highlights.findIndex(h=>h.includes(c.quote))??-1;
+     if(!source||highlightIndex<0)throw Error("strict evidence binding unavailable");
+     const highlight=source.highlights[highlightIndex];
+     return {...c,evidence:{url:source.url,highlightIndex,highlight,highlightSha256:await sha256Hex(highlight),quoteSha256:await sha256Hex(c.quote),sourceSha256:await sha256Hex(canonicalJson({url:source.url,title:source.title,highlights:source.highlights,publishedDate:source.publishedDate}))}};
+   }));
    const citedIds=new Set(claims.map(c=>c.sourceId));
    const sources=result.evidence.filter(e=>citedIds.has(e.id)).map(e=>({id:e.id,title:e.title,url:e.url,publishedDate:e.publishedDate,judgment:e.judgment,provenance:e.provenance}));
    const allClaims=result.draft?.claims??[];
    return {status:200,body:{schema:"butler.public-research/v1",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
      handler:result.handler,reason:result.stoppedReason?"research incomplete; review required":undefined,
-     claims,sources,omittedClaimCount:allClaims.length-claims.length,droppedSourceCount:result.dropped.length,
+     claims:boundClaims,sources,omittedClaimCount:allClaims.length-claims.length,droppedSourceCount:result.dropped.length,
      proposal:claims.length?{kind:"human-review-draft",requiresApproval:true,executed:false,body:claims.map(c=>c.text).join("\n"),recipient:null}:null,
      provenance:"LIVE_PROVIDER_OR_EXTRACTIVE_DRAFT",authority:"advisory-only",humanReviewRequired:true,externalActionExecuted:false,
      timeline,receipts:council.getReceipts(),receiptChainVerified:true}};
