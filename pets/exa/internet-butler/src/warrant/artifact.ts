@@ -6,7 +6,7 @@
  * re-fetches every cited legal page, matches each quote verbatim, checks that the quote states the
  * decisive quantity, and decides by code.
  */
-import { pointInTimeDate } from "./pointInTime.ts";
+import { pointInTimeDate, isPointInTimeUrl, cellarBaseCelex, sameCellarVersion, validLawDate } from "./pointInTime.ts";
 import { canonicalJson, sha256Hex } from "../lib/council.ts";
 import type { TwoLaneResult } from "./compile.ts";
 import { extractQuantities, roleOverlap, sameQuantity, type Quantity, type ThreeWayStatus } from "./lanes.ts";
@@ -142,6 +142,8 @@ export interface ReceiverPolicy {
   recipient: string;
   revoked: Set<string>;
   fetch: (url: string) => Promise<string>;
+  /** Independent receiver-owned CELEX/date resolution; mandatory for dated CELLAR evidence. */
+  resolveEurlex?: (baseCelex: string, asOf: string) => Promise<string>;
   now?: Date;
   /** When set, only warrants built from these clean compiler commits are accepted. */
   trustedCompilers?: Set<string>;
@@ -220,25 +222,36 @@ export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy)
   // 3. Evidence: every cited legal quote re-fetched and matched verbatim, stating its quantity in a matching clause.
   const pages = new Map<string, string>();
   const soft: string[] = [];
+  const resolvedEu = new Map<string, Promise<string>>();
+  const claimDate = a.claim.match(/\(law as of (\d{4}-\d{2}-\d{2})\)\s*$/)?.[1];
+  const asOf = a.lawAsOf ?? claimDate;
+  if ((asOf !== undefined && !validLawDate(asOf)) || (a.lawAsOf !== undefined && claimDate && a.lawAsOf !== claimDate)) return { decision: "REJECT", reasons: ["invalid or conflicting signed law date"], checked };
   for (const e of a.evidence) {
     if (!e.status.startsWith("confirmed")) continue;
     if (!e.legal) {
       reasons.push(`${e.role} ${e.quantity.text}: no legal source`);
       continue;
     }
-    if (!pages.has(e.legal.url)) {
-      try {
-        pages.set(e.legal.url, await policy.fetch(e.legal.url));
-      } catch {
-        pages.set(e.legal.url, "");
+    if (asOf) {
+      if (!isPointInTimeUrl(e.legal.url)) { reasons.push("dated claim lacks an official point-in-time URL"); continue; }
+      const pinned = pointInTimeDate(e.legal.url);
+      if (pinned && (!validLawDate(pinned.date) || (pinned.kind === "exact" ? pinned.date !== asOf : pinned.date > asOf))) {
+        reasons.push(e.role+" "+e.quantity.text+": the pinned official version is dated "+pinned.date+", but the claim relies on the law as of "+asOf); continue;
       }
-    }
-    // A genuine official text of the wrong date is still the wrong law: the pinned version must speak for the claim's date.
-    const asOf = a.lawAsOf ?? a.claim.match(/\(law as of (\d{4}-\d{2}-\d{2})\)\s*$/)?.[1];
-    const pinned = pointInTimeDate(e.legal.url);
-    if (asOf && pinned && (pinned.kind === "exact" ? pinned.date !== asOf : pinned.date > asOf)) {
-      reasons.push(`${e.role} ${e.quantity.text}: the pinned official version is dated ${pinned.date}, but the claim relies on the law as of ${asOf}`);
-      continue;
+      const celex = cellarBaseCelex(e.legal.url);
+      if (celex) {
+        try {
+          if (!policy.resolveEurlex) throw Error("no receiver resolver");
+          const key = celex+"@"+asOf;
+          if (!resolvedEu.has(key)) resolvedEu.set(key, Promise.resolve().then(()=>policy.resolveEurlex!(celex,asOf)));
+          if (!sameCellarVersion(await resolvedEu.get(key)!,e.legal.url)) throw Error("wrong version");
+          checked.push("CELLAR version "+key);
+        } catch { reasons.push(e.role+" "+e.quantity.text+": independent EU version verification failed"); continue; }
+      } else if (!pinned || pinned.kind !== "exact") { reasons.push("dated legal source has no exact version"); continue; }
+    } else if (isPointInTimeUrl(e.legal.url)) { reasons.push("point-in-time evidence lacks a signed law date"); continue; }
+    if (!pages.has(e.legal.url)) {
+      try { pages.set(e.legal.url,await policy.fetch(e.legal.url)); }
+      catch { pages.set(e.legal.url,""); }
     }
     const page = pages.get(e.legal.url)!;
     if (!norm(page).includes(norm(e.legal.quote))) {

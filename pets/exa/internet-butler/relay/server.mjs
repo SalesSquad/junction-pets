@@ -12,7 +12,7 @@ import { announcedChanges, GOV_DOMAINS } from "../src/timetravel/announced.ts";
 import { nextSteps } from "../src/timetravel/nextSteps.ts";
 import { timeVerdict } from "../src/timetravel/verdict.ts";
 import { monthDate, relativeDate, spokenDate } from "../src/ui/voice.ts";
-import { isPointInTimeUrl, officialFetch } from "../src/warrant/pointInTime.ts";
+import { isPointInTimeUrl, officialFetch, eurlexUrlOn, validLawDate } from "../src/warrant/pointInTime.ts";
 
 loadDotEnv(new URL("../.env.local", import.meta.url));
 
@@ -371,6 +371,12 @@ export function createRelay() {
         return send(res, 200, { ...(await announcedCache.get(key)), searched: GOV_DOMAINS[jurisdiction] ?? [], today });
       }
 
+      if (url.pathname === "/api/official/resolve") {
+        if (typeof body.celex !== "string" || !/^3\d{4}[A-Z]\d{4}$/.test(body.celex) || !validLawDate(body.date))
+          return send(res,400,{error:"base CELEX and real YYYY-MM-DD date required"});
+        try { return send(res,200,{url:await eurlexUrlOn(body.celex,body.date),date:body.date}); }
+        catch { return send(res,422,{error:"EU temporal authority unresolved; review required"}); }
+      }
       if (url.pathname === "/api/official") {
         // Receiver-side re-check: only official point-in-time URLs, returned as plain official text.
         const target = typeof body.url === "string" ? body.url : "";
