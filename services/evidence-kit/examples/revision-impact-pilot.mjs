@@ -1,0 +1,26 @@
+// Private synthetic matter continuation only: actual original capsule download, then a late conflicting source.
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {canonical,sha256,encode} from '../src/json.mjs';
+import {prepareTextCorpus} from '../methods/corpus.mjs';
+import {replayStudioChecklist} from '../components/studio-replay.mjs';
+import {reviewCorpusRevision} from '../components/revision-review.mjs';
+const [file,engineCommit]=process.argv.slice(2);
+const raw=JSON.parse(await readFile(file,'utf8'));
+const bytes=new Uint8Array(Buffer.from(raw.base64,'base64'));
+const original=await replayStudioChecklist({...raw,downloadBytes:bytes});
+const p=JSON.parse(new TextDecoder().decode(bytes));
+assert.equal(p.occurrences.length,1);assert.equal(p.occurrences[0].rights.kind,'synthetic');assert.equal(p.occurrences[0].id,'pilot-payment');assert.equal(p.scopeId,'professional-studio-sync-pilot-20261202');
+const occurrences=p.occurrences.map(({base64,...o})=>({...o,bytes:base64===null?null:new Uint8Array(Buffer.from(base64,'base64'))}));
+const initial=await prepareTextCorpus({scopeId:p.scopeId,occurrences});
+assert.equal(initial.corpusId,original.delivery.page.corpusId);
+const first=await reviewCorpusRevision({corpus:initial,questions:p.questions,engineCommit,subjectGroups:[{documentId:'pilot-payment',subjectId:'synthetic-contract-A'}]});
+const lateBytes=encode('Payment: 30 days');
+const late={id:'pilot-payment-late-account',revision:'r1',filename:'late-account.txt',sourceRef:'synthetic-pilot/late-account.txt',bytes:lateBytes,expectedSha256:createHash('sha256').update(lateBytes).digest('hex'),rights:{kind:'synthetic',attribution:'authored fixture'}};
+const current=await prepareTextCorpus({scopeId:p.scopeId,occurrences:[...occurrences,late]});
+const next=await reviewCorpusRevision({corpus:current,questions:p.questions,engineCommit,subjectGroups:current.documents.map(d=>({documentId:d.id,subjectId:'synthetic-contract-A'})),prior:{snapshot:first.snapshot,expectedDigest:first.digest}});
+assert.equal(first.report.groups[0].status,'one_reported_value');assert.equal(next.report.groups[0].status,'conflicting_values');assert.deepEqual(next.report.execution,{methodCalls:1,priorHits:1,currentHits:0});
+const result={schema:'evidence-kit.synthetic-revision-pilot/v1',engineCommit,originalReplaySha256:raw.expectedSha256,originalChecklistDigest:original.delivery.page.digest,previous:first.snapshot,previousDigest:first.digest,current:next.snapshot,currentDigest:next.digest,report:next.report,reportSha256:next.reportSha256,lateSourceBase64:Buffer.from(lateBytes).toString('base64')};
+const output=canonical(result),digest=await sha256(encode(output));assert.ok(encode(output).length<=65536);
+console.log(JSON.stringify({id:'revision-impact-'+digest,sha256:digest,size:encode(output).length,base64:Buffer.from(output).toString('base64'),execution:next.report.execution,coverage:next.report.coverage,counts:next.report.counts,groupChanges:next.report.groupChanges,reportSha256:next.reportSha256},null,2));
