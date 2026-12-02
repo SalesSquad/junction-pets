@@ -272,6 +272,65 @@ and line 1; persisted Markdown (449 bytes), CSV (375 bytes), and owner manifest
 package tests and 18/18 frozen core benchmark passed. This is a draft-only, owner-private,
 synthetic text workflow, not hosted external delivery or real-document qualification.
 
+### Revision impact and cross-document review
+
+Use `@salessquad/evidence-kit/revision-review` and `reviewCorpusRevision` on a
+current host-admitted prepared text corpus. It reviews every declared cell,
+keeps all complete matrix pages in a bounded checkpoint, and reports which
+findings are added, removed from the declared scope, changed in value/status,
+changed only in source/method evidence, or unchanged. A removal never means
+that a prior task is completed or the underlying document was deleted.
+
+For continuation pass `prior: {snapshot, expectedDigest}` from the exact prior
+authorized result, with the independently retained digest and current original
+source pins. Same declared matter, engine Git commit, extraction generation
+and exact question/rule are required for reuse. Every reused positive claim
+is revalidated against the current dataset. Previously failed methods are
+retried. Within one invocation identical content/question work is coalesced;
+all original occurrences and their separate citations remain in the matrix.
+The host owns the trusted checkpoint and current authorization, including
+revocation, retention and scope. No global cache or hidden authorization grant.
+A prior hash alone is not proof of correct extraction, particularly for an
+unknown answer; pin only actual trusted deterministic results. Setting
+`reusePrior: false` supplies the matched reanalysis comparator while keeping
+checkpoint verification and change reporting.
+
+Optionally provide `subjectGroups: [{documentId, subjectId}]` for explicitly
+declared correspondences. The grouped record lists different reported values,
+every occurrence, distinct content hashes, and missing evidence separately.
+It never infers real-world event identity, independent corroboration, truth or
+automatic sign-off. The change report identifies transitions into or out of
+conflicts and incomplete group coverage. SAMPO's existing temporal knowledge
+projection remains the candidate owner for semantic entities and event lineage;
+this bounded preparation/impact component is not a new factual authority.
+Maximum 2,000 declared cells, 200 cells per page, existing canonical JSON limits.
+No model inference, scheduler, task closure or live monitoring authority.
+
+Source comparator: [Legora Fact Intelligence](https://legora.com/blog/reasoning-across-millions-of-documents)
+and [Monitors](https://legora.com/product/monitors). Development-only verification:
+candidate `c0be0e0f6e679053c0a54e5cfd0d791ee727a772`, 43/43 package tests and
+18/18 frozen core benchmark. `node benchmark/revision-impact.mjs`: 300 distinct
+synthetic documents × 3 questions, ten changed document revisions. All 900
+current cells exactly matched the existing full matrix; matched full-reanalysis
+checkpoint digest and impact matched. 30 extractor invocations versus 900
+(870 prior hits), 10 changed findings, 20 evidence-only changes, 870 unchanged.
+One ordered run on MacBook Air: incremental 2,314 ms, matched full 3,041 ms,
+bare matrix 1,970 ms. An earlier run was slower than bare matrix as well; no
+general wall-time or model-cost claim. Initial test expectation was corrected
+to account for valid identical-content reuse when a formerly unavailable
+occurrence became available; no original assertions were removed.
+
+Live private synthetic Studio pilot: `examples/revision-impact-pilot.mjs`
+verified the previously stored source replay and introduced one explicitly
+grouped late account with a different value. Both declared cells were covered;
+one method call and one prior hit. The group changed from one reported value
+to conflicting values. The 8,246-byte result containing prior/current snapshots
+and change report was persisted to existing Studio Files and downloaded byte
+exactly (SHA-256 `f729e11c3128908e391a18c11c7bc7ea8d1e30089a440566799915dcf7951a7f`).
+Original tasks and prior deliverables were not modified. No hosted monitoring,
+semantic extraction, PDF/Word parsing, multi-tenant qualification or external
+client release is established by this synthetic proof.
+
 ## CLI and history migration
 
 ```sh
