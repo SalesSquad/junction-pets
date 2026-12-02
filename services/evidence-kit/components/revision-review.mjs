@@ -112,11 +112,12 @@ function groupDelta(old,newer){
  * results, same matter + engine, identical generation/question. Revalidate claims against
  * current admitted datasets. The host owns authentication, source permissions and prior pin.
  * No global cache, model/provider, automatic decision, task mutation or new registry. */
-export async function reviewCorpusRevision({corpus,questions,engineCommit,subjectGroups=[],prior=null,pageSize=100,concurrency=4}){
+export async function reviewCorpusRevision({corpus,questions,engineCommit,subjectGroups=[],prior=null,reusePrior=true,pageSize=100,concurrency=4}){
   if(!sha40(engineCommit)||!corpus?.manifest||!isHash(corpus.corpusId)||await hashJson(corpus.manifest)!==corpus.corpusId||!Array.isArray(corpus.documents))fail('INVALID_CORPUS','Use the current prepared corpus and exact engine commit.');
   const manifest=jsonCopy(corpus.manifest),ids=checkManifest(manifest),qs=jsonCopy(questions);checkQuestions(qs,ids.size);
   const groups=checkGroups(jsonCopy(subjectGroups),ids);
   if(corpus.documents.length!==ids.size||corpus.documents.some((d,i)=>d.id!==manifest.occurrences[i].id||d.revision!==manifest.occurrences[i].revision||(d.dataset?.manifest().generation??null)!==manifest.occurrences[i].generation||(d.dataset&&d.dataset.manifest().source.sha256!==manifest.occurrences[i].sourceSha256)))fail('INVALID_CORPUS','Current admitted documents differ from manifest.');
+  if(typeof reusePrior!=='boolean')fail('INVALID_REUSE_POLICY','Use a boolean reuse policy.');
   if(!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>200||!Number.isSafeInteger(concurrency)||concurrency<1||concurrency>16)fail('INVALID_PAGE','Invalid page/concurrency bounds.');
   let previous=null;
   if(prior!==null){
@@ -124,7 +125,7 @@ export async function reviewCorpusRevision({corpus,questions,engineCommit,subjec
     if(previous.snapshot.manifest.scopeId!==manifest.scopeId)fail('FOREIGN_SCOPE','Prior checkpoint belongs to a different declared matter.');
   }
   const eligible=new Map(),inflight=new Map(),stats={methodCalls:0,priorHits:0,currentHits:0};
-  if(previous?.snapshot.engineCommit===engineCommit){
+  if(reusePrior&&previous?.snapshot.engineCommit===engineCommit){
     const p=previous.snapshot;
     for(const c of previous.cells){
       if(!c.generation||c.reason==='method_or_validation_failed')continue;
