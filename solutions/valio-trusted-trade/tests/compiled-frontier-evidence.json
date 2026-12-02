@@ -1,0 +1,220 @@
+{
+  "schema": "valio.olympus-iii.multi-host/v1",
+  "testedCommit": "3e6223f6cc9c51432555ba66ebb72728d3e9d082",
+  "candidateBlob": "966a7fbd0f1cb30df9e0dcd6b6d778c30b7200f0",
+  "tests": {
+    "mbp": 17,
+    "air": 17
+  },
+  "nativeNode": {
+    "mbp": "26.13.0",
+    "air": "26.8.2"
+  },
+  "reports": {
+    "mbp": {
+      "schema": "valio.compiled-demand-frontier/v1",
+      "sourceSha": "3e6223f6cc9c51432555ba66ebb72728d3e9d082",
+      "originalBlob": "a3834e2d3e3597139bae554bab1a57b3cabe2d3b",
+      "groups": 12,
+      "queriesPerGroup": 96,
+      "distinctQueryResults": 1152,
+      "checked": {
+        "feasible": 1150,
+        "refused": 2,
+        "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+      },
+      "medianSpeedup": 19.928453656163555,
+      "pairs": [
+        {
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 441.27095900000006,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 26.27387500000009,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 16.795046752715333
+        },
+        {
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 32.63416600000005,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 623.482917,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 19.105219879067818
+        },
+        {
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 607.3617919999999,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 29.47804099999985,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 20.603872285814482
+        },
+        {
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 30.005208999999923,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 597.9574170000001,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 19.928453656163555
+        },
+        {
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 602.8592079999999,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 29.30425000000014,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 20.572415536995386
+        }
+      ],
+      "scope": "same immutable synthetic product facts and constraint scope, all plans and refusals matched exact original allocator; timings include compilation and output hashing, no supplier action or stale-stock authority"
+    },
+    "air": {
+      "schema": "valio.compiled-demand-frontier/v1",
+      "sourceSha": "3e6223f6cc9c51432555ba66ebb72728d3e9d082",
+      "originalBlob": "a3834e2d3e3597139bae554bab1a57b3cabe2d3b",
+      "groups": 12,
+      "queriesPerGroup": 96,
+      "distinctQueryResults": 1152,
+      "checked": {
+        "feasible": 1150,
+        "refused": 2,
+        "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+      },
+      "medianSpeedup": 20.07746548362893,
+      "pairs": [
+        {
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 1072.511958,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 45.55770799999982,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 23.541833096608027
+        },
+        {
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 55.2924579999999,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 1110.1324170000003,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 20.07746548362893
+        },
+        {
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 1050.1598750000003,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 58.24437500000022,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 18.030236825444454
+        },
+        {
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 54.23554100000001,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 1081.4527499999995,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 19.93992739926756
+        },
+        {
+          "incumbent": {
+            "arm": "incumbent",
+            "elapsedMs": 1061.9455420000004,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "compiled": {
+            "arm": "compiled",
+            "elapsedMs": 43.19787499999984,
+            "feasible": 1150,
+            "refused": 2,
+            "digest": "31df0e48f4d6b351289ebf0f16dd570739075ddacf45f0334b217acfed44e640"
+          },
+          "speedup": 24.583281978569648
+        }
+      ],
+      "scope": "same immutable synthetic product facts and constraint scope, all plans and refusals matched exact original allocator; timings include compilation and output hashing, no supplier action or stale-stock authority"
+    }
+  },
+  "limitations": "12 synthetic catalogs, 96 distinct demand/fee/tax queries per catalog; 5 alternating matched pairs after correctness pass. Refactored incumbent API tests run on both Macs. No full repository or live provider/order acceptance; immutable snapshot not a current stock assertion."
+}

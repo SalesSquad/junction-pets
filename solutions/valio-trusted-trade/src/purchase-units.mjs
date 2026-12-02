@@ -74,13 +74,12 @@ export function calculateBasketTotals({ subtotalCents, deliveryFeeCents = 0, tax
  * × requested litres), independent of stock counts. Choice layers reconstruct
  * exact quantities. Equal-cost ties retain the deterministic SKU-sorted result.
  */
-export function planPurchasableBasket({ catalog, need, deliveryFeeCents = 0, taxBps = 0 } = {}) {
-  validateNeed(need);
+function validatePricing(deliveryFeeCents, taxBps) {
   if (!whole(deliveryFeeCents, 0, 1_000_000) || !whole(taxBps, 0, 10_000)) {
     fail('INVALID_PRICING', 'Delivery fee and the synthetic tax rate must be bounded integer cents/basis points.');
   }
-  const eligible = eligibleProducts(catalog, need);
-  const requestedLitres = need.quantityLitres;
+}
+function buildAllocation(eligible, requestedLitres) {
   let previous = new Float64Array(requestedLitres + 1);
   previous.fill(Infinity);
   previous[0] = 0;
@@ -123,6 +122,10 @@ export function planPurchasableBasket({ catalog, need, deliveryFeeCents = 0, tax
     layers.push({ product, choices });
     previous = next;
   }
+  return { previous, layers };
+}
+function materializeAllocation(eligible, allocation, requestedLitres, deliveryFeeCents, taxBps) {
+  const { previous, layers } = allocation;
   if (!Number.isFinite(previous[requestedLitres])) {
     const products = eligible.map((product) => ({
       sku: product.sku, packLitres: product.packLitres, minOrderPacks: product.minOrderPacks,
@@ -159,4 +162,47 @@ export function planPurchasableBasket({ catalog, need, deliveryFeeCents = 0, tax
     fail('ARITHMETIC_RANGE', 'The exact allocation could not be reconstructed safely.');
   }
   return { lines, ...totals, requestedLitres, deliveredLitres: requestedLitres };
+}
+
+export function planPurchasableBasket({ catalog, need, deliveryFeeCents = 0, taxBps = 0 } = {}) {
+  validateNeed(need);
+  validatePricing(deliveryFeeCents, taxBps);
+  const eligible = eligibleProducts(catalog, need);
+  return materializeAllocation(eligible, buildAllocation(eligible, need.quantityLitres),
+    need.quantityLitres, deliveryFeeCents, taxBps);
+}
+
+/**
+ * Compile the same exact DP across every volume through need.quantityLitres.
+ * Only quantities and synthetic pricing terms may vary. Product facts, family,
+ * dietary constraint and deadline are frozen in a private snapshot. This is
+ * an analysis artifact, never a current stock assertion or order authority.
+ */
+export function compilePurchasableBasket({ catalog, need } = {}) {
+  validateNeed(need);
+  const bound = { ...need };
+  const maxLitres = bound.quantityLitres;
+  const eligible = eligibleProducts(catalog, bound).map(p => ({
+    sku:p.sku, family:p.family, lactoseFree:p.lactoseFree, deliverBy:p.deliverBy,
+    unitsAvailable:p.unitsAvailable, priceCents:p.priceCents, version:p.version,
+    packLitres:p.packLitres, minOrderPacks:p.minOrderPacks,
+    ...(p.name === undefined ? {} : { name:p.name }),
+    ...(p.certification === undefined ? {} : { certification:p.certification }),
+  }));
+  // The actual retained facts, not references to caller objects, own the frontier.
+  const snapshot = eligibleProducts(eligible, bound);
+  const allocation = buildAllocation(snapshot, maxLitres);
+  return Object.freeze({
+    maxLitres,
+    plan(query) {
+      if (!query || typeof query !== 'object' || Array.isArray(query) ||
+          Object.keys(query).some(k => !['quantityLitres','deliveryFeeCents','taxBps'].includes(k)) ||
+          !whole(query.quantityLitres, 1, maxLitres)) {
+        fail('INVALID_NEED', 'Query must be within the compiled volume bound and frozen product requirements.');
+      }
+      const { quantityLitres, deliveryFeeCents = 0, taxBps = 0 } = query;
+      validatePricing(deliveryFeeCents, taxBps);
+      return materializeAllocation(snapshot, allocation, quantityLitres, deliveryFeeCents, taxBps);
+    },
+  });
 }
