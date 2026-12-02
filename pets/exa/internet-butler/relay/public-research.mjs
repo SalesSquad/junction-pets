@@ -1,0 +1,60 @@
+/** Opt-in loopback-only, authenticated public research. No documents, actions or user grants. */
+import { timingSafeEqual } from "node:crypto";
+import { Council, MemoryCouncilStore } from "../src/lib/council.ts";
+import { createEgress } from "../src/lib/egress.ts";
+import { runErrand } from "../src/lib/butler.ts";
+import { LocalModel } from "../src/lib/localModel.ts";
+import { redact } from "../src/lib/redact.ts";
+const paths=new Map([["/api/exa/search","exa.search"],["/api/typesafe/judge","typesafe.judge"],["/api/write","writer.hosted"]]);
+const loopback=new Set(["127.0.0.1","::1","::ffff:127.0.0.1"]);
+const safeToken=s=>typeof s==="string"&&/^[A-Za-z0-9_.~-]{32,256}$/.test(s);
+export function createPublicResearch({token,health,enabledHost=true,writer=false,fetchRelay}={}){
+ let busy=false;
+ const enabled=enabledHost&&safeToken(token);
+ function admit(req){
+  if(!enabled)return {status:503,error:"public research is disabled"};
+  if(!loopback.has(req.socket?.remoteAddress)||req.headers?.origin!==undefined)return {status:403,error:"local non-browser agent required"};
+  const auth=req.headers?.authorization;
+  const got=typeof auth==="string"&&auth.startsWith("Bearer ")?auth.slice(7):"";
+  if(!safeToken(got)||got.length!==token.length||!timingSafeEqual(Buffer.from(got),Buffer.from(token)))return {status:401,error:"agent authentication required"};
+  return null;
+ }
+ async function run(req,body){
+  const denial=admit(req);if(denial)return denial;
+  if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).sort().join(",")!=="dataScope,question"||body.dataScope!=="public"||typeof body.question!=="string"||body.question.trim().length<5||body.question.length>2000)
+   return {status:400,error:"only explicitly public question (5–2000 characters); no private documents, grants or actions"};
+  if(Object.keys(redact(body.question).removed).length)return {status:400,error:"detected identifier; public research requires de-identified public questions"};
+  if(!health?.exa||!health?.typesafe)return {status:503,error:"search and typed source reviewer required"};
+  if(busy)return {status:429,error:"one active public research request per relay"};
+  busy=true;
+  try{
+   const store=new MemoryCouncilStore();
+   // This is a new bounded request-local council, never a user's persistent grants.
+   store.grants={"exa.search":"allow","exa.contents":"deny","typesafe.judge":"allow","writer.hosted":writer?"allow":"deny","action.send":"deny"};
+   const council=new Council(store);await council.init();
+   const localPort=req.socket.localPort;
+   if(!Number.isInteger(localPort)||localPort<1||localPort>65535)return {status:500,error:"local relay unavailable"};
+   const transport=fetchRelay??((path,init)=>fetch("http://127.0.0.1:"+localPort+path,{...init,redirect:"error",signal:AbortSignal.timeout(30000)}));
+   const egress=createEgress(council,async(path,init)=>{
+     if(typeof path!=="string"||!paths.has(path))throw Error("disallowed upstream path");
+     // Existing provider relay receives only council-redacted JSON, never agent credentials.
+     return transport(path,init);
+   });
+   const timeline=[];
+   const result=await runErrand({council,egress,model:new LocalModel(),health:{...health,writer:writer&&!!health.writer},outcomes:{bonus:()=>0,record:async()=>{}},emit:e=>timeline.push({step:e.step,status:e.status,provenance:e.provenance}),strictEvidence:true},body.question.trim(),"");
+   if(await council.verifyChain()!==null)return {status:500,error:"receipt chain integrity failure"};
+   const claims=(result.draft?.claims??[]).filter(c=>c.verdict==="supported"&&c.needsReview===false);
+   const citedIds=new Set(claims.map(c=>c.sourceId));
+   const sources=result.evidence.filter(e=>citedIds.has(e.id)).map(e=>({id:e.id,title:e.title,url:e.url,publishedDate:e.publishedDate,judgment:e.judgment,provenance:e.provenance}));
+   const allClaims=result.draft?.claims??[];
+   return {status:200,body:{schema:"butler.public-research/v1",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
+     handler:result.handler,reason:result.stoppedReason?"research incomplete; review required":undefined,
+     claims,sources,omittedClaimCount:allClaims.length-claims.length,droppedSourceCount:result.dropped.length,
+     proposal:claims.length?{kind:"human-review-draft",requiresApproval:true,executed:false,body:claims.map(c=>c.text).join("\n"),recipient:null}:null,
+     provenance:"LIVE_PROVIDER_OR_EXTRACTIVE_DRAFT",authority:"advisory-only",humanReviewRequired:true,externalActionExecuted:false,
+     timeline,receipts:council.getReceipts(),receiptChainVerified:true}};
+  }catch{return {status:502,error:"public research unavailable; no external action executed"}}
+  finally{busy=false}
+ }
+ return {enabled,admit,run};
+}

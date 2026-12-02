@@ -1,4 +1,5 @@
 import { markFabricated } from "./citations.ts";
+import { strictSourceJudgments, strictCitationJudgments, validPublicEvidence, validRouteAnswers } from "./strictResearch.ts";
 import type { Council, Receipt } from "./council.ts";
 import { EgressBlocked, ServiceUnavailable, type Egress, type RelayHealth } from "./egress.ts";
 import { SYNTHETIC_ERRAND, SYNTHETIC_EVIDENCE } from "./fixtures.ts";
@@ -30,6 +31,8 @@ export interface ButlerDeps {
   health: RelayHealth;
   outcomes: OutcomeLedger;
   emit: (event: TimelineEvent) => void;
+  /** Opt-in public-agent path: fail closed; one judged object per request. */
+  strictEvidence?: boolean;
 }
 
 export interface ButlerRun {
@@ -128,6 +131,10 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
     status: route.accepted ? "ok" : "warn",
   });
   const run: ButlerRun = { errand, handler: route.handler, facts, evidence: [], dropped: [] };
+  if (deps.strictEvidence && (!(routed && "answers" in routed) || !validRouteAnswers(routed.answers) || !route.accepted)) {
+    run.stoppedReason = "Public research routing not confidently verified.";
+    return run;
+  }
   if (route.inScope < 0.3) {
     run.stoppedReason = "This request is outside what the butler should do.";
     return run;
@@ -145,6 +152,7 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
         "Search the web",
       );
       evidence = data.results.map((r) => ({ ...r, domain: hostOf(r.url), provenance: "LIVE" as const }));
+      if (deps.strictEvidence) evidence = validPublicEvidence(evidence);
       emit({ at: now(), step: "Search (Exa)", detail: `${evidence.length} results with highlights${deps.health.exaMode === "mcp-keyless" ? " (keyless MCP tier)" : ""}`, provenance: "LIVE", status: "ok" });
     } catch (err) {
       if (err instanceof EgressBlocked) {
@@ -167,20 +175,32 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
 
   // 4. Judge every result: usable, authoritative, injection, new information.
   const knownFacts = [errand, ...facts.amounts, ...facts.dates, facts.jurisdiction ?? ""].filter(Boolean);
-  const judged = await judge(
-    deps,
-    {
-      errand,
-      known_facts: knownFacts,
-      results: evidence.map((e) => ({ title: e.title, domain: e.domain, published: e.publishedDate ?? null, text: e.highlights.join(" … ") })),
-    },
-    evidenceQuestions(evidence.length),
-    "Judge evidence",
-  );
-  let evidenceAnswers = judgeEvidenceDeterministic(evidence);
+  let filtered: ReturnType<typeof applyEvidenceJudgments>;
   let evidenceProv: Provenance = "OFFLINE_DETERMINISTIC";
-  if (judged && "answers" in judged) [evidenceAnswers, evidenceProv] = [judged.answers, judged.provenance];
-  const { kept, dropped } = applyEvidenceJudgments(evidence, evidenceAnswers, (d) => deps.outcomes.bonus(d));
+  if (deps.strictEvidence) {
+    filtered = await strictSourceJudgments(evidence, errand, knownFacts, async (state, questions) => {
+      const r = await judge(deps, state, questions, "Judge one source");
+      return r && "answers" in r ? r.answers : null;
+    });
+    evidenceProv = "LIVE";
+  } else {
+    const judged = await judge(
+      deps,
+      {
+        errand,
+        known_facts: knownFacts,
+        results: evidence.map((e) => ({ title: e.title, domain: e.domain, published: e.publishedDate ?? null, text: e.highlights.join(" … ") })),
+      },
+      evidenceQuestions(evidence.length),
+      "Judge evidence",
+    );
+    let evidenceAnswers = judgeEvidenceDeterministic(evidence);
+    evidenceProv = "OFFLINE_DETERMINISTIC";
+    if (judged && "answers" in judged) [evidenceAnswers, evidenceProv] = [judged.answers, judged.provenance];
+    filtered = applyEvidenceJudgments(evidence, evidenceAnswers, (d) => deps.outcomes.bonus(d));
+  
+  }
+  const { kept, dropped } = filtered;
   run.evidence = kept.map((e) => ({ ...e, judgment: e.judgment && { ...e.judgment, provenance: evidenceProv } }));
   run.dropped = dropped;
   emit({
@@ -253,16 +273,24 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
 
   // 6. Check every citation: exact quote first, then Jev for support.
   let claims: Claim[] = markFabricated(draft.claims, kept);
-  const cited = await judge(deps, { claims: claims.map((c) => ({ text: c.text, quote: c.quote })) }, citationQuestions(claims), "Check citations");
-  if (cited && "answers" in cited) claims = applyCitationJudgments(claims, cited.answers);
-  else claims = claims.map((c) => (c.verdict === "fabricated" ? c : c.quote === c.text ? { ...c, verdict: "supported" as const, probability: 1, needsReview: false } : { ...c, verdict: "unchecked" as const, needsReview: true }));
+  let cited: Awaited<ReturnType<typeof judge>> = null;
+  if (deps.strictEvidence) {
+    claims = await strictCitationJudgments(claims.slice(0, 5), async (state, questions) => {
+      const r = await judge(deps, state, questions, "Check one citation");
+      return r && "answers" in r ? r.answers : null;
+    });
+  } else {
+    cited = await judge(deps, { claims: claims.map((c) => ({ text: c.text, quote: c.quote })) }, citationQuestions(claims), "Check citations");
+    if (cited && "answers" in cited) claims = applyCitationJudgments(claims, cited.answers);
+    else claims = claims.map((c) => (c.verdict === "fabricated" ? c : c.quote === c.text ? { ...c, verdict: "supported" as const, probability: 1, needsReview: false } : { ...c, verdict: "unchecked" as const, needsReview: true }));
+  }
   const fabricated = claims.filter((c) => c.verdict === "fabricated").length;
   const review = claims.filter((c) => c.needsReview).length;
   emit({
     at: now(),
     step: "Check citations",
     detail: `${claims.length - review} verified, ${review} need review${fabricated ? `, ${fabricated} quote(s) not found in the source` : ""}`,
-    provenance: cited && "answers" in cited ? "LIVE" : "OFFLINE_DETERMINISTIC",
+    provenance: deps.strictEvidence || (cited && "answers" in cited) ? "LIVE" : "OFFLINE_DETERMINISTIC",
     status: review ? "warn" : "ok",
   });
   run.draft = { ...draft, claims };

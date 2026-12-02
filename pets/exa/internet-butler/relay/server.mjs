@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { appendFileSync, readFileSync, existsSync } from "node:fs";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { exaMcpSearch } from "./exa-mcp.mjs";
+import { createPublicResearch } from "./public-research.mjs";
 import { homedir } from "node:os";
 import { IMAGES_HEADER, localDecisions, logprobDecisions, openaiDecisions, typesafeJev } from "../src/decide/decide.ts";
 import { amendmentsAfter, thenNowNext, OFFICIAL_DOMAINS, REGISTRY } from "../src/timetravel/timetravel.ts";
@@ -89,6 +90,7 @@ const AGENT_CARD = {
   description: "Answers what a person was owed on the day it happened, from the official text as of that date; shows today's rule, what changed it and what is announced; finds where to send the claim and the time limit on the live web; prepares a claim the person approves.",
   ask: { method: "POST", path: "/api/agent/ask", input: { question: "plain words, any language", date: "YYYY-MM-DD (optional: read from the question, else today)", private: "true keeps the question on this machine (on-device judge and catalog only)", steps: "false skips the Exa next-step search" }, output: "covered, answer, then, now, changed, evidence {url, quote, asOf}, agreed, reviewNeeded, asked[], nextSteps[], needsHuman[]" },
   alsoOffers: [
+    { method: "POST", path: "/api/agent/research", for: "opt-in authenticated loopback public research; cited advisory claims only; no actions", enabled: false },
     { method: "POST", path: "/api/catalog/search", for: "find a right by meaning, on the device" },
     { method: "POST", path: "/api/announced", for: "announced, not-yet-in-force changes to a provision (Exa on government sites)" },
     { method: "POST", path: "/api/next-steps", for: "where to send a claim, the time limit, what was reported that day (Exa)" },
@@ -127,14 +129,21 @@ let monitorSecret = "";
 /** Server-sent events for monitor webhooks (Exa Monitors -> relay -> open browser tabs). */
 const sseClients = new Set();
 
-export function createRelay() {
+export function createRelay(options = {}) {
+  const research = createPublicResearch({
+    token: process.env.BUTLER_PUBLIC_RESEARCH_TOKEN,
+    enabledHost: ["127.0.0.1","::1","localhost"].includes(HOST),
+    health: { exa: !!EXA_MODE, exaMode: EXA_MODE, typesafe: !!typesafe, writer: !!NEMOTRON_KEY },
+    writer: process.env.BUTLER_PUBLIC_RESEARCH_WRITER === "1",
+    ...options.publicResearch,
+  });
   return createServer(async (req, res) => {
     const started = Date.now();
     const url = new URL(req.url ?? "/", "http://relay");
     // Method, path, status and latency only: no bodies, no queries, no keys.
     res.once("finish", () => console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`));
     try {
-      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, AGENT_CARD);
+      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled } : x) });
       if (req.method === "GET" && url.pathname === "/api/knowledge") {
         // What has been collected for this agent to retrieve from: stored knowledge with counts, and the live sources.
         let catalog = null;
@@ -167,6 +176,13 @@ export function createRelay() {
         return;
       }
       if (req.method !== "POST") return send(res, 404, { error: "not found" });
+      if (url.pathname === "/api/agent/research") {
+        const denied = research.admit(req);
+        if (denied) return send(res,denied.status,{error:denied.error});
+        const {json} = await readJson(req,8192);
+        const result = await research.run(req,json);
+        return send(res,result.status,result.body??{error:result.error});
+      }
       const { json: body, raw } = await readJson(req, url.pathname === "/api/decide" ? MAX_IMAGE_BODY : MAX_BODY);
 
       if (url.pathname === "/api/exa/search") {
