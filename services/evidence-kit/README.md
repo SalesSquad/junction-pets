@@ -206,6 +206,38 @@ in a complete five-task list. Existing tasks were unchanged. This tests live clo
 and idempotency for one synthetic proposal, not automated product UI/agent execution,
 multi-tenant authorization, real-document analysis, complete source-file storage or release.
 
+### Recover a professional review from original source bytes
+
+For small, authorized matters, `@salessquad/evidence-kit/studio-replay` provides
+`prepareStudioReplay` and `replayStudioChecklist`. The replay capsule keeps exact original
+bytes in canonical base64, each occurrence's source pin and metadata, the explicit questions,
+rules and continuation, the verified executing engine commit and expected workflow digests.
+It uses the existing Studio Files route: maximum 100 occurrences, 48 KiB total source bytes
+and 64 KiB capsule (including metadata). Larger inputs must use separately authorized host
+storage; no silent truncation. Missing sources stay missing. Do not copy private source bytes
+into public repositories or across customer scopes. The existing host must enforce permission,
+purpose, retention and deletion; this local code does not establish access rights.
+
+A resume requires the original independently retained capsule SHA-256, current authorized
+product scope, actual downloaded bytes and matching provider metadata, and the original
+source-pinned engine. It re-ingests exact bytes, reruns the existing matrix and checklist,
+and compares the entire reconstructed canonical capsule. Wrong pins, engine, scope, result,
+and resource violations fail closed. It never writes or approves a task. Reconcile recovered
+task proposals with current persistent state through the existing host bridge; changed
+bases are held for review.
+
+Synthetic private pilot at candidate `5f216cca17fba0320aac2f3cffbfd32aac44e763`:
+`node examples/studio-replay-pilot.mjs prepare EXACT_ENGINE_COMMIT` produced a 1,025-byte
+replay capsule. The actual Studio file was uploaded and downloaded. Running the exact
+candidate's `replay` command on that downloaded response reproduced the prior live task's
+basis and checklist page digest. An independent Studio task read retained revision 1,
+one matching task and five total tasks. No new task was created during recovery.
+36/36 package tests and 18/18 frozen regression outcomes passed on the candidate.
+The frozen DXF/CSV benchmark covers core adapters/methods, not Studio components; the
+new integration-specific tests and live replay provide the changed-risk evidence.
+This is small deterministic text-only recovery, not a document vault, authenticated
+multi-tenant proof, live semantic AI or production service.
+
 ## CLI and history migration
 
 ```sh
