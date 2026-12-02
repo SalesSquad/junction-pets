@@ -2,7 +2,7 @@
 
 Dependency-free Node 22+/browser package extracted from the completed Stoa work. It admits
 exact source bytes, resolves canonical references, separates method results from human review,
-and exports replayable packets. Executable consumers: DXF room area and CSV exact-decimal total.
+and exports replayable packets. Executable consumers: DXF room area, CSV exact-decimal total, and corpus review.
 There is no Stoa server, model call, cloud account, telemetry or database dependency.
 
 **Status:** bounded reuse pilot, not real-document/industrial/authenticated-review qualification.
@@ -103,6 +103,30 @@ missing and conflicting fields, inaccessible source, canonical citation resoluti
 question/forged reference, duplicate IDs, bounds, deterministic concurrency and stale resume.
 Only the exact changed-scope source subset was tested; full root/package benchmark, representative
 documents, hosted Studio and MCP invocation are not qualified by this check.
+
+### Interactive review and playbook candidates
+
+Open `http://127.0.0.1:4326/examples/matrix-review.html` after `npm run serve`.
+The local browser workbench supports document selection, versioned exact-field questions,
+paged results, source inspection, per-claim review, evidence export, and exception screening.
+It derives proposed values only from distinct, replayed, locally declared human reviews;
+proposals are not approved policy. Explicit allowed values remain separate from learned
+candidates. Conflicting claims never imply whole-cell approval. Review state is in memory;
+export packets before replacing the corpus. No remote upload or model calls occur.
+
+For consumers, use `@salessquad/evidence-kit/playbook` for `derivePlaybookCandidates` and
+`screenMatrixPage`; use `studioMatrixData` from the existing Studio bridge for a bounded
+host-side table projection. `verifyMatrixPage` checks identity and coverage, not signatures
+or authorization. The host must enforce source permissions and replay before adopting results.
+
+Qualification: 24 package tests, unchanged 18-case frozen benchmark, and
+`node benchmark/matrix-scale.mjs`: 1,000 synthetic documents × 3 questions, 15 pages,
+3,000/3,000 expected statuses and values (1,800 supported, 600 conflicts, 600 unknown).
+Mac mini Node 24.22.1 measured 541 ms ingest and 2,144 ms review in one run.
+`CHROME_BIN=/path/to/chrome node tests/matrix-browser-smoke.mjs` exercises the real
+local browser: review confirmations, playbook candidates, exception screening and conflicts.
+These are synthetic mechanics results, not legal-accuracy, authenticated collaboration,
+hosted Studio or live MCP qualification.
 
 ## CLI and history migration
 
