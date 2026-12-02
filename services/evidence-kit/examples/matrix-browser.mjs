@@ -82,15 +82,16 @@ function render(){
   controls();
 }
 async function selectCell(cell,button){
-  const token=++selection;
+  ++selection;
   document.querySelectorAll('#matrix button').forEach(b=>b.classList.toggle('selected',b===button));
   editor.context=null;$('claims').replaceChildren();
   $('detail-title').textContent=names.get(cell.documentId)+' · '+questions.find(q=>q.id===cell.questionId).label;
   $('detail-status').textContent=cell.status==='contradicted'?'Conflicting candidates. Inspect each independently; confirming a candidate does not approve the cell.':cell.reason.replaceAll('_',' ');
   const d=documents.find(d=>d.id===cell.documentId);
   async function inspect(claim){
-    let entry=reviews.get(claim.claimSha256);
-    if(!entry){entry={documentId:d.id,dataset:d.dataset,claim,review:await createReview(d.dataset,claim),cellStatus:cell.status};reviews.set(claim.claimSha256,entry);}
+    const token=++selection,key=JSON.stringify([d.id,claim.claimSha256]);
+    let entry=reviews.get(key);
+    if(!entry){entry={documentId:d.id,dataset:d.dataset,claim,review:await createReview(d.dataset,claim),cellStatus:cell.status};if(token!==selection)return;reviews.set(key,entry);}
     if(token===selection)editor.context={dataset:entry.dataset,claim:entry.claim,review:entry.review};
   }
   for(const claim of cell.claims){const b=el('button',claim.value);b.type='button';b.addEventListener('click',()=>inspect(claim));$('claims').append(b);}
