@@ -331,6 +331,66 @@ Original tasks and prior deliverables were not modified. No hosted monitoring,
 semantic extraction, PDF/Word parsing, multi-tenant qualification or external
 client release is established by this synthetic proof.
 
+
+### One-pass revision-to-task preparation
+
+Use `projectRevisionChecklist` from the existing checklist module or
+`prepareStudioRevisionChecklist` from the existing Studio checklist bridge.
+The combined path internally executes the complete bounded revision review,
+then projects each current trusted page through the same existing policy,
+citation, checklist and content-addressed delivery code. The ordinary paged
+entry points remain unchanged. No caller-supplied matrix page can enter this
+path; the current corpus and prior checkpoint must meet the existing
+revision-review scope, engine and independent-pin requirements. Rule-only
+changes may reuse extraction but change the affected task basis.
+
+The returned `review` retains the complete revision checkpoint, declared
+coverage, group conflicts and impact. The `deliveries` retain the original
+per-page evidence and proposals. Persist them only through the existing
+verified-file, create-only task and independent-readback APIs. A removed or
+newly within-policy finding is not authority to close an existing task.
+A changed basis remains held for human review; the same basis preserves
+existing human title/status. No new task registry, authorization boundary,
+automatic assignment, external client delivery or legal decision.
+
+Run `node benchmark/studio-revision-checklist.mjs` to compare against the
+matched incumbent (revision review followed by separate full checklist
+preparation). Exact candidate runtime at `e6e8c6b631ec34fe54e67c851920ae62fbdce9c3`:
+300 distinct synthetic documents × 3 questions, ten changed document revisions;
+all 900 current cells, 45 evidence deliveries and ten task proposals matched
+the incumbent exactly, in two alternating paired runs. The combined path
+executed 30 extraction methods and reused 870 prior results, versus 930
+method invocations in the two-pass incumbent (30 revision methods plus one
+default checklist method per available cell). The latter count follows
+directly from the existing default matrix call contract. The two measured
+elapsed times on MacBook Air Node 26.8.2 were 52,232/5,272 ms separate versus
+6,858/3,910 ms combined; the first pair overlapped the package regression.
+These are host-specific observations, not a general speed, token or model-cost
+claim. Complete snapshot digest:
+`07f7a2d88ceb4b1d1c42585b2b65048aa852a503962d58a3068ab3a34ea9b4c7`.
+
+Native package tests: 46/46 passed (including 12 changed-source fixture
+cohorts covering 144 cells). Frozen DXF/CSV benchmark: 18/18, every outcome,
+claim and citation hash matched the previous baseline; only the runtime pin
+and fresh timing observations changed. Exact historical fixture outcomes
+remain available in Git history.
+
+The existing private synthetic Studio matter was continued using actual
+downloaded prior source, evidence and revision artifacts. The first attempted
+readback correctly refused to confuse the newer replay capsule with the
+older task's engine/evidence pin. The corrected example
+`examples/studio-revision-checklist-pilot.mjs` reconstructs and byte-verifies
+the original persisted evidence against its own pin, then replays the prior
+revision snapshot. A corrected late source produced a new group conflict
+account and one additional proposed follow-up; one extraction call and one
+prior hit. A new 2,491-byte evidence file was persisted and independently
+downloaded; the existing task stayed at revision 1, one new task was created
+and independently read back, and the same operation replay returned
+`replayed=true` without creating another task or changing its revision.
+Tested against `a5539ed760fd3521c35723d8a73286ad0ab5ec09` (same runtime).
+No browser UI, real documents, multi-tenant authority, production release or
+complete monorepo qualification is claimed.
+
 ## CLI and history migration
 
 ```sh
