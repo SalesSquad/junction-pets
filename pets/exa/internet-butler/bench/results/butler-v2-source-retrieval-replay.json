@@ -1,0 +1,1825 @@
+{
+  "schema": "butler-source-retrieval-replay/v1",
+  "corpus": {
+    "rows": 380,
+    "errands": 19,
+    "sourceRun": "run2-2026-11-14T06-10-31-712Z.json",
+    "labels": "strict two-model consensus on exact captured excerpt and jurisdiction; disagreements are not confirmed, no human gold"
+  },
+  "inputs": {
+    "judge/openai_labels.json": "9d2112144d14c62052d3c0e87ad472313eb8976208235d846bf31e177526ace2",
+    "judge/batch0.json": "423ad9595ba81a62b5eaec4d59a7df3ed593eae2af2d06f6c601a661b45e8901",
+    "judge/labels0.json": "d36fbb44965eacc07f51bae3f9d9b5133f53e4e36a007d100618d759fe0a1a3d",
+    "judge/batch1.json": "a74148d872c4a16a96ae2d1175d57090e72be70c84f6949758b238a873e79ce4",
+    "judge/labels1.json": "278bf03352fcf2278f62f37a5d72daa4107fd2bddab4745f01cc6b23837e64e6",
+    "judge/batch2.json": "a22fe0b8c4e8dce48f6d253e45b1055ff1065b5a62692ec4c17b5a8fd3161e83",
+    "judge/labels2.json": "867ffb77f5bc598984524ab42a047d430ae6a48a92ce93d3efee1a3ce0031839",
+    "judge/batch3.json": "19619d7b0ede8632008e25c73b94a0960b6d2187810c279374798fca6364e62d",
+    "judge/labels3.json": "2458b6d5d98962d2f6ff69ca2966b29667576b798c771e4a92fcd09397167f74",
+    "judge/batch4.json": "1834d35e3d2cf22e39e99dccaaa51ad2d53173fcaca14fec354fbe6e9875f981",
+    "judge/labels4.json": "9e06efb97abe214f57b6a73e2f1559a6a2b6704d74706c9f29ad23b498163a44",
+    "judge/batch5.json": "aecf570d9f2970fff12c2355e093f1f78dc7477429898f539bba606674167f5c",
+    "judge/labels5.json": "87197409719ef710eba2686cfe2f2c9393e03bfd7385ad1637438fac0f2be68b",
+    "judge/batch6.json": "933c62e7e4c75a0c933b7c3f3994daee2ee26b0b2d16ecf1833d6550966e02aa",
+    "judge/labels6.json": "c920fef114cc5a7db4f0bff12cd305adf09a427f9e717d57e69f2d4b9b082749",
+    "judge/batch7.json": "1127c6801a4c0a0c22bc3db0fa1f89ae6fcb56e0f5975ff442673fc349d274d0",
+    "judge/labels7.json": "274f4e7ad0565be43d3fac1c02dd9dc194d2fcb47f9f3a1a40c23423fc132774",
+    "judge/batch8.json": "1125c2326dc565d3b26c75ec3d6d487aac4f19e30ee1cb30fb38a8ae0cc29660",
+    "judge/labels8.json": "617796365f0a54dd3b281ce8d5908d4d2d0fd916d6e1b6734abc54d033cd01ff",
+    "judge/batch9.json": "07dbab651c0f943f17993ba1aacd3f71a8c77b5ccaaa17c64ad38a4a9209f711",
+    "judge/labels9.json": "011afcd10e818ff4bc2c290e974219fec26075189ff382818a9375b2e7cd43ae",
+    "judge/batch10.json": "c9b92e614dcd3f83c0cc1ddc98b1977f66a7ddc7600d70dba959c2fa00bdb390",
+    "judge/labels10.json": "94da1b7a2303bea724a46547820d9cf14ee4325be32cd31832482ae283ffa550",
+    "judge/batch11.json": "c1eaa8c139caf8860954196a66641cd81d0465594f650759e45d5a2e01c0e33d",
+    "judge/labels11.json": "84c9ab62261fbbd5908e76a11418c5a4a747ec3f56aba2bc690fba08824ea4e1",
+    "judge/batch12.json": "a4637edb3a58afeee3157693d012de662c14b63448490e619af5e6fa733f1102",
+    "judge/labels12.json": "1d5cf693a8d604ba88856ec7d3f31a62ddc876b4ddba5e9159472481b1c288ce",
+    "judge/batch13.json": "815c7b832926e7414c83316701c3dbf1728610168ae23afeb37261028c03abb5",
+    "judge/labels13.json": "0c9d7c622756a1a1c1bb31d981145302d6ab1f230f31394ef89abffc46dd0ac6",
+    "judge/batch14.json": "8c1a961c8b4cfaa05a947b4b645247bd5397c6de45b09b05c9619385f19445f4",
+    "judge/labels14.json": "56991e9bff2c104921bf0022e16dde83550445267e1809f935ec2f87d6e73fad",
+    "judge/batch15.json": "931c427af08885242f4bea0fd14ee49dba2533bf9ae17f55bd9164c6c041f508",
+    "judge/labels15.json": "e0f73b50d9723792aea8cba15cd4e466688409c8f25e553a457b508b80f4ddb3",
+    "judge/keymap.json": "a7f91dcd49aae771b433e6fb57d99bd433e0ffd495d80cf8bbe9ea1be485c640",
+    "errands.json": "6e73c1a713d5d41f7c6f92388749f4fc94f7fccc626510f243fe9db8c05eff8d"
+  },
+  "method": "fixed RRF k=60, lexical BM25, legal URL hint only; no reference rule used by deployable arms; no tuning",
+  "limits": "all 19 historical questions are English; closed 2-query candidate pool, not independent provision discovery, not new live search; oracle arms answer-bearing; no promotion",
+  "totals": {
+    "question": {
+      "candidates": 95,
+      "ruleTop1": 12,
+      "ruleHit": 18,
+      "legalHit": 7,
+      "ruleCount": 61,
+      "legalCount": 7,
+      "contradictionCount": 4
+    },
+    "autoRewrite": {
+      "candidates": 95,
+      "ruleTop1": 11,
+      "ruleHit": 16,
+      "legalHit": 13,
+      "ruleCount": 52,
+      "legalCount": 37,
+      "contradictionCount": 1
+    },
+    "questionLexical": {
+      "candidates": 95,
+      "ruleTop1": 12,
+      "ruleHit": 18,
+      "legalHit": 7,
+      "ruleCount": 61,
+      "legalCount": 7,
+      "contradictionCount": 4
+    },
+    "twoQueryUnion": {
+      "candidates": 189,
+      "ruleTop1": 12,
+      "ruleHit": 19,
+      "legalHit": 14,
+      "ruleCount": 112,
+      "legalCount": 44,
+      "contradictionCount": 5
+    },
+    "twoQueryRrf": {
+      "candidates": 95,
+      "ruleTop1": 12,
+      "ruleHit": 18,
+      "legalHit": 12,
+      "ruleCount": 56,
+      "legalCount": 22,
+      "contradictionCount": 2
+    },
+    "twoQueryRrfLexical": {
+      "candidates": 95,
+      "ruleTop1": 11,
+      "ruleHit": 18,
+      "legalHit": 8,
+      "ruleCount": 64,
+      "legalCount": 13,
+      "contradictionCount": 3
+    },
+    "twoQueryRrfAuthorityHint": {
+      "candidates": 95,
+      "ruleTop1": 13,
+      "ruleHit": 17,
+      "legalHit": 13,
+      "ruleCount": 59,
+      "legalCount": 37,
+      "contradictionCount": 2
+    },
+    "oracleCitation": {
+      "candidates": 95,
+      "ruleTop1": 10,
+      "ruleHit": 17,
+      "legalHit": 17,
+      "ruleCount": 46,
+      "legalCount": 33,
+      "contradictionCount": 3
+    },
+    "oracleFourQueryRrf": {
+      "candidates": 95,
+      "ruleTop1": 11,
+      "ruleHit": 17,
+      "legalHit": 16,
+      "ruleCount": 60,
+      "legalCount": 37,
+      "contradictionCount": 4
+    }
+  },
+  "contrasts": {
+    "twoQueryRrf": {
+      "wins": 6,
+      "ties": 12,
+      "losses": 1
+    },
+    "twoQueryRrfLexical": {
+      "wins": 2,
+      "ties": 16,
+      "losses": 1
+    },
+    "twoQueryRrfAuthorityHint": {
+      "wins": 7,
+      "ties": 11,
+      "losses": 1
+    }
+  },
+  "rankingTimeMs": 73.98399700000013,
+  "networkCalls": 0,
+  "providerCostUsd": 0,
+  "perErrand": [
+    {
+      "id": "gdpr-access",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "uk261",
+      "jurisdiction": "UK",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 2,
+          "contradictionCount": 1
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 1
+        }
+      }
+    },
+    {
+      "id": "eu-rail",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 7,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "us-fdcpa",
+      "jurisdiction": "US",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 7,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "us-cooling-off",
+      "jurisdiction": "US",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 1
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 1,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 1,
+          "legalCount": 1,
+          "contradictionCount": 1
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 2
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 1,
+          "legalCount": 1,
+          "contradictionCount": 1
+        }
+      }
+    },
+    {
+      "id": "uk-deposit",
+      "jurisdiction": "UK",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 9,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 5,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 2,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "ca-deposit",
+      "jurisdiction": "US-CA",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "us-flsa",
+      "jurisdiction": "US",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 5,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 9,
+          "legalCount": 5,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 4,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "eu261-exception",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 6,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 4,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "eu261-amount",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 1,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 1
+        }
+      }
+    },
+    {
+      "id": "us-fcba",
+      "jurisdiction": "US",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 5,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 8,
+          "legalCount": 5,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 5,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 3,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "ny-notice",
+      "jurisdiction": "US-NY",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 3,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 2,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 1
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 1,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 1
+        }
+      }
+    },
+    {
+      "id": "eu-bus",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 8,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 4,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 3,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "uk-cra-reject",
+      "jurisdiction": "UK",
+      "uniqueQuestionRewrite": 9,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 9,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 8,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 2,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "us-dot-refund",
+      "jurisdiction": "US",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 0,
+          "legalHit": 0,
+          "ruleCount": 0,
+          "legalCount": 0,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "eu-guarantee",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 5,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 5,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 9,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 5,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 2,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 3,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "eu-crd-withdrawal",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 5,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 5,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 8,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 3,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "ny-deposit",
+      "jurisdiction": "US-NY",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 6,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 0,
+          "ruleCount": 1,
+          "legalCount": 0,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 2,
+          "contradictionCount": 0
+        }
+      }
+    },
+    {
+      "id": "eu-late-payment",
+      "jurisdiction": "EU",
+      "uniqueQuestionRewrite": 10,
+      "results": {
+        "question": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 1
+        },
+        "autoRewrite": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 4,
+          "contradictionCount": 0
+        },
+        "questionLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 2,
+          "legalCount": 1,
+          "contradictionCount": 1
+        },
+        "twoQueryUnion": {
+          "candidates": 10,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 6,
+          "legalCount": 5,
+          "contradictionCount": 1
+        },
+        "twoQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfLexical": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 4,
+          "legalCount": 3,
+          "contradictionCount": 0
+        },
+        "twoQueryRrfAuthorityHint": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 5,
+          "legalCount": 5,
+          "contradictionCount": 0
+        },
+        "oracleCitation": {
+          "candidates": 5,
+          "ruleTop1": 0,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 1,
+          "legalCount": 1,
+          "contradictionCount": 0
+        },
+        "oracleFourQueryRrf": {
+          "candidates": 5,
+          "ruleTop1": 1,
+          "ruleHit": 1,
+          "legalHit": 1,
+          "ruleCount": 3,
+          "legalCount": 1,
+          "contradictionCount": 0
+        }
+      }
+    }
+  ]
+}

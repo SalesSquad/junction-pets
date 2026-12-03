@@ -1,0 +1,537 @@
+{
+  "schema": "butler-compiled-runtime-replay/v1",
+  "inputs": {
+    "cnli_programs.json": "7a82fe0d9e98ca60182daafe94c25a52edc271c815b09adfa3b256e1e72bdecf",
+    "results/cnli-compiled.json": "b130fb11939392ecf4cdec9f4d297617656dbf048efdddee670e7c28ce2a73b2",
+    "results/legalbench-contractnli.json": "7ec67e322ee994be26d23424a36b89997c97e2af95faba692e44d1abd84a6ef7"
+  },
+  "rows": 1927,
+  "programs": 14,
+  "exactProgramScoreMatches": 3854,
+  "networkCalls": 0,
+  "providerCostUsd": 0,
+  "method": "Fixed typed parser and fuzzy scores; retrospectively choose policy thresholds on other clause types only, test each held-out type. Target 95% training selective balanced accuracy and 20% min coverage. No model weight changes, no provider-output training. Estimates count one judge request per program, not live speed.",
+  "limits": "Same historical corpus, no newly sealed tasks or independent labels; threshold policy is an exploratory evaluation, not a production safety guarantee. Fuzzy min/max scores are not calibrated probabilities.",
+  "totals": {
+    "jevSingle": {
+      "n": 1927,
+      "answered": 1927,
+      "coverage": 1,
+      "correct": 1637,
+      "accuracy": 0.8495070057083549,
+      "balancedAccuracy": 0.8334571087948025,
+      "falseAccepts": 39,
+      "falseRejects": 251,
+      "assumedJudgeRequests": 1927,
+      "assumedElementQuestions": 1927
+    },
+    "lunaSingle": {
+      "n": 1927,
+      "answered": 1927,
+      "coverage": 1,
+      "correct": 1700,
+      "accuracy": 0.8822003113648158,
+      "balancedAccuracy": 0.8690503013267126,
+      "falseAccepts": 26,
+      "falseRejects": 201,
+      "assumedJudgeRequests": 1927,
+      "assumedElementQuestions": 1927
+    },
+    "jevCompiled": {
+      "n": 1927,
+      "answered": 1927,
+      "coverage": 1,
+      "correct": 1742,
+      "accuracy": 0.903995848469123,
+      "balancedAccuracy": 0.8979202441238556,
+      "falseAccepts": 57,
+      "falseRejects": 128,
+      "assumedJudgeRequests": 1927,
+      "assumedElementQuestions": 4945
+    },
+    "lunaCompiled": {
+      "n": 1927,
+      "answered": 1927,
+      "coverage": 1,
+      "correct": 1800,
+      "accuracy": 0.934094447327452,
+      "balancedAccuracy": 0.9304252480066499,
+      "falseAccepts": 43,
+      "falseRejects": 84,
+      "assumedJudgeRequests": 1927,
+      "assumedElementQuestions": 4945
+    },
+    "fullPanelMean": {
+      "n": 1927,
+      "answered": 1927,
+      "coverage": 1,
+      "correct": 1796,
+      "accuracy": 0.9320186818889465,
+      "balancedAccuracy": 0.9280583841013246,
+      "falseAccepts": 43,
+      "falseRejects": 88,
+      "assumedJudgeRequests": 3854,
+      "assumedElementQuestions": 9890
+    },
+    "lunaSelective70": {
+      "n": 1927,
+      "answered": 1879,
+      "coverage": 0.9750908147379346,
+      "correct": 1774,
+      "accuracy": 0.944119212346993,
+      "balancedAccuracy": 0.9407873803331304,
+      "falseAccepts": 36,
+      "falseRejects": 69,
+      "assumedJudgeRequests": 1927,
+      "assumedElementQuestions": 4945
+    },
+    "groupHeldOutCascade": {
+      "n": 1927,
+      "answered": 1699,
+      "coverage": 0.8816813700051894,
+      "correct": 1618,
+      "accuracy": 0.9523248969982343,
+      "balancedAccuracy": 0.9461737154678475,
+      "falseAccepts": 26,
+      "falseRejects": 55,
+      "assumedJudgeRequests": 2266,
+      "assumedElementQuestions": 5788
+    }
+  },
+  "folds": [
+    {
+      "task": "cnli_confidentiality_of_agreement",
+      "selected": {
+        "fast": 0.95,
+        "confirm": 0.95
+      },
+      "training": {
+        "n": 1845,
+        "answered": 1629,
+        "coverage": 0.8829268292682927,
+        "correct": 1558,
+        "accuracy": 0.956414978514426,
+        "balancedAccuracy": 0.9502514424441152,
+        "falseAccepts": 20,
+        "falseRejects": 51,
+        "assumedJudgeRequests": 2068,
+        "assumedElementQuestions": 5366
+      },
+      "holdout": {
+        "n": 82,
+        "answered": 48,
+        "coverage": 0.5853658536585366,
+        "correct": 47,
+        "accuracy": 0.9791666666666666,
+        "balancedAccuracy": 0.9375,
+        "falseAccepts": 0,
+        "falseRejects": 1,
+        "assumedJudgeRequests": 116,
+        "assumedElementQuestions": 232
+      }
+    },
+    {
+      "task": "cnli_explicit_identification",
+      "selected": {
+        "fast": 0.8,
+        "confirm": 0.9
+      },
+      "training": {
+        "n": 1818,
+        "answered": 1735,
+        "coverage": 0.9543454345434543,
+        "correct": 1652,
+        "accuracy": 0.9521613832853026,
+        "balancedAccuracy": 0.9502769050176751,
+        "falseAccepts": 32,
+        "falseRejects": 51,
+        "assumedJudgeRequests": 1904,
+        "assumedElementQuestions": 4948
+      },
+      "holdout": {
+        "n": 109,
+        "answered": 106,
+        "coverage": 0.9724770642201835,
+        "correct": 95,
+        "accuracy": 0.8962264150943396,
+        "balancedAccuracy": 0.6944444444444444,
+        "falseAccepts": 0,
+        "falseRejects": 11,
+        "assumedJudgeRequests": 112,
+        "assumedElementQuestions": 224
+      }
+    },
+    {
+      "task": "cnli_inclusion_of_verbally_conveyed_information",
+      "selected": {
+        "fast": 1,
+        "confirm": 0.8
+      },
+      "training": {
+        "n": 1788,
+        "answered": 1492,
+        "coverage": 0.8344519015659956,
+        "correct": 1434,
+        "accuracy": 0.9611260053619303,
+        "balancedAccuracy": 0.952819543488845,
+        "falseAccepts": 12,
+        "falseRejects": 46,
+        "assumedJudgeRequests": 2398,
+        "assumedElementQuestions": 6221
+      },
+      "holdout": {
+        "n": 139,
+        "answered": 125,
+        "coverage": 0.8992805755395683,
+        "correct": 121,
+        "accuracy": 0.968,
+        "balancedAccuracy": 0.9691692466460269,
+        "falseAccepts": 3,
+        "falseRejects": 1,
+        "assumedJudgeRequests": 155,
+        "assumedElementQuestions": 310
+      }
+    },
+    {
+      "task": "cnli_limited_use",
+      "selected": {
+        "fast": 0.95,
+        "confirm": 0.9
+      },
+      "training": {
+        "n": 1719,
+        "answered": 1504,
+        "coverage": 0.8749272833042466,
+        "correct": 1441,
+        "accuracy": 0.9581117021276596,
+        "balancedAccuracy": 0.9508503767491927,
+        "falseAccepts": 17,
+        "falseRejects": 46,
+        "assumedJudgeRequests": 1945,
+        "assumedElementQuestions": 4881
+      },
+      "holdout": {
+        "n": 208,
+        "answered": 184,
+        "coverage": 0.8846153846153846,
+        "correct": 173,
+        "accuracy": 0.9402173913043478,
+        "balancedAccuracy": 0.9396060749881348,
+        "falseAccepts": 5,
+        "falseRejects": 6,
+        "assumedJudgeRequests": 239,
+        "assumedElementQuestions": 717
+      }
+    },
+    {
+      "task": "cnli_no_licensing",
+      "selected": {
+        "fast": 0.8,
+        "confirm": 0.9
+      },
+      "training": {
+        "n": 1765,
+        "answered": 1688,
+        "coverage": 0.9563739376770538,
+        "correct": 1610,
+        "accuracy": 0.9537914691943128,
+        "balancedAccuracy": 0.9513881801651586,
+        "falseAccepts": 32,
+        "falseRejects": 46,
+        "assumedJudgeRequests": 1844,
+        "assumedElementQuestions": 4828
+      },
+      "holdout": {
+        "n": 162,
+        "answered": 153,
+        "coverage": 0.9444444444444444,
+        "correct": 137,
+        "accuracy": 0.8954248366013072,
+        "balancedAccuracy": 0.8888888888888888,
+        "falseAccepts": 0,
+        "falseRejects": 16,
+        "assumedJudgeRequests": 172,
+        "assumedElementQuestions": 344
+      }
+    },
+    {
+      "task": "cnli_notice_on_compelled_disclosure",
+      "selected": {
+        "fast": 1,
+        "confirm": 0.8
+      },
+      "training": {
+        "n": 1785,
+        "answered": 1485,
+        "coverage": 0.8319327731092437,
+        "correct": 1424,
+        "accuracy": 0.958922558922559,
+        "balancedAccuracy": 0.9508204633204633,
+        "falseAccepts": 15,
+        "falseRejects": 46,
+        "assumedJudgeRequests": 2361,
+        "assumedElementQuestions": 6147
+      },
+      "holdout": {
+        "n": 142,
+        "answered": 132,
+        "coverage": 0.9295774647887324,
+        "correct": 131,
+        "accuracy": 0.9924242424242424,
+        "balancedAccuracy": 0.9919354838709677,
+        "falseAccepts": 0,
+        "falseRejects": 1,
+        "assumedJudgeRequests": 192,
+        "assumedElementQuestions": 384
+      }
+    },
+    {
+      "task": "cnli_permissible_acquirement_of_similar_information",
+      "selected": {
+        "fast": 0.95,
+        "confirm": 0.95
+      },
+      "training": {
+        "n": 1749,
+        "answered": 1506,
+        "coverage": 0.8610634648370498,
+        "correct": 1442,
+        "accuracy": 0.9575033200531209,
+        "balancedAccuracy": 0.9503767431399011,
+        "falseAccepts": 19,
+        "falseRejects": 45,
+        "assumedJudgeRequests": 1999,
+        "assumedElementQuestions": 5043
+      },
+      "holdout": {
+        "n": 178,
+        "answered": 171,
+        "coverage": 0.9606741573033708,
+        "correct": 163,
+        "accuracy": 0.9532163742690059,
+        "balancedAccuracy": 0.9516990956426419,
+        "falseAccepts": 1,
+        "falseRejects": 7,
+        "assumedJudgeRequests": 185,
+        "assumedElementQuestions": 555
+      }
+    },
+    {
+      "task": "cnli_permissible_copy",
+      "selected": {
+        "fast": 0.8,
+        "confirm": 0.9
+      },
+      "training": {
+        "n": 1840,
+        "answered": 1762,
+        "coverage": 0.9576086956521739,
+        "correct": 1682,
+        "accuracy": 0.9545970488081725,
+        "balancedAccuracy": 0.9507711326489588,
+        "falseAccepts": 19,
+        "falseRejects": 61,
+        "assumedJudgeRequests": 1921,
+        "assumedElementQuestions": 4887
+      },
+      "holdout": {
+        "n": 87,
+        "answered": 79,
+        "coverage": 0.9080459770114943,
+        "correct": 65,
+        "accuracy": 0.8227848101265823,
+        "balancedAccuracy": 0.8656648451730419,
+        "falseAccepts": 13,
+        "falseRejects": 1,
+        "assumedJudgeRequests": 95,
+        "assumedElementQuestions": 285
+      }
+    },
+    {
+      "task": "cnli_permissible_development_of_similar_information",
+      "selected": {
+        "fast": 1,
+        "confirm": 0.8
+      },
+      "training": {
+        "n": 1791,
+        "answered": 1483,
+        "coverage": 0.8280290340591848,
+        "correct": 1423,
+        "accuracy": 0.959541469993257,
+        "balancedAccuracy": 0.951441759213988,
+        "falseAccepts": 15,
+        "falseRejects": 45,
+        "assumedJudgeRequests": 2383,
+        "assumedElementQuestions": 6191
+      },
+      "holdout": {
+        "n": 136,
+        "answered": 134,
+        "coverage": 0.9852941176470589,
+        "correct": 132,
+        "accuracy": 0.9850746268656716,
+        "balancedAccuracy": 0.9848484848484849,
+        "falseAccepts": 0,
+        "falseRejects": 2,
+        "assumedJudgeRequests": 170,
+        "assumedElementQuestions": 340
+      }
+    },
+    {
+      "task": "cnli_permissible_post-agreement_possession",
+      "selected": {
+        "fast": 1,
+        "confirm": 0.8
+      },
+      "training": {
+        "n": 1816,
+        "answered": 1518,
+        "coverage": 0.8359030837004405,
+        "correct": 1456,
+        "accuracy": 0.9591567852437418,
+        "balancedAccuracy": 0.9527756822237374,
+        "falseAccepts": 15,
+        "falseRejects": 47,
+        "assumedJudgeRequests": 2419,
+        "assumedElementQuestions": 6129
+      },
+      "holdout": {
+        "n": 111,
+        "answered": 99,
+        "coverage": 0.8918918918918919,
+        "correct": 99,
+        "accuracy": 1,
+        "balancedAccuracy": 1,
+        "falseAccepts": 0,
+        "falseRejects": 0,
+        "assumedJudgeRequests": 134,
+        "assumedElementQuestions": 402
+      }
+    },
+    {
+      "task": "cnli_return_of_confidential_information",
+      "selected": {
+        "fast": 1,
+        "confirm": 0.8
+      },
+      "training": {
+        "n": 1861,
+        "answered": 1570,
+        "coverage": 0.8436324556689951,
+        "correct": 1508,
+        "accuracy": 0.9605095541401274,
+        "balancedAccuracy": 0.9534410391246594,
+        "falseAccepts": 15,
+        "falseRejects": 47,
+        "assumedJudgeRequests": 2460,
+        "assumedElementQuestions": 6345
+      },
+      "holdout": {
+        "n": 66,
+        "answered": 47,
+        "coverage": 0.7121212121212122,
+        "correct": 47,
+        "accuracy": 1,
+        "balancedAccuracy": 1,
+        "falseAccepts": 0,
+        "falseRejects": 0,
+        "assumedJudgeRequests": 93,
+        "assumedElementQuestions": 186
+      }
+    },
+    {
+      "task": "cnli_sharing_with_employees",
+      "selected": {
+        "fast": 1,
+        "confirm": 0.9
+      },
+      "training": {
+        "n": 1757,
+        "answered": 1306,
+        "coverage": 0.7433124644280023,
+        "correct": 1260,
+        "accuracy": 0.9647779479326187,
+        "balancedAccuracy": 0.9552567752820837,
+        "falseAccepts": 14,
+        "falseRejects": 32,
+        "assumedJudgeRequests": 2356,
+        "assumedElementQuestions": 5940
+      },
+      "holdout": {
+        "n": 170,
+        "answered": 146,
+        "coverage": 0.8588235294117647,
+        "correct": 145,
+        "accuracy": 0.9931506849315068,
+        "balancedAccuracy": 0.9928571428571429,
+        "falseAccepts": 0,
+        "falseRejects": 1,
+        "assumedJudgeRequests": 197,
+        "assumedElementQuestions": 591
+      }
+    },
+    {
+      "task": "cnli_sharing_with_third-parties",
+      "selected": {
+        "fast": 0.9,
+        "confirm": 0.95
+      },
+      "training": {
+        "n": 1747,
+        "answered": 1620,
+        "coverage": 0.9273039496279336,
+        "correct": 1546,
+        "accuracy": 0.9543209876543209,
+        "balancedAccuracy": 0.9504329734592892,
+        "falseAccepts": 23,
+        "falseRejects": 51,
+        "assumedJudgeRequests": 1875,
+        "assumedElementQuestions": 4717
+      },
+      "holdout": {
+        "n": 180,
+        "answered": 147,
+        "coverage": 0.8166666666666667,
+        "correct": 139,
+        "accuracy": 0.9455782312925171,
+        "balancedAccuracy": 0.9274373881932021,
+        "falseAccepts": 3,
+        "falseRejects": 5,
+        "assumedJudgeRequests": 213,
+        "assumedElementQuestions": 639
+      }
+    },
+    {
+      "task": "cnli_survival_of_obligations",
+      "selected": {
+        "fast": 1,
+        "confirm": 0.8
+      },
+      "training": {
+        "n": 1770,
+        "answered": 1489,
+        "coverage": 0.8412429378531073,
+        "correct": 1431,
+        "accuracy": 0.9610476830087307,
+        "balancedAccuracy": 0.9539636632448539,
+        "falseAccepts": 14,
+        "falseRejects": 44,
+        "assumedJudgeRequests": 2360,
+        "assumedElementQuestions": 5952
+      },
+      "holdout": {
+        "n": 157,
+        "answered": 128,
+        "coverage": 0.8152866242038217,
+        "correct": 124,
+        "accuracy": 0.96875,
+        "balancedAccuracy": 0.9630586411779902,
+        "falseAccepts": 1,
+        "falseRejects": 3,
+        "assumedJudgeRequests": 193,
+        "assumedElementQuestions": 579
+      }
+    }
+  ]
+}
