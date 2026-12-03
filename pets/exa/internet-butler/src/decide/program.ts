@@ -9,7 +9,7 @@ const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==="object"&&!Ar
 const prob=(x:unknown):x is number=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=1;
 const nameOk=(x:unknown):x is string=>typeof x==="string"&&/^[a-z][a-z0-9_]{0,95}$/.test(x);
 export function compileDecisionProgram(input:unknown):Program{
- if(!obj(input)||!nameOk(input.task)||typeof input.formula!=="string"||input.formula.length>2048||
+ if(!obj(input)||(typeof input.task!=="string"||!/^[a-z][a-z0-9_-]{0,95}$/.test(input.task))||typeof input.formula!=="string"||input.formula.length>2048||
     !Array.isArray(input.questions)||!input.questions.length||input.questions.length>16||
     Object.keys(input).sort().join(",")!=="formula,questions,task")throw Error("invalid program envelope");
  const questions=input.questions.map(q=>{
