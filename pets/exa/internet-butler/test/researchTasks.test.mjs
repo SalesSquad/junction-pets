@@ -164,3 +164,49 @@ test("task endpoint survives an HTTP relay restart; auth is checked before JSON 
   }finally{await b.close();}
  }finally{if(a)await a.close();}
 });
+
+
+test("observations bind normalized question, full cited source and exact highlight index",async t=>{
+ const {task,f}=env(t);
+ let j=await advance(task,await create(task,{maxRuns:1,intervalMinutes:0}));
+ assert.equal(j.state,"completed");
+ const body=j.observation.body;
+ assert.equal(body.captureMode,"injected-transport-unattested");
+ assert.match(body.requestSha256,/^[a-f0-9]{64}$/);
+ assert.equal(body.sources[0].highlights[0],body.claims[0].evidence.highlight);
+ assert.equal(body.sources[0].sourceSha256,body.claims[0].evidence.sourceSha256);
+ const foreign={...f.research,run:async()=>({status:200,body})};
+ const other=env(t).open(foreign);
+ let x=await create(other,{input:{dataScope:"public",question:"Find the public opening hours for a different museum"},maxRuns:1,intervalMinutes:0});
+ x=await advance(other,x);
+ assert.equal(x.state,"review_required");
+ assert.equal(x.observation,null);
+ for(const mutate of [
+  b=>b.sources[0].highlights.push("An uncited altered highlight."),
+  b=>b.claims[0].evidence.highlightIndex=1,
+  b=>b.sources[0].sourceSha256="0".repeat(64),
+  b=>b.requestSha256="0".repeat(64)
+ ]){
+  const modified=structuredClone(body);mutate(modified);
+  const e=env(t),r=e.open({...f.research,run:async()=>({status:200,body:modified})});
+  const bad=await advance(r,await create(r,{maxRuns:1,intervalMinutes:0}));
+  assert.equal(bad.state,"review_required");
+  assert.equal(bad.observation,null);
+ }
+});
+test("bounded authenticated listing exposes interrupted, expired and review states without re-execution",async t=>{
+ const {task,f,tick}=env(t);
+ const one=await create(task,{requestKey:"synthetic-list-0001"});
+ const two=await create(task,{requestKey:"synthetic-list-0002",maxRuns:1,intervalMinutes:0,ttlMinutes:1});
+ tick(61000);
+ const first=await task.run(req,{op:"list",after:null,limit:1});
+ assert.equal(first.status,200);assert.equal(first.body.jobs.length,1);assert.ok(first.body.nextCursor);
+ const second=await task.run(req,{op:"list",after:first.body.nextCursor,limit:1});
+ const all=[...first.body.jobs,...second.body.jobs];
+ assert.equal(second.body.nextCursor,null);
+ assert.deepEqual(new Set(all.map(j=>j.id)),new Set([one.id,two.id]));
+ assert.equal(all.find(j=>j.id===two.id).expired,true);
+ assert.ok(all.every(j=>!Object.hasOwn(j,"spec")&&!Object.hasOwn(j,"body")));
+ assert.equal((await task.run({...req,headers:{}},{op:"list",after:null,limit:10})).status,401);
+ assert.equal(f.calls(),0);
+});

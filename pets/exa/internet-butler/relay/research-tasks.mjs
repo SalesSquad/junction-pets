@@ -38,8 +38,9 @@ function privateDatabase(path){
  return db;
 }
 
-async function verifiedObservation(body){
+async function verifiedObservation(body,input){
  if(!object(body)||body.schema!=="butler.public-research/v1"||body.status!=="research_ready"||
+    body.requestSha256!==await hash(input)||!["local-relay-provider-path","injected-transport-unattested"].includes(body.captureMode)||
     body.authority!=="advisory-only"||body.humanReviewRequired!==true||body.externalActionExecuted!==false||
     body.receiptChainVerified!==true||body.omittedClaimCount!==0||!Array.isArray(body.claims)||!body.claims.length||
     body.claims.length>16||!Array.isArray(body.sources)||!Array.isArray(body.receipts)||
@@ -63,6 +64,8 @@ async function verifiedObservation(body){
   if(!object(s)||!text(s.id,512)||sources.has(s.id)||!text(s.url,4096)||!text(s.title,2000)||s.provenance!=="LIVE"||!object(s.judgment))return null;
   try{const u=new URL(s.url);if(u.protocol!=="https:"||u.username||u.password||u.port)return null;}catch{return null;}
   if(typeof s.judgment.injection!=="number"||!Number.isFinite(s.judgment.injection)||s.judgment.injection<0||s.judgment.injection>=THRESHOLDS.no)return null;
+  if(!Array.isArray(s.highlights)||!s.highlights.length||s.highlights.length>1001||s.highlights.some(h=>!text(h,16000))||s.highlights.join("\n").length>16000||
+     !hex(s.sourceSha256)||s.sourceSha256!==await hash({url:s.url,title:s.title,highlights:s.highlights,publishedDate:s.publishedDate}))return null;
   sources.set(s.id,s);
  }
  const bindings=[];
@@ -70,13 +73,13 @@ async function verifiedObservation(body){
   if(!object(c)||c.verdict!=="supported"||c.needsReview!==false||!text(c.text,16000)||!text(c.quote,16000)||
      typeof c.probability!=="number"||!Number.isFinite(c.probability)||c.probability<THRESHOLDS.citationAccept||c.probability>1||!object(c.evidence))return null;
   const e=c.evidence,s=sources.get(c.sourceId);
-  if(!s||e.url!==s.url||!number(e.highlightIndex,0,1000)||!text(e.highlight,16000)||!e.highlight.includes(c.quote)||
-     !hex(e.sourceSha256)||e.quoteSha256!==await sha256Hex(c.quote)||e.highlightSha256!==await sha256Hex(e.highlight))return null;
+  if(!s||e.url!==s.url||!number(e.highlightIndex,0,s.highlights.length-1)||!text(e.highlight,16000)||s.highlights[e.highlightIndex]!==e.highlight||!e.highlight.includes(c.quote)||
+     e.sourceSha256!==s.sourceSha256||e.quoteSha256!==await sha256Hex(c.quote)||e.highlightSha256!==await sha256Hex(e.highlight))return null;
   // Exact content, not provider-generated IDs or timestamps. A change is
   // a changed captured excerpt, NOT a proven change in the real world.
   bindings.push({url:s.url,quoteSha256:e.quoteSha256,highlightSha256:e.highlightSha256});
  }
- if(body.proposal.body!==body.claims.map(c=>c.text).join("\n"))return null;
+ if(sources.size!==new Set(body.claims.map(c=>c.sourceId)).size||body.proposal.body!==body.claims.map(c=>c.text).join("\n"))return null;
  const keys=[...new Set(bindings.map(canonicalJson))].sort();
  return {evidenceDigest:await hash(keys),keys,resultDigest:await hash(body),receiptRoot:prev,body};
 }
@@ -102,7 +105,14 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
  const getView=j=>({...j,schema:"butler.research-task/v1",authority:"advisory-only",externalActionExecuted:false,
   recoverable:j.state==="running"&&j.leaseUntil<=clock(),expired:j.expiresAt<=clock()});
  const lite=j=>({id:j.id,rev:j.rev,state:j.state,dueAt:j.dueAt,expiresAt:j.expiresAt,attempts:j.attempts,maxRuns:j.spec.maxRuns,
-  recoverable:j.state==="running"&&j.leaseUntil<=clock(),observationDigest:j.observation?.evidenceDigest??null,change:j.observation?.change??null});
+  recoverable:j.state==="running"&&j.leaseUntil<=clock(),expired:j.expiresAt<=clock(),lastOutcome:j.lastAttempt?.outcome??null,observationDigest:j.observation?.evidenceDigest??null,change:j.observation?.change??null});
+ async function validStored(j){
+  if(!j||validatePublicResearchInput(j.spec?.input)||j.specHash!==await hash(j.spec))return false;
+  if(!j.observation)return true;
+  const checked=await verifiedObservation(j.observation.body,j.spec.input);
+  return !!checked&&checked.resultDigest===j.observation.resultDigest&&checked.evidenceDigest===j.observation.evidenceDigest&&
+    checked.receiptRoot===j.observation.receiptRoot&&canonicalJson(checked.keys)===canonicalJson(j.observation.keys);
+ }
  function admit(req){return research.admit(req);}
  function validId(id){return typeof id==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);}
  async function run(req,b){
@@ -116,7 +126,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    const invalid=validatePublicResearchInput(b.input);if(invalid)return invalid;
    const spec={input:{dataScope:"public",question:b.input.question.trim()},maxRuns:b.maxRuns,intervalMinutes:b.intervalMinutes,ttlMinutes:b.ttlMinutes};
    const specHash=await hash(spec);
-   return txn(()=>{
+   const created=txn(()=>{
     const prior=byKey.get(b.requestKey);
     if(prior)return prior.spec_hash===specHash?okay(getView(JSON.parse(prior.data))):error(409,"idempotency key already bound to different terms");
     if(db.prepare("SELECT COUNT(*) AS n FROM research_jobs").get().n>=maxJobs)return error(409,"local task capacity reached; operator retention review required");
@@ -124,6 +134,13 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
     insert.run(j.id,j.requestKey,j.specHash,j.rev,j.state,j.dueAt,j.leaseUntil,j.updatedAt,JSON.stringify(j));
     return {status:201,body:getView(j)};
    });
+   if(created.status===200&&!await validStored(created.body))return error(409,"stored task integrity failure");
+   return created;
+  }
+  if(b.op==="list"){
+   if(!exact(b,"op,after,limit")||(b.after!==null&&!validId(b.after))||!number(b.limit,1,50))return error(400,"bounded list query required");
+   const rows=db.prepare("SELECT data FROM research_jobs WHERE id>? ORDER BY id LIMIT ?").all(b.after??"",b.limit+1).map(r=>JSON.parse(r.data));
+   return okay({schema:"butler.research-tasks-list/v1",jobs:rows.slice(0,b.limit).map(lite),nextCursor:rows.length>b.limit?rows[b.limit-1].id:null});
   }
   if(b.op==="due"){
    if(!exact(b,"op,limit")||!number(b.limit,1,50))return error(400,"bounded due query required");
@@ -133,20 +150,17 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
   if(b.op==="get"||b.op==="verify"){
    if(!exact(b,"op,id")||!validId(b.id))return error(400,"invalid task ID");
    const j=load(b.id);if(!j)return error(404,"task not found");
-   if(j.specHash!==await hash(j.spec))return error(409,"stored task specification integrity failure");
-   if(j.observation){
-    const checked=await verifiedObservation(j.observation.body);
-    if(!checked||checked.resultDigest!==j.observation.resultDigest||checked.evidenceDigest!==j.observation.evidenceDigest||
-       checked.receiptRoot!==j.observation.receiptRoot||canonicalJson(checked.keys)!==canonicalJson(j.observation.keys))return error(409,"stored observation integrity failure");
-   }
+   if(!await validStored(j))return error(409,"stored task or observation integrity failure");
    return b.op==="verify"?okay({id:j.id,revision:j.rev,observationPresent:!!j.observation,observationIntegrity:j.observation?"verified":"not_present",authority:"advisory-only"}):okay(getView(j));
   }
   if(!validId(b.id)||!number(b.expectedRevision,1,Number.MAX_SAFE_INTEGER))return error(400,"task ID and expected revision required");
+  const snapshot=load(b.id);
+  if(snapshot&&!await validStored(snapshot))return error(409,"stored task or observation integrity failure");
   if(b.op==="feedback"){
    if(!exact(b,"op,id,expectedRevision,observationDigest,label")||!hex(b.observationDigest)||!["useful","not_useful"].includes(b.label))return error(400,"bound operator feedback required");
    return txn(()=>{
     const j=load(b.id);if(!j)return error(404,"task not found");
-    if(j.rev!==b.expectedRevision||j.observation?.evidenceDigest!==b.observationDigest||j.state==="running")return error(409,"stale observation or active task");
+    if(j.rev!==b.expectedRevision||canonicalJson(snapshot)!==canonicalJson(j)||j.observation?.evidenceDigest!==b.observationDigest||j.state==="running")return error(409,"stale observation or active task");
     if(j.feedback?.resultDigest===j.observation.resultDigest)return j.feedback.label===b.label?okay(getView(j)):error(409,"feedback already recorded for observation");
     j.feedback={resultDigest:j.observation.resultDigest,evidenceDigest:b.observationDigest,label:b.label,at:clock(),kind:"operator-usefulness-not-ground-truth"};
     j.feedbackHistory=[...(j.feedbackHistory??[]),j.feedback].slice(-30);
@@ -157,7 +171,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    if(!exact(b,"op,id,expectedRevision"))return error(400,"invalid cancellation");
    return txn(()=>{
     const j=load(b.id);if(!j)return error(404,"task not found");
-    if(j.rev!==b.expectedRevision)return error(409,"stale revision");
+    if(j.rev!==b.expectedRevision||canonicalJson(snapshot)!==canonicalJson(j))return error(409,"stale revision");
     if(j.state==="cancelled")return okay(getView(j));
     if(j.state==="running"&&j.leaseUntil>clock())return error(409,"research attempt in flight; no cancellation claim");
     if(terminal.has(j.state))return error(409,"task already terminal");
@@ -166,11 +180,9 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    });
   }
   if(!["advance","resume"].includes(b.op)||!exact(b,"op,id,expectedRevision"))return error(400,"unknown task operation");
-  const snapshot=load(b.id);
-  if(snapshot&&snapshot.specHash!==await hash(snapshot.spec))return error(409,"stored task specification integrity failure");
   const started=txn(()=>{
    const j=load(b.id);if(!j)return error(404,"task not found");
-   if(j.rev!==b.expectedRevision||snapshot?.rev!==j.rev||snapshot.specHash!==j.specHash||canonicalJson(snapshot.spec)!==canonicalJson(j.spec))return error(409,"stale revision; read task first");
+   if(j.rev!==b.expectedRevision||canonicalJson(snapshot)!==canonicalJson(j))return error(409,"stale revision; read task first");
    const now=clock();
    if(terminal.has(j.state))return error(409,"task already terminal");
    if(j.state==="running"&&j.leaseUntil>now)return error(409,"research attempt in flight");
@@ -190,7 +202,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
   // The attempt is durably reserved BEFORE external research. A crash leaves
   // it uncertain, never "success"; re-entry requires explicit resume + budget.
   let response,verified=null;
-  try{response=await research.run(req,j.spec.input);if(response.status===200)verified=await verifiedObservation(response.body);}catch{}
+  try{response=await research.run(req,j.spec.input);if(response.status===200)verified=await verifiedObservation(response.body,j.spec.input);}catch{}
   return txn(()=>{
    const current=load(j.id);
    if(!current||current.rev!==j.rev||current.attemptId!==j.attemptId||current.state!=="running")return error(409,"attempt superseded; result not committed");
