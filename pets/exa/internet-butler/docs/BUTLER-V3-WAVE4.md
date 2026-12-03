@@ -37,3 +37,6 @@ Created and read back `Butler-V3-Planning-and-Learning-20261203.zip` (89,424 byt
 
 ## Next exact work
 Keep PR #406 experimental. Preserve this branch and artifact. Admit independent standard readers and private dataset/model artifact storage through the original authorized DataLake route; no namespace guessing. Evaluate real independent multilingual source discovery and evidence decomposition, train only rights-admitted data. Use known-cost exact planning on observed capabilities, not fabricated model confidence. Qualify reviewer and cross-agent integration with Taimi/Chibi through existing host permissions; no external transaction execution before durable receiver reconciliation and actual authority. Do not equate 156 local tests with deployment.
+
+## Additional qualification receipt
+Previously unresolved operations qualification: isolated `node --test --test-concurrency=1 tests/ops-development-progress.test.mjs` at exact executable head `67cbfa34e25a540a5dbba440b3046fe2b3d6e149` passed 11/11, 0 failures or skips, wall 68.325 s, test duration 68161.949 ms, log SHA-256 `13e43c4c524bd607a12d021b845744216cfda48e9cc3df7680d44a86b70e2e25`. All three previously affected root test files have passed isolated reruns (Arduino/ESCO on earlier code, operations on this exact head); this is not a full monorepo pass.
