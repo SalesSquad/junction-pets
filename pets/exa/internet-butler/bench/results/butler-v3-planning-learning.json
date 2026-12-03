@@ -1,0 +1,86 @@
+{
+  "schema": "butler.v3.research-summary/v1",
+  "source_revision": "67cbfa34e25a540a5dbba440b3046fe2b3d6e149",
+  "archive_sha256": "2d1da9452887389af4b91a55f105e5b4ce07dd2912b7ace1f37cc6bcec5d061d",
+  "artifact_sha256": "46467eb47da3c0e50d8bcb876f3475218874fcd6b28ae357f922c36d21c9398b",
+  "full_report_sha256": "0d5b2ea833c3f478a503856a7e8d47383b58d3566f029eded297ed0b18c0b25c",
+  "manifest_files": 1550,
+  "synthetic": true,
+  "policy_rows": {
+    "train": 10748,
+    "dev": 2304,
+    "holdout": 2303
+  },
+  "policy_q_parity": 107485,
+  "network": {
+    "params": 7559,
+    "features": 45,
+    "seeds": [
+      20261203,
+      20261204,
+      20261205
+    ],
+    "selected_seed": 20261203,
+    "selected_epoch": 31,
+    "holdout_zero_regret_fraction": 0.7833260963960053,
+    "holdout_mean_q_regret": 0.010208424180746078,
+    "promotion": false
+  },
+  "holdout": {
+    "n": 144,
+    "greedy": {
+      "success": 60,
+      "tokens": 4.847222222222222,
+      "utility": 0.348125
+    },
+    "reserve_greedy": {
+      "success": 61,
+      "tokens": 3.888888888888889,
+      "utility": 0.37368055555555557
+    },
+    "neural": {
+      "success": 62,
+      "tokens": 3.9166666666666665,
+      "utility": 0.3789583333333333
+    },
+    "exact": {
+      "success": 63,
+      "tokens": 2.5555555555555554,
+      "utility": 0.4141666666666666
+    }
+  },
+  "shift": {
+    "n": 2048,
+    "greedy_success": 921,
+    "reserve_success": 934,
+    "neural_success": 572,
+    "exact_success": 1015,
+    "exact_wins_vs_neural": 883,
+    "ties": 1165,
+    "losses": 0
+  },
+  "retrieval_holdout": {
+    "queries": 648,
+    "bm25_all_top10": 0.5802469135802469,
+    "fusion_all_top10": 0.904320987654321,
+    "learned_lexical_all_top10": 0.8873456790123457,
+    "metadata_oracle_all_top4": 1,
+    "warning": "generator-derived metadata encodes target"
+  },
+  "checks": {
+    "linux_pinned_node": "24.22.3",
+    "linux_mission_tests": 7,
+    "cover_oracle_cases": 1000,
+    "integrated_tests": 10,
+    "standalone_pass": 156,
+    "standalone_fail": 0,
+    "standalone_skipped": 0,
+    "typecheck": "pass",
+    "build": "pass",
+    "root_validate": "pass",
+    "live_dual_retrieval": "not_run",
+    "full_root": "not_complete",
+    "provider_calls": 0,
+    "production_deployment": false
+  }
+}

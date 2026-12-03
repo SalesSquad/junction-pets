@@ -15,3 +15,7 @@ Wave 2 implemented and tested at `dc52644141c2ff38124b3c3ede16b89b4bb5ed30`: 138
 ## 3 December 2026 — V2 wave 3
 
 Code `10c498dfe7d75488c6cca577b1d92d9d2c0cffee`: 146/146 standalone tests, focused 28/28, typecheck/build pass. Temporal applicability/response guards, complete captured-source bindings, authenticated bounded task discovery, and strict enrolled-warrant verification implemented. Actual keyless Exa search 3 results in 1032 ms; full research fails closed without reviewer (503). Live official publisher metadata remains unqualified. Root rerun at prior wave 2 head timed out (2375 pass, 2 fail, 2 cancelled, 10 skipped); Arduino and ESCO pass in isolation, ops progress still unresolved. See [Wave 3](docs/BUTLER-V2-WAVE3.md) for precise evidence and resume gates. No deployment, merge or external action.
+
+## 3 December 2026 — V3 research missions and planning learning
+
+Tested executable head `67cbfa34e25a540a5dbba440b3046fe2b3d6e149`. Bounded multilingual investigation client, exact observed source cover, opt-in parallel dual retrieval and real SQLite mission integration. 156/156 standalone tests, 10/10 focused, typecheck/build and root validate pass; Linux pinned Node 24.22.3 7/7 plus 1000 exhaustive cases. Synthetic policy training three seeds, 107485 exact Q parity; exact solver beats neural in distribution shift. Full artifact and resume notes in [Wave 4](docs/BUTLER-V3-WAVE4.md). No model promotion, deployment or new paid provider calls.
