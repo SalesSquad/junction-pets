@@ -83,3 +83,61 @@ test("a forged approval proof is rejected, and a timeout after submission stays 
   const attempt = await a.execute(g, p, auth, "k8", async () => { throw new Error("timeout"); });
   assert.equal(attempt.status, "unknown");
 });
+
+
+test("concurrent same-key retries coalesce, and a distinct key cannot reuse one approval", async () => {
+  const a = new Authority(() => T0);
+  const g = grant([...ALL], { limits: { maxExecutions: 4 } });
+  const p = proposal();
+  const auth = await a.approve(g, p, await generateDeviceKey(), true);
+  let release!: () => void, entered!: () => void;
+  const hold = new Promise<void>(r => { release = r; }), ready = new Promise<void>(r => { entered = r; });
+  let calls = 0;
+  const send = async () => { calls++; entered(); await hold; return { status: "accepted" as const, reference: "fixture" }; };
+  const first = a.execute(g, p, auth, "same", send);
+  await ready;
+  const retry = a.execute(g, p, auth, "same", send);
+  const extra = assert.rejects(a.execute(g, p, auth, "another", send), /approval already used/);
+  release();
+  assert.deepEqual(await first, await retry);
+  await extra;
+  assert.equal(calls, 1);
+});
+
+test("valid signatures from a different local authority, or changed grant terms, do not confer execution authority", async () => {
+  const g = grant([...ALL]);
+  const p = proposal(), dev = await generateDeviceKey();
+  const a = new Authority(() => T0), other = new Authority(() => T0);
+  const auth = await a.approve(g, p, dev, true);
+  let sends = 0;
+  const send = async () => { sends++; return { status: "accepted" as const }; };
+  await assert.rejects(other.execute(g,p,auth,"foreign",send), /not issued/);
+  await assert.rejects(a.execute({...g,principal:"other"},p,auth,"principal",send), /another principal/);
+  await assert.rejects(a.execute({...g,limits:{maxExecutions:99}},p,auth,"expanded",send), /another principal or grant/);
+  assert.equal(sends,0);
+});
+
+test("invalid dates, invalid limits, and malformed receiver results fail closed", async () => {
+  const a = new Authority(() => T0), dev = await generateDeviceKey(), p = proposal(), g = grant([...ALL]);
+  await assert.rejects(a.approve({...g,expiresAt:"not a date"},p,dev,true), /invalid grant/);
+  await assert.rejects(a.approve({...g,limits:{maxExecutions:-1}},p,dev,true), /invalid grant/);
+  await assert.rejects(a.approve(g,proposal({expiresAt:"2026-02-31T00:00:00Z"}),dev,true), /invalid proposal/);
+  const auth = await a.approve(g,p,dev,true);
+  const r = await a.execute(g,p,auth,"invalid-response",async()=>({status:"invented"} as unknown as {status:"accepted"}));
+  assert.equal(r.status,"unknown");
+});
+
+test("a revocation racing with a queued second execution blocks the second sender and receipt sequence remains linear", async () => {
+  const a = new Authority(() => T0), dev = await generateDeviceKey(), g = grant([...ALL],{limits:{maxExecutions:3}});
+  const p = proposal(), p2=proposal({id:"claim-2"});
+  const one=await a.approve(g,p,dev,true), two=await a.approve(g,p2,dev,true);
+  let release!:()=>void, entered!:()=>void, sends=0;
+  const hold=new Promise<void>(r=>{release=r;}), ready=new Promise<void>(r=>{entered=r;});
+  const first=a.execute(g,p,one,"first",async()=>{sends++;entered();await hold;return {status:"accepted"};});
+  await ready;
+  const second=assert.rejects(a.execute(g,p2,two,"second",async()=>{sends++;return {status:"accepted"};}),/revoked/);
+  await a.revoke(g);release();await first;await second;assert.equal(sends,1);
+  const chain=a.ledger();
+  assert.deepEqual(chain.map(x=>x.seq),chain.map((_,i)=>i+1));
+  assert.ok(chain.slice(1).every((x,i)=>x.prevHash===chain[i]?.hash));
+});

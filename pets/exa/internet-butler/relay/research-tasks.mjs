@@ -166,9 +166,11 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    });
   }
   if(!["advance","resume"].includes(b.op)||!exact(b,"op,id,expectedRevision"))return error(400,"unknown task operation");
+  const snapshot=load(b.id);
+  if(snapshot&&snapshot.specHash!==await hash(snapshot.spec))return error(409,"stored task specification integrity failure");
   const started=txn(()=>{
    const j=load(b.id);if(!j)return error(404,"task not found");
-   if(j.rev!==b.expectedRevision)return error(409,"stale revision; read task first");
+   if(j.rev!==b.expectedRevision||snapshot?.rev!==j.rev||snapshot.specHash!==j.specHash||canonicalJson(snapshot.spec)!==canonicalJson(j.spec))return error(409,"stale revision; read task first");
    const now=clock();
    if(terminal.has(j.state))return error(409,"task already terminal");
    if(j.state==="running"&&j.leaseUntil>now)return error(409,"research attempt in flight");
@@ -195,7 +197,9 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    const now=clock();
    current.leaseUntil=null;current.attemptId=null;
    current.lastAttempt={...current.lastAttempt,finishedAt:now,outcome:verified?"verified_advisory":response?.status===200?"review_required":"unknown"};
-   if(verified){
+   if(now>=current.expiresAt){
+    current.state="expired";current.dueAt=null;current.lastAttempt.outcome="expired_during_attempt";
+   }else if(verified){
     const prior=current.observation;
     const change=!prior?"initial":prior.evidenceDigest===verified.evidenceDigest?"unchanged":"evidence_changed";
     current.previousObservation=prior?{evidenceDigest:prior.evidenceDigest,resultDigest:prior.resultDigest,observedAt:prior.observedAt,keys:prior.keys}:null;
