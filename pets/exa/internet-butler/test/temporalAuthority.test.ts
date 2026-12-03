@@ -72,3 +72,41 @@ test("legacy HTTP CELLAR identifier is fetched over HTTPS only",async()=>{
  const seen:string[]=[];await officialFetch(async u=>{seen.push(u);return new Response("Article 7 Right to compensation")})(old.replace("https:","http:"));
  assert.deepEqual(seen,[old]);
 });
+
+
+test("known delayed and staged application, and repealed acts, cannot pass on entry date alone",async()=>{
+ let requests=0;
+ const unavailable=async()=>{requests++;throw Error("offline");};
+ for(const [id,date] of [["32016R0679","2017-01-01"],["32021R0782","2022-01-01"],["32021R0782","2024-01-01"],["32007R1371","2023-06-07"]] as const){
+  await assert.rejects(eurlexUrlOn(id,date,unavailable),/applicability/);
+ }
+ assert.equal(requests,0);
+ // A reviewed boundary is only a veto: it does not permit missing live metadata.
+ await assert.rejects(eurlexUrlOn("32016R0679","2018-05-25",unavailable),/offline/);
+ assert.ok(requests>0);
+});
+test("application dates from metadata participate in conservative interval selection",async()=>{
+ const id="32022R1234",base=root+id;
+ const row={...v("2022-02-01","9999-12-31","true","false"),application:cell("2024-03-01")};
+ const transport=(rows:unknown[])=>async(url:string)=>{
+   const q=decodeURIComponent(url);
+   if(q.includes("SELECT DISTINCT ?celex ?date"))return reply([]);
+   assert.match(q,/resource_legal_date_application/);return reply(rows);
+ };
+ await assert.rejects(eurlexUrlOn(id,"2024-02-29",transport([row])),/not in force/);
+ assert.equal(await eurlexUrlOn(id,"2024-03-01",transport([row])),base);
+ await assert.rejects(eurlexUrlOn(id,"2024-03-01",transport([row,{...row,application:cell("2025-01-01")}])),/not in force/);
+ await assert.rejects(eurlexUrlOn(id,"2024-03-01",transport([row,v("2022-02-01","9999-12-31","true","false")])),/conflicts/);
+});
+test("pending documents, hostile redirects and non-200 metadata fail closed",async()=>{
+ await assert.rejects(officialFetch(async()=>new Response("Article 7", {status:202}))(old),/202/);
+ await assert.rejects(officialFetch(async()=>new Response("",{status:302,headers:{location:"https://example.org/other"}}))(old),/redirect outside authority/);
+ await assert.rejects(officialFetch(async()=>new Response("Access denied"))(old),/unavailable/);
+ await assert.rejects(eurlexUrlOn(CELEX,"2024-01-01",async()=>new Response(JSON.stringify({results:{bindings:[]}}),{status:202})),/HTTP 202/);
+ let calls=0;
+ const text=await officialFetch(async(url,init)=>{
+   assert.equal(init?.redirect,"manual");calls++;
+   return calls===1?new Response("",{status:303,headers:{location:"https://publications.europa.eu/resource/cellar/fixture"}}):new Response("Article 7 Right to compensation");
+ })(old);
+ assert.equal(calls,2);assert.match(text,/Article 7/);
+});

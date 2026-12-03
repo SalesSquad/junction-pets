@@ -80,10 +80,30 @@ export function officialFetch(raw: RawFetch = fetch, fallback?: (url: string) =>
     const eu = cellarBaseCelex(url) !== null;
     // Legacy warrants used http CELLAR identifiers; fetch their exact version over HTTPS.
     const target = eu ? url.replace(/^http:/, "https:") : url;
+    // Keep redirect admission inside the official publisher boundary. A
+    // redirect is not itself proof of a document's identity or version.
+    const allowed = (next: URL) => next.protocol === "https:" && !next.username && !next.password && !next.port &&
+      (eu ? ["publications.europa.eu", "eur-lex.europa.eu", "op.europa.eu"].includes(next.hostname) :
+       next.pathname === new URL(target).pathname && next.search === new URL(target).search &&
+       next.hostname.replace(/^www\./, "") === new URL(target).hostname.replace(/^www\./, ""));
+    const request = async (accept?: string) => {
+      let next = new URL(target);
+      for (let hop = 0; hop <= 4; hop++) {
+        if (!allowed(next)) throw Error("official document redirect outside authority");
+        const r = await raw(next.href, { redirect: "manual", signal: AbortSignal.timeout(15000), headers: { "user-agent": "internet-butler-warrant/0.1", "accept-encoding": "gzip", ...(accept ? { accept, "accept-language": "eng" } : {}) } });
+        if (r.url && !allowed(new URL(r.url))) throw Error("official document returned by unexpected authority");
+        if (![301,302,303,307,308].includes(r.status)) return r;
+        const location = r.headers.get("location");
+        await r.body?.cancel();
+        if (!location || hop === 4) throw Error("official document redirect unresolved");
+        next = new URL(location, next);
+      }
+      throw Error("official document redirect unresolved");
+    };
     // Official endpoints rate-limit (eCFR answers 429 under load): wait as told, or back off, up to 3 times.
     const get = async (accept?: string) => {
       for (let i = 0; ; i++) {
-        const r = await raw(target, { headers: { "user-agent": "internet-butler-warrant/0.1", "accept-encoding": "gzip", ...(accept ? { accept, "accept-language": "eng" } : {}) } });
+        const r = await request(accept);
         if ((r.status !== 429 && r.status < 500) || i >= 3) return r;
         const wait = Number(r.headers?.get?.("retry-after")) * 1000 || 1000 * 2 ** i;
         await new Promise((res) => setTimeout(res, Math.min(wait, 15_000)));
@@ -92,8 +112,26 @@ export function officialFetch(raw: RawFetch = fetch, fallback?: (url: string) =>
     let res = await get(eu ? "application/xhtml+xml" : undefined);
     // CELLAR serves newer acts as XHTML and older ones as HTML only.
     if (eu && res.status === 404) res = await get("text/html");
-    if (!res.ok) throw new Error(`${res.status} from ${url}`);
-    return officialText(url, await res.text());
+    // HTTP 202 often means an interstitial/pending document, not legal text.
+    if (res.status !== 200) throw new Error(`${res.status} from ${url}`);
+    const reader = res.body?.getReader();
+    if (!reader) throw Error("official legal text unavailable");
+    const decoder = new TextDecoder("utf-8", {fatal:true});
+    let xml = "", bytes = 0;
+    try {
+      while (true) {
+        const {done,value} = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > 16 * 1024 * 1024) throw Error("official document size limit");
+        xml += decoder.decode(value,{stream:true});
+      }
+      xml += decoder.decode();
+    } finally { await reader.cancel().catch(()=>{}); }
+    const body = officialText(url, xml);
+    if (!body.trim() || /^(?:access denied|request blocked|checking your browser|just a moment|service unavailable)(?:\b|\s)/i.test(body))
+      throw Error("official legal text unavailable");
+    return body;
   };
 }
 
@@ -124,8 +162,8 @@ function baseSuffix(celex:string):string {
   return m[1]!;
 }
 async function bindings(q:string,raw:RawFetch):Promise<Binding[]>{
-  const res=await raw("https://publications.europa.eu/webapi/rdf/sparql?query="+encodeURIComponent(prefix+q),{headers:{accept:"application/sparql-results+json"},signal:AbortSignal.timeout(15000)});
-  if(!res.ok)throw Error("CELLAR metadata unavailable (HTTP "+res.status+")");
+  const res=await raw("https://publications.europa.eu/webapi/rdf/sparql?query="+encodeURIComponent(prefix+q),{headers:{accept:"application/sparql-results+json"},signal:AbortSignal.timeout(15000),redirect:"error"});
+  if(res.status!==200)throw Error("CELLAR metadata unavailable (HTTP "+res.status+")");
   const d=await res.json();
   if(!Array.isArray(d?.results?.bindings))throw Error("CELLAR metadata malformed");
   return d.results.bindings;
@@ -151,23 +189,36 @@ type Validity={from:string;through?:string;changed:boolean};
 function eurlexValidity(celex:string,raw:RawFetch):Promise<Validity>{
   baseSuffix(celex);
   return remember(raw,"validity:"+celex,300000,async()=>{
-    const rows=await bindings('SELECT DISTINCT ?entry ?end ?inForce ?changed WHERE { ?w cdm:resource_legal_id_celex ?id . FILTER(STR(?id) = "'+celex+'") OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?entry } OPTIONAL { ?w cdm:resource_legal_date_end-of-validity ?end } OPTIONAL { ?w cdm:resource_legal_in-force ?inForce } BIND(EXISTS { { ?a cdm:resource_legal_amends_resource_legal ?w } UNION { ?w cdm:resource_legal_amended_by_resource_legal ?a } UNION { ?a cdm:resource_legal_corrects_resource_legal ?w } UNION { ?w cdm:resource_legal_corrected_by_resource_legal ?a } } AS ?changed) }',raw);
+    const rows=await bindings('SELECT DISTINCT ?entry ?application ?end ?inForce ?changed WHERE { ?w cdm:resource_legal_id_celex ?id . FILTER(STR(?id) = "'+celex+'") OPTIONAL { ?w cdm:resource_legal_date_entry-into-force ?entry } OPTIONAL { ?w cdm:resource_legal_date_application ?application } OPTIONAL { ?w cdm:resource_legal_date_end-of-validity ?end } OPTIONAL { ?w cdm:resource_legal_in-force ?inForce } BIND(EXISTS { { ?a cdm:resource_legal_amends_resource_legal ?w } UNION { ?w cdm:resource_legal_amended_by_resource_legal ?a } UNION { ?a cdm:resource_legal_corrects_resource_legal ?w } UNION { ?w cdm:resource_legal_corrected_by_resource_legal ?a } } AS ?changed) }',raw);
     if(!rows.length||rows.some(r=>!r.entry||!r.inForce||!r.changed))throw Error("CELLAR validity incomplete");
     const bool=(v:string)=>{if(v==="true"||v==="1")return true;if(v==="false"||v==="0")return false;throw Error("CELLAR invalid boolean")};
-    const starts=rows.map(r=>metadataDate(r.entry!.value)).sort(),ends=[...new Set(rows.filter(r=>r.end).map(r=>metadataDate(r.end!.value)))];
+    const starts=rows.flatMap(r=>[metadataDate(r.entry!.value),...(r.application?[metadataDate(r.application.value)]:[])]).sort(),ends=[...new Set(rows.filter(r=>r.end).map(r=>metadataDate(r.end!.value)))];
     const force=new Set(rows.map(r=>bool(r.inForce!.value))),changed=new Set(rows.map(r=>bool(r.changed!.value)));
-    if(force.size!==1||changed.size!==1||ends.length>1||(ends.length&&rows.some(r=>!r.end)))throw Error("CELLAR validity conflicts");
+    if(force.size!==1||changed.size!==1||ends.length>1||(ends.length&&rows.some(r=>!r.end))||(rows.some(r=>r.application)&&rows.some(r=>!r.application)))throw Error("CELLAR validity conflicts");
     const from=starts.at(-1)!,through=ends[0];
     if((!([...force][0])&&(!through||through==="9999-12-31"))||(through&&through<from))throw Error("CELLAR validity interval not established");
     return {from,through,changed:[...changed][0]!};
   });
 }
+/** Reviewed negative guards, never positive authorization or a fallback for
+ * missing CELLAR metadata. For staged application the latest general/partial
+ * application date is deliberately conservative until the receiver can prove
+ * article-level applicability. Source: official EUR-Lex acts, cited below.
+ */
+export const EU_NEGATIVE_BOUNDARIES: Readonly<Record<string,Readonly<{notBefore?:string;through?:string;source:string}>>> = Object.freeze({
+  "32004R0261": Object.freeze({notBefore:"2005-02-17",source:"https://eur-lex.europa.eu/eli/reg/2004/261/oj/eng"}), // Art. 19
+  "32016R0679": Object.freeze({notBefore:"2018-05-25",source:"https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"}), // Art. 99
+  "32021R0782": Object.freeze({notBefore:"2025-06-07",source:"https://eur-lex.europa.eu/eli/reg/2021/782/oj/eng"}), // Art. 41: some provisions apply from 2023
+  "32007R1371": Object.freeze({through:"2023-06-06",source:"https://eur-lex.europa.eu/eli/reg/2021/782/oj/eng"}), // Art. 40
+});
 /** Conservative metadata-based selection, not article-level legal advice or proof of authentic OJ text. */
 export async function eurlexUrlOn(celex:string,date:string,raw:RawFetch=fetch):Promise<string>{
   const s=baseSuffix(celex);
   if(!validLawDate(date))throw Error("invalid law date");
   if(date<s.slice(0,4)+"-01-01")throw Error("404 not in force: act not adopted");
   if(date>new Date().toISOString().slice(0,10))throw Error("future applicability not established");
+  const bound=EU_NEGATIVE_BOUNDARIES[celex];
+  if(bound&&((bound.notBefore&&date<bound.notBefore)||(bound.through&&date>bound.through)))throw Error("404 not in force or applicability not established by reviewed temporal boundary");
   const [versions,validity]=await Promise.all([eurlexVersions(celex,raw),eurlexValidity(celex,raw)]);
   if(date<validity.from||(validity.through&&date>validity.through))throw Error("404 not in force on event date");
   const selected=versions.filter(v=>v.date<=date).at(-1);
