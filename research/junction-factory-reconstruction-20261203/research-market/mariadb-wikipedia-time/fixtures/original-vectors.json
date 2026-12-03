@@ -1,0 +1,190 @@
+{
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "dataset": {
+    "dataset_id": "j26-synthetic-chronicle-v1",
+    "dataset_license": "CC0 synthetic demonstration, not Wikipedia data",
+    "provenance": "SYNTHETIC",
+    "revisions": [
+      {
+        "page_id": "demo:harbor-energy",
+        "revision_id": "101",
+        "revised_at": "2025-01-10T00:00:00Z",
+        "title": "Fictional Harbor Energy",
+        "body": "The fictional harbor announced a pilot solar project and public consultation.",
+        "source_url": null
+      },
+      {
+        "page_id": "demo:harbor-energy",
+        "revision_id": "102",
+        "revised_at": "2025-01-11T00:00:00Z",
+        "title": "Fictional Harbor Energy",
+        "body": "The fictional harbor cancelled its solar project overnight.",
+        "source_url": null
+      },
+      {
+        "page_id": "demo:harbor-energy",
+        "revision_id": "103",
+        "revised_at": "2025-01-11T03:00:00Z",
+        "title": "Fictional Harbor Energy",
+        "body": "The fictional harbor announced a pilot solar project and public consultation.",
+        "source_url": null
+      },
+      {
+        "page_id": "demo:civic-debate",
+        "revision_id": "201",
+        "revised_at": "2025-02-01T00:00:00Z",
+        "title": "Fictional Civic Debate",
+        "body": "Public debate records were opened for inspection.",
+        "source_url": null
+      }
+    ]
+  },
+  "operations": [
+    {
+      "name": "before",
+      "op": "at",
+      "args": [
+        "demo:harbor-energy",
+        "2025-01-09T23:59:59Z"
+      ],
+      "output": {
+        "status": "NO_EVIDENCE",
+        "page_id": "demo:harbor-energy",
+        "as_of": "2025-01-09T23:59:59Z"
+      }
+    },
+    {
+      "name": "inclusive",
+      "op": "at",
+      "args": [
+        "demo:harbor-energy",
+        "2025-01-11T00:00:00Z"
+      ],
+      "output": {
+        "status": "FOUND",
+        "page_id": "demo:harbor-energy",
+        "as_of": "2025-01-11T00:00:00Z",
+        "revision_id": "102",
+        "revised_at": "2025-01-11T00:00:00Z",
+        "title": "Fictional Harbor Energy",
+        "text": "The fictional harbor cancelled its solar project overnight.",
+        "sha256": "3aaddd673c8f562c6c5b79053d3459f7f73cf09b036b70a31443109ff51d5308",
+        "source_url": null,
+        "provenance": "SYNTHETIC",
+        "source_integrity": "LOCAL_HASH_ONLY_UNVERIFIED",
+        "dataset_id": "j26-synthetic-chronicle-v1",
+        "license": "CC0 synthetic demonstration, not Wikipedia data",
+        "retrieved_at": null,
+        "snapshot_sha256": null,
+        "attribution": null
+      }
+    },
+    {
+      "name": "compare",
+      "op": "compare",
+      "args": [
+        "2025-01-10T00:00:00Z",
+        "2025-01-11T01:00:00Z"
+      ],
+      "output": {
+        "status": "CHANGED",
+        "from_revision": "101",
+        "to_revision": "102",
+        "added": [
+          "cancelled",
+          "its",
+          "overnight"
+        ],
+        "removed": [
+          "a",
+          "and",
+          "announced",
+          "consultation",
+          "pilot",
+          "public"
+        ],
+        "note": "Lexical differences are not proof of truth, bias or vandalism"
+      }
+    },
+    {
+      "name": "reverts",
+      "op": "reverts",
+      "args": [
+        "demo:harbor-energy"
+      ],
+      "output": [
+        {
+          "revision_ids": [
+            "101",
+            "102",
+            "103"
+          ],
+          "label": "REVERT_CANDIDATE_NOT_VANDALISM_PROOF"
+        }
+      ]
+    },
+    {
+      "name": "inspect",
+      "op": "inspect",
+      "args": [
+        "demo:harbor-energy",
+        "2025-01-11T01:00:00Z",
+        "2025-01-10T00:00:00Z"
+      ],
+      "output": {
+        "mode": "OFFLINE_DETERMINISTIC",
+        "provider": "NO_MARIADB_CONNECTION",
+        "verified_live_source": false,
+        "provenance": "SYNTHETIC",
+        "dataset_id": "j26-synthetic-chronicle-v1",
+        "snapshot": {
+          "status": "FOUND",
+          "page_id": "demo:harbor-energy",
+          "as_of": "2025-01-11T01:00:00Z",
+          "revision_id": "102",
+          "revised_at": "2025-01-11T00:00:00Z",
+          "title": "Fictional Harbor Energy",
+          "text": "The fictional harbor cancelled its solar project overnight.",
+          "sha256": "3aaddd673c8f562c6c5b79053d3459f7f73cf09b036b70a31443109ff51d5308",
+          "source_url": null,
+          "provenance": "SYNTHETIC",
+          "source_integrity": "LOCAL_HASH_ONLY_UNVERIFIED",
+          "dataset_id": "j26-synthetic-chronicle-v1",
+          "license": "CC0 synthetic demonstration, not Wikipedia data",
+          "retrieved_at": null,
+          "snapshot_sha256": null,
+          "attribution": null
+        },
+        "comparison": {
+          "status": "CHANGED",
+          "from_revision": "101",
+          "to_revision": "102",
+          "added": [
+            "cancelled",
+            "its",
+            "overnight"
+          ],
+          "removed": [
+            "a",
+            "and",
+            "announced",
+            "consultation",
+            "pilot",
+            "public"
+          ],
+          "note": "Lexical differences are not proof of truth, bias or vandalism"
+        },
+        "suspected_reverts": [
+          {
+            "revision_ids": [
+              "101",
+              "102",
+              "103"
+            ],
+            "label": "REVERT_CANDIDATE_NOT_VANDALISM_PROOF"
+          }
+        ]
+      }
+    }
+  ]
+}

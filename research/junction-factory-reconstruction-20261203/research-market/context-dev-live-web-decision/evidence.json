@@ -1,0 +1,11 @@
+{
+  "evidenceVersion":"1.0.0",
+  "sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "checks":[
+    {"command":"git rev-parse HEAD","exitCode":0,"result":"4f487d9a242838c0e751f418ee360b3b0d35b8da"},
+    {"command":"node --test solutions/context-dev-live-web-decision/engine.test.mjs","exitCode":0,"tests":{"passed":19,"failed":0,"skipped":0}},
+    {"command":"node --test research/junction-factory-reconstruction-20261203/research-market/context-dev-live-web-decision/test.mjs research/junction-factory-reconstruction-20261203/research-market/exa-internet-butler/test.mjs","exitCode":0,"tests":{"passed":10,"failed":0,"skipped":0},"note":"combined reconstruction suite"}
+  ],
+  "retainedCounterexamples":["empty string -> invalid-json","exact-envelope extra field -> invalid-envelope","32769 ASCII bytes -> bounded-json-required","failed fixture -> failed-or-partial-output"],
+  "coverageGaps":["Reconstruction covers the deterministic engine, not live/provider/watch/server/UI modules","No real supplier, model, MongoDB, browser, or outbound integration was exercised","Factory PR 203 and Axiom PR 125 were unavailable, so the contract remains intermediate"]
+}

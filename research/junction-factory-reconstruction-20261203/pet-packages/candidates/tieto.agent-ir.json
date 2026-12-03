@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.tieto",
+    "slug": "tieto",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/tieto/pet.json",
+      "gitBlobSha": "c704eb37ee23e9c71cc7b249325703fa73a613c4"
+    },
+    {
+      "path": "pets/tieto/AGENTS.md",
+      "gitBlobSha": "df40a7ae64df0321255b02ce37ec90a0b7bc1030"
+    },
+    {
+      "path": "pets/tieto/evals.json",
+      "gitBlobSha": "0baf966cf373e09879a16bc9e8192af1476ea297"
+    },
+    {
+      "path": "pets/tieto/workflow-review.mjs",
+      "gitBlobSha": "d83bf789e117e0fe3dfe8c077642b7673b332f30"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-tieto/plugin.json",
+      "gitBlobSha": "532e5dd19ff09810079a45678e06f155e20ad243"
+    },
+    {
+      "path": "plugins/junction-tieto/assets/source-manifest.json",
+      "gitBlobSha": "51d427c57d864c8f6999e611ad6cf3f85e3e5b68"
+    },
+    {
+      "path": "plugins/junction-tieto/skills/junction-tieto-companion/SKILL.md",
+      "gitBlobSha": "207ef6d4b483f03d84bb66ad9f20a4bdfd0ff05f"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "reviewWorkflow",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-tieto/plugin.json",
+      "plugins/junction-tieto/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/tieto/workflow-review.mjs",
+    "exports": [
+      "reviewWorkflow"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "d83bf789e117e0fe3dfe8c077642b7673b332f30"
+  }
+}

@@ -1,0 +1,5395 @@
+{
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "cases": [
+    {
+      "id": "swarm",
+      "input": [
+        {
+          "id": "launch-1",
+          "account": "launch_agent_100",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=0",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        },
+        {
+          "id": "launch-2",
+          "account": "launch_agent_101",
+          "time": "2026-11-14T10:00:05.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=1",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 3,
+          "attribution": ""
+        },
+        {
+          "id": "launch-3",
+          "account": "launch_agent_102",
+          "time": "2026-11-14T10:00:10.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=2",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 4,
+          "attribution": ""
+        },
+        {
+          "id": "launch-4",
+          "account": "launch_agent_103",
+          "time": "2026-11-14T10:00:15.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=3",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        },
+        {
+          "id": "launch-5",
+          "account": "launch_agent_104",
+          "time": "2026-11-14T10:00:20.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=4",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 3,
+          "attribution": ""
+        },
+        {
+          "id": "launch-6",
+          "account": "launch_agent_105",
+          "time": "2026-11-14T10:00:25.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=5",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 4,
+          "attribution": ""
+        },
+        {
+          "id": "launch-7",
+          "account": "launch_agent_106",
+          "time": "2026-11-14T10:00:30.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=6",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        },
+        {
+          "id": "launch-8",
+          "account": "launch_agent_107",
+          "time": "2026-11-14T10:00:35.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=7",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 3,
+          "attribution": ""
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 8,
+        "findings": [
+          {
+            "id": "launch-1",
+            "score": 100,
+            "review": true,
+            "status": "Analyst review",
+            "events": [
+              {
+                "id": "launch-1",
+                "account": "launch_agent_100",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 2,
+                "attribution": ""
+              },
+              {
+                "id": "launch-2",
+                "account": "launch_agent_101",
+                "time": "2026-11-14T10:00:05.000Z",
+                "ms": 1794650405000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 3,
+                "attribution": ""
+              },
+              {
+                "id": "launch-3",
+                "account": "launch_agent_102",
+                "time": "2026-11-14T10:00:10.000Z",
+                "ms": 1794650410000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 4,
+                "attribution": ""
+              },
+              {
+                "id": "launch-4",
+                "account": "launch_agent_103",
+                "time": "2026-11-14T10:00:15.000Z",
+                "ms": 1794650415000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 2,
+                "attribution": ""
+              },
+              {
+                "id": "launch-5",
+                "account": "launch_agent_104",
+                "time": "2026-11-14T10:00:20.000Z",
+                "ms": 1794650420000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 3,
+                "attribution": ""
+              },
+              {
+                "id": "launch-6",
+                "account": "launch_agent_105",
+                "time": "2026-11-14T10:00:25.000Z",
+                "ms": 1794650425000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 4,
+                "attribution": ""
+              },
+              {
+                "id": "launch-7",
+                "account": "launch_agent_106",
+                "time": "2026-11-14T10:00:30.000Z",
+                "ms": 1794650430000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 2,
+                "attribution": ""
+              },
+              {
+                "id": "launch-8",
+                "account": "launch_agent_107",
+                "time": "2026-11-14T10:00:35.000Z",
+                "ms": 1794650435000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/launch",
+                "amplifies": "launch-origin",
+                "accountAgeDays": 3,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 8,
+            "peak": [
+              "launch-1",
+              "launch-2",
+              "launch-3",
+              "launch-4",
+              "launch-5",
+              "launch-6",
+              "launch-7",
+              "launch-8"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 25,
+                "originalPoints": 25,
+                "detail": "8 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "launch-1",
+                  "launch-2",
+                  "launch-3",
+                  "launch-4",
+                  "launch-5",
+                  "launch-6",
+                  "launch-7",
+                  "launch-8"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 20,
+                "originalPoints": 20,
+                "detail": "8/8 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "launch-1",
+                  "launch-2",
+                  "launch-3",
+                  "launch-4",
+                  "launch-5",
+                  "launch-6",
+                  "launch-7",
+                  "launch-8"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "8/8 events share example.invalid/launch",
+                "eventIds": [
+                  "launch-1",
+                  "launch-2",
+                  "launch-3",
+                  "launch-4",
+                  "launch-5",
+                  "launch-6",
+                  "launch-7",
+                  "launch-8"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "8/8 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "launch-1",
+                  "launch-2",
+                  "launch-3",
+                  "launch-4",
+                  "launch-5",
+                  "launch-6",
+                  "launch-7",
+                  "launch-8"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "8/8 accounts ≤14 days old; 0 unknown",
+                "eventIds": [
+                  "launch-1",
+                  "launch-2",
+                  "launch-3",
+                  "launch-4",
+                  "launch-5",
+                  "launch-6",
+                  "launch-7",
+                  "launch-8"
+                ]
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "8/8 events amplify launch-origin",
+                "eventIds": [
+                  "launch-1",
+                  "launch-2",
+                  "launch-3",
+                  "launch-4",
+                  "launch-5",
+                  "launch-6",
+                  "launch-7",
+                  "launch-8"
+                ]
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/8 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [
+              {
+                "a": "launch-1",
+                "b": "launch-2",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-1",
+                "b": "launch-3",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-1",
+                "b": "launch-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-1",
+                "b": "launch-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-1",
+                "b": "launch-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-1",
+                "b": "launch-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-1",
+                "b": "launch-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-2",
+                "b": "launch-3",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-2",
+                "b": "launch-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-2",
+                "b": "launch-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-2",
+                "b": "launch-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-2",
+                "b": "launch-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-2",
+                "b": "launch-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-3",
+                "b": "launch-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-3",
+                "b": "launch-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-3",
+                "b": "launch-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-3",
+                "b": "launch-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-3",
+                "b": "launch-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-4",
+                "b": "launch-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-4",
+                "b": "launch-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-4",
+                "b": "launch-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-4",
+                "b": "launch-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-5",
+                "b": "launch-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-5",
+                "b": "launch-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-5",
+                "b": "launch-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-6",
+                "b": "launch-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-6",
+                "b": "launch-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "launch-7",
+                "b": "launch-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              }
+            ],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T10:00:35.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    },
+    {
+      "id": "wire",
+      "input": [
+        {
+          "id": "wire-1",
+          "account": "cedar-wire",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=0",
+          "amplifies": "",
+          "accountAgeDays": 400,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "wire-2",
+          "account": "harbor-wire",
+          "time": "2026-11-14T10:00:05.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=1",
+          "amplifies": "",
+          "accountAgeDays": 457,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "wire-3",
+          "account": "moss-wire",
+          "time": "2026-11-14T10:00:10.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=2",
+          "amplifies": "",
+          "accountAgeDays": 514,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "wire-4",
+          "account": "river-wire",
+          "time": "2026-11-14T10:00:15.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=3",
+          "amplifies": "",
+          "accountAgeDays": 571,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "wire-5",
+          "account": "stone-wire",
+          "time": "2026-11-14T10:00:20.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=4",
+          "amplifies": "",
+          "accountAgeDays": 628,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "wire-6",
+          "account": "larch-wire",
+          "time": "2026-11-14T10:00:25.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=5",
+          "amplifies": "",
+          "accountAgeDays": 685,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "wire-7",
+          "account": "fern-wire",
+          "time": "2026-11-14T10:00:30.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=6",
+          "amplifies": "",
+          "accountAgeDays": 742,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "wire-8",
+          "account": "birch-wire",
+          "time": "2026-11-14T10:00:35.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/wire?ref=7",
+          "amplifies": "",
+          "accountAgeDays": 799,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 8,
+        "findings": [
+          {
+            "id": "wire-1",
+            "score": 20,
+            "review": false,
+            "status": "Below review threshold",
+            "events": [
+              {
+                "id": "wire-1",
+                "account": "cedar-wire",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 400,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "wire-2",
+                "account": "harbor-wire",
+                "time": "2026-11-14T10:00:05.000Z",
+                "ms": 1794650405000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 457,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "wire-3",
+                "account": "moss-wire",
+                "time": "2026-11-14T10:00:10.000Z",
+                "ms": 1794650410000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 514,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "wire-4",
+                "account": "river-wire",
+                "time": "2026-11-14T10:00:15.000Z",
+                "ms": 1794650415000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 571,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "wire-5",
+                "account": "stone-wire",
+                "time": "2026-11-14T10:00:20.000Z",
+                "ms": 1794650420000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 628,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "wire-6",
+                "account": "larch-wire",
+                "time": "2026-11-14T10:00:25.000Z",
+                "ms": 1794650425000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 685,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "wire-7",
+                "account": "fern-wire",
+                "time": "2026-11-14T10:00:30.000Z",
+                "ms": 1794650430000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 742,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "wire-8",
+                "account": "birch-wire",
+                "time": "2026-11-14T10:00:35.000Z",
+                "ms": 1794650435000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/wire",
+                "amplifies": "",
+                "accountAgeDays": 799,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              }
+            ],
+            "accountCount": 8,
+            "peak": [
+              "wire-1",
+              "wire-2",
+              "wire-3",
+              "wire-4",
+              "wire-5",
+              "wire-6",
+              "wire-7",
+              "wire-8"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 25,
+                "originalPoints": 25,
+                "detail": "8 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "wire-1",
+                  "wire-2",
+                  "wire-3",
+                  "wire-4",
+                  "wire-5",
+                  "wire-6",
+                  "wire-7",
+                  "wire-8"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 20,
+                "originalPoints": 20,
+                "detail": "8/8 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "wire-1",
+                  "wire-2",
+                  "wire-3",
+                  "wire-4",
+                  "wire-5",
+                  "wire-6",
+                  "wire-7",
+                  "wire-8"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "8/8 events share example.invalid/wire",
+                "eventIds": [
+                  "wire-1",
+                  "wire-2",
+                  "wire-3",
+                  "wire-4",
+                  "wire-5",
+                  "wire-6",
+                  "wire-7",
+                  "wire-8"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/8 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "wire-8"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/8 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/8 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": -35,
+                "originalPoints": -35,
+                "detail": "8/8 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": [
+                  "wire-1",
+                  "wire-2",
+                  "wire-3",
+                  "wire-4",
+                  "wire-5",
+                  "wire-6",
+                  "wire-7",
+                  "wire-8"
+                ]
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [
+              {
+                "a": "wire-1",
+                "b": "wire-2",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-1",
+                "b": "wire-3",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-1",
+                "b": "wire-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-1",
+                "b": "wire-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-1",
+                "b": "wire-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-1",
+                "b": "wire-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-1",
+                "b": "wire-8",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-2",
+                "b": "wire-3",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-2",
+                "b": "wire-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-2",
+                "b": "wire-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-2",
+                "b": "wire-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-2",
+                "b": "wire-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-2",
+                "b": "wire-8",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-3",
+                "b": "wire-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-3",
+                "b": "wire-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-3",
+                "b": "wire-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-3",
+                "b": "wire-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-3",
+                "b": "wire-8",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-4",
+                "b": "wire-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-4",
+                "b": "wire-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-4",
+                "b": "wire-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-4",
+                "b": "wire-8",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-5",
+                "b": "wire-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-5",
+                "b": "wire-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-5",
+                "b": "wire-8",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-6",
+                "b": "wire-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-6",
+                "b": "wire-8",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "wire-7",
+                "b": "wire-8",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              }
+            ],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T10:00:35.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    },
+    {
+      "id": "viral",
+      "input": [
+        {
+          "id": "meetup-1",
+          "account": "cedar-meetup",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "My notes from the morning workshop include useful diagrams",
+          "url": "https://example.invalid/meetup?ref=0",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 400,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-2",
+          "account": "harbor-meetup",
+          "time": "2026-11-14T10:00:05.000Z",
+          "text": "A different view of the prototype after testing it today",
+          "url": "https://example.invalid/meetup?ref=1",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 457,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-3",
+          "account": "moss-meetup",
+          "time": "2026-11-14T10:00:10.000Z",
+          "text": "I compared the layout with an earlier design over lunch",
+          "url": "https://example.invalid/meetup?ref=2",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 514,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-4",
+          "account": "river-meetup",
+          "time": "2026-11-14T10:00:15.000Z",
+          "text": "Sharing a short summary of what worked during our trial",
+          "url": "https://example.invalid/meetup?ref=3",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 571,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-5",
+          "account": "stone-meetup",
+          "time": "2026-11-14T10:00:20.000Z",
+          "text": "This page has a reference for the new sample project",
+          "url": "https://example.invalid/meetup?ref=4",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 628,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-6",
+          "account": "larch-meetup",
+          "time": "2026-11-14T10:00:25.000Z",
+          "text": "We made a small demonstration for the community meetup",
+          "url": "https://example.invalid/meetup?ref=5",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 685,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-7",
+          "account": "fern-meetup",
+          "time": "2026-11-14T10:00:30.000Z",
+          "text": "A few observations from the afternoon engineering session",
+          "url": "https://example.invalid/meetup?ref=6",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 742,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-8",
+          "account": "birch-meetup",
+          "time": "2026-11-14T10:00:35.000Z",
+          "text": "Here is my independent account of the local event",
+          "url": "https://example.invalid/meetup?ref=7",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 799,
+          "attribution": ""
+        },
+        {
+          "id": "meetup-9",
+          "account": "willow-meetup",
+          "time": "2026-11-14T10:00:40.000Z",
+          "text": "My notes from the morning workshop include useful diagrams",
+          "url": "https://example.invalid/meetup?ref=8",
+          "amplifies": "meetup-origin",
+          "accountAgeDays": 856,
+          "attribution": ""
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 9,
+        "findings": [
+          {
+            "id": "meetup-1",
+            "score": 30,
+            "review": false,
+            "status": "Below review threshold",
+            "events": [
+              {
+                "id": "meetup-1",
+                "account": "cedar-meetup",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "My notes from the morning workshop include useful diagrams",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 400,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-2",
+                "account": "harbor-meetup",
+                "time": "2026-11-14T10:00:05.000Z",
+                "ms": 1794650405000,
+                "text": "A different view of the prototype after testing it today",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 457,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-3",
+                "account": "moss-meetup",
+                "time": "2026-11-14T10:00:10.000Z",
+                "ms": 1794650410000,
+                "text": "I compared the layout with an earlier design over lunch",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 514,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-4",
+                "account": "river-meetup",
+                "time": "2026-11-14T10:00:15.000Z",
+                "ms": 1794650415000,
+                "text": "Sharing a short summary of what worked during our trial",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 571,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-5",
+                "account": "stone-meetup",
+                "time": "2026-11-14T10:00:20.000Z",
+                "ms": 1794650420000,
+                "text": "This page has a reference for the new sample project",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 628,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-6",
+                "account": "larch-meetup",
+                "time": "2026-11-14T10:00:25.000Z",
+                "ms": 1794650425000,
+                "text": "We made a small demonstration for the community meetup",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 685,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-7",
+                "account": "fern-meetup",
+                "time": "2026-11-14T10:00:30.000Z",
+                "ms": 1794650430000,
+                "text": "A few observations from the afternoon engineering session",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 742,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-8",
+                "account": "birch-meetup",
+                "time": "2026-11-14T10:00:35.000Z",
+                "ms": 1794650435000,
+                "text": "Here is my independent account of the local event",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 799,
+                "attribution": ""
+              },
+              {
+                "id": "meetup-9",
+                "account": "willow-meetup",
+                "time": "2026-11-14T10:00:40.000Z",
+                "ms": 1794650440000,
+                "text": "My notes from the morning workshop include useful diagrams",
+                "url": "example.invalid/meetup",
+                "amplifies": "meetup-origin",
+                "accountAgeDays": 856,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 9,
+            "peak": [
+              "meetup-1",
+              "meetup-2",
+              "meetup-3",
+              "meetup-4",
+              "meetup-5",
+              "meetup-6",
+              "meetup-7",
+              "meetup-8",
+              "meetup-9"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 25,
+                "originalPoints": 25,
+                "detail": "9 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "meetup-1",
+                  "meetup-2",
+                  "meetup-3",
+                  "meetup-4",
+                  "meetup-5",
+                  "meetup-6",
+                  "meetup-7",
+                  "meetup-8",
+                  "meetup-9"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "2/9 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "meetup-1",
+                  "meetup-9"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "9/9 events share example.invalid/meetup",
+                "eventIds": [
+                  "meetup-1",
+                  "meetup-2",
+                  "meetup-3",
+                  "meetup-4",
+                  "meetup-5",
+                  "meetup-6",
+                  "meetup-7",
+                  "meetup-8",
+                  "meetup-9"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/9 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "meetup-8"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/9 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "9/9 events amplify meetup-origin",
+                "eventIds": [
+                  "meetup-1",
+                  "meetup-2",
+                  "meetup-3",
+                  "meetup-4",
+                  "meetup-5",
+                  "meetup-6",
+                  "meetup-7",
+                  "meetup-8",
+                  "meetup-9"
+                ]
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/9 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": -20,
+                "originalPoints": -20,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": [
+                  "meetup-1",
+                  "meetup-2",
+                  "meetup-3",
+                  "meetup-4",
+                  "meetup-5",
+                  "meetup-6",
+                  "meetup-7",
+                  "meetup-8",
+                  "meetup-9"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "a": "meetup-1",
+                "b": "meetup-2",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-1",
+                "b": "meetup-3",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-1",
+                "b": "meetup-4",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 0
+              },
+              {
+                "a": "meetup-1",
+                "b": "meetup-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-1",
+                "b": "meetup-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-1",
+                "b": "meetup-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "meetup-1",
+                "b": "meetup-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "meetup-1",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "meetup-2",
+                "b": "meetup-3",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 5
+              },
+              {
+                "a": "meetup-2",
+                "b": "meetup-4",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 11
+              },
+              {
+                "a": "meetup-2",
+                "b": "meetup-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 11
+              },
+              {
+                "a": "meetup-2",
+                "b": "meetup-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 12
+              },
+              {
+                "a": "meetup-2",
+                "b": "meetup-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "meetup-2",
+                "b": "meetup-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 12
+              },
+              {
+                "a": "meetup-2",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-3",
+                "b": "meetup-4",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 0
+              },
+              {
+                "a": "meetup-3",
+                "b": "meetup-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 5
+              },
+              {
+                "a": "meetup-3",
+                "b": "meetup-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-3",
+                "b": "meetup-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-3",
+                "b": "meetup-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-3",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-4",
+                "b": "meetup-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 5
+              },
+              {
+                "a": "meetup-4",
+                "b": "meetup-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-4",
+                "b": "meetup-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-4",
+                "b": "meetup-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-4",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 0
+              },
+              {
+                "a": "meetup-5",
+                "b": "meetup-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 19
+              },
+              {
+                "a": "meetup-5",
+                "b": "meetup-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "meetup-5",
+                "b": "meetup-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-5",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-6",
+                "b": "meetup-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "meetup-6",
+                "b": "meetup-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-6",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-7",
+                "b": "meetup-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "meetup-7",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "meetup-8",
+                "b": "meetup-9",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              }
+            ],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T10:00:40.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    },
+    {
+      "id": "sparse",
+      "input": [
+        {
+          "id": "unknown-1",
+          "account": "unknown_agent_100",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/unknown?ref=0",
+          "amplifies": "unknown-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        },
+        {
+          "id": "unknown-2",
+          "account": "unknown_agent_101",
+          "time": "2026-11-14T10:00:05.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/unknown?ref=1",
+          "amplifies": "unknown-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 2,
+        "findings": [
+          {
+            "id": "unknown-1",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "unknown-1",
+                "account": "unknown_agent_100",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/unknown",
+                "amplifies": "unknown-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              },
+              {
+                "id": "unknown-2",
+                "account": "unknown_agent_101",
+                "time": "2026-11-14T10:00:05.000Z",
+                "ms": 1794650405000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/unknown",
+                "amplifies": "unknown-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 2,
+            "peak": [
+              "unknown-1",
+              "unknown-2"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "2 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "unknown-1",
+                  "unknown-2"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "2/2 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "unknown-1",
+                  "unknown-2"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "2/2 events share example.invalid/unknown",
+                "eventIds": [
+                  "unknown-1",
+                  "unknown-2"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "2/2 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "unknown-1",
+                  "unknown-2"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/2 accounts ≤14 days old; 2 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "2/2 events amplify unknown-origin",
+                "eventIds": [
+                  "unknown-1",
+                  "unknown-2"
+                ]
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/2 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [
+              {
+                "a": "unknown-1",
+                "b": "unknown-2",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              }
+            ],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T10:00:05.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Missing account ages are unknown, never treated as new.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    },
+    {
+      "id": "slow",
+      "input": [
+        {
+          "id": "slow-1",
+          "account": "cedar-slow",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/slow?ref=0",
+          "amplifies": "",
+          "accountAgeDays": 400,
+          "attribution": ""
+        },
+        {
+          "id": "slow-2",
+          "account": "harbor-slow",
+          "time": "2026-11-14T10:35:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/slow?ref=1",
+          "amplifies": "",
+          "accountAgeDays": 457,
+          "attribution": ""
+        },
+        {
+          "id": "slow-3",
+          "account": "moss-slow",
+          "time": "2026-11-14T11:10:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/slow?ref=2",
+          "amplifies": "",
+          "accountAgeDays": 514,
+          "attribution": ""
+        },
+        {
+          "id": "slow-4",
+          "account": "river-slow",
+          "time": "2026-11-14T11:45:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/slow?ref=3",
+          "amplifies": "",
+          "accountAgeDays": 571,
+          "attribution": ""
+        },
+        {
+          "id": "slow-5",
+          "account": "stone-slow",
+          "time": "2026-11-14T12:20:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/slow?ref=4",
+          "amplifies": "",
+          "accountAgeDays": 628,
+          "attribution": ""
+        },
+        {
+          "id": "slow-6",
+          "account": "larch-slow",
+          "time": "2026-11-14T12:55:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/slow?ref=5",
+          "amplifies": "",
+          "accountAgeDays": 685,
+          "attribution": ""
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 6,
+        "findings": [
+          {
+            "id": "slow-1",
+            "score": 30,
+            "review": false,
+            "status": "Below review threshold",
+            "events": [
+              {
+                "id": "slow-1",
+                "account": "cedar-slow",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/slow",
+                "amplifies": "",
+                "accountAgeDays": 400,
+                "attribution": ""
+              },
+              {
+                "id": "slow-2",
+                "account": "harbor-slow",
+                "time": "2026-11-14T10:35:00.000Z",
+                "ms": 1794652500000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/slow",
+                "amplifies": "",
+                "accountAgeDays": 457,
+                "attribution": ""
+              },
+              {
+                "id": "slow-3",
+                "account": "moss-slow",
+                "time": "2026-11-14T11:10:00.000Z",
+                "ms": 1794654600000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/slow",
+                "amplifies": "",
+                "accountAgeDays": 514,
+                "attribution": ""
+              },
+              {
+                "id": "slow-4",
+                "account": "river-slow",
+                "time": "2026-11-14T11:45:00.000Z",
+                "ms": 1794656700000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/slow",
+                "amplifies": "",
+                "accountAgeDays": 571,
+                "attribution": ""
+              },
+              {
+                "id": "slow-5",
+                "account": "stone-slow",
+                "time": "2026-11-14T12:20:00.000Z",
+                "ms": 1794658800000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/slow",
+                "amplifies": "",
+                "accountAgeDays": 628,
+                "attribution": ""
+              },
+              {
+                "id": "slow-6",
+                "account": "larch-slow",
+                "time": "2026-11-14T12:55:00.000Z",
+                "ms": 1794660900000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/slow",
+                "amplifies": "",
+                "accountAgeDays": 685,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 6,
+            "peak": [
+              "slow-1"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "slow-1"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 20,
+                "originalPoints": 20,
+                "detail": "6/6 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "slow-1",
+                  "slow-2",
+                  "slow-3",
+                  "slow-4",
+                  "slow-5",
+                  "slow-6"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "6/6 events share example.invalid/slow",
+                "eventIds": [
+                  "slow-1",
+                  "slow-2",
+                  "slow-3",
+                  "slow-4",
+                  "slow-5",
+                  "slow-6"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/6 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "slow-1"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/6 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/6 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/6 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [
+              {
+                "a": "slow-1",
+                "b": "slow-2",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-1",
+                "b": "slow-3",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-1",
+                "b": "slow-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-1",
+                "b": "slow-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-1",
+                "b": "slow-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-2",
+                "b": "slow-3",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-2",
+                "b": "slow-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-2",
+                "b": "slow-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-2",
+                "b": "slow-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-3",
+                "b": "slow-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-3",
+                "b": "slow-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-3",
+                "b": "slow-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-4",
+                "b": "slow-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-4",
+                "b": "slow-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "slow-5",
+                "b": "slow-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              }
+            ],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T12:55:00.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    },
+    {
+      "id": "mixed",
+      "input": [
+        {
+          "id": "promo-1",
+          "account": "promo_agent_100",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=0",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        },
+        {
+          "id": "promo-2",
+          "account": "promo_agent_101",
+          "time": "2026-11-14T10:00:05.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=1",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 3,
+          "attribution": ""
+        },
+        {
+          "id": "promo-3",
+          "account": "promo_agent_102",
+          "time": "2026-11-14T10:00:10.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=2",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 4,
+          "attribution": ""
+        },
+        {
+          "id": "promo-4",
+          "account": "promo_agent_103",
+          "time": "2026-11-14T10:00:15.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=3",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        },
+        {
+          "id": "promo-5",
+          "account": "promo_agent_104",
+          "time": "2026-11-14T10:00:20.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=4",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 3,
+          "attribution": ""
+        },
+        {
+          "id": "promo-6",
+          "account": "promo_agent_105",
+          "time": "2026-11-14T10:00:25.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=5",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 4,
+          "attribution": ""
+        },
+        {
+          "id": "promo-7",
+          "account": "promo_agent_106",
+          "time": "2026-11-14T10:00:30.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=6",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        },
+        {
+          "id": "promo-8",
+          "account": "promo_agent_107",
+          "time": "2026-11-14T10:00:35.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/promo?ref=7",
+          "amplifies": "promo-origin",
+          "accountAgeDays": 3,
+          "attribution": ""
+        },
+        {
+          "id": "dispatch-1",
+          "account": "cedar-dispatch",
+          "time": "2026-11-14T10:05:00.000Z",
+          "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+          "url": "https://example.invalid/dispatch?ref=0",
+          "amplifies": "",
+          "accountAgeDays": 400,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "dispatch-2",
+          "account": "harbor-dispatch",
+          "time": "2026-11-14T10:05:05.000Z",
+          "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+          "url": "https://example.invalid/dispatch?ref=1",
+          "amplifies": "",
+          "accountAgeDays": 457,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "dispatch-3",
+          "account": "moss-dispatch",
+          "time": "2026-11-14T10:05:10.000Z",
+          "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+          "url": "https://example.invalid/dispatch?ref=2",
+          "amplifies": "",
+          "accountAgeDays": 514,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "dispatch-4",
+          "account": "river-dispatch",
+          "time": "2026-11-14T10:05:15.000Z",
+          "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+          "url": "https://example.invalid/dispatch?ref=3",
+          "amplifies": "",
+          "accountAgeDays": 571,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "dispatch-5",
+          "account": "stone-dispatch",
+          "time": "2026-11-14T10:05:20.000Z",
+          "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+          "url": "https://example.invalid/dispatch?ref=4",
+          "amplifies": "",
+          "accountAgeDays": 628,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "dispatch-6",
+          "account": "larch-dispatch",
+          "time": "2026-11-14T10:05:25.000Z",
+          "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+          "url": "https://example.invalid/dispatch?ref=5",
+          "amplifies": "",
+          "accountAgeDays": 685,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "dispatch-7",
+          "account": "fern-dispatch",
+          "time": "2026-11-14T10:05:30.000Z",
+          "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+          "url": "https://example.invalid/dispatch?ref=6",
+          "amplifies": "",
+          "accountAgeDays": 742,
+          "attribution": "Synthetic Wire / licensed bulletin"
+        },
+        {
+          "id": "community-1",
+          "account": "cedar-community",
+          "time": "2026-11-14T10:10:00.000Z",
+          "text": "My notes from the morning workshop include useful diagrams",
+          "url": "https://example.invalid/community?ref=0",
+          "amplifies": "community-origin",
+          "accountAgeDays": 400,
+          "attribution": ""
+        },
+        {
+          "id": "community-2",
+          "account": "harbor-community",
+          "time": "2026-11-14T10:10:05.000Z",
+          "text": "A different view of the prototype after testing it today",
+          "url": "https://example.invalid/community?ref=1",
+          "amplifies": "community-origin",
+          "accountAgeDays": 457,
+          "attribution": ""
+        },
+        {
+          "id": "community-3",
+          "account": "moss-community",
+          "time": "2026-11-14T10:10:10.000Z",
+          "text": "I compared the layout with an earlier design over lunch",
+          "url": "https://example.invalid/community?ref=2",
+          "amplifies": "community-origin",
+          "accountAgeDays": 514,
+          "attribution": ""
+        },
+        {
+          "id": "community-4",
+          "account": "river-community",
+          "time": "2026-11-14T10:10:15.000Z",
+          "text": "Sharing a short summary of what worked during our trial",
+          "url": "https://example.invalid/community?ref=3",
+          "amplifies": "community-origin",
+          "accountAgeDays": 571,
+          "attribution": ""
+        },
+        {
+          "id": "community-5",
+          "account": "stone-community",
+          "time": "2026-11-14T10:10:20.000Z",
+          "text": "This page has a reference for the new sample project",
+          "url": "https://example.invalid/community?ref=4",
+          "amplifies": "community-origin",
+          "accountAgeDays": 628,
+          "attribution": ""
+        },
+        {
+          "id": "community-6",
+          "account": "larch-community",
+          "time": "2026-11-14T10:10:25.000Z",
+          "text": "We made a small demonstration for the community meetup",
+          "url": "https://example.invalid/community?ref=5",
+          "amplifies": "community-origin",
+          "accountAgeDays": 685,
+          "attribution": ""
+        },
+        {
+          "id": "community-7",
+          "account": "fern-community",
+          "time": "2026-11-14T10:10:30.000Z",
+          "text": "A few observations from the afternoon engineering session",
+          "url": "https://example.invalid/community?ref=6",
+          "amplifies": "community-origin",
+          "accountAgeDays": 742,
+          "attribution": ""
+        },
+        {
+          "id": "community-8",
+          "account": "birch-community",
+          "time": "2026-11-14T10:10:35.000Z",
+          "text": "Here is my independent account of the local event",
+          "url": "https://example.invalid/community?ref=7",
+          "amplifies": "community-origin",
+          "accountAgeDays": 799,
+          "attribution": ""
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 23,
+        "findings": [
+          {
+            "id": "promo-1",
+            "score": 100,
+            "review": true,
+            "status": "Analyst review",
+            "events": [
+              {
+                "id": "promo-1",
+                "account": "promo_agent_100",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 2,
+                "attribution": ""
+              },
+              {
+                "id": "promo-2",
+                "account": "promo_agent_101",
+                "time": "2026-11-14T10:00:05.000Z",
+                "ms": 1794650405000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 3,
+                "attribution": ""
+              },
+              {
+                "id": "promo-3",
+                "account": "promo_agent_102",
+                "time": "2026-11-14T10:00:10.000Z",
+                "ms": 1794650410000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 4,
+                "attribution": ""
+              },
+              {
+                "id": "promo-4",
+                "account": "promo_agent_103",
+                "time": "2026-11-14T10:00:15.000Z",
+                "ms": 1794650415000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 2,
+                "attribution": ""
+              },
+              {
+                "id": "promo-5",
+                "account": "promo_agent_104",
+                "time": "2026-11-14T10:00:20.000Z",
+                "ms": 1794650420000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 3,
+                "attribution": ""
+              },
+              {
+                "id": "promo-6",
+                "account": "promo_agent_105",
+                "time": "2026-11-14T10:00:25.000Z",
+                "ms": 1794650425000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 4,
+                "attribution": ""
+              },
+              {
+                "id": "promo-7",
+                "account": "promo_agent_106",
+                "time": "2026-11-14T10:00:30.000Z",
+                "ms": 1794650430000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 2,
+                "attribution": ""
+              },
+              {
+                "id": "promo-8",
+                "account": "promo_agent_107",
+                "time": "2026-11-14T10:00:35.000Z",
+                "ms": 1794650435000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/promo",
+                "amplifies": "promo-origin",
+                "accountAgeDays": 3,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 8,
+            "peak": [
+              "promo-1",
+              "promo-2",
+              "promo-3",
+              "promo-4",
+              "promo-5",
+              "promo-6",
+              "promo-7",
+              "promo-8"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 25,
+                "originalPoints": 25,
+                "detail": "8 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "promo-1",
+                  "promo-2",
+                  "promo-3",
+                  "promo-4",
+                  "promo-5",
+                  "promo-6",
+                  "promo-7",
+                  "promo-8"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 20,
+                "originalPoints": 20,
+                "detail": "8/8 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "promo-1",
+                  "promo-2",
+                  "promo-3",
+                  "promo-4",
+                  "promo-5",
+                  "promo-6",
+                  "promo-7",
+                  "promo-8"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "8/8 events share example.invalid/promo",
+                "eventIds": [
+                  "promo-1",
+                  "promo-2",
+                  "promo-3",
+                  "promo-4",
+                  "promo-5",
+                  "promo-6",
+                  "promo-7",
+                  "promo-8"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "8/8 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "promo-1",
+                  "promo-2",
+                  "promo-3",
+                  "promo-4",
+                  "promo-5",
+                  "promo-6",
+                  "promo-7",
+                  "promo-8"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "8/8 accounts ≤14 days old; 0 unknown",
+                "eventIds": [
+                  "promo-1",
+                  "promo-2",
+                  "promo-3",
+                  "promo-4",
+                  "promo-5",
+                  "promo-6",
+                  "promo-7",
+                  "promo-8"
+                ]
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "8/8 events amplify promo-origin",
+                "eventIds": [
+                  "promo-1",
+                  "promo-2",
+                  "promo-3",
+                  "promo-4",
+                  "promo-5",
+                  "promo-6",
+                  "promo-7",
+                  "promo-8"
+                ]
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/8 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [
+              {
+                "a": "promo-1",
+                "b": "promo-2",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-1",
+                "b": "promo-3",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-1",
+                "b": "promo-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-1",
+                "b": "promo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-1",
+                "b": "promo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-1",
+                "b": "promo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-1",
+                "b": "promo-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-2",
+                "b": "promo-3",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-2",
+                "b": "promo-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-2",
+                "b": "promo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-2",
+                "b": "promo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-2",
+                "b": "promo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-2",
+                "b": "promo-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-3",
+                "b": "promo-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-3",
+                "b": "promo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-3",
+                "b": "promo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-3",
+                "b": "promo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-3",
+                "b": "promo-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-4",
+                "b": "promo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-4",
+                "b": "promo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-4",
+                "b": "promo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-4",
+                "b": "promo-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-5",
+                "b": "promo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-5",
+                "b": "promo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-5",
+                "b": "promo-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-6",
+                "b": "promo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-6",
+                "b": "promo-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "promo-7",
+                "b": "promo-8",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              }
+            ],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T10:00:35.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "community-1",
+            "score": 30,
+            "review": false,
+            "status": "Below review threshold",
+            "events": [
+              {
+                "id": "community-1",
+                "account": "cedar-community",
+                "time": "2026-11-14T10:10:00.000Z",
+                "ms": 1794651000000,
+                "text": "My notes from the morning workshop include useful diagrams",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 400,
+                "attribution": ""
+              },
+              {
+                "id": "community-2",
+                "account": "harbor-community",
+                "time": "2026-11-14T10:10:05.000Z",
+                "ms": 1794651005000,
+                "text": "A different view of the prototype after testing it today",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 457,
+                "attribution": ""
+              },
+              {
+                "id": "community-3",
+                "account": "moss-community",
+                "time": "2026-11-14T10:10:10.000Z",
+                "ms": 1794651010000,
+                "text": "I compared the layout with an earlier design over lunch",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 514,
+                "attribution": ""
+              },
+              {
+                "id": "community-4",
+                "account": "river-community",
+                "time": "2026-11-14T10:10:15.000Z",
+                "ms": 1794651015000,
+                "text": "Sharing a short summary of what worked during our trial",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 571,
+                "attribution": ""
+              },
+              {
+                "id": "community-5",
+                "account": "stone-community",
+                "time": "2026-11-14T10:10:20.000Z",
+                "ms": 1794651020000,
+                "text": "This page has a reference for the new sample project",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 628,
+                "attribution": ""
+              },
+              {
+                "id": "community-6",
+                "account": "larch-community",
+                "time": "2026-11-14T10:10:25.000Z",
+                "ms": 1794651025000,
+                "text": "We made a small demonstration for the community meetup",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 685,
+                "attribution": ""
+              },
+              {
+                "id": "community-7",
+                "account": "fern-community",
+                "time": "2026-11-14T10:10:30.000Z",
+                "ms": 1794651030000,
+                "text": "A few observations from the afternoon engineering session",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 742,
+                "attribution": ""
+              },
+              {
+                "id": "community-8",
+                "account": "birch-community",
+                "time": "2026-11-14T10:10:35.000Z",
+                "ms": 1794651035000,
+                "text": "Here is my independent account of the local event",
+                "url": "example.invalid/community",
+                "amplifies": "community-origin",
+                "accountAgeDays": 799,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 8,
+            "peak": [
+              "community-1",
+              "community-2",
+              "community-3",
+              "community-4",
+              "community-5",
+              "community-6",
+              "community-7",
+              "community-8"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 25,
+                "originalPoints": 25,
+                "detail": "8 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "community-1",
+                  "community-2",
+                  "community-3",
+                  "community-4",
+                  "community-5",
+                  "community-6",
+                  "community-7",
+                  "community-8"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/8 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "8/8 events share example.invalid/community",
+                "eventIds": [
+                  "community-1",
+                  "community-2",
+                  "community-3",
+                  "community-4",
+                  "community-5",
+                  "community-6",
+                  "community-7",
+                  "community-8"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/8 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "community-8"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/8 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "8/8 events amplify community-origin",
+                "eventIds": [
+                  "community-1",
+                  "community-2",
+                  "community-3",
+                  "community-4",
+                  "community-5",
+                  "community-6",
+                  "community-7",
+                  "community-8"
+                ]
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/8 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": -20,
+                "originalPoints": -20,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": [
+                  "community-1",
+                  "community-2",
+                  "community-3",
+                  "community-4",
+                  "community-5",
+                  "community-6",
+                  "community-7",
+                  "community-8"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "a": "community-1",
+                "b": "community-2",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-1",
+                "b": "community-3",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-1",
+                "b": "community-4",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 0
+              },
+              {
+                "a": "community-1",
+                "b": "community-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-1",
+                "b": "community-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-1",
+                "b": "community-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "community-1",
+                "b": "community-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "community-2",
+                "b": "community-3",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 5
+              },
+              {
+                "a": "community-2",
+                "b": "community-4",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 11
+              },
+              {
+                "a": "community-2",
+                "b": "community-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 11
+              },
+              {
+                "a": "community-2",
+                "b": "community-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 12
+              },
+              {
+                "a": "community-2",
+                "b": "community-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "community-2",
+                "b": "community-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 12
+              },
+              {
+                "a": "community-3",
+                "b": "community-4",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 0
+              },
+              {
+                "a": "community-3",
+                "b": "community-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 5
+              },
+              {
+                "a": "community-3",
+                "b": "community-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-3",
+                "b": "community-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-3",
+                "b": "community-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-4",
+                "b": "community-5",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 5
+              },
+              {
+                "a": "community-4",
+                "b": "community-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-4",
+                "b": "community-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-4",
+                "b": "community-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-5",
+                "b": "community-6",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 19
+              },
+              {
+                "a": "community-5",
+                "b": "community-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "community-5",
+                "b": "community-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-6",
+                "b": "community-7",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 13
+              },
+              {
+                "a": "community-6",
+                "b": "community-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              },
+              {
+                "a": "community-7",
+                "b": "community-8",
+                "types": [
+                  "url",
+                  "amplification"
+                ],
+                "similarity": 6
+              }
+            ],
+            "start": "2026-11-14T10:10:00.000Z",
+            "end": "2026-11-14T10:10:35.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "dispatch-1",
+            "score": 20,
+            "review": false,
+            "status": "Below review threshold",
+            "events": [
+              {
+                "id": "dispatch-1",
+                "account": "cedar-dispatch",
+                "time": "2026-11-14T10:05:00.000Z",
+                "ms": 1794650700000,
+                "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+                "url": "example.invalid/dispatch",
+                "amplifies": "",
+                "accountAgeDays": 400,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "dispatch-2",
+                "account": "harbor-dispatch",
+                "time": "2026-11-14T10:05:05.000Z",
+                "ms": 1794650705000,
+                "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+                "url": "example.invalid/dispatch",
+                "amplifies": "",
+                "accountAgeDays": 457,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "dispatch-3",
+                "account": "moss-dispatch",
+                "time": "2026-11-14T10:05:10.000Z",
+                "ms": 1794650710000,
+                "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+                "url": "example.invalid/dispatch",
+                "amplifies": "",
+                "accountAgeDays": 514,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "dispatch-4",
+                "account": "river-dispatch",
+                "time": "2026-11-14T10:05:15.000Z",
+                "ms": 1794650715000,
+                "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+                "url": "example.invalid/dispatch",
+                "amplifies": "",
+                "accountAgeDays": 571,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "dispatch-5",
+                "account": "stone-dispatch",
+                "time": "2026-11-14T10:05:20.000Z",
+                "ms": 1794650720000,
+                "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+                "url": "example.invalid/dispatch",
+                "amplifies": "",
+                "accountAgeDays": 628,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "dispatch-6",
+                "account": "larch-dispatch",
+                "time": "2026-11-14T10:05:25.000Z",
+                "ms": 1794650725000,
+                "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+                "url": "example.invalid/dispatch",
+                "amplifies": "",
+                "accountAgeDays": 685,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              },
+              {
+                "id": "dispatch-7",
+                "account": "fern-dispatch",
+                "time": "2026-11-14T10:05:30.000Z",
+                "ms": 1794650730000,
+                "text": "Regional timetable update departure platform revised tomorrow morning bulletin",
+                "url": "example.invalid/dispatch",
+                "amplifies": "",
+                "accountAgeDays": 742,
+                "attribution": "Synthetic Wire / licensed bulletin"
+              }
+            ],
+            "accountCount": 7,
+            "peak": [
+              "dispatch-1",
+              "dispatch-2",
+              "dispatch-3",
+              "dispatch-4",
+              "dispatch-5",
+              "dispatch-6",
+              "dispatch-7"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 25,
+                "originalPoints": 25,
+                "detail": "7 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "dispatch-1",
+                  "dispatch-2",
+                  "dispatch-3",
+                  "dispatch-4",
+                  "dispatch-5",
+                  "dispatch-6",
+                  "dispatch-7"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 20,
+                "originalPoints": 20,
+                "detail": "7/7 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "dispatch-1",
+                  "dispatch-2",
+                  "dispatch-3",
+                  "dispatch-4",
+                  "dispatch-5",
+                  "dispatch-6",
+                  "dispatch-7"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "7/7 events share example.invalid/dispatch",
+                "eventIds": [
+                  "dispatch-1",
+                  "dispatch-2",
+                  "dispatch-3",
+                  "dispatch-4",
+                  "dispatch-5",
+                  "dispatch-6",
+                  "dispatch-7"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/7 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "dispatch-1"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/7 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/7 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": -35,
+                "originalPoints": -35,
+                "detail": "7/7 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": [
+                  "dispatch-1",
+                  "dispatch-2",
+                  "dispatch-3",
+                  "dispatch-4",
+                  "dispatch-5",
+                  "dispatch-6",
+                  "dispatch-7"
+                ]
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [
+              {
+                "a": "dispatch-1",
+                "b": "dispatch-2",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-1",
+                "b": "dispatch-3",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-1",
+                "b": "dispatch-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-1",
+                "b": "dispatch-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-1",
+                "b": "dispatch-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-1",
+                "b": "dispatch-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-2",
+                "b": "dispatch-3",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-2",
+                "b": "dispatch-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-2",
+                "b": "dispatch-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-2",
+                "b": "dispatch-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-2",
+                "b": "dispatch-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-3",
+                "b": "dispatch-4",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-3",
+                "b": "dispatch-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-3",
+                "b": "dispatch-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-3",
+                "b": "dispatch-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-4",
+                "b": "dispatch-5",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-4",
+                "b": "dispatch-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-4",
+                "b": "dispatch-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-5",
+                "b": "dispatch-6",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-5",
+                "b": "dispatch-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "dispatch-6",
+                "b": "dispatch-7",
+                "types": [
+                  "url",
+                  "text"
+                ],
+                "similarity": 100
+              }
+            ],
+            "start": "2026-11-14T10:05:00.000Z",
+            "end": "2026-11-14T10:05:30.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    },
+    {
+      "id": "burst",
+      "input": [
+        {
+          "id": "burst-1",
+          "account": "cedar-burst",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "My notes from the morning workshop include useful diagrams",
+          "url": "",
+          "amplifies": "",
+          "accountAgeDays": 400,
+          "attribution": ""
+        },
+        {
+          "id": "burst-2",
+          "account": "harbor-burst",
+          "time": "2026-11-14T10:00:05.000Z",
+          "text": "A different view of the prototype after testing it today",
+          "url": "",
+          "amplifies": "",
+          "accountAgeDays": 457,
+          "attribution": ""
+        },
+        {
+          "id": "burst-3",
+          "account": "moss-burst",
+          "time": "2026-11-14T10:00:10.000Z",
+          "text": "I compared the layout with an earlier design over lunch",
+          "url": "",
+          "amplifies": "",
+          "accountAgeDays": 514,
+          "attribution": ""
+        },
+        {
+          "id": "burst-4",
+          "account": "river-burst",
+          "time": "2026-11-14T10:00:15.000Z",
+          "text": "Sharing a short summary of what worked during our trial",
+          "url": "",
+          "amplifies": "",
+          "accountAgeDays": 571,
+          "attribution": ""
+        },
+        {
+          "id": "burst-5",
+          "account": "stone-burst",
+          "time": "2026-11-14T10:00:20.000Z",
+          "text": "This page has a reference for the new sample project",
+          "url": "",
+          "amplifies": "",
+          "accountAgeDays": 628,
+          "attribution": ""
+        },
+        {
+          "id": "burst-6",
+          "account": "larch-burst",
+          "time": "2026-11-14T10:00:25.000Z",
+          "text": "We made a small demonstration for the community meetup",
+          "url": "",
+          "amplifies": "",
+          "accountAgeDays": 685,
+          "attribution": ""
+        },
+        {
+          "id": "burst-7",
+          "account": "fern-burst",
+          "time": "2026-11-14T10:00:30.000Z",
+          "text": "A few observations from the afternoon engineering session",
+          "url": "",
+          "amplifies": "",
+          "accountAgeDays": 742,
+          "attribution": ""
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 7,
+        "findings": [
+          {
+            "id": "burst-1",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "burst-1",
+                "account": "cedar-burst",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "My notes from the morning workshop include useful diagrams",
+                "url": "",
+                "amplifies": "",
+                "accountAgeDays": 400,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 1,
+            "peak": [
+              "burst-1"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "burst-1"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share no destination",
+                "eventIds": []
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/1 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "burst-1"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T10:00:00.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "burst-2",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "burst-2",
+                "account": "harbor-burst",
+                "time": "2026-11-14T10:00:05.000Z",
+                "ms": 1794650405000,
+                "text": "A different view of the prototype after testing it today",
+                "url": "",
+                "amplifies": "",
+                "accountAgeDays": 457,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 1,
+            "peak": [
+              "burst-2"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "burst-2"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share no destination",
+                "eventIds": []
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/1 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "burst-2"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [],
+            "start": "2026-11-14T10:00:05.000Z",
+            "end": "2026-11-14T10:00:05.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "burst-3",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "burst-3",
+                "account": "moss-burst",
+                "time": "2026-11-14T10:00:10.000Z",
+                "ms": 1794650410000,
+                "text": "I compared the layout with an earlier design over lunch",
+                "url": "",
+                "amplifies": "",
+                "accountAgeDays": 514,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 1,
+            "peak": [
+              "burst-3"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "burst-3"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share no destination",
+                "eventIds": []
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/1 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "burst-3"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [],
+            "start": "2026-11-14T10:00:10.000Z",
+            "end": "2026-11-14T10:00:10.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "burst-4",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "burst-4",
+                "account": "river-burst",
+                "time": "2026-11-14T10:00:15.000Z",
+                "ms": 1794650415000,
+                "text": "Sharing a short summary of what worked during our trial",
+                "url": "",
+                "amplifies": "",
+                "accountAgeDays": 571,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 1,
+            "peak": [
+              "burst-4"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "burst-4"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share no destination",
+                "eventIds": []
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/1 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "burst-4"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [],
+            "start": "2026-11-14T10:00:15.000Z",
+            "end": "2026-11-14T10:00:15.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "burst-5",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "burst-5",
+                "account": "stone-burst",
+                "time": "2026-11-14T10:00:20.000Z",
+                "ms": 1794650420000,
+                "text": "This page has a reference for the new sample project",
+                "url": "",
+                "amplifies": "",
+                "accountAgeDays": 628,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 1,
+            "peak": [
+              "burst-5"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "burst-5"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share no destination",
+                "eventIds": []
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/1 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "burst-5"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [],
+            "start": "2026-11-14T10:00:20.000Z",
+            "end": "2026-11-14T10:00:20.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "burst-6",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "burst-6",
+                "account": "larch-burst",
+                "time": "2026-11-14T10:00:25.000Z",
+                "ms": 1794650425000,
+                "text": "We made a small demonstration for the community meetup",
+                "url": "",
+                "amplifies": "",
+                "accountAgeDays": 685,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 1,
+            "peak": [
+              "burst-6"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "burst-6"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share no destination",
+                "eventIds": []
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/1 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "burst-6"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [],
+            "start": "2026-11-14T10:00:25.000Z",
+            "end": "2026-11-14T10:00:25.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          },
+          {
+            "id": "burst-7",
+            "score": 0,
+            "review": false,
+            "status": "Insufficient evidence",
+            "events": [
+              {
+                "id": "burst-7",
+                "account": "fern-burst",
+                "time": "2026-11-14T10:00:30.000Z",
+                "ms": 1794650430000,
+                "text": "A few observations from the afternoon engineering session",
+                "url": "",
+                "amplifies": "",
+                "accountAgeDays": 742,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 1,
+            "peak": [
+              "burst-7"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "burst-7"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": []
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events share no destination",
+                "eventIds": []
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "1/1 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "burst-7"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 accounts ≤14 days old; 0 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events amplify no shared target",
+                "eventIds": []
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/1 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [],
+            "start": "2026-11-14T10:00:30.000Z",
+            "end": "2026-11-14T10:00:30.000Z",
+            "uncertainty": [
+              "Too few distinct accounts for a coordination finding.",
+              "Account metadata is supplied, not independently verified.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    },
+    {
+      "id": "unknown-swarm",
+      "input": [
+        {
+          "id": "echo-1",
+          "account": "echo_agent_100",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/echo?ref=0",
+          "amplifies": "echo-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        },
+        {
+          "id": "echo-2",
+          "account": "echo_agent_101",
+          "time": "2026-11-14T10:00:05.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/echo?ref=1",
+          "amplifies": "echo-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        },
+        {
+          "id": "echo-3",
+          "account": "echo_agent_102",
+          "time": "2026-11-14T10:00:10.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/echo?ref=2",
+          "amplifies": "echo-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        },
+        {
+          "id": "echo-4",
+          "account": "echo_agent_103",
+          "time": "2026-11-14T10:00:15.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/echo?ref=3",
+          "amplifies": "echo-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        },
+        {
+          "id": "echo-5",
+          "account": "echo_agent_104",
+          "time": "2026-11-14T10:00:20.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/echo?ref=4",
+          "amplifies": "echo-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        },
+        {
+          "id": "echo-6",
+          "account": "echo_agent_105",
+          "time": "2026-11-14T10:00:25.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/echo?ref=5",
+          "amplifies": "echo-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        },
+        {
+          "id": "echo-7",
+          "account": "echo_agent_106",
+          "time": "2026-11-14T10:00:30.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/echo?ref=6",
+          "amplifies": "echo-origin",
+          "accountAgeDays": null,
+          "attribution": ""
+        }
+      ],
+      "output": {
+        "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+        "policy": {
+          "version": "radar-v1",
+          "threshold": 65,
+          "windowSeconds": 60,
+          "maxEvents": 400,
+          "maxBytes": 524288
+        },
+        "eventCount": 7,
+        "findings": [
+          {
+            "id": "echo-1",
+            "score": 85,
+            "review": true,
+            "status": "Analyst review",
+            "events": [
+              {
+                "id": "echo-1",
+                "account": "echo_agent_100",
+                "time": "2026-11-14T10:00:00.000Z",
+                "ms": 1794650400000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/echo",
+                "amplifies": "echo-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              },
+              {
+                "id": "echo-2",
+                "account": "echo_agent_101",
+                "time": "2026-11-14T10:00:05.000Z",
+                "ms": 1794650405000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/echo",
+                "amplifies": "echo-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              },
+              {
+                "id": "echo-3",
+                "account": "echo_agent_102",
+                "time": "2026-11-14T10:00:10.000Z",
+                "ms": 1794650410000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/echo",
+                "amplifies": "echo-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              },
+              {
+                "id": "echo-4",
+                "account": "echo_agent_103",
+                "time": "2026-11-14T10:00:15.000Z",
+                "ms": 1794650415000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/echo",
+                "amplifies": "echo-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              },
+              {
+                "id": "echo-5",
+                "account": "echo_agent_104",
+                "time": "2026-11-14T10:00:20.000Z",
+                "ms": 1794650420000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/echo",
+                "amplifies": "echo-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              },
+              {
+                "id": "echo-6",
+                "account": "echo_agent_105",
+                "time": "2026-11-14T10:00:25.000Z",
+                "ms": 1794650425000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/echo",
+                "amplifies": "echo-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              },
+              {
+                "id": "echo-7",
+                "account": "echo_agent_106",
+                "time": "2026-11-14T10:00:30.000Z",
+                "ms": 1794650430000,
+                "text": "View the new demonstration project and share the exact announcement today",
+                "url": "example.invalid/echo",
+                "amplifies": "echo-origin",
+                "accountAgeDays": null,
+                "attribution": ""
+              }
+            ],
+            "accountCount": 7,
+            "peak": [
+              "echo-1",
+              "echo-2",
+              "echo-3",
+              "echo-4",
+              "echo-5",
+              "echo-6",
+              "echo-7"
+            ],
+            "signals": [
+              {
+                "key": "timing",
+                "label": "Synchronized window",
+                "points": 25,
+                "originalPoints": 25,
+                "detail": "7 distinct accounts within 60 seconds",
+                "eventIds": [
+                  "echo-1",
+                  "echo-2",
+                  "echo-3",
+                  "echo-4",
+                  "echo-5",
+                  "echo-6",
+                  "echo-7"
+                ]
+              },
+              {
+                "key": "text",
+                "label": "Text reuse",
+                "points": 20,
+                "originalPoints": 20,
+                "detail": "7/7 events share ≥72% token overlap (4+ tokens)",
+                "eventIds": [
+                  "echo-1",
+                  "echo-2",
+                  "echo-3",
+                  "echo-4",
+                  "echo-5",
+                  "echo-6",
+                  "echo-7"
+                ]
+              },
+              {
+                "key": "url",
+                "label": "Destination concentration",
+                "points": 10,
+                "originalPoints": 10,
+                "detail": "7/7 events share example.invalid/echo",
+                "eventIds": [
+                  "echo-1",
+                  "echo-2",
+                  "echo-3",
+                  "echo-4",
+                  "echo-5",
+                  "echo-6",
+                  "echo-7"
+                ]
+              },
+              {
+                "key": "names",
+                "label": "Account naming pattern",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "7/7 account IDs share a digit-stripped stem; weak, spoofable evidence",
+                "eventIds": [
+                  "echo-1",
+                  "echo-2",
+                  "echo-3",
+                  "echo-4",
+                  "echo-5",
+                  "echo-6",
+                  "echo-7"
+                ]
+              },
+              {
+                "key": "age",
+                "label": "Recent account cohort",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/7 accounts ≤14 days old; 7 unknown",
+                "eventIds": []
+              },
+              {
+                "key": "amplification",
+                "label": "Shared amplification target",
+                "points": 15,
+                "originalPoints": 15,
+                "detail": "7/7 events amplify echo-origin",
+                "eventIds": [
+                  "echo-1",
+                  "echo-2",
+                  "echo-3",
+                  "echo-4",
+                  "echo-5",
+                  "echo-6",
+                  "echo-7"
+                ]
+              },
+              {
+                "key": "syndication",
+                "label": "Attributed syndication",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "0/7 events declare attribution; supplied provenance is unverified and can be spoofed",
+                "eventIds": []
+              },
+              {
+                "key": "organic",
+                "label": "Organic spread counterevidence",
+                "points": 0,
+                "originalPoints": 0,
+                "detail": "Established, differently named accounts with varied text; does not prove authenticity",
+                "eventIds": []
+              }
+            ],
+            "links": [
+              {
+                "a": "echo-1",
+                "b": "echo-2",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-1",
+                "b": "echo-3",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-1",
+                "b": "echo-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-1",
+                "b": "echo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-1",
+                "b": "echo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-1",
+                "b": "echo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-2",
+                "b": "echo-3",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-2",
+                "b": "echo-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-2",
+                "b": "echo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-2",
+                "b": "echo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-2",
+                "b": "echo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-3",
+                "b": "echo-4",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-3",
+                "b": "echo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-3",
+                "b": "echo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-3",
+                "b": "echo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-4",
+                "b": "echo-5",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-4",
+                "b": "echo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-4",
+                "b": "echo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-5",
+                "b": "echo-6",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-5",
+                "b": "echo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              },
+              {
+                "a": "echo-6",
+                "b": "echo-7",
+                "types": [
+                  "url",
+                  "text",
+                  "amplification"
+                ],
+                "similarity": 100
+              }
+            ],
+            "start": "2026-11-14T10:00:00.000Z",
+            "end": "2026-11-14T10:00:30.000Z",
+            "uncertainty": [
+              "Coordination does not establish deception, intent or automation.",
+              "Missing account ages are unknown, never treated as new.",
+              "Disconnected or delayed campaigns can evade this 24-hour linkage model."
+            ]
+          }
+        ],
+        "limits": "Review aid only. Scores are rule points, not probabilities. No political, identity or protected-trait inference."
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "not-array",
+      "input": {},
+      "error": "Events must be an array."
+    },
+    {
+      "name": "duplicate",
+      "input": [
+        {
+          "id": "launch-1",
+          "account": "launch_agent_100",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=0",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        },
+        {
+          "id": "launch-1",
+          "account": "launch_agent_100",
+          "time": "2026-11-14T10:00:00.000Z",
+          "text": "View the new demonstration project and share the exact announcement today",
+          "url": "https://example.invalid/launch?ref=0",
+          "amplifies": "launch-origin",
+          "accountAgeDays": 2,
+          "attribution": ""
+        }
+      ],
+      "error": "Invalid or duplicate event 2."
+    }
+  ],
+  "utilities": {
+    "canonicalURL": "example.invalid/a",
+    "clean": "x y"
+  }
+}

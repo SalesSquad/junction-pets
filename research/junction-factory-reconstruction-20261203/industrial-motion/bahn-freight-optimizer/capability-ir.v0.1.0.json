@@ -1,0 +1,100 @@
+{
+  "irVersion": "0.1.0",
+  "contractStatus": "intermediate-capability-ir-candidate",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "factoryProductIrAvailable": false,
+  "axiomAgentIrAvailable": false,
+  "id": "bahn-freight-optimizer",
+  "kind": "Product",
+  "sources": [
+    {
+      "path": "solutions/bahn-freight-optimizer/optimizer.py",
+      "gitBlobSha": "3d0ddb57bef7aa0b20ffbde03f27e383dee9706a",
+      "role": "schema, planner, reducer, synthetic evaluation"
+    },
+    {
+      "path": "solutions/bahn-freight-optimizer/test_optimizer.py",
+      "gitBlobSha": "7a5b5a0079ae1cf67c40c55af6f1e2107c1b092c",
+      "role": "behavior/negative tests"
+    },
+    {
+      "path": "solutions/bahn-freight-optimizer/demo.json",
+      "gitBlobSha": "d46e937a19bcbdb5c5dd07a5e9b62e30563a0247",
+      "role": "fixture"
+    }
+  ],
+  "preconditions": [
+    "explicit spread-offline-mapping-v1 mapping",
+    "bounded exact-key arrays and safe integers",
+    "known readiness release, snow truth, route windows and eligible driver evidence",
+    "pending request before respondBy"
+  ],
+  "stateFields": {
+    "Book.seen": "event sequence ids",
+    "Book.orders": "revision/status/repost per order",
+    "Book.offers": "daily per-driver counts",
+    "Book.openOffers": "expiry timestamps per gig",
+    "planner.driver.availableAt": "mutated only in validated working copy for reservation"
+  },
+  "dataFields": {
+    "snapshot": "format,now,level,requests,drivers",
+    "request": "id,response deadline,fee,options,1-2 legs,note,status,revision",
+    "driver": "rating/completions/licence/availability/reliability",
+    "leg": "places/windows/road/vehicle/readiness/weather"
+  },
+  "operations": [
+    "validate",
+    "recommend",
+    "plan",
+    "release_fee",
+    "Book.event",
+    "Book.offer",
+    "scenario",
+    "simulate",
+    "comparison"
+  ],
+  "outputs": [
+    "QUOTE or ABSTAIN per request",
+    "ranked alternatives, recommendation, reasons and SHA-256 idempotency key",
+    "unsigned synthetic safety metadata",
+    "replay state and offer admission boolean",
+    "synthetic comparison ledger"
+  ],
+  "failures": [
+    "schema/type/range/identifier errors raise ValueError",
+    "unknown notes/readiness/snow/roads abstain",
+    "eligibility, windows, reserve, margin or lower-score threshold abstain",
+    "cancelled/expired request abstains",
+    "offer caps/time/level refuse"
+  ],
+  "authorityBoundaries": [
+    "no network or sponsor dispatch",
+    "heuristic score is not calibrated probability or guarantee",
+    "unsigned output",
+    "synthetic simulator is not official simulator",
+    "caller must verify private notes, routes, releases and real-world state"
+  ],
+  "dependencies": [
+    "Python 3 standard library only"
+  ],
+  "algorithm": [
+    "deep-copy through JSON and strictly validate",
+    "sort requests by response deadline/id",
+    "enumerate bounded options and low/high fee",
+    "select earliest/reliable eligible driver",
+    "schedule with access, plate, charging, road and delivery reserves",
+    "compute union-bound lower score and refund-contingency margin",
+    "choose maximum margin then score and reserve driver",
+    "hash stable row"
+  ],
+  "executableBaseline": {
+    "commands": [
+      "python3 -m unittest -v solutions/bahn-freight-optimizer/test_optimizer.py"
+    ],
+    "reconstruction": "python3 -m unittest -v test_candidate.py"
+  },
+  "coverageGaps": [
+    "reconstruction covers validation top-level and core single-leg recommendation paths; not Book, release fee, simulation/comparison or every nested schema rejection",
+    "no official simulator, UI/browser, provider, dispatch or real company data"
+  ]
+}

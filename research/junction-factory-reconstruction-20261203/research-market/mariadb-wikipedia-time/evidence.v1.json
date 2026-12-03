@@ -1,0 +1,60 @@
+{
+  "evidence_version": "1.0.0",
+  "observed_at_utc": "2026-12-03T00:00:00Z",
+  "executor": "local container; Node.js v22.22.2",
+  "source_commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "source_commit_verified": {
+    "command": "git rev-parse HEAD",
+    "exit_code": 0,
+    "stdout": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "factory_pr_203": "unavailable; no actual Factory IR found in supplied repository snapshot",
+  "axiom_pr_125": "unavailable; no actual Axiom IR found in supplied repository snapshot",
+  "selector_verification_claimed": false,
+  "source_blobs": {
+    "solutions/mariadb-wikipedia-time/src/chronicle.mjs": "f52e7d2c67be13040e021f655ce9a026ebb6209c",
+    "solutions/mariadb-wikipedia-time/src/wikipedia.mjs": "da013d6266eff7f099d019b98ae298679102f4f5",
+    "solutions/mariadb-wikipedia-time/fixtures/synthetic.json": "696d3492b80579597f1ed39a05f85ee2154d4664",
+    "solutions/mariadb-wikipedia-time/tests/chronicle.test.mjs": "7ead6bd68934bf5025b3f956c4fcf7bbe1b561f2",
+    "solutions/mariadb-wikipedia-time/sql/schema.sql": "04d211f05dbbba9c1df4c01c56e909136b8abfe7"
+  },
+  "checks": [
+    {
+      "command": "node research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/baseline-reference.mjs",
+      "exit_code": 0,
+      "result": "regenerated frozen baseline"
+    },
+    {
+      "command": "node --test solutions/mariadb-wikipedia-time/tests/chronicle.test.mjs",
+      "exit_code": 0,
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/differential.test.mjs research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/differential.test.mjs",
+      "exit_code": 0,
+      "aggregate_tests": 20,
+      "aggregate_passed": 20,
+      "aggregate_failed": 0
+    }
+  ],
+  "candidate_sha256": "8770853a8b2b4607a0b14713537325e7f1ac12a3928da61485c3055372933ff8",
+  "frozen_vectors_sha256": "c32b83bbe4bcd5a7386efdc3b4b182f1a3591d85b2dfe181cd40de719784a555",
+  "counterexamples": [
+    {
+      "id": "same-time-conflict",
+      "observation": "two revision ids at the newest timestamp produce AMBIGUOUS_TIMESTAMP rather than an arbitrary choice"
+    },
+    {
+      "id": "cross-dataset",
+      "observation": "comparison across dataset identity throws CROSS_SOURCE_REFUSED"
+    }
+  ],
+  "coverage_gaps": [
+    "WIKIPEDIA_API_SNAPSHOT admission dependency not reconstructed",
+    "No MariaDB/SQL, Parquet-M, CLI, Studio, network, or live Wikipedia differential",
+    "Local SHA-256 does not establish source authenticity"
+  ]
+}

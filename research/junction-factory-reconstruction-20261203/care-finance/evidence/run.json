@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-03",
+  "executor": "local container; Node v22.22.2; Python 3.12.13",
+  "requiredJunctionCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "initialHead": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sourceAvailable": true,
+  "canonicalIrAvailability": {
+    "factoryPr203": "UNAVAILABLE_LOCALLY",
+    "axiomPr125": "UNAVAILABLE_LOCALLY",
+    "evidence": "no git remotes; no matching refs, reachable/unreachable objects, tree or history artifacts"
+  },
+  "commands": [
+    {"command":"node --test research/junction-factory-reconstruction-20261203/care-finance/tests/reconstruction.test.mjs","exitCode":0,"tests":4,"passed":4,"failed":0},
+    {"command":"python3 -m unittest -v research/junction-factory-reconstruction-20261203/care-finance/tests/test_humanoid.py","exitCode":0,"tests":3,"passed":3,"failed":0},
+    {"command":"python3 -m unittest -v solutions/aalto-humanoid-policy/test_policy.py","exitCode":1,"tests":1,"passed":0,"failed":1,"note":"invoked from repository root; original suite requires its solution directory on sys.path. Retained as a command-context counterexample."},
+    {"command":"cd solutions/aalto-humanoid-policy && python3 -m unittest -v test_policy.py","exitCode":0,"tests":8,"passed":8,"failed":0},
+    {"command":"cd solutions/aalto-humanoid-policy/official && python3 -m unittest -v test_qualify.py","exitCode":0,"tests":11,"passed":11,"failed":0},
+    {"command":"cd solutions/aalto-humanoid-policy && python3 -m unittest discover -s offline_imitation -p 'test_*.py' -v","exitCode":1,"tests":0,"passed":0,"failed":0,"collectionErrors":1,"note":"numpy unavailable"},
+    {"command":"node --test solutions/aalto-recovery-compass/tests/compass.test.mjs solutions/aalto-recovery-compass/tests/vault.test.mjs solutions/aalto-recovery-compass/tests/vault-ui.test.mjs","exitCode":0,"tests":32,"passed":32,"failed":0},
+    {"command":"node --test solutions/s-pankki-economic-trainer/tests/cent-boundaries.test.mjs solutions/s-pankki-economic-trainer/tests/coach.test.mjs solutions/s-pankki-economic-trainer/tests/official-sponsor-semantics.test.mjs solutions/s-pankki-economic-trainer/tests/synthetic-acceptance.test.mjs solutions/s-pankki-economic-trainer/tests/unsafe-action-refusal.test.mjs","exitCode":0,"tests":83,"passed":83,"failed":0},
+    {"command":"node --test solutions/s-pankki-economic-trainer/qualification/qualification.test.mjs","exitCode":0,"tests":13,"passed":13,"failed":0,"note":"harness tests only; frozen official scorecard remains 30/30 UNQUALIFIED"},
+    {"command":"node --test solutions/astrazeneca-care-equity/tests/engine.test.mjs","exitCode":0,"tests":14,"passed":14,"failed":0}
+  ],
+  "coverageGaps": [
+    "No canonical Factory/Axiom IR schema was locally inspectable.",
+    "Rahasaa external source commit 4eb0c564c25a4f80cd9c77e03635cb2f0cbd6bbf was unavailable; no original differential baseline exists.",
+    "Humanoid offline-imitation suite could not collect because numpy is absent; no dataset, pyarrow, simulator or robot gate ran.",
+    "Reconstruction tests cover bounded safety/control-flow equivalence, not every output field or all workspace capabilities.",
+    "No live provider, clinical, banking, model, browser, robot, deployment or company-data gate ran."
+  ]
+}

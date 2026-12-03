@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.afterquery",
+    "slug": "afterquery",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/afterquery/pet.json",
+      "gitBlobSha": "09a2cb73eec2126c450b2f26df8b8764b743da85"
+    },
+    {
+      "path": "pets/afterquery/AGENTS.md",
+      "gitBlobSha": "2f7128d635a86bb24dcf8da06a0ccc01138bca1f"
+    },
+    {
+      "path": "pets/afterquery/evals.json",
+      "gitBlobSha": "bb93437f1d56960067288510c6a8407b436b5432"
+    },
+    {
+      "path": "pets/afterquery/failure-rubric.mjs",
+      "gitBlobSha": "1adf722c31f5c3ab9756da9da08eee814073d3f2"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-afterquery/plugin.json",
+      "gitBlobSha": "cd049f26f0b075dd861ebb9002bbeadd0321def9"
+    },
+    {
+      "path": "plugins/junction-afterquery/assets/source-manifest.json",
+      "gitBlobSha": "b7f8659125f65df4fa171d55f92d368b985945b1"
+    },
+    {
+      "path": "plugins/junction-afterquery/skills/junction-afterquery-companion/SKILL.md",
+      "gitBlobSha": "7a1004ee581da13b16dd7d4e96ae37b395932f60"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "evaluateTrace",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-afterquery/plugin.json",
+      "plugins/junction-afterquery/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/afterquery/failure-rubric.mjs",
+    "exports": [
+      "evaluateTrace"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "1adf722c31f5c3ab9756da9da08eee814073d3f2"
+  }
+}

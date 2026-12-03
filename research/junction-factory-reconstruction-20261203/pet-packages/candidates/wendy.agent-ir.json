@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.wendy",
+    "slug": "wendy",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/wendy/pet.json",
+      "gitBlobSha": "ea82381be5bc51a562276dc9e7652fd0bf105f10"
+    },
+    {
+      "path": "pets/wendy/AGENTS.md",
+      "gitBlobSha": "ca5f7e61ac6b4c548317dbfe2d6fa232a17645ae"
+    },
+    {
+      "path": "pets/wendy/evals.json",
+      "gitBlobSha": "651373c6a9c81a526dc8fb3e747f13e7a70e7fab"
+    },
+    {
+      "path": "pets/wendy/sensor-triage.mjs",
+      "gitBlobSha": "65065f56567d89503b49f2b8d63a36f1a0ea3f3b"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-wendy/plugin.json",
+      "gitBlobSha": "4649e186b242c8fe73de7e7d7ee2837d6c505540"
+    },
+    {
+      "path": "plugins/junction-wendy/assets/source-manifest.json",
+      "gitBlobSha": "8aa2f1ec0307d67d55ba09f4c4a089919cf628e5"
+    },
+    {
+      "path": "plugins/junction-wendy/skills/junction-wendy-companion/SKILL.md",
+      "gitBlobSha": "7d87e1e5441a446e3f69396581cfe31d9e32f981"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "triageFictionalSensorLog",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-wendy/plugin.json",
+      "plugins/junction-wendy/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/wendy/sensor-triage.mjs",
+    "exports": [
+      "triageFictionalSensorLog"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "65065f56567d89503b49f2b8d63a36f1a0ea3f3b"
+  }
+}

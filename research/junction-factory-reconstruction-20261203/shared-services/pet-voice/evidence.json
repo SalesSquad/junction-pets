@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "junction.reconstruction.evidence.v1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "executor": "local shell/node/python; offline; 2026-12-03 UTC session",
+  "checks": [
+    {"command":"python3 -m unittest research/junction-factory-reconstruction-20261203/shared-services/pet-voice/test_reconstruction.py","exitCode":0,"tests":2,"result":"pass; two reconstructed checks, not full equivalence"},
+    {"command":"node --test research/junction-factory-reconstruction-20261203/shared-services/nemotron-vl/reconstruction.test.mjs","exitCode":0,"tests":3,"result":"pass; includes retained known-gap counterexample"},
+    {"command":"node --test research/junction-factory-reconstruction-20261203/shared-services/stoa-nvidia/reconstruction.test.mjs","exitCode":0,"tests":3,"result":"pass; includes retained known-gap counterexample"},
+    {"command":"python3 -m unittest services/pet-voice/test_scene.py","exitCode":0,"tests":22,"result":"source baseline pass"},
+    {"command":"node --test services/nemotron-vl/nemotron.test.mjs services/nemotron-vl/task-observation.test.mjs services/nemotron-vl/drawing.test.mjs","exitCode":0,"tests":83,"result":"source baseline pass"}
+  ],
+  "counterexamples": [
+    {"unit":"pet-voice","case":"reuses an example line check currently only uses whole-line similarity; original additionally flags borrowed 4-word chunks and distinctive 3-word chunks.","evidence":"test_reconstruction.py:test_counterexample_labelled"},
+    {"unit":"nemotron-vl","case":"PNG IHDR dimensions and pixel cap are not checked by reconstruction; original rejects oversized dimensions/pixels.","evidence":"reconstruction.test.mjs:counterexample"},
+    {"unit":"stoa-nvidia","case":"request deep schema is not validated by reconstruction; original calls NVIDIA request validator before parent digest creation.","evidence":"reconstruction.test.mjs:counterexample"}
+  ],
+  "notVerified": ["No provider/network call, credentials, Chibi activation or production authorization.","Implementations deliberately cover selected offline contracts, not behaviorally complete replacements.","Pet-voice differential tests are selected probes, not exhaustive original-vs-reconstruction corpus comparison."]
+}

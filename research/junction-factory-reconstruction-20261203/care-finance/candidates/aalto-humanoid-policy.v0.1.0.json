@@ -1,0 +1,71 @@
+{
+  "irVersion": "factory-reconstruction-ir/0.1.0",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "lane": "care-finance",
+  "status": "INTERMEDIATE_CONTRACT",
+  "factoryPr203Available": false,
+  "axiomPr125Available": false,
+  "id": "aalto-humanoid-policy",
+  "kind": "ProductIRCandidate",
+  "sources": [
+    {
+      "path": "solutions/aalto-humanoid-policy/policy.py",
+      "gitBlobSha": "4f60148283efecca13a29aa8625a8330d7a70e6c"
+    },
+    {
+      "path": "solutions/aalto-humanoid-policy/joint_limits.py",
+      "gitBlobSha": "249d113401c2e81cc4d6fed02aa0a09558a437a2"
+    },
+    {
+      "path": "solutions/aalto-humanoid-policy/test_policy.py",
+      "gitBlobSha": "b4f1f0b6c1ba898a4ca71d777682367415c543a5"
+    }
+  ],
+  "preconditions": [
+    "mapping observation",
+    "14 finite arm_q/arm_dq/hand_q values within pinned limits",
+    "finite nonnegative monotonic t with gap <1s",
+    "three 480x640 RGB byte frames and one uint16 depth frame"
+  ],
+  "stateData": [
+    "first validated arm/hand hold targets",
+    "last observation time",
+    "latched fault",
+    "hash-chained trace"
+  ],
+  "operations": [
+    "reset",
+    "step",
+    "action"
+  ],
+  "outputs": [
+    "READY|ABSTAIN|HOLD|FAULT",
+    "fixed hold targets only",
+    "parsed destination or null",
+    "trace digest"
+  ],
+  "failures": [
+    "invalid/stale/gapped observation latches FAULT until reset",
+    "action without safe target refuses"
+  ],
+  "authority": [
+    "offline validation and hold only",
+    "no perception, trajectory planning, actuation, provider or robot authority"
+  ],
+  "dependencies": [
+    "Python standard library",
+    "pinned joint bounds"
+  ],
+  "algorithm": [
+    "validate all fields",
+    "parse narrow color/bin grammar",
+    "seed first pose only",
+    "override to HOLD for blank/depth/gap",
+    "latch validation fault",
+    "hash canonicalized input and prior trace"
+  ],
+  "baseline": [
+    "python3 -m unittest solutions/aalto-humanoid-policy/test_policy.py"
+  ],
+  "reconstruction": "reconstructed/humanoid_policy.py"
+}

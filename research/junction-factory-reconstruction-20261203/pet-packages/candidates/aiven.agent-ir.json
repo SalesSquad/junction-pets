@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.aiven",
+    "slug": "aiven",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/aiven/pet.json",
+      "gitBlobSha": "60d451c321f5cf46970aceb7e3195478d025e5ea"
+    },
+    {
+      "path": "pets/aiven/AGENTS.md",
+      "gitBlobSha": "a7d6c708bd442fdb5ba8f9573366b761c7eccd77"
+    },
+    {
+      "path": "pets/aiven/evals.json",
+      "gitBlobSha": "6f1f7daf11594eebbeb8b7fee48c9fd3e4520801"
+    },
+    {
+      "path": "pets/aiven/modules/router.mjs",
+      "gitBlobSha": "324330e33c18680af3a8ce00fda7cf478ff50002"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-aiven/plugin.json",
+      "gitBlobSha": "0f6e3987bd04c7bdddf7a02a740e444d10986084"
+    },
+    {
+      "path": "plugins/junction-aiven/assets/source-manifest.json",
+      "gitBlobSha": "bb4b3e09c1b32741b031a2b51a0e397dfa13069d"
+    },
+    {
+      "path": "plugins/junction-aiven/skills/junction-aiven-companion/SKILL.md",
+      "gitBlobSha": "5b99c422309bd247dfcbe958253d213d710699fb"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "selectModules",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    },
+    {
+      "id": "systemFor",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-aiven/plugin.json",
+      "plugins/junction-aiven/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/aiven/modules/router.mjs",
+    "exports": [
+      "selectModules",
+      "systemFor"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "324330e33c18680af3a8ce00fda7cf478ff50002"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "evidenceVersion": "shared-services.execution-evidence.v1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sourceAdmission": [
+    {
+      "command": "git rev-parse HEAD",
+      "exitCode": 0,
+      "stdout": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+    },
+    {
+      "command": "git cat-file -e 4f487d9a242838c0e751f418ee360b3b0d35b8da^{commit}",
+      "exitCode": 0
+    }
+  ],
+  "candidateSha256": {
+    "pet-voice": "79fa43c88fd86776c57bd9e3b780d11b873373cb8dc66878ff198843a1bf0973",
+    "nemotron-vl": "038e0c0025d9b428c0c272be5b7f71caa61deb3172433faab34fb65b898bf504",
+    "stoa-nvidia": "4cfa52729b1863ef83356aa474382edda67d962358b1ff58110630ef5aab16fe",
+    "meta-spatial": "bec222094e6b6668883bb2ad7e7850b6c1197f5983ed96e1a00f77f68cd02e04",
+    "lens-learning": "b30836c8f937dec0d768fb0a44db30aab9847b49fef4efe50448275b2a49cb81",
+    "demo-host": "675f77b1954cdd5c3063f2fa044a10d3089643c506ac37f0d29e8efcabe9bb8e",
+    "aiven-platform": "9404858bd032f5d2090ef7df865b7e7b5a06f56afa1cd9ef7aef616b6cacd790",
+    "evidence-kit": "73ea99885d1be1cffc3ace1c87f0d211c740d13292acf372567a0ffe9e495a3b",
+    "council": "dc96c74e6ad20cb1289e96340dd4fac2ab4f0b3c0c99fcefba2390d762a003b5",
+    "dispatch-ledger": "2ae7d70447543bc5c0c91c2c14cdab5c4b3376631d8c33b0dce66f9a1ebf060c"
+  },
+  "checks": [
+    {
+      "command": "python3 -m unittest research/junction-factory-reconstruction-20261203/shared-services/pet-voice/test_reconstruction.py",
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2
+    },
+    {
+      "command": "python3 -m unittest services/pet-voice/test_scene.py",
+      "exitCode": 0,
+      "tests": 22,
+      "passed": 22
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/shared-services/nemotron-vl/reconstruction.test.mjs",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3
+    },
+    {
+      "command": "node --test services/nemotron-vl/nemotron.test.mjs services/nemotron-vl/task-observation.test.mjs services/nemotron-vl/drawing.test.mjs",
+      "exitCode": 0,
+      "tests": 83,
+      "passed": 83
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/shared-services/stoa-nvidia/reconstruction.test.mjs",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3
+    },
+    {
+      "command": "python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/shared-services/meta-spatial -p 'test_*.py' -v",
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2
+    },
+    {
+      "command": "node --test services/meta-spatial/agent.test.mjs",
+      "exitCode": 0,
+      "tests": 37,
+      "passed": 37
+    },
+    {
+      "command": "python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/shared-services/lens-learning -p 'test_*.py' -v",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3
+    },
+    {
+      "command": "python3 -m unittest discover -s services/lens-learning -p 'test_evaluate.py' -v",
+      "exitCode": 1,
+      "tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "limitation": "FACTORY_CHECKOUT absent; source-origin guard passed and provider protocol setup failed"
+    },
+    {
+      "command": "python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/shared-services/demo-host -p 'test_*.py' -v",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3
+    },
+    {
+      "command": "node --test services/demo-host/workflow.test.mjs",
+      "exitCode": 0,
+      "tests": 8,
+      "passed": 8
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/shared-services/aiven-platform/differential.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/shared-services/evidence-kit/differential.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2
+    },
+    {
+      "command": "npm test --prefix services/evidence-kit",
+      "exitCode": 0,
+      "tests": 51,
+      "passed": 51
+    },
+    {
+      "command": "npm run benchmark:check --prefix services/evidence-kit",
+      "exitCode": 0,
+      "contracts": 18,
+      "passed": 18,
+      "scope": "synthetic benchmark contracts"
+    },
+    {
+      "command": "/tmp/junction-council-venv/bin/python -m pytest -q services/council/tests/test_bridge.py services/council/tests/test_council.py services/council/tests/test_postgres_replay.py",
+      "exitCode": 0,
+      "tests": 148,
+      "passed": 148
+    },
+    {
+      "command": "/tmp/junction-council-venv/bin/python research/junction-factory-reconstruction-20261203/shared-services/council/differential_test.py",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3
+    },
+    {
+      "command": "node --test services/dispatch-ledger/ledger.test.mjs",
+      "exitCode": 0,
+      "tests": 8,
+      "passed": 8
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/shared-services/dispatch-ledger/differential.test.mjs",
+      "exitCode": 0,
+      "tests": 4,
+      "passed": 4
+    },
+    {
+      "command": "find research/junction-factory-reconstruction-20261203/shared-services -type f -name '*.json' -exec python -m json.tool {} ';'",
+      "exitCode": 0,
+      "files": 15
+    },
+    {
+      "command": "PYTHONPATH=services/council python -m pytest -q services/council/tests/test_bridge.py services/council/tests/test_council.py services/council/tests/test_postgres_replay.py",
+      "exitCode": 2,
+      "testsCollected": 0,
+      "limitation": "initial system Python lacked langgraph, fastapi and psycopg; rerun passed in isolated requirements-dev venv"
+    }
+  ],
+  "globalCoverageGaps": [
+    "Factory PR 203 and Axiom PR 125 immutable contents unavailable in Junction checkout",
+    "no Factory-native IR schema present",
+    "no provider/model/device/private data/deployment/promotion",
+    "no live PostgreSQL concurrency test for dispatch ledger",
+    "candidates cover bounded capabilities rather than full service replacement"
+  ]
+}

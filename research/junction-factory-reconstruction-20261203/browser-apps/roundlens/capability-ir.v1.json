@@ -1,0 +1,63 @@
+{
+  "schema": "junction.browser-capability-ir/v1",
+  "irVersion": "1.0.0",
+  "status": "candidate",
+  "unit": "roundlens",
+  "irKind": "ProductIR",
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "solutions/cala-founder-opportunity-graph/core.mjs",
+    "gitBlobSha": "edf861d759989a44147b9d5faaca0eda4b3064d1",
+    "entryPoint": "solutions/cala-founder-opportunity-graph/public/index.html"
+  },
+  "behavior": {
+    "preconditions": [
+      "fictional fixture with explicit identity and primary-source economic-event fields"
+    ],
+    "states": [
+      "goal-entry",
+      "ranked",
+      "reviewed",
+      "artifact"
+    ],
+    "dataFields": [
+      "goal",
+      "entity identity",
+      "events",
+      "accepted/rejected rounds",
+      "human reviews"
+    ],
+    "operations": [
+      "validateGoal",
+      "rank",
+      "makeArtifact",
+      "safeURL",
+      "safeJSON"
+    ],
+    "outputs": [
+      "abstaining ranking",
+      "human-approved local shortlist artifact"
+    ],
+    "failures": [
+      "unknown goal field",
+      "invalid seed goal/date window",
+      "missing/duplicate/unapproved review",
+      "unsupported candidate"
+    ],
+    "authorityBoundary": "Local user approval only; no verified identity, investment advice, auto-send, or provider data.",
+    "dependencies": [
+      "fixture.mjs",
+      "source-meta.mjs"
+    ],
+    "algorithmControlFlow": "validate bounded goal -> resolve exact identity -> group round claims -> reject contradictions -> rank eligible -> require explicit review"
+  },
+  "executableBaseline": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/roundlens/reconstruction.test.mjs",
+    "referenceImportsOriginal": true,
+    "network": false
+  },
+  "coverageGaps": [
+    "No real provider, device, payment, deployment, or company data call.",
+    "DOM pixel/layout and full browser accessibility parity not exercised."
+  ]
+}

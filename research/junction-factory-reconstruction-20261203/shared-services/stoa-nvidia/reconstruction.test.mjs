@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {drawingFixture} from '../../../../services/stoa-nvidia/fixture.mjs';import {prepareTask,validateTask,projectCandidate} from './reconstructed.mjs';
+test('binds synthetic task to source revision and actors',()=>{const t=prepareTask(drawingFixture(),'a'.repeat(40));assert.equal(validateTask(t).to,'junction.nvidia');assert.equal(t.parentOutputDigest.length,64)});
+test('rejects changed parent digest',()=>{const t=prepareTask(drawingFixture(),'a'.repeat(40));t.parentOutputDigest='b'.repeat(64);assert.throws(()=>validateTask(t))});
+test('counterexample: source request lacks deep schema validation',()=>{const t=prepareTask(drawingFixture(),'a'.repeat(40));t.request.source.page=0;assert.doesNotThrow(()=>prepareTask(t.request,'a'.repeat(40)))});

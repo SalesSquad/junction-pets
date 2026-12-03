@@ -1,0 +1,12 @@
+{
+  "irVersion":"junction-intermediate-ir/v1","unit":"services/lens-learning","classification":"intermediate-reconstruction-not-factory-product-ir","sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "source":[{"path":"services/lens-learning/evaluate.py","blob":"4ca6658208887eb7b7e4826d0333c77b3c81cbdb"},{"path":"services/lens-learning/test_evaluate.py","blob":"73621b7348fc5b74203dea55ab483cfda0c53fbf"},{"path":"services/lens-learning/provider-sources.json","note":"pinned adapter manifest inspected"}],
+  "preconditions":["suite explicitly SYNTHETIC", "adapter is source-pinned and all transitive imports match declared hashes", "no answer labels/domain observations in provider payload"],
+  "state":["at most 8 unique cases", "suite <=262144 bytes", "live mode uses adapter state store and provider call receipts"],
+  "fields":{"suite":["schema=lens.learning-evaluation-suite/v1","evidenceMode=SYNTHETIC","source.baseCommit","source.files","cases"],"case":["id","request","expected","domain"]},
+  "operations":["strict JSON parse (duplicate keys/nonfinite rejected)","adapter provenance admission", "suite validation", "synthetic or live evaluate", "record comparison and evidence receipt"],
+  "outputs":["case/provider rows with measurement provenance", "synthetic mode labels serialization_and_parser_only and strips usage/cost as observed values"],
+  "failures":["duplicate_json_key","nonfinite_json","factory_checkout_unavailable","factory_module_hash_mismatch","invalid_suite","case_budget","case_source_hash_mismatch","expected_question_mismatch"],
+  "algorithm":"Manifest hashes guard every imported project module; validate synthetic suite request hashes and expected options; provider sees request only; compare choice answers to expected set; simulated fixture deterministically selects first option and is not model accuracy.",
+  "dependencies":["Python stdlib","pinned external Factory source adapter", "optional live provider/state store"]
+}

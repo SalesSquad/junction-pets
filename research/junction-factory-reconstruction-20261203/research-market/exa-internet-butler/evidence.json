@@ -1,0 +1,11 @@
+{
+  "evidenceVersion":"1.0.0",
+  "sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "checks":[
+    {"command":"git rev-parse HEAD","exitCode":0,"result":"4f487d9a242838c0e751f418ee360b3b0d35b8da"},
+    {"command":"node --test solutions/exa-internet-butler/tests/guards.test.mjs","exitCode":0,"tests":{"passed":13,"failed":0,"skipped":0}},
+    {"command":"node --test research/junction-factory-reconstruction-20261203/research-market/context-dev-live-web-decision/test.mjs research/junction-factory-reconstruction-20261203/research-market/exa-internet-butler/test.mjs","exitCode":0,"tests":{"passed":10,"failed":0,"skipped":0},"note":"combined reconstruction suite"}
+  ],
+  "retainedCounterexamples":["unknown judge goal -> CONNECTION_NEEDED","altered allowlisted URL -> provenance error","unsupported excerpt -> factual-claim error","duplicate source URL -> duplicate error","HTTP/localhost/credential/port/confusable host URLs -> rejection"],
+  "coverageGaps":["Reconstruction covers immutable replay packet construction, not the live Exa Search/Contents adapter, curation, HTTP server, or UI","No provider call, credential discovery, external effect, or browser test was performed","Factory PR 203 and Axiom PR 125 were unavailable, so the contract remains intermediate"]
+}

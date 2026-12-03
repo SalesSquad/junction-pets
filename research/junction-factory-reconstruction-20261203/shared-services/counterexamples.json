@@ -1,0 +1,12 @@
+{
+  "evidenceVersion":"shared-service-counterexamples/v1",
+  "sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "cases":[
+    {"unit":"meta-spatial","input":{"schemaVersion":1,"requestId":"r","sessionId":"s","mode":"find","query":"lamp","targetId":"someone"},"expected":"INVALID_INPUT; find cannot carry targetId"},
+    {"unit":"meta-spatial","input":{"schemaVersion":1,"requestId":"r","sessionId":"s","mode":"inspect","query":"lamp","observationRef":"o","observationSha256":"bad"},"expected":"INVALID_INPUT; non-64-hex observation hash"},
+    {"unit":"lens-learning","raw":"{\"answer\":1,\"answer\":2}","expected":"duplicate_json_key"},
+    {"unit":"lens-learning","raw":"{\"answer\":NaN}","expected":"nonfinite_json"},
+    {"unit":"demo-host","state":"existing reservation but no committed result","expected":"IN_PROGRESS_OR_OUTCOME_UNKNOWN_NO_AUTOMATIC_RETRY"},
+    {"unit":"demo-host","stage":"raises with secret-bearing exception","expected":"stored failure is scrubbed STAGE_FAILED_OR_OUTCOME_UNKNOWN and automaticRetryAllowed=false"}
+  ]
+}

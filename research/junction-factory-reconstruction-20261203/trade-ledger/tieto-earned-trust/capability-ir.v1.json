@@ -1,0 +1,15 @@
+{
+  "irVersion": "capability-ir.candidate.v1",
+  "classification": "intermediate-contract-no-factory-ir-located",
+  "unit": "tieto-earned-trust",
+  "source": {"commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da", "path": "solutions/tieto-earned-trust/desk/review.mjs", "gitBlobSha": "1ea4ac0da1d804a1c456eb9e4803c62a54bb447b"},
+  "preconditions": ["input is non-empty Uint8Array at most 262144 bytes", "input SHA-256 equals the sole retained run-003 receipt", "decision is allowlisted and limitations acknowledged"],
+  "stateDataFields": {"receipt": ["digest", "raw revisions", "review-required status"], "decision": ["reviewer name", "decision", "rationale", "gates", "authentication flags"]},
+  "operations": ["reconstructReceipt", "reconstructGates", "reconstructDecision"],
+  "outputs": ["offline receipt model", "PASS/FAIL/UNKNOWN gate rows", "unauthenticated local declaration"],
+  "failures": ["invalid size/type", "malformed UTF-8/JSON", "hash mismatch", "unsupported decision", "unsafe human text", "missing acknowledgement"],
+  "authorityBoundaries": ["offline replay only", "does not authenticate source, runner, reviewer or artifacts", "cannot grant merge, release, production or provider authority"],
+  "dependencies": ["Node.js crypto SHA-256", "retained tools/earned-trust run-003 differential fixture"],
+  "algorithmControlFlow": ["copy bytes", "hash and exact-match allowlist", "parse JSON", "project revision observations", "append nine explicit unknown boundaries", "validate authored declaration without upgrading evidence"],
+  "executableBaselineReference": {"candidate": "candidate.mjs", "test": "candidate.test.mjs", "originalTest": "solutions/tieto-earned-trust/review.test.mjs"}
+}

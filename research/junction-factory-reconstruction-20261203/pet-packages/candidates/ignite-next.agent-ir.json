@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.ignite-next",
+    "slug": "ignite-next",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/ignite-next/pet.json",
+      "gitBlobSha": "963da09ca783c62a5a15d3f576700fe04b5e1f4f"
+    },
+    {
+      "path": "pets/ignite-next/AGENTS.md",
+      "gitBlobSha": "cb9c4f0a671d9578ec2cae0a8058cac60cdf2ef5"
+    },
+    {
+      "path": "pets/ignite-next/evals.json",
+      "gitBlobSha": "d71b1c24515ed637e6d7e080558b091f4eb19b66"
+    },
+    {
+      "path": "pets/ignite-next/experiment-plan.mjs",
+      "gitBlobSha": "fe338a9e4791584679daf209fb9e6537ec2c3af4"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-ignite-next/plugin.json",
+      "gitBlobSha": "c16004069d992210019838c3e33c45bcf40b4505"
+    },
+    {
+      "path": "plugins/junction-ignite-next/assets/source-manifest.json",
+      "gitBlobSha": "b420a53244544abbbbc2a192ef4a129e052eb90c"
+    },
+    {
+      "path": "plugins/junction-ignite-next/skills/junction-ignite-next-companion/SKILL.md",
+      "gitBlobSha": "92dfa09cf0c9a3e6f2bc1e2e0f9a3faae9f5018f"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "reviewExperimentPlan",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-ignite-next/plugin.json",
+      "plugins/junction-ignite-next/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/ignite-next/experiment-plan.mjs",
+    "exports": [
+      "reviewExperimentPlan"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "fe338a9e4791584679daf209fb9e6537ec2c3af4"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.bahn-express",
+    "slug": "bahn-express",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/bahn-express/pet.json",
+      "gitBlobSha": "0ec2264c58190ed3a94ae39859c0b95767cabc01"
+    },
+    {
+      "path": "pets/bahn-express/AGENTS.md",
+      "gitBlobSha": "f9ef6c8bb4387e95fc606bc1919b41118ccd2139"
+    },
+    {
+      "path": "pets/bahn-express/evals.json",
+      "gitBlobSha": "eb42482985c27358fad9e59d273d539876b10382"
+    },
+    {
+      "path": "pets/bahn-express/custody-timeline.mjs",
+      "gitBlobSha": "b3b951921d0bdcc0be25bca39e3bb718e2e2f7a5"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-bahn-express/plugin.json",
+      "gitBlobSha": "1bf549e93261b8ac6c597055ec08f515476d1597"
+    },
+    {
+      "path": "plugins/junction-bahn-express/assets/source-manifest.json",
+      "gitBlobSha": "7e76e8ce94936650802263ef764cedeb91e1ef10"
+    },
+    {
+      "path": "plugins/junction-bahn-express/skills/junction-bahn-express-companion/SKILL.md",
+      "gitBlobSha": "f9763946af85e8ea798741a4edd673cb9f7cebb5"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "assessCustodyTimeline",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-bahn-express/plugin.json",
+      "plugins/junction-bahn-express/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/bahn-express/custody-timeline.mjs",
+    "exports": [
+      "assessCustodyTimeline"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "b3b951921d0bdcc0be25bca39e3bb718e2e2f7a5"
+  }
+}

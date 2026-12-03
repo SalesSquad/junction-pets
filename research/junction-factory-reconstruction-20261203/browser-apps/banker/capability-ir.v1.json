@@ -1,0 +1,62 @@
+{
+  "schema": "junction.browser-capability-ir/v1",
+  "irVersion": "1.0.0",
+  "status": "intermediate-contract",
+  "unit": "banker",
+  "irKind": "IntermediateProductContract",
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "solutions/banker/app.mjs",
+    "gitBlobSha": "93801943392cd66d4e499c66089c70a32b1aaf1a",
+    "entryPoint": "solutions/banker/index.html"
+  },
+  "behavior": {
+    "preconditions": [
+      "user enters recipient and positive euro amount"
+    ],
+    "states": [
+      "form",
+      "invalid",
+      "approval-open",
+      "cancelled",
+      "attempted"
+    ],
+    "dataFields": [
+      "recipient",
+      "amount",
+      "voiceEnabled",
+      "dialogOpen",
+      "message"
+    ],
+    "operations": [
+      "requestApproval",
+      "cancel",
+      "approve"
+    ],
+    "outputs": [
+      "Finnish validation",
+      "approval summary",
+      "optional local speech notice",
+      "non-payment result"
+    ],
+    "failures": [
+      "missing recipient",
+      "non-finite/non-positive amount"
+    ],
+    "authorityBoundary": "Approval is a demo attempt only; zero balance; never sends payment.",
+    "dependencies": [
+      "browser dialog API",
+      "optional speechSynthesis"
+    ],
+    "algorithmControlFlow": "trim recipient + parse amount -> reject invalid -> round cents and show modal -> cancel or simulated approve"
+  },
+  "executableBaseline": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/banker/reconstruction.test.mjs",
+    "referenceImportsOriginal": true,
+    "network": false
+  },
+  "coverageGaps": [
+    "No real provider, device, payment, deployment, or company data call.",
+    "DOM pixel/layout and full browser accessibility parity not exercised."
+  ]
+}

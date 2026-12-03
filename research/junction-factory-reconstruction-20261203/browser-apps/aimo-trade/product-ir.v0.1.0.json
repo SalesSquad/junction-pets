@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractStatus": "intermediate-product-ir-candidate",
+  "unit": "aimo-trade",
+  "product": "Aimo Pact Trusted Trade",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "catalogOrdinal": 20,
+  "source": {
+    "entryPoint": "solutions/valio-trusted-trade/browser/dist/index.html",
+    "files": [
+      {
+        "path": "solutions/valio-trusted-trade/browser/dist/app.js",
+        "gitBlobSha": "25b870e635dfa58e0712b9415ca7a2bba5c6609b"
+      },
+      {
+        "path": "solutions/valio-trusted-trade/browser/dist/export.json",
+        "gitBlobSha": "80895bc1bbc12c5399a22160cd5136ccbca46778"
+      },
+      {
+        "path": "solutions/valio-trusted-trade/browser/dist/NOTICE.txt",
+        "gitBlobSha": "c7668471ed35ee197a45bf896415a60597403b8f"
+      }
+    ]
+  },
+  "behavior": {
+    "preconditions": [
+      "Static assets served in a modern browser; inputs satisfy the stated local schema unless testing refusal.",
+      "No provider credentials or production authority are assumed."
+    ],
+    "stateFields": [
+      "intent",
+      "plan/review",
+      "quote",
+      "order",
+      "proof",
+      "payment",
+      "wallet",
+      "audit chain",
+      "simulations",
+      "revision"
+    ],
+    "operations": [
+      "prepare need",
+      "select plan",
+      "approve/reject",
+      "prove envelopes",
+      "commit/replay/cancel",
+      "approve/settle payment",
+      "run negative scenarios"
+    ],
+    "outputs": [
+      "browser-local synthetic quote/order/payment receipts",
+      "hash-linked audit",
+      "scenario outcomes"
+    ],
+    "failures": [
+      "invalid need/clock",
+      "display changed",
+      "stale/expired quote",
+      "terms refused",
+      "missing handshake/order/approval",
+      "storage/crypto/capacity failure"
+    ],
+    "authorityBoundary": "Browser-local fictional simulation only; no real supplier, identity, reservation, payment, or provider call.",
+    "dependencies": [
+      "IndexedDB",
+      "Web Locks",
+      "BroadcastChannel",
+      "WebCrypto Ed25519"
+    ],
+    "algorithmControlFlow": "Exclusive revisioned transaction; rehydrate deterministic core; bind command to displayed quote/snapshot; separately approve quote, proof, order and payment; idempotent replay and refund."
+  },
+  "executableBaselineReference": "node solutions/valio-trusted-trade/browser/verify.mjs",
+  "reconstruction": {
+    "implementation": "reconstruction.mjs",
+    "test": "reconstruction.test.mjs",
+    "independence": "Clean-room small behavioral kernel derived from observed input/output contract; does not import or wrap original implementation.",
+    "coverageGap": "Browser DOM layout, CSS/pixels, accessibility tree, and optional/real provider integration are not differentially exercised."
+  }
+}

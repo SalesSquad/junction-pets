@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractStatus": "intermediate-product-ir-candidate",
+  "unit": "sama",
+  "product": "SAMA Care Equity Navigator",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "catalogOrdinal": 18,
+  "source": {
+    "entryPoint": "solutions/astrazeneca-care-equity/web/index.html",
+    "files": [
+      {
+        "path": "solutions/astrazeneca-care-equity/web/app.mjs",
+        "gitBlobSha": "5a69a0c5269c3e63c3cf5e97a8476ede49c09522"
+      },
+      {
+        "path": "solutions/astrazeneca-care-equity/web/bindings.mjs",
+        "gitBlobSha": "e29ed59d7a3aab7891a83e579059fd77e6d94064"
+      },
+      {
+        "path": "solutions/astrazeneca-care-equity/web/decision-view.mjs",
+        "gitBlobSha": "ea8086b48b144429ddcc1e40abb85149f4f65d82"
+      },
+      {
+        "path": "solutions/astrazeneca-care-equity/web/data/app.json",
+        "gitBlobSha": "d909c148243651fd672a6b2e0333fd550e7201b3"
+      },
+      {
+        "path": "solutions/astrazeneca-care-equity/src/decisions.mjs",
+        "gitBlobSha": "bc51704a9e010b83ab5cda99d763f802964e40bb"
+      },
+      {
+        "path": "solutions/astrazeneca-care-equity/src/recommend.mjs",
+        "gitBlobSha": "d8cd8895b433e65124ee0e6b65d4dc77448457ff"
+      }
+    ]
+  },
+  "behavior": {
+    "preconditions": [
+      "Static assets served in a modern browser; inputs satisfy the stated local schema unless testing refusal.",
+      "No provider credentials or production authority are assumed."
+    ],
+    "stateFields": [
+      "selected county",
+      "metric",
+      "planning assumptions",
+      "budget",
+      "epsilon",
+      "stored plans/error",
+      "scribe demo"
+    ],
+    "operations": [
+      "select county/metric",
+      "compute portfolio",
+      "render decision brief",
+      "load stored plan",
+      "run scribe with stored fallback"
+    ],
+    "outputs": [
+      "gap map",
+      "county brief",
+      "ranked intervention portfolio",
+      "safety-net/gate panels",
+      "planner/scribe evidence"
+    ],
+    "failures": [
+      "missing/suppressed fields",
+      "panel-local render exception",
+      "planner HTTP error",
+      "scribe route failure with explicit stored fallback"
+    ],
+    "authorityBoundary": "Decision support from public/synthetic evidence; not clinical advice, diagnosis, care authorization, or provider action.",
+    "dependencies": [
+      "static app/county JSON",
+      "planner and scribe demo JSON",
+      "optional same-origin /api/scribe"
+    ],
+    "algorithmControlFlow": "Locate earliest confirmed/possible gap; calculate bounded scenario effects and equity-weighted portfolio; isolate panel faults; label assumptions and provenance."
+  },
+  "executableBaselineReference": "node --test solutions/astrazeneca-care-equity/tests/navigator.test.mjs solutions/astrazeneca-care-equity/tests/decision-evidence.test.mjs",
+  "reconstruction": {
+    "implementation": "reconstruction.mjs",
+    "test": "reconstruction.test.mjs",
+    "independence": "Clean-room small behavioral kernel derived from observed input/output contract; does not import or wrap original implementation.",
+    "coverageGap": "Browser DOM layout, CSS/pixels, accessibility tree, and optional/real provider integration are not differentially exercised."
+  }
+}

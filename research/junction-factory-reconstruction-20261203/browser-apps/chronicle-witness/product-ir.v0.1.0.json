@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractStatus": "intermediate-product-ir-candidate",
+  "unit": "chronicle-witness",
+  "product": "Chronicle Witness",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "catalogOrdinal": 17,
+  "source": {
+    "entryPoint": "solutions/mariadb-wikipedia-time/studio/index.html",
+    "files": [
+      {
+        "path": "solutions/mariadb-wikipedia-time/studio/app.js",
+        "gitBlobSha": "bf45251c20f361c379d74c8181651380eb474af2"
+      },
+      {
+        "path": "solutions/mariadb-wikipedia-time/src/chronicle.mjs",
+        "gitBlobSha": "f52e7d2c67be13040e021f655ce9a026ebb6209c"
+      },
+      {
+        "path": "solutions/mariadb-wikipedia-time/fixtures/synthetic.json",
+        "gitBlobSha": "696d3492b80579597f1ed39a05f85ee2154d4664"
+      }
+    ]
+  },
+  "behavior": {
+    "preconditions": [
+      "Static assets served in a modern browser; inputs satisfy the stated local schema unless testing refusal.",
+      "No provider credentials or production authority are assumed."
+    ],
+    "stateFields": [
+      "catalog source",
+      "page",
+      "target instant",
+      "baseline instant",
+      "request serial",
+      "history"
+    ],
+    "operations": [
+      "load catalog",
+      "select page/revision",
+      "inspect as-of",
+      "compare snapshots"
+    ],
+    "outputs": [
+      "FOUND/NO_EVIDENCE/AMBIGUOUS_TIMESTAMP",
+      "lexical added/removed terms",
+      "revert candidates"
+    ],
+    "failures": [
+      "invalid dataset/revision/UTC",
+      "duplicate revision",
+      "cross-source compare",
+      "provider HTTP failure"
+    ],
+    "authorityBoundary": "Offline/local evidence only; changes and revert candidates are not truth, bias, or vandalism findings.",
+    "dependencies": [
+      "Node crypto in core",
+      "studio /api/catalog,/api/compare"
+    ],
+    "algorithmControlFlow": "Validate and hash revisions; greatest timestamp <= as-of with tie ambiguity; set-based lexical delta; A-B-A hash pattern within 48h."
+  },
+  "executableBaselineReference": "node --test solutions/mariadb-wikipedia-time/tests/chronicle.test.mjs solutions/mariadb-wikipedia-time/studio/studio.test.mjs",
+  "reconstruction": {
+    "implementation": "reconstruction.mjs",
+    "test": "reconstruction.test.mjs",
+    "independence": "Clean-room small behavioral kernel derived from observed input/output contract; does not import or wrap original implementation.",
+    "coverageGap": "Browser DOM layout, CSS/pixels, accessibility tree, and optional/real provider integration are not differentially exercised."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "junction.browser-capability-ir.v1",
+  "candidateVersion": "1.0.0",
+  "contractStatus": "intermediate-contract; no verified Factory Product IR or Agent IR was present in the inspected Junction tree",
+  "unit": {
+    "directory": "green-edge",
+    "name": "Green Edge OS"
+  },
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "entryPath": "solutions/arduino-green-edge/core.mjs",
+    "gitBlobSha1": "bf070c26ee285f83d3de55d5cfbb985026146ab0",
+    "verifiedBy": "git rev-parse HEAD and git rev-parse HEAD:<path>"
+  },
+  "behavior": {
+    "preconditions": [
+      "sample at/temperature/CO2 values finite; age <=30s; two consecutive demand samples"
+    ],
+    "stateAndDataFields": [
+      "last timestamp",
+      "demand streak",
+      "action/reason",
+      "energy ledger"
+    ],
+    "operations": [
+      "ingest synthetic/bridge sample",
+      "debounce demand",
+      "account energy interval",
+      "review bounded meter JSON"
+    ],
+    "outputs": [
+      "hold or proposed fan/light state",
+      "auditable energy totals"
+    ],
+    "failureBoundaries": [
+      "invalid/non-monotonic/stale/gapped input holds or refuses"
+    ],
+    "authorityBoundaries": [
+      "no physical actuation; bridge is a dependency; measured device power remains unknown"
+    ],
+    "dependencies": [
+      "standards browser APIs",
+      "local static assets/fixtures",
+      "no provider calls"
+    ],
+    "algorithmControlFlow": "validate -> freshness/gap guard -> debounce -> proposed action -> append accounting interval"
+  },
+  "executableBaseline": {
+    "original": "solutions/arduino-green-edge/core.mjs",
+    "reconstruction": "01-green-edge/reconstruction.v1.mjs",
+    "test": "reconstruction-a.test.mjs"
+  },
+  "coverageGaps": [
+    "no pixel/layout differential",
+    "no real browser automation or accessibility tree capture",
+    "media/device/provider interactions not exercised"
+  ]
+}

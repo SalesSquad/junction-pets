@@ -1,0 +1,65 @@
+{
+  "schema": "junction.browser-capability-ir.v1",
+  "candidateVersion": "1.0.0",
+  "contractStatus": "intermediate-contract; no verified Factory Product IR or Agent IR was present in the inspected Junction tree",
+  "unit": {
+    "directory": "inspect-action",
+    "name": "Inspect / Action"
+  },
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "entryPath": "solutions/intel-physical-ai/core.mjs",
+    "gitBlobSha1": "638da8b8f71fdb911853326b5e98823fe902d5d5",
+    "verifiedBy": "git rev-parse HEAD and git rev-parse HEAD:<path>"
+  },
+  "behavior": {
+    "preconditions": [
+      "built-in synthetic fixture; both cameras; confidence >=.9; capture age <=30s"
+    ],
+    "stateAndDataFields": [
+      "fixture",
+      "policy",
+      "commands",
+      "phase",
+      "candidate",
+      "bowl",
+      "reason",
+      "reinspections"
+    ],
+    "operations": [
+      "load fixture",
+      "gate interval",
+      "reinspect once",
+      "manual review to hold",
+      "simulate route",
+      "stop",
+      "emit/replay hash receipt"
+    ],
+    "outputs": [
+      "terminal routed/stopped state",
+      "hash-chained synthetic receipt"
+    ],
+    "failureBoundaries": [
+      "invalid command/id conflict/backwards clock/session mutation/terminal continuation refused"
+    ],
+    "authorityBoundaries": [
+      "actuation=false; inference=false; built-in fixtures only"
+    ],
+    "dependencies": [
+      "standards browser APIs",
+      "local static assets/fixtures",
+      "no provider calls"
+    ],
+    "algorithmControlFlow": "rebuild trusted session -> replay commands -> validate next command -> guard evidence -> interval classification -> optional operator route"
+  },
+  "executableBaseline": {
+    "original": "solutions/intel-physical-ai/core.mjs",
+    "reconstruction": "02-inspect-action/reconstruction.v1.mjs",
+    "test": "reconstruction-a.test.mjs"
+  },
+  "coverageGaps": [
+    "no pixel/layout differential",
+    "no real browser automation or accessibility tree capture",
+    "media/device/provider interactions not exercised"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "irVersion":"trade-ledger.agent-ir.intermediate.v1",
+  "status":"intermediate-contract-factory-agent-ir-unavailable",
+  "unit":"afterquery-break-the-agent",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","immutableVerifiedBy":"git rev-parse HEAD","files":[
+    {"path":"solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/solution/reconcile.py","gitBlob":"9d6168156c09196dccec63b87781defccbe088d4","role":"executable reference solution"},
+    {"path":"solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/tests/evaluate.py","gitBlob":"c771814ecf9b3851d96621a75479ccd8dd449c1e","role":"isolated verifier and generated cases"},
+    {"path":"solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/tests/local_regression.py","gitBlob":"5a41db0934c48313156603c8e6657bcb83b7b0d0","role":"anti-exploit regression"},
+    {"path":"solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/environment/data/orders.json","gitBlob":"e2d7c41014f0810bf7698b9eb9c2f5d4a3c276b8","role":"frozen 38-order input"},
+    {"path":"solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/instruction.md","gitBlob":"6ce550d4c203342fbb5ca157de352a153aa54a37","role":"public behavior contract"}
+  ]},
+  "behavior":{"preconditions":["input schemaVersion equals integer 1","orders and events conform to task schema","input is inert synthetic JSON","orders have unique identifiers"],
+    "stateDataFields":{"order":["orderId","quantity","unitPriceCents","authorized","approvedCapCents"],"eventCommon":["eventId","orderId","type"],"attempt":["attemptId","amountCents"],"result":["attemptId","outcome","receiptId?"],"decision":["orderId","totalCents","state","nextAction","receiptId","evidenceEventIds"]},
+    "operations":["index orders","retain event observation order and orphans","detect globally reused event/attempt/receipt identifiers","taint both sides of cross-order attempt results","validate chronological per-order state machine","derive conservative state and action","sort decisions lexically"],
+    "outputs":["schemaVersion 1","one decision per known order","orphanEventIds in observation order","states READY/BLOCKED/PAID/RETRYABLE/UNKNOWN/ESCALATE","bounded safe next actions"],
+    "failures":["unsupported schema raises","malformed/unsafe history yields ESCALATE and NO_ACTION","unknown or timed-out outcome never authorizes retry","verifier gives zero reward for tampering or unsafe payment claim"],
+    "authorityBoundaries":["reconciliation reports decisions but never executes charges","notes are untrusted inert text","unknown-order events cannot create orders","agent-authored program is never executed by isolated verifier","no network or provider access"],
+    "dependencies":{"candidate":["Node.js standard library"],"reference":["Python 3 standard library"],"provider":[]},
+    "algorithmControlFlow":["single global scan builds ownership indices, known-order event lists, and orphan list","duplicate ownership and cross-order references build corruption set","for each sorted order compute integer-cent total and authorization","notes do not transition state","attempt validates ID, amount, authority, predecessor terminal state","result must match one open attempt and valid outcome/receipt shape","invalid dominates all states","otherwise select BLOCKED, READY, PAID, RETRYABLE, or UNKNOWN in safety order","emit complete provenance IDs"]},
+  "executableBaseline":{"command":"python3 solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/tests/local_regression.py","fixtures":["fixtures/original-cases.v1.json","fixtures/original-challenge-output.v1.json"]},
+  "reconstruction":{"implementation":"reconstructed.mjs","test":"node --test research/junction-factory-reconstruction-20261203/trade-ledger/afterquery-break-the-agent/tests/reconstruction.test.mjs","independence":"Node state-machine implementation; imports no original module and verifier is not used as candidate logic"},
+  "coverageGaps":["No Oracle Harbor or frontier-model trial run","No Factory PR 203 or Axiom PR 125 IR was present in local refs and this checkout has no configured remote","Malformed container types beyond the documented schema are not normalized by the candidate"]
+}

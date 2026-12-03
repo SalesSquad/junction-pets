@@ -1,0 +1,65 @@
+{
+  "schema": "junction.browser-capability-ir/v1",
+  "irVersion": "1.0.0",
+  "status": "intermediate-contract",
+  "unit": "supplypulse",
+  "irKind": "IntermediateProductContract",
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "apps/supplypulse/app.mjs",
+    "gitBlobSha": "7331ff3d6f5437ae07cca848eca9ccebdc78f9b3",
+    "entryPoint": "apps/supplypulse/index.html"
+  },
+  "behavior": {
+    "preconditions": [
+      "exactly two admitted saved captures or projected evidence; schemaVersion 1"
+    ],
+    "states": [
+      "loading",
+      "rendered",
+      "unavailable"
+    ],
+    "dataFields": [
+      "schemaVersion",
+      "mode",
+      "asOf",
+      "product",
+      "offers",
+      "limitations",
+      "sourceCaptureSha256"
+    ],
+    "operations": [
+      "loadEvidence",
+      "render",
+      "retailerLink",
+      "projectEvidence"
+    ],
+    "outputs": [
+      "two historical offer cards",
+      "allowlisted source links",
+      "limitations",
+      "fallback notice"
+    ],
+    "failures": [
+      "EVIDENCE_INVALID",
+      "EVIDENCE_UNAVAILABLE",
+      "invalid capture timestamp",
+      "product/price admission failure"
+    ],
+    "authorityBoundary": "Historical comparison only; does not refresh, select current winner, order, start watcher, or access provider credentials.",
+    "dependencies": [
+      "evidence.json",
+      "solutions/context-dev-live-web-decision/live/compare.mjs"
+    ],
+    "algorithmControlFlow": "fetch no-store -> validate fixed evidence shape -> format historical prices/times -> allowlist HTTPS retailer links -> safe fallback"
+  },
+  "executableBaseline": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/supplypulse/reconstruction.test.mjs",
+    "referenceImportsOriginal": true,
+    "network": false
+  },
+  "coverageGaps": [
+    "No real provider, device, payment, deployment, or company data call.",
+    "DOM pixel/layout and full browser accessibility parity not exercised."
+  ]
+}

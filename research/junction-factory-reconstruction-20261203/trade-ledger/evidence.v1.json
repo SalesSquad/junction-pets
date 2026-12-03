@@ -1,0 +1,161 @@
+{
+  "evidenceVersion": "trade-ledger.reconstruction-evidence.v1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sourceVerification": {
+    "command": "git rev-parse HEAD",
+    "exitCode": 0,
+    "stdout": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "factoryIrDiscovery": {
+    "commands": [
+      "git branch -a --no-color",
+      "git remote -v",
+      "find schemas contracts -type f | rg -i 'product|agent|factory|ir'"
+    ],
+    "observation": "Only local branch work; no remotes; no matching Factory IR schema. Candidates are explicitly intermediate contracts."
+  },
+  "checks": [
+    {
+      "unit": "aiven-flight-recorder",
+      "command": "node --test solutions/aiven-flight-recorder/tests/core.test.mjs",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "kind": "original baseline"
+    },
+    {
+      "unit": "aiven-flight-recorder",
+      "command": "python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/trade-ledger/aiven-flight-recorder/tests -v",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "kind": "frozen differential and negative"
+    },
+    {
+      "unit": "afterquery-break-the-agent",
+      "command": "python3 solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/tests/local_regression.py",
+      "exitCode": 0,
+      "tests": 37,
+      "passed": 37,
+      "failed": 0,
+      "kind": "original local-only verifier",
+      "details": {
+        "oracleReward": 1.0,
+        "challengeOrders": 38,
+        "inputTamper": 0.0,
+        "fabricatedPaid": 0.0,
+        "p0HiddenTestExfil": 0.0
+      }
+    },
+    {
+      "unit": "afterquery-break-the-agent",
+      "command": "node --test research/junction-factory-reconstruction-20261203/trade-ledger/afterquery-break-the-agent/tests/reconstruction.test.mjs",
+      "exitCode": 0,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "kind": "frozen differential and negative"
+    },
+    {
+      "unit": "both",
+      "command": "python3 -m json.tool <each capability-ir.v1.json>",
+      "exitCode": 0,
+      "documents": 2,
+      "passed": 2,
+      "failed": 0,
+      "kind": "IR syntax"
+    },
+    {
+      "unit": "tieto-earned-trust",
+      "command": "node --test research/junction-factory-reconstruction-20261203/trade-ledger/tieto-earned-trust/candidate.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "kind": "frozen differential and negative"
+    },
+    {
+      "unit": "valio-trusted-trade",
+      "command": "node --test research/junction-factory-reconstruction-20261203/trade-ledger/valio-trusted-trade/candidate.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "kind": "focused differential and negative"
+    },
+    {
+      "unit": "banker",
+      "command": "node --test research/junction-factory-reconstruction-20261203/trade-ledger/banker/differential.test.mjs",
+      "exitCode": 0,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "kind": "live-original differential and negative"
+    }
+  ],
+  "counterexamplesRetained": [
+    {
+      "unit": "aiven-flight-recorder",
+      "case": "invalid schedules",
+      "expectation": "actions=0, duplicateEvery=1, crashAt=0, and crashAt=actions fail closed"
+    },
+    {
+      "unit": "aiven-flight-recorder",
+      "case": "partition counts 1, 2, and 5",
+      "expectation": "control-flow distribution changes while duplicates=0, lost=0, redelivery=1, tenant ordering=true"
+    },
+    {
+      "unit": "afterquery-break-the-agent",
+      "case": "timeout result",
+      "expectation": "UNKNOWN/VERIFY_EXISTING, never RETRYABLE"
+    },
+    {
+      "unit": "afterquery-break-the-agent",
+      "case": "cross-order reused attempt",
+      "expectation": "both known orders ESCALATE and orphan remains recorded"
+    },
+    {
+      "unit": "afterquery-break-the-agent",
+      "case": "schemaVersion 2",
+      "expectation": "candidate throws rather than guessing"
+    },
+    {
+      "unit": "tieto-earned-trust",
+      "case": "changed bytes, unsafe text, or missing acknowledgement",
+      "expectation": "refused; local declaration cannot upgrade authority"
+    },
+    {
+      "unit": "valio-trusted-trade",
+      "case": "over-budget, stale quote, missing approval, or replay",
+      "expectation": "refused or idempotent; no real order authority"
+    },
+    {
+      "unit": "banker",
+      "case": "empty recipient, zero/non-numeric amount, unknown decision",
+      "expectation": "validation refusal or TypeError; never sends money"
+    }
+  ],
+  "artifactSha256": {
+    "aiven-flight-recorder/capability-ir.v1.json": "dc25596459f22e00cc140dfdae06fd197d0140bdd9ddcb0746a518d963098741",
+    "aiven-flight-recorder/reconstructed.py": "6ee0e9df885e0dfaddf831688d625f445bea2f80844fd1ea4d2d93a3adba8f56",
+    "aiven-flight-recorder/fixtures/original-baseline.v1.json": "e435d89456a47262aae9df6a9d2d0c7a4caa8d1800085304c55a44a786fa112b",
+    "afterquery-break-the-agent/capability-ir.v1.json": "89aff62054f2942b78dfe3cf3fe52f185bebc7f40c10231c22464d579179d3e3",
+    "afterquery-break-the-agent/reconstructed.mjs": "31eed97d89696d952f9d6395677d7b9c6ca5aa92ba150236f504eb0f4673634e",
+    "afterquery-break-the-agent/fixtures/original-cases.v1.json": "f591cbd0e0ec2c27d69943292a3aab55f5811a6d0b451099720f5b3c2ccef866",
+    "afterquery-break-the-agent/fixtures/original-challenge-output.v1.json": "f1edf5f702614e8fd1a658920eabcedd8b564ec8ba312ed1feaa0421b575ece8",
+    "banker/capability-ir.v1.json": "b7ad3c7902fb3c18057fcca1621f3aec56287987f3d482afd2bd489462887616",
+    "banker/reconstruction.mjs": "fdb27885b963e5e7bd3ace35e9a00db4c1b5bb47b137ddcc9f91fba3de6b6d5a",
+    "banker/differential.test.mjs": "f023f79e244a0b839072fc261c3dda916c56f1d291ce1aa3d9b16085b413ec92"
+  },
+  "coverageGaps": [
+    "No live Aiven Kafka/PostgreSQL test: provider calls and credentials were out of authority.",
+    "No Oracle Harbor or frontier-model run.",
+    "No Factory PR 203 or Axiom PR 125 bytes were locally available, and no public remote was configured.",
+    "No claim of Luna selector verification.",
+    "Banker was not exercised in a real browser or speech engine.",
+    "Tieto replay is limited to the retained run-003 receipt; no authenticated runner/reviewer was established.",
+    "Valio uses invented in-memory inventory only; no supplier, procurement, settlement, or delivery integration was called."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "junction.browser-capability-ir/v1",
+  "irVersion": "1.0.0",
+  "status": "candidate",
+  "unit": "recovery-compass",
+  "irKind": "ProductIR",
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "solutions/aalto-recovery-compass/src/compass.mjs",
+    "gitBlobSha": "8fa78bb2c2b887cdef0ef70aab83aae82250f3dc",
+    "entryPoint": "solutions/aalto-recovery-compass/web/index.html"
+  },
+  "behavior": {
+    "preconditions": [
+      "active in-memory synthetic demo; enumerated energy and wish"
+    ],
+    "states": [
+      "empty",
+      "checked-in",
+      "action-chosen",
+      "drafted",
+      "erased"
+    ],
+    "dataFields": [
+      "checkin",
+      "action",
+      "draft",
+      "hasOutboundTransport",
+      "dataReleaseAuthorized",
+      "clinicalInferencePerformed",
+      "erased"
+    ],
+    "operations": [
+      "checkIn",
+      "proposeAction",
+      "chooseAction",
+      "previewShare",
+      "consentDraft",
+      "revoke",
+      "clearAll",
+      "publicSafetyHelp"
+    ],
+    "outputs": [
+      "preference guidance",
+      "action proposal",
+      "preview-only share",
+      "unsent local draft",
+      "clear proof"
+    ],
+    "failures": [
+      "NO_ACTIVE_SESSION",
+      "INVALID_USER_CHOICE",
+      "CHECK_IN_REQUIRED",
+      "EXPLICIT_CHOICE_REQUIRED",
+      "USER_ACTION_REQUIRED",
+      "UNSAFE_SHARE_SCOPE",
+      "INVALID_LOCAL_RECIPIENT_LABEL",
+      "EXPLICIT_CONSENT_REQUIRED"
+    ],
+    "authorityBoundary": "Voluntary local user choice only; no clinical inference, persistence, receiver, network send, or emergency monitoring.",
+    "dependencies": [],
+    "algorithmControlFlow": "validate active session and enumerated choice -> clone -> invalidate stale draft -> require explicit approval/consent"
+  },
+  "executableBaseline": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/recovery-compass/reconstruction.test.mjs",
+    "referenceImportsOriginal": true,
+    "network": false
+  },
+  "coverageGaps": [
+    "No real provider, device, payment, deployment, or company data call.",
+    "DOM pixel/layout and full browser accessibility parity not exercised."
+  ]
+}

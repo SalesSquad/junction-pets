@@ -1,0 +1,64 @@
+{
+  "schema": "junction.browser-capability-ir/v1",
+  "irVersion": "1.0.0",
+  "status": "candidate",
+  "unit": "inspect-batch",
+  "irKind": "AgentIR",
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "solutions/intel-physical-ai/batch/studio/model.mjs",
+    "gitBlobSha": "c8a94f81cf2948491b5aeb2fdb60819de1cb34fc",
+    "entryPoint": "solutions/intel-physical-ai/batch/studio/index.html"
+  },
+  "behavior": {
+    "preconditions": [
+      "seed 0..2^32-1; constrained human operator decisions"
+    ],
+    "states": [
+      "empty",
+      "planned",
+      "dirty",
+      "verified"
+    ],
+    "dataFields": [
+      "request",
+      "receipt",
+      "verified",
+      "revision"
+    ],
+    "operations": [
+      "generate",
+      "edit",
+      "run",
+      "importText",
+      "exportText"
+    ],
+    "outputs": [
+      "synthetic plan",
+      "verified hash-chained receipt",
+      "JSON export"
+    ],
+    "failures": [
+      "invalid seed",
+      "invalid operator decision/reason",
+      "missing batch",
+      "receipt over 2 MiB",
+      "concurrent revision change",
+      "receipt integrity failure"
+    ],
+    "authorityBoundary": "Synthetic simulator only; operator stop and safety gates dominate; evaluator truth joins after outcome.",
+    "dependencies": [
+      "solutions/intel-physical-ai/batch/cell.mjs"
+    ],
+    "algorithmControlFlow": "generate deterministic plan -> edits invalidate receipt -> run conservative cell gate -> replay byte-equivalent receipt -> export"
+  },
+  "executableBaseline": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/inspect-batch/reconstruction.test.mjs",
+    "referenceImportsOriginal": true,
+    "network": false
+  },
+  "coverageGaps": [
+    "No real provider, device, payment, deployment, or company data call.",
+    "DOM pixel/layout and full browser accessibility parity not exercised."
+  ]
+}

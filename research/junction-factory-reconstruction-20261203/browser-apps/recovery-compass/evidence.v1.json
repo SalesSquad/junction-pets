@@ -1,0 +1,27 @@
+{
+  "schema": "junction.browser-reconstruction-evidence/v1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "executor": "local Node.js v22.22.2, offline synthetic fixtures",
+  "commands": [
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/recovery-compass/reconstruction.test.mjs",
+      "finalRun": {
+        "exitCode": 0,
+        "tests": 2,
+        "passed": 2,
+        "failed": 0
+      }
+    }
+  ],
+  "coverage": [
+    "frozen selected original/reconstruction parity",
+    "negative validation and authority boundaries"
+  ],
+  "gaps": [
+    "No full DOM/browser screenshot matrix",
+    "No provider/device/payment/network calls",
+    "Banker original has no exported core, so tests freeze observed source contract rather than importing browser side effects",
+    "SupplyPulse UI behavior uses frozen evidence and pure reconstruction; evidence projection dependency is covered by existing source tests, not repeated here"
+  ],
+  "unit": "recovery-compass"
+}

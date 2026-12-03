@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "junction.intermediate-contract.v1",
+  "unit": "nemotron-vl",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sources": [
+    {
+      "path": "services/nemotron-vl/index.mjs",
+      "gitBlobSha": "b6c319d66baef64e4a9fc01cda5abe51f26505ab"
+    },
+    {
+      "path": "services/nemotron-vl/fixture.mjs",
+      "gitBlobSha": "7083e77db9a53dee15ed79a34ae69a6795505943"
+    },
+    {
+      "path": "services/nemotron-vl/nemotron.test.mjs",
+      "gitBlobSha": "1d14847e8d8c8d08f2eb21d139146b99944b4b0a"
+    },
+    {
+      "path": "services/nemotron-vl/task-observation.mjs",
+      "gitBlobSha": "34821c85dcab12fea2cc211adf9932b9a9b2825b"
+    }
+  ],
+  "executableBaselineRef": "runNemotron/validateRequest",
+  "reconstruction": "reconstructed.mjs",
+  "contract": "Bounded image and benchmark evidence workflow",
+  "authority": "offline reconstruction only; no provider/production authority",
+  "knownGaps": [
+    "Not equivalent to whole source implementation; subset explicitly scoped."
+  ]
+}

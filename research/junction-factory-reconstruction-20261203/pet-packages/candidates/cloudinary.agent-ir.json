@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.cloudinary",
+    "slug": "cloudinary",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/cloudinary/pet.json",
+      "gitBlobSha": "fd80e6b7e1b4853d1c6693c5083c053cbe8fe85b"
+    },
+    {
+      "path": "pets/cloudinary/AGENTS.md",
+      "gitBlobSha": "fd2edbf198d79c1d1f2b2a01aeca43fe7dc4556f"
+    },
+    {
+      "path": "pets/cloudinary/evals.json",
+      "gitBlobSha": "888e8a26a6411b76532a928e48e678a75c78dbcc"
+    },
+    {
+      "path": "pets/cloudinary/responsive-media.mjs",
+      "gitBlobSha": "0af159e403781ecb299ca35fafa659a251fbcc86"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-cloudinary/plugin.json",
+      "gitBlobSha": "2bbf1278f39f4dc4bcdb1a4b93304e95ed86e29e"
+    },
+    {
+      "path": "plugins/junction-cloudinary/assets/source-manifest.json",
+      "gitBlobSha": "e676798a6b9d05dcd075dbe9ff447c12faf2e346"
+    },
+    {
+      "path": "plugins/junction-cloudinary/skills/junction-cloudinary-companion/SKILL.md",
+      "gitBlobSha": "204513b53fae8624092daa94ec8a2a360f65f04b"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "planResponsiveMedia",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-cloudinary/plugin.json",
+      "plugins/junction-cloudinary/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/cloudinary/responsive-media.mjs",
+    "exports": [
+      "planResponsiveMedia"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "0af159e403781ecb299ca35fafa659a251fbcc86"
+  }
+}

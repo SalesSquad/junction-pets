@@ -1,0 +1,141 @@
+{
+  "ir_version": "0.1.0",
+  "ir_kind": "intermediate_capability_contract",
+  "status": "INTERMEDIATE_CONTRACT_FACTORY_AND_AXIOM_IR_UNAVAILABLE",
+  "source_commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "lane": "research-market",
+  "provider_calls": false,
+  "unit": "mariadb-wikipedia-time",
+  "source_artifacts": [
+    {
+      "path": "solutions/mariadb-wikipedia-time/src/chronicle.mjs",
+      "git_blob_sha": "f52e7d2c67be13040e021f655ce9a026ebb6209c",
+      "role": "implementation"
+    },
+    {
+      "path": "solutions/mariadb-wikipedia-time/src/wikipedia.mjs",
+      "git_blob_sha": "da013d6266eff7f099d019b98ae298679102f4f5",
+      "role": "Wikipedia snapshot admission dependency"
+    },
+    {
+      "path": "solutions/mariadb-wikipedia-time/fixtures/synthetic.json",
+      "git_blob_sha": "696d3492b80579597f1ed39a05f85ee2154d4664",
+      "role": "fixture"
+    },
+    {
+      "path": "solutions/mariadb-wikipedia-time/tests/chronicle.test.mjs",
+      "git_blob_sha": "7ead6bd68934bf5025b3f956c4fcf7bbe1b561f2",
+      "role": "behavior tests"
+    },
+    {
+      "path": "solutions/mariadb-wikipedia-time/sql/schema.sql",
+      "git_blob_sha": "04d211f05dbbba9c1df4c01c56e909136b8abfe7",
+      "role": "persistent schema"
+    }
+  ],
+  "behavior_preconditions": [
+    "dataset id/license are nonblank bounded strings; provenance is SYNTHETIC or LICENSED_REPLAY",
+    "at most 5000 revisions with globally unique numeric revision ids and strict UTC timestamps",
+    "synthetic source_url is null; licensed replay source_url is Wikipedia HTTPS and binds its oldid/permanent link to revision id"
+  ],
+  "state_and_data_fields": {
+    "dataset": [
+      "dataset_id",
+      "dataset_license",
+      "provenance",
+      "source_integrity",
+      "retrieved_at",
+      "snapshot_sha256",
+      "attribution",
+      "revisions"
+    ],
+    "revision": [
+      "page_id",
+      "revision_id",
+      "revised_at",
+      "title",
+      "body",
+      "source_url",
+      "ms",
+      "hash"
+    ],
+    "snapshot_status": [
+      "FOUND",
+      "NO_EVIDENCE",
+      "AMBIGUOUS_TIMESTAMP"
+    ],
+    "comparison_status": [
+      "CHANGED",
+      "UNCHANGED",
+      "UNAVAILABLE"
+    ]
+  },
+  "operations": [
+    {
+      "name": "loadDataset",
+      "output": "frozen locally hashed dataset",
+      "failures": [
+        "INVALID_DATASET",
+        "INVALID_REVISION",
+        "DUPLICATE_REVISION",
+        "INVALID_UTC",
+        "SOURCE_URL_REQUIRED",
+        "SOURCE_REVISION_MISMATCH",
+        "SYNTHETIC_SOURCE_MUST_BE_NULL"
+      ]
+    },
+    {
+      "name": "at",
+      "output": "latest revision at or before instant, absence, or same-time ambiguity"
+    },
+    {
+      "name": "compare",
+      "output": "bounded lexical token additions/removals",
+      "failures": [
+        "CROSS_SOURCE_REFUSED"
+      ]
+    },
+    {
+      "name": "reverts",
+      "output": "ordered A-B-A hash candidates within 48 hours"
+    },
+    {
+      "name": "inspect",
+      "output": "offline envelope combining snapshot, optional comparison, revert candidates"
+    }
+  ],
+  "algorithm_control_flow": [
+    "validate and locally SHA-256 hash revision bodies",
+    "filter exact page identity and revisions no later than requested UTC instant",
+    "choose newest revision unless newest timestamp is shared, then refuse as ambiguous",
+    "compare Unicode alphanumeric token sets only within identical page and dataset identity",
+    "scan chronological triples for strict-time A-B-A hashes within 172800000 ms"
+  ],
+  "outputs": {
+    "mode": "OFFLINE_DETERMINISTIC",
+    "provider": "NO_MARIADB_CONNECTION",
+    "verified_live_source": false,
+    "side_effects": "none"
+  },
+  "authority_boundaries": [
+    "local hashes do not verify live Wikipedia source or truth",
+    "lexical differences do not prove truth, bias, or vandalism",
+    "revert candidates are explicitly not vandalism proof",
+    "no MariaDB connection, network fetch, deployment, hardware action, or paid provider"
+  ],
+  "dependencies": {
+    "runtime": [
+      "Node.js built-in crypto",
+      "URL"
+    ],
+    "external": []
+  },
+  "executable_baseline_reference": "node research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/baseline-reference.mjs",
+  "candidate": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/reconstruction.mjs",
+  "frozen_vectors": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/fixtures/original-vectors.json",
+  "coverage_gaps": [
+    "WIKIPEDIA_API_SNAPSHOT admission excluded because it is a separately implemented dependency",
+    "MariaDB, Parquet-M, SQL execution, CLI and Studio behaviors excluded",
+    "no live source or provider qualification"
+  ]
+}

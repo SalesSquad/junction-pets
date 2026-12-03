@@ -1,0 +1,8 @@
+{
+  "schema":"junction.reconstruction.evidence/v1","sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "checks":[
+    {"command":"cd solutions/intel-physical-ai && npm test","exitCode":0,"tests":15,"passed":15,"failed":0},
+    {"command":"node --test research/junction-factory-reconstruction-20261203/industrial-motion/intel-physical-ai/differential.test.mjs","exitCode":0,"tests":7,"passed":7,"failed":0,"cases":"six fixture traces plus negative boundary group"}],
+  "counterexamplesRetained":["route before gate throws","backward time throws","conflicting idempotency key throws","capture at 30001 ms stops as stale","threshold equality never auto-routes"],
+  "coverageGaps":["candidate does not reconstruct canonical serialization, SHA-256 receipt chains or receipt replay","candidate fixture envelope is intentionally smaller than original fixture records","browser UI, CLI, batch, vision Python and simulator subsystems are outside this candidate","no camera, inference, hardware, provider or network calls were made"]
+}

@@ -1,0 +1,34 @@
+{
+  "irVersion": "trade-ledger.intermediate-capability-ir/1.0.0",
+  "status": "intermediate-contract-factory-pr-203-and-axiom-pr-125-unavailable",
+  "unit": "banker",
+  "source": {
+    "repository": "junction-pets",
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "solutions/banker/app.mjs",
+    "gitBlobSha": "93801943392cd66d4e499c66089c70a32b1aaf1a"
+  },
+  "behavior": {
+    "preconditions": ["Browser DOM contains invoice list, request inputs, result, approval dialog and action controls", "Intl.NumberFormat supports fi-FI EUR"],
+    "stateFields": [
+      {"name":"invoices","type":"array<{name:string,cents:integer}>","initial":"three immutable fictional fixtures"},
+      {"name":"balanceCents","type":"integer","initial":0,"persistence":"none"},
+      {"name":"approvalDialogOpen","type":"boolean","initial":false,"persistence":"DOM only"}
+    ],
+    "dataFields": ["recipient:string trimmed", "amount:number converted from input", "voice:boolean", "speechSynthesis capability:boolean"],
+    "operations": [
+      {"name":"renderInvoices","output":"three list rows formatted as EUR and marked avoin"},
+      {"name":"requestPayment","controlFlow":["trim recipient", "Number(amount)", "reject empty/non-finite/non-positive", "round amount*100", "format EUR", "open approval dialog", "optionally speak Finnish prompt"]},
+      {"name":"cancel","output":"Demopyyntö hylätty.","effect":"none"},
+      {"name":"approve","output":"explicit not-sent message","effect":"none"}
+    ],
+    "outputs": ["DOM invoice rows", "validation/result text", "dialog summary", "optional SpeechSynthesisUtterance"],
+    "failures": ["Invalid request returns Finnish validation text without opening dialog", "Missing expected DOM nodes or unsupported dialog API causes an uncaught browser error", "Unknown reconstructed decision throws TypeError"],
+    "authorityBoundaries": ["No account connection", "No payment authority or external side effect", "Approval is simulation only", "Speech is browser-local and optional"],
+    "dependencies": ["browser DOM", "Intl.NumberFormat", "optional Web Speech API"],
+    "algorithm": ["Render fixed invoice fixtures", "Validate a proposed request", "Create a local approval summary", "Record cancel or simulated approval without changing balance or sending money"]
+  },
+  "reconstruction": {"path":"research/junction-factory-reconstruction-20261203/trade-ledger/banker/reconstruction.mjs","kind":"independent pure state transition model"},
+  "executableBaseline": {"path":"research/junction-factory-reconstruction-20261203/trade-ledger/banker/differential.test.mjs","command":"node --test research/junction-factory-reconstruction-20261203/trade-ledger/banker/differential.test.mjs"},
+  "coverageGaps": ["No real browser rendering/layout assertion", "No live speech engine assertion", "Original missing-DOM crash cases are documented but not invoked"]
+}

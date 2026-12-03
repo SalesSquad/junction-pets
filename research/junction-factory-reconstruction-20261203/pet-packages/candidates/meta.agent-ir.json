@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.meta",
+    "slug": "meta",
+    "version": "0.1.3",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/meta/pet.json",
+      "gitBlobSha": "7c798547ca706c806201c829fe0bac5e44943f7a"
+    },
+    {
+      "path": "pets/meta/AGENTS.md",
+      "gitBlobSha": "9e22b86bf2a97b34f643a47fbf3286394add63c8"
+    },
+    {
+      "path": "pets/meta/evals.json",
+      "gitBlobSha": "e111b7182a94b56da286818bcd76f23c09624340"
+    },
+    {
+      "path": "pets/meta/wearable-permission.mjs",
+      "gitBlobSha": "1a3d1860b3a3097c5ea5e90d3bd87b3c7c1e7e2b"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-meta/plugin.json",
+      "gitBlobSha": "8d0cd160f8a78f98eaf30ea10ca819ed199c5b2d"
+    },
+    {
+      "path": "plugins/junction-meta/assets/source-manifest.json",
+      "gitBlobSha": "8295cb567c16be84be6e77fad4845ad6036c1eea"
+    },
+    {
+      "path": "plugins/junction-meta/skills/junction-meta-companion/SKILL.md",
+      "gitBlobSha": "e1fd5b5bfb0e13485b79f1fb09bcb8285c4f6258"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "evaluateWearableHistory",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-meta/plugin.json",
+      "plugins/junction-meta/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/meta/wearable-permission.mjs",
+    "exports": [
+      "evaluateWearableHistory"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "1a3d1860b3a3097c5ea5e90d3bd87b3c7c1e7e2b"
+  }
+}

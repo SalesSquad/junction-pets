@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "factory-reconstruction.ir/v1",
+  "unit": "fleet-control",
+  "classification": "intermediate-contract-reconstructed-from-junction-source",
+  "source": {
+    "repository": "SalesSquad/junction-pets",
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "verification": "git-rev-parse-head-and-blob-pins",
+    "files": [
+      {
+        "path": "services/fleet-control/index.mjs",
+        "gitBlobSha1": "030e470e806993183a42801c278a7724ce471b72"
+      },
+      {
+        "path": "services/fleet-control/index.test.mjs",
+        "gitBlobSha1": "bb126fc53a4cbd277d6d9f35bf799b8bcb3530da"
+      }
+    ]
+  },
+  "contract": {
+    "state": {
+      "inputs": "JSON-compatible values plus explicitly injected effects",
+      "outputs": "JSON-compatible result or typed validation error",
+      "externalEffects": "none in reconstructed candidate"
+    },
+    "behavior": [
+      "validate exactly 34 canonical manifests",
+      "project independently verified cloud/CI/eval/grant status",
+      "runtime execution always false"
+    ],
+    "publicApi": [
+      "validateFleet",
+      "collectFleetStatus"
+    ],
+    "invariants": [
+      "fail closed on malformed input",
+      "do not acquire credentials",
+      "do not perform live provider, deployment, promotion, or remote-write actions"
+    ]
+  },
+  "candidate": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/fleet-control/candidate.mjs",
+    "independent": true,
+    "coverage": "executable core algorithm subset; omissions listed in README.md"
+  },
+  "differentialTest": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/differential.test.mjs"
+  }
+}

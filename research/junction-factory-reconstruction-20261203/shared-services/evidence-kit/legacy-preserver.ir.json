@@ -1,0 +1,16 @@
+{
+  "ir_version":"junction.factory-intermediate/v1",
+  "kind":"intermediate_reconstruction",
+  "unit":"evidence-kit-stoa-v1-historical-preserver",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","path":"services/evidence-kit/src/packet.mjs","git_blob_sha":"191ef4f05b1a9267373650106ee83d04e3ff2ca7"},
+  "preconditions":["input is a JSON-compatible packet object", "payload must identify stoa.evidence-packet/v1", "integrity must identify unsigned sha256"],
+  "state":{"persistent":false,"fields":[]},
+  "operations":["preserveStoaV1(input)"],
+  "outputs":{"success":"frozen historical/v1 wrapper retaining original packet; status historical_requires_revalidation and independentVerification false", "failure":"INVALID_LEGACY_PACKET on schema/signature/hash mismatch"},
+  "failure_authority_boundaries":["Digest match is integrity, not authentication or independent verification.","Legacy review is retained only as history and never promoted.","No source-byte replay, trust pin, or migration is performed."],
+  "dependencies":["canonical JSON and SHA-256 semantics", "Web Crypto SHA-256 in original"],
+  "algorithm":"Clone JSON input; require payload.schema exact, integrity.algorithm sha256 and signed false; compare integrity.sha256 with SHA-256(canonical payload); return historical wrapper retaining original payload.",
+  "executable_baseline":"legacy-preserver-reconstruction.mjs",
+  "tests":"differential.test.mjs",
+  "classification":"Intermediate IR candidate; no Factory Product/Agent IR format was found in assigned source."
+}

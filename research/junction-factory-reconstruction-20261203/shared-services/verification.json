@@ -1,0 +1,17 @@
+{
+  "verificationVersion":"shared-service-reconstruction-verification/v1",
+  "sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "environment":"local Python 3.12.13 and Node runtime; no providers/remotes invoked",
+  "reconstructions":[
+    {"path":"meta-spatial/reconstruction.py","sha256":"bec222094e6b6668883bb2ad7e7850b6c1197f5983ed96e1a00f77f68cd02e04","focusedCommand":"python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/shared-services/meta-spatial -p 'test_*.py' -v","exitCode":0,"tests":2,"passed":2,"failed":0},
+    {"path":"lens-learning/reconstruction.py","sha256":"b30836c8f937dec0d768fb0a44db30aab9847b49fef4efe50448275b2a49cb81","focusedCommand":"python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/shared-services/lens-learning -p 'test_*.py' -v","exitCode":0,"tests":3,"passed":3,"failed":0},
+    {"path":"demo-host/reconstruction.py","sha256":"675f77b1954cdd5c3063f2fa044a10d3089643c506ac37f0d29e8efcabe9bb8e","focusedCommand":"python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/shared-services/demo-host -p 'test_*.py' -v","exitCode":0,"tests":3,"passed":3,"failed":0}
+  ],
+  "sourceBoundChecks":[
+    {"command":"node --test services/meta-spatial/agent.test.mjs","exitCode":0,"tests":37,"passed":37,"failed":0},
+    {"command":"node --test services/demo-host/workflow.test.mjs","exitCode":0,"tests":8,"passed":8,"failed":0},
+    {"command":"python3 -m unittest discover -s services/lens-learning -p 'test_evaluate.py' -v","exitCode":1,"tests":1,"passed":1,"failed":1,"reason":"ProviderProtocol.setUpClass requires FACTORY_CHECKOUT for the real pinned parser; checkout is not provided. Source-origin guard test passed."}
+  ],
+  "notVerified":["real Meta capture/device qualification", "Factory adapter integration and real model accuracy", "live provider/network execution", "PostgreSQL-backed reservation integration", "Chibi host authority or signed receipt", "full service replacement equivalence"],
+  "gaps":["Meta implementation reconstruction covers request validation only; does not reproduce asynchronous scheduler, complete observation validation, proposal ranking, or output generation.","Lens implementation reconstruction covers strict JSON and suite structural budgets; does not reproduce pinned import admission or provider workflow.","Demo reconstruction models injected in-memory reservation protocol; does not reproduce SQL concurrency/constraints or external capabilities."]
+}

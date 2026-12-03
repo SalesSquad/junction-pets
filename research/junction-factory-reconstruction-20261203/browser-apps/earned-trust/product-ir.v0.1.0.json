@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractStatus": "intermediate-product-ir-candidate",
+  "unit": "earned-trust",
+  "product": "Earned Trust Review desk",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "catalogOrdinal": 19,
+  "source": {
+    "entryPoint": "solutions/tieto-earned-trust/desk/index.html",
+    "files": [
+      {
+        "path": "solutions/tieto-earned-trust/desk/app.mjs",
+        "gitBlobSha": "c1c43f4fb2e14fab137fb850755025875b07a69a"
+      },
+      {
+        "path": "solutions/tieto-earned-trust/desk/review.mjs",
+        "gitBlobSha": "1ea4ac0da1d804a1c456eb9e4803c62a54bb447b"
+      }
+    ]
+  },
+  "behavior": {
+    "preconditions": [
+      "Static assets served in a modern browser; inputs satisfy the stated local schema unless testing refusal.",
+      "No provider credentials or production authority are assumed."
+    ],
+    "stateFields": [
+      "accepted receipt model",
+      "gate rows",
+      "reviewer declaration"
+    ],
+    "operations": [
+      "import exact allowlisted bytes",
+      "derive gates",
+      "declare explicit decision",
+      "serialize safe JSON"
+    ],
+    "outputs": [
+      "review gate matrix",
+      "unauthenticated local declaration"
+    ],
+    "failures": [
+      "empty/oversize/malformed UTF-8/JSON",
+      "SHA mismatch",
+      "unaccepted model",
+      "invalid decision/text/acknowledgment"
+    ],
+    "authorityBoundary": "Demo review only; not source authentication, GitHub acceptance, merge permission, release approval, or identity attestation.",
+    "dependencies": [
+      "Web Crypto SHA-256",
+      "File/DOM download"
+    ],
+    "algorithmControlFlow": "Snapshot bytes before async digest; accept one exact SHA; WeakSet brands model; render observed and UNKNOWN gates; require explicit acknowledged decision."
+  },
+  "executableBaselineReference": "node --test solutions/tieto-earned-trust/review.test.mjs",
+  "reconstruction": {
+    "implementation": "reconstruction.mjs",
+    "test": "reconstruction.test.mjs",
+    "independence": "Clean-room small behavioral kernel derived from observed input/output contract; does not import or wrap original implementation.",
+    "coverageGap": "Browser DOM layout, CSS/pixels, accessibility tree, and optional/real provider integration are not differentially exercised."
+  }
+}

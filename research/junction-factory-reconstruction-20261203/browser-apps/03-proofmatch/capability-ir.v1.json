@@ -1,0 +1,60 @@
+{
+  "schema": "junction.browser-capability-ir.v1",
+  "candidateVersion": "1.0.0",
+  "contractStatus": "intermediate-contract; no verified Factory Product IR or Agent IR was present in the inspected Junction tree",
+  "unit": {
+    "directory": "proofmatch",
+    "name": "ProofMatch"
+  },
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "entryPath": "solutions/espoo-proofmatch/matcher.mjs",
+    "gitBlobSha1": "c74fc34ef00848b0527f9025c5087a8a5a570d57",
+    "verifiedBy": "git rev-parse HEAD and git rev-parse HEAD:<path>"
+  },
+  "behavior": {
+    "preconditions": [
+      "validated role/candidate IDs, dates, unique evidence; explicit as-of date"
+    ],
+    "stateAndDataFields": [
+      "role requirements/windows",
+      "candidate evidence/availability",
+      "score rows",
+      "meeting ledger/consents"
+    ],
+    "operations": [
+      "validate",
+      "match weighted evidence",
+      "rank deterministically",
+      "find shared slots",
+      "draft/propose/transition meeting"
+    ],
+    "outputs": [
+      "explainable score with evidence",
+      "ranked candidates",
+      "conflict-checked meeting proposal"
+    ],
+    "failureBoundaries": [
+      "malformed or duplicate data refused; unknown skills retained; conflicts/no consent block draft"
+    ],
+    "authorityBoundaries": [
+      "no hiring/rejection decision; no real consent or communication; synthetic data"
+    ],
+    "dependencies": [
+      "standards browser APIs",
+      "local static assets/fixtures",
+      "no provider calls"
+    ],
+    "algorithmControlFlow": "validate entities -> filter evidence by asOf -> weighted rows -> lexical tie-break -> availability/conflict and consent gate"
+  },
+  "executableBaseline": {
+    "original": "solutions/espoo-proofmatch/matcher.mjs",
+    "reconstruction": "03-proofmatch/reconstruction.v1.mjs",
+    "test": "reconstruction-a.test.mjs"
+  },
+  "coverageGaps": [
+    "no pixel/layout differential",
+    "no real browser automation or accessibility tree capture",
+    "media/device/provider interactions not exercised"
+  ]
+}

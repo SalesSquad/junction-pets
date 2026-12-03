@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractStatus": "intermediate-product-ir-candidate",
+  "unit": "valio-portfolio",
+  "product": "Trusted Trade Hankintasuunnittelu",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "catalogOrdinal": 21,
+  "source": {
+    "entryPoint": "apps/companion-browser-apps/valio-planner/index.html",
+    "files": [
+      {
+        "path": "apps/companion-browser-apps/valio-planner/app.mjs",
+        "gitBlobSha": "0890b2236dbef8011ad976d0f021fdf7e8f8904e"
+      },
+      {
+        "path": "apps/companion-browser-apps/valio-planner/index.html",
+        "gitBlobSha": "1f5ff4f21450a6a8dff7033d3b630aedfad2256b"
+      },
+      {
+        "path": "solutions/valio-trusted-trade/src/procurement-planner.mjs",
+        "gitBlobSha": "6d77de24dfd13b28de6023ac3df96d796cc1db9a"
+      }
+    ]
+  },
+  "behavior": {
+    "preconditions": [
+      "Modern browser module runtime; fictional catalog resolves via source-relative import (catalog copy omits fixture.mjs, a recorded parity gap)."
+    ],
+    "stateFields": [
+      "milk litres",
+      "oat litres",
+      "budget",
+      "rendered option cards/status"
+    ],
+    "operations": [
+      "parse exact decimal budget",
+      "plan cost/resilience/footprint baskets",
+      "render line items"
+    ],
+    "outputs": [
+      "three synthetic options with budget/supplier/carbon fields"
+    ],
+    "failures": [
+      "invalid decimal budget",
+      "BUDGET_EXCEEDED",
+      "INSUFFICIENT_AVAILABILITY"
+    ],
+    "authorityBoundary": "Pure deterministic planning over fictional catalog; no network, order, supplier claim, reservation, or payment.",
+    "dependencies": [
+      "procurement-planner module",
+      "fixture.mjs expected beside app but absent from catalog",
+      "Intl.NumberFormat"
+    ],
+    "algorithmControlFlow": "Convert EUR to integer cents; build two requirements; enumerate deterministic portfolio policies; render equivalence and budget status."
+  },
+  "executableBaselineReference": "node --test solutions/valio-trusted-trade/tests/portfolio-planner.test.mjs",
+  "reconstruction": {
+    "implementation": "reconstruction.mjs",
+    "test": "reconstruction.test.mjs",
+    "independence": "Clean-room behavioral kernel; no original imports.",
+    "coverageGap": "Catalog entry is not independently runnable because app imports absent ./fixture.mjs and ../../../solutions/...; DOM/CSS not exercised."
+  }
+}

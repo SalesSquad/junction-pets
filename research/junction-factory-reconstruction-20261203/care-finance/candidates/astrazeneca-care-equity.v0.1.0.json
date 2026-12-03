@@ -1,0 +1,68 @@
+{
+  "irVersion": "factory-reconstruction-ir/0.1.0",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "lane": "care-finance",
+  "status": "INTERMEDIATE_CONTRACT",
+  "factoryPr203Available": false,
+  "axiomPr125Available": false,
+  "id": "astrazeneca-care-equity",
+  "kind": "ProductIRCandidate",
+  "sources": [
+    {
+      "path": "solutions/astrazeneca-care-equity/src/engine.mjs",
+      "gitBlobSha": "a49354cc241bd97de79f4ca8e04f82999181c7d4"
+    },
+    {
+      "path": "solutions/astrazeneca-care-equity/tests/engine.test.mjs",
+      "gitBlobSha": "fd0ec780321928fd9b32107509daa41ce63b383a"
+    },
+    {
+      "path": "solutions/astrazeneca-care-equity/tests/guardrails.test.mjs",
+      "gitBlobSha": "83603ad1622ab85679212200c8d6e341ab7dc4cb"
+    }
+  ],
+  "preconditions": [
+    "equity-fixture-v1 with synthetic or attested cleared aggregate provenance",
+    "traceable source metadata",
+    "distinct known regions/indicator",
+    "comparable period/standardization"
+  ],
+  "stateData": [
+    "dataset/source/indicator/region evidence",
+    "values, intervals and cohort n"
+  ],
+  "operations": [
+    "assess",
+    "exportProposal"
+  ],
+  "outputs": [
+    "REFUSED|NOT_COMPARABLE|SUPPRESSED|INSUFFICIENT_EVIDENCE|NO_ACTION_GAP|ACTION_REVIEW",
+    "evidence-bound draft export"
+  ],
+  "failures": [
+    "unknown/unattested provenance",
+    "missing comparison",
+    "invalid measures",
+    "period/standardization mismatch",
+    "n <30 suppression"
+  ],
+  "authority": [
+    "regional aggregate decision support only",
+    "draft requires human approval",
+    "no individual inference, causal claim, clinical decision, live-data assertion or export effect"
+  ],
+  "dependencies": [
+    "Node WebCrypto"
+  ],
+  "algorithm": [
+    "validate provenance and rows",
+    "suppress small cohorts",
+    "test interval overlap",
+    "apply better-direction gap",
+    "emit draft-only action review"
+  ],
+  "baseline": [
+    "node --test solutions/astrazeneca-care-equity/tests/*.test.mjs"
+  ],
+  "reconstruction": "reconstructed/care-equity.mjs"
+}

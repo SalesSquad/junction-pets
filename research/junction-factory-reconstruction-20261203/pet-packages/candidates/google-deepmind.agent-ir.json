@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.google-deepmind",
+    "slug": "google-deepmind",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/google-deepmind/pet.json",
+      "gitBlobSha": "612d1125a742c86a8566f56cbc7ba4105c34850d"
+    },
+    {
+      "path": "pets/google-deepmind/AGENTS.md",
+      "gitBlobSha": "bc82d423b039212299f48d9fc7593958c56599f1"
+    },
+    {
+      "path": "pets/google-deepmind/evals.json",
+      "gitBlobSha": "b2767c4013fb4b13e8006e613599a99e60bac1e8"
+    },
+    {
+      "path": "pets/google-deepmind/evaluation-plan.mjs",
+      "gitBlobSha": "08066bd909b9f63c9753a6237266beee8b16deda"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-google-deepmind/plugin.json",
+      "gitBlobSha": "f39ab102f210ff8ab92800b9ccc092713c9d6f94"
+    },
+    {
+      "path": "plugins/junction-google-deepmind/assets/source-manifest.json",
+      "gitBlobSha": "66143ce0d29dc10ecab2a035d4caa592c56c386d"
+    },
+    {
+      "path": "plugins/junction-google-deepmind/skills/junction-google-deepmind-companion/SKILL.md",
+      "gitBlobSha": "b22e123cace98de18add6ba41900729ded3cdca8"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "checkEvaluationPlan",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-google-deepmind/plugin.json",
+      "plugins/junction-google-deepmind/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/google-deepmind/evaluation-plan.mjs",
+    "exports": [
+      "checkEvaluationPlan"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "08066bd909b9f63c9753a6237266beee8b16deda"
+  }
+}

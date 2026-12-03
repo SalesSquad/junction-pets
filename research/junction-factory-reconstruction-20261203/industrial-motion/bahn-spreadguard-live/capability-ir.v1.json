@@ -1,0 +1,17 @@
+{
+  "schema":"junction.reconstruction.capability-ir/v1", "status":"intermediate-contract", "id":"bahn-spreadguard-live",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","files":[
+    {"path":"solutions/bahn-spreadguard-live/dispatch.py","gitBlob":"e3b0fcbabc86f495e8cca57e605640777e507308"},
+    {"path":"solutions/bahn-spreadguard-live/test_dispatch.py","gitBlob":"714bfe6274bb2d3ad7b3f6fdae0e5be6a1a06c60"}]},
+  "executableBaseline":"python -m unittest solutions/bahn-spreadguard-live/test_dispatch.py",
+  "preconditions":["official spread-0.1.0 SDK installed","world exposes client.map, roster and act","monotonic official events"],
+  "stateFields":["requests","orders","posts","outbox","trust","urgent","active_drivers","driver_places","expenses_by_order","paid_by_order","booked_fees"],
+  "dataFields":["directed roads/minutes","requests with legs/options/windows","orders","gigs","ledger lines","driver roster and positions"],
+  "operations":["quote","fees_for","post","handle","rejoin","open_at","remaining_fee_budget"],
+  "outputs":["quote/post/reprice/release actions","deterministic fee schedules","rebuilt in-memory state"],
+  "failures":["unknown roads use 420 minutes","malformed/nonpositive revenue is quarantined to one cent","closed windows yield infeasible slack","SDK action errors are locally contained"],
+  "authorityBoundaries":["strategy proposes official SDK actions only","no board/final execution authority","no guarantee of calibration or delivery","reconstruction is offline and non-networked"],
+  "dependencies":["Python 3","original: spread==0.1.0; reconstruction: standard library"],
+  "algorithm":"Index directed roads; conservatively inflate travel, honor site windows/hours, select profitable feasible quote; cap routine driver commitment at 85% and urgent rescue at 102% of order revenue after expenses/commitments; consume idempotent events and rebuild on rejoin.",
+  "controlFlow":["price_request -> feasibility/slack -> quote","order_won -> post fee schedule","gig/deadline/ledger events -> state update and optional reprice/release","rejoin -> snapshot plus ordered history replay"]
+}

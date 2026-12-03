@@ -1,0 +1,1 @@
+import test from'node:test';import assert from'node:assert/strict';import{parseBudget,plan}from'./reconstruction.mjs';test('integer money and shortage',()=>{assert.equal(parseBudget('12,34'),1234);assert.throws(()=>parseBudget('1e2'));assert.throws(()=>plan([],[{family:'milk',quantityLitres:1}],100),/INSUFFICIENT/) });

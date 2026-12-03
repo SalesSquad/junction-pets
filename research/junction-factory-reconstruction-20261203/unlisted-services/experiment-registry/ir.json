@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "factory-reconstruction.ir/v1",
+  "unit": "experiment-registry",
+  "classification": "intermediate-contract-reconstructed-from-junction-source",
+  "source": {
+    "repository": "SalesSquad/junction-pets",
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "verification": "git-rev-parse-head-and-blob-pins",
+    "files": [
+      {
+        "path": "services/experiment-registry/registry.mjs",
+        "gitBlobSha1": "4fcb686625b17efcfa6a7e2e29930fe15244287d"
+      },
+      {
+        "path": "services/experiment-registry/registry.test.mjs",
+        "gitBlobSha1": "dc9eed345f97d0554a1e9aeccc33ccdbd3d97e52"
+      },
+      {
+        "path": "services/experiment-registry/inbox.mjs",
+        "gitBlobSha1": "59de558b03d1aa0533ecbbbe19bbb00aaa59ca8c"
+      },
+      {
+        "path": "services/experiment-registry/inbox.test.mjs",
+        "gitBlobSha1": "b294fdb34288c3f0b63f9be0e1fa195549f2bd0e"
+      },
+      {
+        "path": "services/experiment-registry/auto_sync.py",
+        "gitBlobSha1": "4ea0763baa3b4696b92a3588d667a5203e3e4d8c"
+      },
+      {
+        "path": "services/experiment-registry/test_auto_sync.py",
+        "gitBlobSha1": "ad0c4074af8027f83317e07b7eb16883edad4ab7"
+      },
+      {
+        "path": "services/experiment-registry/verda_collect.py",
+        "gitBlobSha1": "c2a18463dfceea48501c15230fe4452f682b0a4d"
+      },
+      {
+        "path": "services/experiment-registry/test_verda_collect.py",
+        "gitBlobSha1": "b24d240b8c38cc41a607d1a60f84cde7fe78e0e0"
+      }
+    ]
+  },
+  "contract": {
+    "state": {
+      "inputs": "JSON-compatible values plus explicitly injected effects",
+      "outputs": "JSON-compatible result or typed validation error",
+      "externalEffects": "none in reconstructed candidate"
+    },
+    "behavior": [
+      "validate immutable experiment records",
+      "atomic create-only persistence",
+      "policy comparison and promotion planning"
+    ],
+    "publicApi": [
+      "validateRun",
+      "compareRuns",
+      "recordRun"
+    ],
+    "invariants": [
+      "fail closed on malformed input",
+      "do not acquire credentials",
+      "do not perform live provider, deployment, promotion, or remote-write actions"
+    ]
+  },
+  "candidate": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/experiment-registry/candidate.mjs",
+    "independent": true,
+    "coverage": "executable core algorithm subset; omissions listed in README.md"
+  },
+  "differentialTest": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/differential.test.mjs"
+  }
+}

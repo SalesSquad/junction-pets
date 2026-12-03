@@ -1,0 +1,7 @@
+# Trade-ledger reconstruction slice
+
+This slice is pinned to Junction `4f487d9a242838c0e751f418ee360b3b0d35b8da`, verified as the actual local `HEAD`. It contains one versioned machine-readable intermediate IR and an independent executable reconstruction for each owned unit: `aiven-flight-recorder`, `afterquery-break-the-agent`, `tieto-earned-trust`, `valio-trusted-trade`, and `banker`. The unit tests freeze or directly execute original behavior and cover focused differential and negative cases.
+
+No Factory Product IR/Agent IR was available in this checkout: `git branch -a` reported only `work`, `git remote -v` was empty, GitHub CLI had no authenticated session, and no relevant schema was found below `schemas/` or `contracts/`. Factory PR 203 and Axiom PR 125 could therefore not be inspected. Every candidate is explicitly labeled an intermediate contract rather than claiming compatibility with unavailable IR bytes.
+
+Each IR records exact source path and Git blob SHA, behavior preconditions, state/data fields, operations, outputs, failure and authority boundaries, dependencies, control flow, reconstruction path, executable baseline, and coverage gaps. [`evidence.v1.json`](evidence.v1.json) aggregates exact commands, exit codes, test counts, artifact hashes, retained counterexamples, and gaps; the Tieto and Valio directories also retain unit evidence. No live provider, company data, deployment, model execution, remote write, or Luna selector-verification claim was used.

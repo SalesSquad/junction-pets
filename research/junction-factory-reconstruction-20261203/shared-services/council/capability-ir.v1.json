@@ -1,0 +1,26 @@
+{
+  "irVersion": "junction.intermediate-capability.v1",
+  "classification": "intermediate-contract",
+  "classificationReason": "No Factory Product IR or Agent IR schema is present in the pinned Junction tree; this candidate must be translated by Factory rather than represented as Factory-native IR.",
+  "unit": "council",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sources": [
+    {"path":"services/council/council/core.py","gitBlobSha":"db0db111b4b9700b0d7f0a2936febf7017527c7e","role":"workflow, validation, policy binding"},
+    {"path":"services/council/council/bridge.py","gitBlobSha":"574813732d1dfd8d355da2c522228d19a20a8ce2","role":"canonical request decoder"},
+    {"path":"services/council/council/replay.py","gitBlobSha":"618415c78e585708f4d388b0c56343e091289b97","role":"reservation and replay fencing"},
+    {"path":"services/council/council/artifacts.py","gitBlobSha":"cdb9a91179cbd1929982ea7995357050c8a27d4f","role":"parent artifact access/consumption"},
+    {"path":"contracts/pet-collaboration/v1/request.schema.json","gitBlobSha":"fe3ac5fdca305a7d6a1f164c55c8925142bf3d4d","role":"collaboration input schema"},
+    {"path":"services/council/tests/test_council.py","gitBlobSha":"32ab01639106e1bf76d27ead9acb30630a5d28ec","role":"behavior fixture"}
+  ],
+  "preconditions": ["authenticated host-supplied caller", "exactly two fresh v1 read requests", "durable host replay reservation", "synthetic or public scoped context", "current per-step host policy decision"],
+  "state": {"fields":["caller","handoffs[2]","reservation","results[0..2]","review_status"],"transitions":["validated->reserved","reserved->first-authorized->first-executed","first-executed->second-authorized->second-executed","second-executed->human-review->complete"]},
+  "operations": ["decode canonical chain", "validate reservation", "re-authorize each hop", "invoke read-only pet", "bind parent artifact receipt", "interrupt for review"],
+  "outputs": ["two bounded result records", "review status", "host-bound artifact/consumption metadata"],
+  "failures": ["InvalidRun for malformed/stale/cross-scope input", "PolicyDenied for absent, expired or mismatched host decision", "replay conflict", "artifact receipt/access mismatch"],
+  "authorityBoundary": ["Council proposes/routes only", "JSON authorityRef is not authority", "host owns identity, Cedar/consent, source verification, replay store, fence, artifact access and effects", "external effects are prohibited in this slice", "model output cannot grant access"],
+  "dependencies": ["Python", "LangGraph", "FastAPI boundary", "injected HostPolicy/PetExecutor/ReplayStore/ArtifactStore"],
+  "controlFlow": ["fail-closed structural decode", "cross-hop invariant checks", "atomic replay reservation", "step-local decision equality and freshness checks", "execute A-to-B", "verify parent receipt/access", "execute B-to-C", "human interrupt/review"],
+  "candidate": {"implementation":"candidate_v1.py","tests":"differential_test.py","independence":"pure state model; does not import or call original implementation"},
+  "baseline": {"kind":"executable-original","command":"PYTHONPATH=services/council python -m pytest -q services/council/tests/test_bridge.py services/council/tests/test_council.py services/council/tests/test_postgres_replay.py","providerCalls":false},
+  "coverageGaps": ["candidate does not reconstruct LangGraph checkpoint serialization", "no PostgreSQL replay integration", "no real Chibi host, provider, private context or external effect", "Factory PR 203 and Axiom PR 125 artifacts are not present in this repository and were not used"]
+}

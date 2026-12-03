@@ -1,0 +1,25 @@
+{
+  "irVersion":"junction.intermediate-capability.v1",
+  "classification":"intermediate-contract",
+  "classificationReason":"Pinned Junction contains no Factory Product IR/Agent IR schema; this is a machine-readable translation candidate, not a claim of Factory-native conformance.",
+  "unit":"dispatch-ledger",
+  "sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sources":[
+    {"path":"services/dispatch-ledger/ledger.mjs","gitBlobSha":"ead5906cc941311ae136eb92df3c75f704530546","role":"runtime operations and SQL"},
+    {"path":"services/dispatch-ledger/001_dispatch_ledger.sql","gitBlobSha":"07c53c6edfd45a905d4e709acc0821e7b7696538","role":"state/schema constraints"},
+    {"path":"services/dispatch-ledger/ledger.test.mjs","gitBlobSha":"442eea4ab08fa4b77ac17dd54222e47b0dc4b790","role":"deterministic fixture and boundary behavior"},
+    {"path":"services/dispatch-ledger/pg-integration.mjs","gitBlobSha":"b71349155b3040fe9e86503bfac3711890bb94e5","role":"PostgreSQL executable integration baseline"}
+  ],
+  "preconditions":["query-capable PostgreSQL adapter", "tenant and pet scoped claim", "40-hex source commit and 64-hex input digest", "live matching owner/fencing ticket for mutation"],
+  "data":{"job":["job_id","tenant_id","pet_id","source_commit","input_sha256","idempotency_key","state","attempts","max_attempts","priority","lease_owner","lease_expires_at","fencing_token","next_run_at"],"effect":["effect_id","job_id","tenant_id","effect_idempotency_key","scope","payload_sha256","host_grant_receipt_sha256","state","provider_receipt_sha256"],"result":["job_id","fencing_token","result_sha256","completed_at"]},
+  "stateTransitions":["enqueue: absent->queued", "claim: queued|expired-leased->leased and fence++", "heartbeat: leased->leased", "fail: leased->queued|dead_letter", "recover: expired-leased->queued|dead_letter", "record effect: live-leased->pending outbox", "deliver: pending->delivered", "complete: live-leased with all effects delivered->completed+immutable result"],
+  "operations":["enqueueJob","claimNextJob","heartbeat","recordEffectIntent","markEffectDelivered","completeJob","failJob","recoverExpiredLeases"],
+  "outputs":["job/lease row", "immutable outbox intent", "provider receipt binding", "immutable result row", "null when no claim"],
+  "failures":["TypeError before DB for invalid input", "IdempotencyCollisionError", "StaleLeaseError for expired/reassigned/colliding mutation", "database error"],
+  "authorityBoundary":["tenant/pet scope is mandatory", "fencing rejects superseded workers", "ledger records intent but cannot authorize or execute provider effects", "host must revalidate grant/revocation at execution", "provider idempotency is required for external exactly-once semantics"],
+  "dependencies":["Node.js", "PostgreSQL clock/transactions", "FOR UPDATE SKIP LOCKED", "host grant verifier and provider executor outside module"],
+  "controlFlow":["validate before query", "idempotent insert or exact-equality conflict", "priority/next-run ordered row lock", "lease owner+fence+expiry predicate on every mutation", "outbox delivery gate before atomic completion/result insert", "bounded retry/dead letter repair"],
+  "candidate":{"implementation":"candidate_v1.mjs","tests":"differential.test.mjs","independence":"in-memory protocol model; no SQL text or original imports"},
+  "baseline":{"kind":"executable-original","command":"node --test services/dispatch-ledger/ledger.test.mjs","databaseCommand":"JUNCTION_TEST_POSTGRES_URL=<ephemeral-url> node services/dispatch-ledger/pg-integration.mjs","providerCalls":false},
+  "coverageGaps":["candidate cannot establish PostgreSQL isolation/locking", "PostgreSQL integration requires an unavailable explicit test URL", "no host grant or provider execution", "Factory PR 203 and Axiom PR 125 artifacts are absent locally"]
+}
