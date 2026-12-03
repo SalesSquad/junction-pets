@@ -8,6 +8,12 @@ import { redact } from "../src/lib/redact.ts";
 const paths=new Map([["/api/exa/search","exa.search"],["/api/typesafe/judge","typesafe.judge"],["/api/write","writer.hosted"]]);
 const loopback=new Set(["127.0.0.1","::1","::ffff:127.0.0.1"]);
 const safeToken=s=>typeof s==="string"&&/^[A-Za-z0-9_.~-]{32,256}$/.test(s);
+export function validatePublicResearchInput(body){
+ if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).sort().join(",")!=="dataScope,question"||body.dataScope!=="public"||typeof body.question!=="string"||body.question.trim().length<5||body.question.length>2000)
+  return {status:400,error:"only explicitly public question (5–2000 characters); no private documents, grants or actions"};
+ if(Object.keys(redact(body.question).removed).length)return {status:400,error:"detected identifier; public research requires de-identified public questions"};
+ return null;
+}
 export function createPublicResearch({token,health,enabledHost=true,writer=false,fetchRelay}={}){
  let busy=false;
  const enabled=enabledHost&&safeToken(token);
@@ -21,9 +27,7 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
  }
  async function run(req,body){
   const denial=admit(req);if(denial)return denial;
-  if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).sort().join(",")!=="dataScope,question"||body.dataScope!=="public"||typeof body.question!=="string"||body.question.trim().length<5||body.question.length>2000)
-   return {status:400,error:"only explicitly public question (5–2000 characters); no private documents, grants or actions"};
-  if(Object.keys(redact(body.question).removed).length)return {status:400,error:"detected identifier; public research requires de-identified public questions"};
+  const invalid=validatePublicResearchInput(body);if(invalid)return invalid;
   if(!health?.exa||!health?.typesafe)return {status:503,error:"search and typed source reviewer required"};
   if(busy)return {status:429,error:"one active public research request per relay"};
   busy=true;

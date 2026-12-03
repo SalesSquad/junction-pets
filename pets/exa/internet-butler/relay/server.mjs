@@ -6,6 +6,7 @@ import { appendFileSync, readFileSync, existsSync } from "node:fs";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { exaMcpSearch } from "./exa-mcp.mjs";
 import { createPublicResearch } from "./public-research.mjs";
+import { createResearchTasks } from "./research-tasks.mjs";
 import { homedir } from "node:os";
 import { IMAGES_HEADER, localDecisions, logprobDecisions, openaiDecisions, typesafeJev } from "../src/decide/decide.ts";
 import { amendmentsAfter, thenNowNext, OFFICIAL_DOMAINS, REGISTRY } from "../src/timetravel/timetravel.ts";
@@ -91,6 +92,7 @@ const AGENT_CARD = {
   ask: { method: "POST", path: "/api/agent/ask", input: { question: "plain words, any language", date: "YYYY-MM-DD (optional: read from the question, else today)", private: "true keeps the question on this machine (on-device judge and catalog only)", steps: "false skips the Exa next-step search" }, output: "covered, answer, then, now, changed, evidence {url, quote, asOf}, agreed, reviewNeeded, asked[], nextSteps[], needsHuman[]" },
   alsoOffers: [
     { method: "POST", path: "/api/agent/research", for: "opt-in authenticated loopback public research; cited advisory claims only; no actions", enabled: false },
+    { method: "POST", path: "/api/agent/tasks", for: "durable public research and bounded evidence-change monitoring; explicit advance or resume only", enabled: false },
     { method: "POST", path: "/api/catalog/search", for: "find a right by meaning, on the device" },
     { method: "POST", path: "/api/announced", for: "announced, not-yet-in-force changes to a provision (Exa on government sites)" },
     { method: "POST", path: "/api/next-steps", for: "where to send a claim, the time limit, what was reported that day (Exa)" },
@@ -137,13 +139,14 @@ export function createRelay(options = {}) {
     writer: process.env.BUTLER_PUBLIC_RESEARCH_WRITER === "1",
     ...options.publicResearch,
   });
-  return createServer(async (req, res) => {
+  const tasks = createResearchTasks({ research, path: process.env.BUTLER_RESEARCH_TASK_DB, ...options.researchTasks });
+  const server = createServer(async (req, res) => {
     const started = Date.now();
     const url = new URL(req.url ?? "/", "http://relay");
     // Method, path, status and latency only: no bodies, no queries, no keys.
     res.once("finish", () => console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`));
     try {
-      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled } : x) });
+      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
       if (req.method === "GET" && url.pathname === "/api/knowledge") {
         // What has been collected for this agent to retrieve from: stored knowledge with counts, and the live sources.
         let catalog = null;
@@ -176,6 +179,13 @@ export function createRelay(options = {}) {
         return;
       }
       if (req.method !== "POST") return send(res, 404, { error: "not found" });
+      if (url.pathname === "/api/agent/tasks") {
+        const denied = tasks.admit(req);
+        if (denied) return send(res,denied.status,{error:denied.error});
+        const {json} = await readJson(req,8192);
+        const result = await tasks.run(req,json);
+        return send(res,result.status,result.body??{error:result.error});
+      }
       if (url.pathname === "/api/agent/research") {
         const denied = research.admit(req);
         if (denied) return send(res,denied.status,{error:denied.error});
@@ -485,6 +495,8 @@ export function createRelay(options = {}) {
       return send(res, status >= 400 && status < 600 ? status : 502, { error: String(err?.message ?? err).slice(0, 300) });
     }
   });
+  server.once("close",()=>tasks.close());
+  return server;
 }
 
 async function exa(path, payload) {
