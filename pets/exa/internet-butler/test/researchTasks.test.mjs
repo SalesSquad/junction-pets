@@ -14,7 +14,7 @@ const spec=(overrides={})=>({op:"create",requestKey:"synthetic-request-001",inpu
 const op=(name,j,more={})=>({op:name,id:j.id,expectedRevision:j.rev,...more});
 function fixture(){
  let value="The museum opens at 10 AM every weekday.", mode="ok",calls=0, release=null;
- const research=createPublicResearch({token,health:{exa:true,typesafe:true,writer:false},fetchRelay:async(path,init)=>{
+ const transport=async(path,init)=>{
   calls++;const b=JSON.parse(init.body);
   if(release){const hold=release;release=null;await hold;}
   if(mode==="unavailable")return new Response("",{status:503});
@@ -30,8 +30,9 @@ function fixture(){
    }else answers[k]={type:"score",score:1,confidence:.9,probabilities:{}};
   }
   return Response.json({answers});
- }});
- return {research,setText:t=>{value=t;},setMode:m=>{mode=m;},hold:p=>{release=p;},calls:()=>calls};
+ };
+ const research=createPublicResearch({token,health:{exa:true,typesafe:true,writer:false},fetchRelay:transport});
+ return {research,transport,setText:t=>{value=t;},setMode:m=>{mode=m;},hold:p=>{release=p;},calls:()=>calls};
 }
 function env(t,opts={}){
  const dir=mkdtempSync(join(realpathSync(tmpdir()),"butler-task-"));
@@ -130,4 +131,36 @@ test("private database refuses permissive directories and symlink files",t=>{
  assert.throws(()=>createResearchTasks({research:f.research,path:join(dir,"other.sqlite")}),/owner-only/);
  chmodSync(dir,0o700);const sym=join(dir,"alias.sqlite");symlinkSync(path,sym);
  assert.throws(()=>createResearchTasks({research:f.research,path:sym}));
+});
+
+
+test("task endpoint survives an HTTP relay restart; auth is checked before JSON parsing",async t=>{
+ // Relay integration uses fixture providers; no API key or external effects.
+ Object.assign(process.env,{EXA_API_KEY:"",EXA_MCP_FALLBACK:"0",TYPESAFE_API_KEY:"",TYPESAFE_ENV_FILE:"/nonexistent/typesafe.env",OPENAI_API_KEY:"",OPENAI_ENV_FILE:"/nonexistent/openai.env",VERDA_INFERENCE_KEY:""});
+ const deps=await import("@typesafe-ai/sdk").then(()=>true,()=>false);
+ if(!deps){t.skip("install standalone lane dependencies to run HTTP integration");return;}
+ const {createRelay}=await import("../relay/server.mjs");
+ const dir=mkdtempSync(join(realpathSync(tmpdir()),"butler-task-http-"));const path=join(dir,"jobs.sqlite");
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const f=fixture();
+ async function serve(){
+  const s=createRelay({publicResearch:{token,health:{exa:true,typesafe:true},writer:false,fetchRelay:f.transport},researchTasks:{path}});
+  await new Promise(r=>s.listen(0,"127.0.0.1",r));
+  const base="http://127.0.0.1:"+s.address().port;
+  return {s,base,call:(b,t=token)=>fetch(base+"/api/agent/tasks",{method:"POST",headers:{authorization:"Bearer "+t,"content-type":"application/json"},body:typeof b==="string"?b:JSON.stringify(b)}),close:()=>new Promise((resolve,reject)=>s.close(e=>e?reject(e):resolve()))};
+ }
+ let a=await serve();
+ try{
+  assert.equal((await a.call("not JSON","bad")).status,401);
+  assert.equal((await (await fetch(a.base+"/api/agent/card")).json()).alsoOffers.find(x=>x.path==="/api/agent/tasks").enabled,true);
+  const cr=await a.call(spec({maxRuns:1,intervalMinutes:0}));assert.equal(cr.status,201);const j=await cr.json();
+  const rr=await a.call(op("advance",j));assert.equal(rr.status,200);const done=await rr.json();
+  assert.equal(done.state,"completed");assert.equal(done.observation.body.externalActionExecuted,false);
+  await a.close();a=null;
+  const b=await serve();
+  try{
+   assert.deepEqual(await (await b.call({op:"get",id:j.id})).json(),done);
+   assert.equal((await b.call(op("advance",done))).status,409);
+  }finally{await b.close();}
+ }finally{if(a)await a.close();}
 });
