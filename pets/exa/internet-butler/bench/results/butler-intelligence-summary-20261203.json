@@ -1,0 +1,146 @@
+{
+  "schema": "butler.intelligence-summary/v1",
+  "tested_code": "4c36e1243f8212479b58116687553bbc6ae717c1",
+  "archive": {
+    "name": "Butler-Intelligence-20261203.zip",
+    "bytes": 13935321,
+    "sha256": "b2b01e22c56d9774e58677a5b1ccea25e5daf2ccb89cbf1aaaedf0db8c033178",
+    "manifest_sha256": "f67edc6481c1ab974498ce769fd077ff7d4633704eda955a8e78df3484bfea3c",
+    "verified_members": 44,
+    "private_cloud_replica": "not_uploaded"
+  },
+  "synthetic": {
+    "scenarios": 15360,
+    "full_histories": 2066012,
+    "train": 1169642,
+    "dev": 137190,
+    "evaluation_only": 759180,
+    "initial_sample_train": 316664,
+    "initial_sample_dev": 39572,
+    "models": {
+      "dense": {
+        "parameters": 19592,
+        "dev_regret": 0.008673437871038914
+      },
+      "equivariant": {
+        "parameters": 20643,
+        "dev_regret": 0.0013226865557953715
+      }
+    },
+    "mining": {
+      "nonzero_train_regret": 29408,
+      "matched_sample": 129487,
+      "promoted": false
+    },
+    "heldout_trials_per_policy": 65536,
+    "shift_trials_per_policy": 65536,
+    "holdout": {
+      "greedy": [
+        21431,
+        0.15480064392089843
+      ],
+      "reserve_greedy": [
+        22561,
+        0.20451339721679687
+      ],
+      "certainty": [
+        24146,
+        0.2604726409912109
+      ],
+      "dense": [
+        22173,
+        0.219642333984375
+      ],
+      "equivariant": [
+        24540,
+        0.25836227416992186
+      ],
+      "exact": [
+        26025,
+        0.283509292602539
+      ]
+    },
+    "shift": {
+      "greedy": [
+        5686,
+        -0.09308151245117187
+      ],
+      "reserve_greedy": [
+        5792,
+        -0.04359573364257813
+      ],
+      "certainty": [
+        6321,
+        0.026876907348632816
+      ],
+      "dense": [
+        5103,
+        0.01671867370605469
+      ],
+      "equivariant": [
+        5194,
+        0.033064880371093744
+      ],
+      "exact": [
+        5866,
+        0.046662063598632814
+      ]
+    },
+    "final_expected_utility": {
+      "n_per_split": 1024,
+      "certainty": [
+        0.25017842295456755,
+        0.027295118736679704
+      ],
+      "incumbent": [
+        0.24838184840525926,
+        0.029958867483419978
+      ],
+      "random_finetune": [
+        0.2463333824608931,
+        0.02815356321297037
+      ],
+      "mined_finetune": [
+        0.24891559049707646,
+        0.028710725611380994
+      ],
+      "exact": [
+        0.27698825871848076,
+        0.045736033042501664
+      ],
+      "exact_dominates_each_scenario": true
+    },
+    "production_calibration": false
+  },
+  "natural_nli": {
+    "source": "stanfordnlp/snli",
+    "source_metadata_revision": "cdb5c3d5eed6ead6e5a341c8e56e669bb666725b",
+    "viewer_pinned": false,
+    "license": "CC BY-SA 4.0",
+    "private_commit": "27f16402134b0539e912a8d03843c208e0aed9bb",
+    "train": 1473,
+    "validation": 291,
+    "test": 389,
+    "test_correct": {
+      "lexical": 157,
+      "hypothesis_only": 156,
+      "pair_linear": 199,
+      "pair_mlp": 192
+    },
+    "selective_coverage": 0,
+    "failed_pages": 2,
+    "promotion": false
+  },
+  "verification": {
+    "pinned_node": "24.22.3",
+    "focused_tests": 7,
+    "exhaustive_cases": 1000,
+    "python_recursive_cases": 128,
+    "python_js_parity_cases": 4096,
+    "python_js_max_abs_error": 1.055290506091211e-7,
+    "roundtrip_safetensors": 4,
+    "full_latest_repo": "not_run",
+    "new_paid_calls": 0,
+    "production": false
+  }
+}
