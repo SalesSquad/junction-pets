@@ -147,6 +147,8 @@ export interface ReceiverPolicy {
   now?: Date;
   /** When set, only warrants built from these clean compiler commits are accepted. */
   trustedCompilers?: Set<string>;
+  /** Optional receiver-owned mandate digest map; no self-enrollment. When present, unregistered or altered mandates fail closed. */
+  registeredMandates?: ReadonlyMap<string,string>;
   /** Verifier for zero-knowledge private facts; warrants that carry private facts are rejected without one. */
   verifyPrivateFact?: (proof: PrivateFact["proof"]) => Promise<boolean>;
   /**
@@ -171,6 +173,13 @@ export interface ReceiverDecision {
 
 const fmt = (a: Answer) => (a.kind === "yesno" ? `p=${(a.p ?? 0).toFixed(2)}` : a.kind === "choice" ? String(a.choice) : `score ${(a.score ?? 0).toFixed(1)}`);
 
+/** Digest of the exact full mandate, including issuer key, recipient, purpose and validity. */
+export const mandateDigest = (mandate: Mandate) => sha256Hex(canonicalJson(mandate));
+function validInstant(x:unknown):x is string {
+  if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(x))return false;
+  const d=new Date(x);
+  return Number.isFinite(d.getTime())&&d.toISOString()===(x.includes(".")?x:x.replace(/Z$/,".000Z"));
+}
 const norm = (s: string) => s.normalize("NFKC").replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
 
 export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy): Promise<ReceiverDecision> {
@@ -178,6 +187,13 @@ export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy)
   const checked: string[] = [];
   const now = policy.now ?? new Date();
 
+  // Validate the envelope before dereferencing or making any network request.
+  if (!a || a.version!==1 || !a.mandate || !["Ed25519","ECDSA-P256"].includes(a.mandate.alg) ||
+      !a.mandate.issuerKey || a.mandate.issuerKey.d!==undefined ||
+      !["GROUNDED","NEEDS_INFO"].includes(a.decision) || typeof a.claim!=="string" || !a.claim.trim() ||
+      !Array.isArray(a.evidence) || a.evidence.length>256 ||
+      typeof a.signature!=="string" || !/^[A-Za-z0-9_-]+$/.test(a.signature))
+    return {decision:"REJECT",reasons:["invalid warrant envelope"],checked};
   // 1. Signature over everything except the signature.
   const { signature, ...unsigned } = a;
   let sigOk = false;
@@ -190,7 +206,20 @@ export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy)
   if (!sigOk) return { decision: "REJECT", reasons: ["signature does not verify: the warrant was altered or not issued by the mandate's key"], checked };
   checked.push("signature");
 
-  // 2. Mandate scope, validity and revocation.
+  // 2. Mandate scope, validity and revocation. A self-supplied public key
+  // proves only possession, not the recipient's authorization of its terms.
+  const m=a.mandate;
+  if (![m.jti,m.subject,m.recipient,m.purpose].every(x=>typeof x==="string"&&x.trim().length>0) ||
+      !validInstant(m.notBefore)||!validInstant(m.expiresAt)||!validInstant(a.issuedAt)||
+      !Number.isFinite(now.getTime())||new Date(m.notBefore)>=new Date(m.expiresAt)||
+      new Date(a.issuedAt)<new Date(m.notBefore)||new Date(a.issuedAt)>=new Date(m.expiresAt)||new Date(a.issuedAt)>now)
+    return {decision:"REJECT",reasons:["invalid mandate or issue validity"],checked};
+  if (policy.registeredMandates) {
+    const expected=policy.registeredMandates.get(m.jti);
+    if (!expected || expected!==await mandateDigest(m))
+      return {decision:"REJECT",reasons:["mandate not registered by receiver or terms differ"],checked};
+    checked.push("registered mandate");
+  }
   if (a.mandate.recipient !== policy.recipient) reasons.push(`mandate is for ${a.mandate.recipient}, not ${policy.recipient}`);
   if (now < new Date(a.mandate.notBefore)) reasons.push("mandate not yet valid");
   if (now >= new Date(a.mandate.expiresAt)) reasons.push(`mandate expired at ${a.mandate.expiresAt}`);
@@ -222,13 +251,18 @@ export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy)
   // 3. Evidence: every cited legal quote re-fetched and matched verbatim, stating its quantity in a matching clause.
   const pages = new Map<string, string>();
   const soft: string[] = [];
+  const verifiedIndexes=new Set<number>(),changedIndexes=new Set<number>();
   const resolvedEu = new Map<string, Promise<string>>();
   const claimDate = a.claim.match(/\(law as of (\d{4}-\d{2}-\d{2})\)\s*$/)?.[1];
   const asOf = a.lawAsOf ?? claimDate;
   if ((asOf !== undefined && !validLawDate(asOf)) || (a.lawAsOf !== undefined && claimDate && a.lawAsOf !== claimDate)) return { decision: "REJECT", reasons: ["invalid or conflicting signed law date"], checked };
-  for (const e of a.evidence) {
+  for (const [index,e] of a.evidence.entries()) {
+    if (!e || !e.quantity || !Number.isFinite(e.quantity.value) || typeof e.quantity.text!=="string" ||
+        typeof e.status!=="string" || !["threshold","outcome"].includes(e.role) || !e.explainer || typeof e.explainer.sentence!=="string") {
+      reasons.push("invalid evidence item at index "+index);continue;
+    }
     if (!e.status.startsWith("confirmed")) continue;
-    if (!e.legal) {
+    if (!e.legal || typeof e.legal.url!=="string" || typeof e.legal.quote!=="string" || !e.legal.quote.trim()) {
       reasons.push(`${e.role} ${e.quantity.text}: no legal source`);
       continue;
     }
@@ -257,7 +291,7 @@ export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy)
     if (!norm(page).includes(norm(e.legal.quote))) {
       let then = "";
       if (policy.fetchAsOf) then = await policy.fetchAsOf(e.legal.url, e.legal.retrievedAt).catch(() => "");
-      if (then && norm(then).includes(norm(e.legal.quote))) soft.push(`${e.role} ${e.quantity.text}: ${e.legal.url} has changed since ${e.legal.retrievedAt}; the quote was there then but is not now`);
+      if (then && norm(then).includes(norm(e.legal.quote))) { changedIndexes.add(index); soft.push(`${e.role} ${e.quantity.text}: ${e.legal.url} has changed since ${e.legal.retrievedAt}; the quote was there then but is not now`); }
       else reasons.push(`${e.role} ${e.quantity.text}: quote not found on ${e.legal.url}`);
       continue;
     }
@@ -274,21 +308,21 @@ export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy)
       reasons.push(`${e.role} ${e.quantity.text}: the quoted clause is about something else`);
       continue;
     }
+    verifiedIndexes.add(index);
     checked.push(`${e.role} ${e.quantity.text}`);
   }
   // A private fact's threshold must be the verified legal limit, not a number the holder chose.
   for (const f of a.privateFacts ?? []) {
     if (f.predicate.premiseIndex === undefined) continue;
     const e = a.evidence[f.predicate.premiseIndex];
-    if (!e || !checked.includes(`${e.role} ${e.quantity.text}`)) reasons.push(`private fact "${f.statement}": the legal limit it relies on is not verified`);
+    if (!e || !verifiedIndexes.has(f.predicate.premiseIndex)) reasons.push(`private fact "${f.statement}": the legal limit it relies on is not verified`);
     else if (e.quantity.value !== f.predicate.threshold || e.quantity.unit !== f.predicate.unit) reasons.push(`private fact "${f.statement}": threshold ${f.predicate.threshold} is not the verified legal limit ${e.quantity.text}`);
   }
-  const needThreshold = a.evidence.filter((e) => e.role === "threshold");
-  const outcomeOk = a.evidence.some((e) => e.role === "outcome" && checked.includes(`outcome ${e.quantity.text}`));
-  if (!outcomeOk) reasons.push("no outcome premise verified");
-  for (const e of needThreshold) if (!checked.includes(`threshold ${e.quantity.text}`) && !soft.some((x) => x.startsWith(`threshold ${e.quantity.text}:`))) reasons.push(`threshold ${e.quantity.text} not verified`);
+  const outcomeOk = a.evidence.some((e,i) => e?.role === "outcome" && verifiedIndexes.has(i));
+  const changedOutcome=a.evidence.some((e,i)=>e?.role==="outcome"&&changedIndexes.has(i));
+  if (!outcomeOk&&!changedOutcome) reasons.push("no outcome premise verified");
+  for (const [i,e] of a.evidence.entries()) if(e?.role==="threshold"&&!verifiedIndexes.has(i)&&!changedIndexes.has(i)) reasons.push(`threshold ${e.quantity?.text??"unknown"} at index ${i} not verified`);
   // A changed source explains a missing outcome; it does not make it verified.
-  if (!outcomeOk && soft.some((x) => x.startsWith("outcome "))) reasons.splice(reasons.indexOf("no outcome premise verified"), 1);
 
   // 4. Judgments: re-asked with the receiver's own judge (a different model family where possible).
   if (policy.judge && a.judgments?.length) {
@@ -301,4 +335,16 @@ export async function verifyArtifact(a: WarrantArtifact, policy: ReceiverPolicy)
   }
   if (reasons.length) return { decision: "REJECT", reasons: [...new Set(reasons)], checked };
   return soft.length ? { decision: "NEEDS_INFO", reasons: soft, checked } : { decision: "ACCEPT", reasons: [], checked };
+}
+
+
+/** Strict opt-in receiver entry point. The caller must load an existing trusted
+ * mandate and compiler registry; this module neither creates credentials nor
+ * enrolls a caller's key. ACCEPT verifies the evidence contract, not payment
+ * authority, identity issuance, or external execution.
+ */
+export async function verifyEnrolledArtifact(a:WarrantArtifact,policy:ReceiverPolicy):Promise<ReceiverDecision>{
+  if(!policy.registeredMandates?.size||!policy.trustedCompilers?.size)
+    return {decision:"REJECT",reasons:["receiver enrollment and trusted compiler policy required"],checked:[]};
+  return verifyArtifact(a,policy);
 }
