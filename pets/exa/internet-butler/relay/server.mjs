@@ -97,6 +97,7 @@ const AGENT_CARD = {
     { method: "POST", path: "/api/announced", for: "announced, not-yet-in-force changes to a provision (Exa on government sites)" },
     { method: "POST", path: "/api/next-steps", for: "where to send a claim, the time limit, what was reported that day (Exa)" },
   ],
+  investigationClient: { schema: "butler.investigation/v1", script: "scripts/investigate.mjs", uses: "/api/agent/tasks", maxFacets: 6, default: "offline-plan", externalWrites: false },
   asksInTurn: [
     { agent: "Exa", for: "finding provisions on official domains, announced changes, next steps, news bounded to the event date" },
     { agent: "TypeSafe Jev", for: "typed judgments with probabilities (provision, clause, source checks)" },
@@ -137,6 +138,7 @@ export function createRelay(options = {}) {
     enabledHost: ["127.0.0.1","::1","localhost"].includes(HOST),
     health: { exa: !!EXA_MODE, exaMode: EXA_MODE, typesafe: !!typesafe, writer: !!NEMOTRON_KEY },
     writer: process.env.BUTLER_PUBLIC_RESEARCH_WRITER === "1",
+    dualSearch: process.env.BUTLER_PUBLIC_RESEARCH_DUAL === "1",
     ...options.publicResearch,
   });
   const tasks = createResearchTasks({ research, path: process.env.BUTLER_RESEARCH_TASK_DB, ...options.researchTasks });
@@ -146,7 +148,7 @@ export function createRelay(options = {}) {
     // Method, path, status and latency only: no bodies, no queries, no keys.
     res.once("finish", () => console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`));
     try {
-      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
+      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled, dualSearch: research.dualSearch } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
       if (req.method === "GET" && url.pathname === "/api/knowledge") {
         // What has been collected for this agent to retrieve from: stored knowledge with counts, and the live sources.
         let catalog = null;

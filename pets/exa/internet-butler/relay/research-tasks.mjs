@@ -8,7 +8,7 @@ import { dirname, isAbsolute, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { canonicalJson, sha256Hex } from "../src/lib/council.ts";
 import { THRESHOLDS } from "../src/lib/judge.ts";
-import { validatePublicResearchInput } from "./public-research.mjs";
+import { validatePublicResearchInput, normalizePublicResearchInput } from "./public-research.mjs";
 
 const ZERO="0".repeat(64), MAX_RESULT=256*1024;
 const hash=x=>sha256Hex(canonicalJson(x));
@@ -58,7 +58,10 @@ async function verifiedObservation(body,input){
   if(receipt.capability==="typesafe.judge")judgeAllowed++;
   prev=actual;
  }
- if(searchAllowed!==1||judgeAllowed<2)return null;
+ const dual=input.retrieval==="dual";
+ if(searchAllowed!==(dual?2:1)||judgeAllowed<2)return null;
+ if(dual&&(!body.retrieval||body.retrieval.strategy!=="dual"||body.retrieval.lanes!==2||!number(body.retrieval.selectedCaptures,1,8)||!number(body.retrieval.uniqueCaptures,body.retrieval.selectedCaptures,10)||!number(body.retrieval.admittedCaptures,body.retrieval.uniqueCaptures,10)||body.retrieval.repeatedCaptures!==body.retrieval.admittedCaptures-body.retrieval.uniqueCaptures||!number(body.retrieval.rawCaptures,body.retrieval.admittedCaptures,10)||!Array.isArray(body.retrieval.multiCaptureUrls)))return null;
+ if(!dual&&body.retrieval!==undefined)return null;
  const sources=new Map();
  for(const s of body.sources){
   if(!object(s)||!text(s.id,512)||sources.has(s.id)||!text(s.url,4096)||!text(s.title,2000)||s.provenance!=="LIVE"||!object(s.judgment))return null;
@@ -124,7 +127,8 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
       (b.maxRuns>1&&(b.intervalMinutes<60||b.ttlMinutes<=b.intervalMinutes))||
       (b.maxRuns===1&&b.intervalMinutes!==0))return error(400,"bounded task specification required");
    const invalid=validatePublicResearchInput(b.input);if(invalid)return invalid;
-   const spec={input:{dataScope:"public",question:b.input.question.trim()},maxRuns:b.maxRuns,intervalMinutes:b.intervalMinutes,ttlMinutes:b.ttlMinutes};
+   if(b.input.retrieval==="dual"&&!research.dualSearch)return error(403,"dual retrieval is not operator-enabled");
+   const spec={input:normalizePublicResearchInput(b.input),maxRuns:b.maxRuns,intervalMinutes:b.intervalMinutes,ttlMinutes:b.ttlMinutes};
    const specHash=await hash(spec);
    const created=txn(()=>{
     const prior=byKey.get(b.requestKey);

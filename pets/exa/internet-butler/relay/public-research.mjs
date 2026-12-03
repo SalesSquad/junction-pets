@@ -9,12 +9,17 @@ const paths=new Map([["/api/exa/search","exa.search"],["/api/typesafe/judge","ty
 const loopback=new Set(["127.0.0.1","::1","::ffff:127.0.0.1"]);
 const safeToken=s=>typeof s==="string"&&/^[A-Za-z0-9_.~-]{32,256}$/.test(s);
 export function validatePublicResearchInput(body){
- if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).sort().join(",")!=="dataScope,question"||body.dataScope!=="public"||typeof body.question!=="string"||body.question.trim().length<5||body.question.length>2000)
+ if(!body||typeof body!=="object"||Array.isArray(body)||!["dataScope,question","dataScope,question,retrieval"].includes(Object.keys(body).sort().join(","))||body.dataScope!=="public"||typeof body.question!=="string"||body.question.trim().length<5||body.question.length>2000)
   return {status:400,error:"only explicitly public question (5–2000 characters); no private documents, grants or actions"};
+ if(Object.hasOwn(body,"retrieval")&&(body.retrieval!=="dual"||body.question.length>1700))return {status:400,error:"dual retrieval requires explicit dual profile and question <=1700 characters"};
  if(Object.keys(redact(body.question).removed).length)return {status:400,error:"detected identifier; public research requires de-identified public questions"};
  return null;
 }
-export function createPublicResearch({token,health,enabledHost=true,writer=false,fetchRelay}={}){
+export function normalizePublicResearchInput(body){
+ if(validatePublicResearchInput(body))throw Error("invalid public research input");
+ return {dataScope:"public",question:body.question.trim(),...(body.retrieval==="dual"?{retrieval:"dual"}:{})};
+}
+export function createPublicResearch({token,health,enabledHost=true,writer=false,dualSearch=false,fetchRelay}={}){
  let busy=false;
  const enabled=enabledHost&&safeToken(token);
  function admit(req){
@@ -28,6 +33,7 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
  async function run(req,body){
   const denial=admit(req);if(denial)return denial;
   const invalid=validatePublicResearchInput(body);if(invalid)return invalid;
+  if(body.retrieval==="dual"&&!dualSearch)return {status:403,error:"dual retrieval is not operator-enabled"};
   if(!health?.exa||!health?.typesafe)return {status:503,error:"search and typed source reviewer required"};
   if(busy)return {status:429,error:"one active public research request per relay"};
   busy=true;
@@ -45,7 +51,7 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
      return transport(path,init);
    });
    const timeline=[];
-   const result=await runErrand({council,egress,model:new LocalModel(),health:{...health,writer:writer&&!!health.writer},outcomes:{bonus:()=>0,record:async()=>{}},emit:e=>timeline.push({step:e.step,status:e.status,provenance:e.provenance}),strictEvidence:true},body.question.trim(),"");
+   const result=await runErrand({council,egress,model:new LocalModel(),health:{...health,writer:writer&&!!health.writer},outcomes:{bonus:()=>0,record:async()=>{}},emit:e=>timeline.push({step:e.step,status:e.status,provenance:e.provenance}),strictEvidence:true,researchRetrieval:body.retrieval},body.question.trim(),"");
    if(await council.verifyChain()!==null)return {status:500,error:"receipt chain integrity failure"};
    const claims=(result.draft?.claims??[]).filter(c=>c.verdict==="supported"&&c.needsReview===false);
    const sourceDigest=source=>sha256Hex(canonicalJson({url:source.url,title:source.title,highlights:source.highlights,publishedDate:source.publishedDate}));
@@ -59,7 +65,7 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
    const citedIds=new Set(claims.map(c=>c.sourceId));
    const sources=await Promise.all(result.evidence.filter(e=>citedIds.has(e.id)).map(async e=>({id:e.id,title:e.title,url:e.url,highlights:e.highlights.slice(),publishedDate:e.publishedDate,sourceSha256:await sourceDigest(e),judgment:e.judgment,provenance:e.provenance})));
    const allClaims=result.draft?.claims??[];
-   return {status:200,body:{schema:"butler.public-research/v1",requestSha256:await sha256Hex(canonicalJson({dataScope:"public",question:body.question.trim()})),captureMode:fetchRelay?"injected-transport-unattested":"local-relay-provider-path",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
+   return {status:200,body:{schema:"butler.public-research/v1",requestSha256:await sha256Hex(canonicalJson(normalizePublicResearchInput(body))),retrieval:result.retrieval,captureMode:fetchRelay?"injected-transport-unattested":"local-relay-provider-path",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
      handler:result.handler,reason:result.stoppedReason?"research incomplete; review required":undefined,
      claims:boundClaims,sources,omittedClaimCount:allClaims.length-claims.length,droppedSourceCount:result.dropped.length,
      proposal:claims.length?{kind:"human-review-draft",requiresApproval:true,executed:false,body:claims.map(c=>c.text).join("\n"),recipient:null}:null,
@@ -68,5 +74,5 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
   }catch{return {status:502,error:"public research unavailable; no external action executed"}}
   finally{busy=false}
  }
- return {enabled,admit,run};
+ return {enabled,dualSearch:enabled&&dualSearch===true,admit,run};
 }

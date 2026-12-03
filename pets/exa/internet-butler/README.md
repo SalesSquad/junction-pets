@@ -13,6 +13,12 @@ Built for Junction 2026: Exa's *Internet Butler* challenge. The same project can
 
 The first verified-execution wave is described in [V2 implementation and evidence](docs/BUTLER-V2-WAVE1.md): conservative temporal authority and an opt-in, authenticated public-research agent interface. The live EU metadata path and real provider execution are not yet qualified. This candidate does not send or execute external actions.
 
+## V3 research missions (development candidate)
+
+Use the existing durable task API to compose a bounded public research mission. `node scripts/investigate.mjs --compile="public question" --language=en` emits a four-facet manifest (en, fi, de); `--manifest=mission.json` only plans. With the existing authorized loopback task relay, `--prepare` creates local tasks and `--execute=2` explicitly advances at most two queued facets. Re-running the identical manifest reuses its task IDs. Uncertain delivery, expired observations and multiple captures require review. The evidence-cover optimizer selects a bounded subset of observed advisory sources, not proof of completeness. No external actions or automatic provider retries.
+
+For explicit dual retrieval, the operator must enable `BUTLER_PUBLIC_RESEARCH_DUAL=1` and the public research/task input must contain `retrieval: "dual"`. Two fixed search lanes run in parallel, exact captures are deduplicated and fused before existing strict reviews. Single retrieval remains the default. A failed lane prevents promotion. See [Wave 4](docs/BUTLER-V3-WAVE4.md) for experiments and limits.
+
 ## Then · Now · Next: the time-aware rights butler
 
 Every assistant answers with today's internet, but a person's rights depend on **the law on the day it happened**. The panel at the top of the app answers with the official text as it stood on that date, shows today's text, names the instrument that changed it and lists changes already published but not yet in force. It then prepares a claim and a signed Warrant that you approve on this device.

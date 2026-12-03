@@ -1,4 +1,5 @@
 import { markFabricated } from "./citations.ts";
+import { mergeResearchLanes, type RetrievalTrace } from "./researchRetrieval.ts";
 import { strictSourceJudgments, strictCitationJudgments, validPublicEvidence, validRouteAnswers, bindStrictQuotes } from "./strictResearch.ts";
 import type { Council, Receipt } from "./council.ts";
 import { EgressBlocked, ServiceUnavailable, type Egress, type RelayHealth } from "./egress.ts";
@@ -33,6 +34,8 @@ export interface ButlerDeps {
   emit: (event: TimelineEvent) => void;
   /** Opt-in public-agent path: fail closed; one judged object per request. */
   strictEvidence?: boolean;
+  /** Explicitly admitted dual public search. No default spend increase. */
+  researchRetrieval?: "dual";
 }
 
 export interface ButlerRun {
@@ -44,6 +47,7 @@ export interface ButlerRun {
   draft?: Draft;
   risk?: { sideEffect: number; blastRadius: number; provenance: Provenance };
   stoppedReason?: string;
+  retrieval?: RetrievalTrace;
 }
 
 const now = () => new Date().toISOString();
@@ -147,14 +151,27 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
   if (deps.health.exa) {
     const query = [errand, facts.jurisdiction].filter(Boolean).join(" — ");
     try {
-      const { data } = await deps.egress<{ results: Array<Omit<Evidence, "domain" | "provenance">> }>(
-        "exa.search",
-        "/api/exa/search",
-        { query, objective: SEARCH_OBJECTIVES[route.handler], type: "auto", numResults: 8 },
-        "Search the web",
-      );
-      evidence = data.results.map((r) => ({ ...r, domain: hostOf(r.url), provenance: "LIVE" as const }));
-      if (deps.strictEvidence) evidence = validPublicEvidence(evidence);
+      const search = async (q:string, objective:string, numResults:number) => {
+        const { data } = await deps.egress<{ results: Array<Omit<Evidence, "domain" | "provenance">> }>(
+          "exa.search", "/api/exa/search", {query:q,objective,type:"auto",numResults}, "Search the web");
+        if(!Array.isArray(data.results))throw Error("search response malformed");
+        return data.results.map(r=>({...r,domain:hostOf(r.url),provenance:"LIVE" as const}));
+      };
+      if(deps.strictEvidence&&deps.researchRetrieval==="dual"){
+        const alternative=query+" — original authoritative sources, applicable conditions, exceptions and limitations";
+        if(alternative.length>2000)throw Error("dual query exceeds bound");
+        // Wait for both outcomes even on failure; never let a late call escape the busy boundary.
+        const outcomes=await Promise.allSettled([
+          search(query,SEARCH_OBJECTIVES[route.handler],5),
+          search(alternative,"Find original public documents, relevant exceptions and limiting conditions; avoid unsupported summaries.",5),
+        ]);
+        if(outcomes.some(x=>x.status==="rejected"))throw Error("one research lane failed; no partial promotion");
+        const merged=await mergeResearchLanes(outcomes.map(x=>(x as PromiseFulfilledResult<Evidence[]>).value));
+        evidence=merged.evidence;run.retrieval=merged.trace;
+      }else{
+        evidence=await search(query,SEARCH_OBJECTIVES[route.handler],8);
+        if(deps.strictEvidence)evidence=validPublicEvidence(evidence);
+      }
       emit({ at: now(), step: "Search (Exa)", detail: `${evidence.length} results with highlights${deps.health.exaMode === "mcp-keyless" ? " (keyless MCP tier)" : ""}`, provenance: "LIVE", status: "ok" });
     } catch (err) {
       if (err instanceof EgressBlocked) {
