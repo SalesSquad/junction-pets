@@ -7,9 +7,10 @@ import { constants, openSync, closeSync, fstatSync, lstatSync, realpathSync } fr
 import { dirname, isAbsolute, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { canonicalJson, sha256Hex } from "../src/lib/council.ts";
+import { THRESHOLDS } from "../src/lib/judge.ts";
 import { validatePublicResearchInput } from "./public-research.mjs";
 
-const HOUR=3600000, DAY=24*HOUR, ZERO="0".repeat(64), MAX_RESULT=256*1024;
+const ZERO="0".repeat(64), MAX_RESULT=256*1024;
 const hash=x=>sha256Hex(canonicalJson(x));
 const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const object=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
@@ -18,7 +19,6 @@ const text=(x,max)=>typeof x==="string"&&x.trim().length>0&&x.length<=max;
 const number=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
 const error=(status,error)=>({status,error});
 const okay=body=>({status:200,body});
-const ts=t=>new Date(t).toISOString();
 const terminal=new Set(["completed","cancelled","expired"]);
 const externalDenied=new Set(["action.send","exa.contents"]);
 const allowedCapabilities=new Set(["exa.search","typesafe.judge","writer.hosted"]);
@@ -62,13 +62,13 @@ async function verifiedObservation(body){
  for(const s of body.sources){
   if(!object(s)||!text(s.id,512)||sources.has(s.id)||!text(s.url,4096)||!text(s.title,2000)||s.provenance!=="LIVE"||!object(s.judgment))return null;
   try{const u=new URL(s.url);if(u.protocol!=="https:"||u.username||u.password||u.port)return null;}catch{return null;}
-  if(typeof s.judgment.injection!=="number"||!Number.isFinite(s.judgment.injection)||s.judgment.injection<0||s.judgment.injection>=.3)return null;
+  if(typeof s.judgment.injection!=="number"||!Number.isFinite(s.judgment.injection)||s.judgment.injection<0||s.judgment.injection>=THRESHOLDS.no)return null;
   sources.set(s.id,s);
  }
  const bindings=[];
  for(const c of body.claims){
   if(!object(c)||c.verdict!=="supported"||c.needsReview!==false||!text(c.text,16000)||!text(c.quote,16000)||
-     typeof c.probability!=="number"||!Number.isFinite(c.probability)||c.probability<.7||c.probability>1||!object(c.evidence))return null;
+     typeof c.probability!=="number"||!Number.isFinite(c.probability)||c.probability<THRESHOLDS.citationAccept||c.probability>1||!object(c.evidence))return null;
   const e=c.evidence,s=sources.get(c.sourceId);
   if(!s||e.url!==s.url||!number(e.highlightIndex,0,1000)||!text(e.highlight,16000)||!e.highlight.includes(c.quote)||
      !hex(e.sourceSha256)||e.quoteSha256!==await sha256Hex(c.quote)||e.highlightSha256!==await sha256Hex(e.highlight))return null;
@@ -120,7 +120,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
     const prior=byKey.get(b.requestKey);
     if(prior)return prior.spec_hash===specHash?okay(getView(JSON.parse(prior.data))):error(409,"idempotency key already bound to different terms");
     if(db.prepare("SELECT COUNT(*) AS n FROM research_jobs").get().n>=maxJobs)return error(409,"local task capacity reached; operator retention review required");
-    const now=clock(),j={id:randomUUID(),requestKey:b.requestKey,spec,specHash,rev:1,state:"queued",attempts:0,createdAt:now,updatedAt:now,expiresAt:now+b.ttlMinutes*60000,dueAt:now,leaseUntil:null,attemptId:null,observation:null,previousObservation:null,feedback:null,lastAttempt:null};
+    const now=clock(),j={id:randomUUID(),requestKey:b.requestKey,spec,specHash,rev:1,state:"queued",attempts:0,createdAt:now,updatedAt:now,expiresAt:now+b.ttlMinutes*60000,dueAt:now,leaseUntil:null,attemptId:null,observation:null,previousObservation:null,feedback:null,feedbackHistory:[],lastAttempt:null};
     insert.run(j.id,j.requestKey,j.specHash,j.rev,j.state,j.dueAt,j.leaseUntil,j.updatedAt,JSON.stringify(j));
     return {status:201,body:getView(j)};
    });
@@ -130,9 +130,16 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    const jobs=db.prepare("SELECT data FROM research_jobs WHERE state IN ('queued','waiting') AND due<=? ORDER BY due,id LIMIT ?").all(clock(),maxJobs).map(r=>JSON.parse(r.data)).filter(j=>j.expiresAt>clock()&&j.attempts<j.spec.maxRuns).slice(0,b.limit);
    return okay({schema:"butler.research-tasks-due/v1",jobs:jobs.map(lite)});
   }
-  if(b.op==="get"){
+  if(b.op==="get"||b.op==="verify"){
    if(!exact(b,"op,id")||!validId(b.id))return error(400,"invalid task ID");
-   const j=load(b.id);return j?okay(getView(j)):error(404,"task not found");
+   const j=load(b.id);if(!j)return error(404,"task not found");
+   if(j.specHash!==await hash(j.spec))return error(409,"stored task specification integrity failure");
+   if(j.observation){
+    const checked=await verifiedObservation(j.observation.body);
+    if(!checked||checked.resultDigest!==j.observation.resultDigest||checked.evidenceDigest!==j.observation.evidenceDigest||
+       checked.receiptRoot!==j.observation.receiptRoot||canonicalJson(checked.keys)!==canonicalJson(j.observation.keys))return error(409,"stored observation integrity failure");
+   }
+   return b.op==="verify"?okay({id:j.id,revision:j.rev,observationPresent:!!j.observation,observationIntegrity:j.observation?"verified":"not_present",authority:"advisory-only"}):okay(getView(j));
   }
   if(!validId(b.id)||!number(b.expectedRevision,1,Number.MAX_SAFE_INTEGER))return error(400,"task ID and expected revision required");
   if(b.op==="feedback"){
@@ -142,6 +149,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
     if(j.rev!==b.expectedRevision||j.observation?.evidenceDigest!==b.observationDigest||j.state==="running")return error(409,"stale observation or active task");
     if(j.feedback?.resultDigest===j.observation.resultDigest)return j.feedback.label===b.label?okay(getView(j)):error(409,"feedback already recorded for observation");
     j.feedback={resultDigest:j.observation.resultDigest,evidenceDigest:b.observationDigest,label:b.label,at:clock(),kind:"operator-usefulness-not-ground-truth"};
+    j.feedbackHistory=[...(j.feedbackHistory??[]),j.feedback].slice(-30);
     return okay(getView(save(j,j.rev)));
    });
   }

@@ -1,0 +1,133 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { mkdtempSync, rmSync, realpathSync, chmodSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { createResearchTasks } from "../relay/research-tasks.mjs";
+import { createPublicResearch } from "../relay/public-research.mjs";
+
+const token="synthetic-tasks-test-token-000000000000";
+const req={socket:{remoteAddress:"127.0.0.1",localPort:8787},headers:{authorization:"Bearer "+token}};
+const input={dataScope:"public",question:"Find the public opening hours for a museum"};
+const spec=(overrides={})=>({op:"create",requestKey:"synthetic-request-001",input,maxRuns:3,intervalMinutes:60,ttlMinutes:360,...overrides});
+const op=(name,j,more={})=>({op:name,id:j.id,expectedRevision:j.rev,...more});
+function fixture(){
+ let value="The museum opens at 10 AM every weekday.", mode="ok",calls=0, release=null;
+ const research=createPublicResearch({token,health:{exa:true,typesafe:true,writer:false},fetchRelay:async(path,init)=>{
+  calls++;const b=JSON.parse(init.body);
+  if(release){const hold=release;release=null;await hold;}
+  if(mode==="unavailable")return new Response("",{status:503});
+  if(path==="/api/exa/search")return Response.json({results:[{id:"museum",url:"https://museum.example.org/hours",title:"Museum hours",highlights:[value]}]});
+  assert.equal(path,"/api/typesafe/judge");
+  const answers={};
+  for(const [k,q] of Object.entries(b.questions)){
+   if(q.type==="noul")answers[k]={type:"noul",noul:k.endsWith("injection")?(mode==="hostile"?.99:.02):.95};
+   else if(q.type==="choice"){
+    const selected=k==="handler"?"general_errand":mode==="contradict"?"contradicts":"supports";
+    const keys=Object.keys(q.criteria);
+    answers[k]={type:"choice",choice:selected,confidence:.96,probabilities:Object.fromEntries(keys.map(x=>[x,x===selected?.96:.04/(keys.length-1)]))};
+   }else answers[k]={type:"score",score:1,confidence:.9,probabilities:{}};
+  }
+  return Response.json({answers});
+ }});
+ return {research,setText:t=>{value=t;},setMode:m=>{mode=m;},hold:p=>{release=p;},calls:()=>calls};
+}
+function env(t,opts={}){
+ const dir=mkdtempSync(join(realpathSync(tmpdir()),"butler-task-"));
+ const path=join(dir,"tasks.sqlite");let now=Date.parse("2026-12-03T08:00:00Z");
+ const f=fixture(),instances=[];
+ function open(research=f.research){
+  const task=createResearchTasks({research,path,clock:()=>now,leaseMs:1000,...opts});instances.push(task);return task;
+ }
+ const task=open();
+ t.after(()=>{for(const x of instances)try{x.close()}catch{}rmSync(dir,{recursive:true,force:true});});
+ return {task,path,dir,f,open,tick:n=>{now+=n;},now:()=>now};
+}
+const create=async(task,overrides)=>{const r=await task.run(req,spec(overrides));assert.equal(r.status,201,JSON.stringify(r));return r.body;};
+const advance=async(task,j)=>{const r=await task.run(req,op("advance",j));assert.equal(r.status,200,JSON.stringify(r));return r.body;};
+test("disabled default and authentication/input rejection produce no job or provider call",async t=>{
+ const {task,f}=env(t);
+ assert.equal(createResearchTasks({research:f.research}).admit(req).status,503);
+ assert.equal((await task.run({...req,headers:{authorization:"Bearer wrong"}},spec())).status,401);
+ for(const b of [spec({input:{...input,document:"private"}}),spec({input:{dataScope:"private",question:input.question}}),spec({input:{...input,question:"Contact me at private@example.com"}}),spec({intervalMinutes:1}),spec({maxRuns:31}),spec({input:{...input,action:"send"}})])
+  assert.equal((await task.run(req,b)).status,400);
+ assert.equal(f.calls(),0);
+});
+test("idempotent creation and schedule; evidence-change observations survive close and reopen",async t=>{
+ const {task,open,f,tick}=env(t);let j=await create(task);
+ assert.equal((await task.run(req,spec())).body.id,j.id);
+ assert.equal((await task.run(req,spec({ttlMinutes:500}))).status,409);
+ assert.equal((await task.run(req,{op:"due",limit:10})).body.jobs.length,1);
+ j=await advance(task,j);assert.equal(j.state,"waiting",JSON.stringify(j.lastAttempt));
+ assert.equal(j.observation.change,"initial");assert.equal(j.observation.body.externalActionExecuted,false);
+ assert.equal((await task.run(req,{op:"verify",id:j.id})).body.observationIntegrity,"verified");
+ assert.equal((await task.run(req,op("advance",j))).status,409);
+ let feedback=await task.run(req,op("feedback",j,{observationDigest:j.observation.evidenceDigest,label:"useful"}));
+ assert.equal(feedback.status,200);j=feedback.body;assert.equal(j.feedbackHistory.length,1);
+ task.close();const resumed=open();const saved=(await resumed.run(req,{op:"get",id:j.id})).body;assert.deepEqual(saved,j);
+ tick(60*60000);j=await advance(resumed,saved);
+ assert.equal(j.observation.change,"unchanged");assert.equal(j.feedbackHistory.length,1);
+ tick(60*60000);f.setText("The museum opens at 11 AM every weekday.");
+ j=await advance(resumed,j);assert.equal(j.state,"completed");assert.equal(j.observation.change,"evidence_changed");
+ assert.equal(j.observation.added,1);assert.equal(j.observation.removed,1);
+ assert.equal((await resumed.run(req,{op:"due",limit:10})).body.jobs.length,0);
+ assert.equal((await resumed.run(req,op("advance",j))).status,409);
+});
+test("concurrent processes reserve the attempt before egress; stale revisions and replay are refused",async t=>{
+ const {task,open,f}=env(t);let j=await create(task),other=open();
+ let release;const hold=new Promise(r=>{release=r});f.hold(hold);
+ const first=task.run(req,op("advance",j));
+ while(f.calls()===0)await new Promise(r=>setImmediate(r));
+ const running=(await other.run(req,{op:"get",id:j.id})).body;
+ assert.equal(running.state,"running");assert.equal(running.attempts,1);
+ assert.equal((await other.run(req,op("advance",j))).status,409);
+ assert.equal((await other.run(req,op("cancel",running))).status,409);
+ const second=await create(other,{requestKey:"synthetic-request-002"});
+ assert.equal((await other.run(req,op("advance",second))).status,429);
+ release();const done=(await first).body;assert.equal(done.state,"waiting");
+});
+test("crashed attempts require explicit bounded resume; late result cannot overwrite resumed state",async t=>{
+ const {task,open,f,tick}=env(t);const j=await create(task);
+ let release;const hold=new Promise(r=>{release=r});f.hold(hold);
+ const first=task.run(req,op("advance",j));
+ while(!f.calls())await new Promise(r=>setImmediate(r));
+ tick(2000);const otherFixture=fixture(),other=open(otherFixture.research);
+ const running=(await other.run(req,{op:"get",id:j.id})).body;assert.equal(running.recoverable,true);
+ assert.equal((await other.run(req,op("advance",running))).status,409);
+ const resumed=await other.run(req,op("resume",running));
+ assert.equal(resumed.status,200);assert.equal(resumed.body.attempts,2);assert.equal(resumed.body.state,"waiting");
+ release();assert.equal((await first).status,409);
+ const final=(await other.run(req,{op:"get",id:j.id})).body;assert.equal(final.rev,resumed.body.rev);
+});
+test("partial/injected evidence cannot overwrite the previous verified observation",async t=>{
+ const {task,f,tick}=env(t);let j=await advance(task,await create(task));
+ const digest=j.observation.resultDigest;tick(60*60000);f.setMode("hostile");
+ j=await advance(task,j);assert.equal(j.state,"review_required");assert.equal(j.observation.resultDigest,digest);
+ assert.equal((await task.run(req,op("advance",j))).status,409);
+ f.setMode("ok");const next=await task.run(req,op("resume",j));assert.equal(next.body.state,"completed");assert.equal(next.body.observation.change,"unchanged");
+});
+test("failed upstream and expiration never auto-retry; explicit cancel is durable",async t=>{
+ const {task,f,tick,open}=env(t);let j=await create(task);f.setMode("unavailable");
+ j=await advance(task,j);assert.equal(j.state,"review_required");
+ const calls=f.calls();assert.equal((await task.run(req,{op:"due",limit:10})).body.jobs.length,0);
+ assert.equal((await task.run(req,op("advance",j))).status,409);assert.equal(f.calls(),calls);
+ const cancelled=await task.run(req,op("cancel",j));assert.equal(cancelled.body.state,"cancelled");
+ task.close();const other=open();assert.equal((await other.run(req,{op:"get",id:j.id})).body.state,"cancelled");
+ let late=await create(other,{requestKey:"synthetic-request-003",maxRuns:1,intervalMinutes:0,ttlMinutes:1});
+ tick(60001);late=await advance(other,late);assert.equal(late.state,"expired");assert.equal(f.calls(),calls);
+});
+test("uncertain completion and digest tampering fail closed",async t=>{
+ const {task,path,f}=env(t);let j=await advance(task,await create(task));assert.equal(j.state,"waiting");
+ const db=new DatabaseSync(path);const changed=structuredClone(j);delete changed.schema;delete changed.authority;delete changed.externalActionExecuted;delete changed.recoverable;delete changed.expired;
+ changed.observation.body.claims[0].quote="changed quote";
+ db.prepare("UPDATE research_jobs SET data=? WHERE id=?").run(JSON.stringify(changed),j.id);db.close();
+ assert.equal((await task.run(req,{op:"verify",id:j.id})).status,409);
+ assert.equal((await task.run(req,{op:"get",id:j.id})).status,409);
+});
+test("private database refuses permissive directories and symlink files",t=>{
+ const {dir,f,path}=env(t);chmodSync(dir,0o755);
+ assert.throws(()=>createResearchTasks({research:f.research,path:join(dir,"other.sqlite")}),/owner-only/);
+ chmodSync(dir,0o700);const sym=join(dir,"alias.sqlite");symlinkSync(path,sym);
+ assert.throws(()=>createResearchTasks({research:f.research,path:sym}));
+});
