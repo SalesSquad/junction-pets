@@ -18,7 +18,7 @@ import sys
 SHA = re.compile(r"^[a-f0-9]{40}$")
 HEX = re.compile(r"^[a-f0-9]{64}$")
 SAFE_ID = re.compile(r"^[a-z][a-z0-9._-]{2,95}$")
-SOURCE = "SalesSquad/agents"
+REPOSITORY = re.compile(r"^SalesSquad/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$")
 
 
 def canonical(value: object) -> bytes:
@@ -82,6 +82,9 @@ def emit_jobs(db: Path, registry: Path, inbox: Path, receipts: Path) -> dict:
             skipped += 1
             continue
         spec = json.loads(raw_spec)
+        if not isinstance(spec, dict):
+            skipped += 1
+            continue
         source_commit = spec.get("source_commit")
         if not isinstance(source_commit, str) or not SHA.fullmatch(source_commit):
             skipped += 1
@@ -110,8 +113,37 @@ def emit_jobs(db: Path, registry: Path, inbox: Path, receipts: Path) -> dict:
             "requestedGpuCount": gpus,
             "evidenceClass": "local-read-only-coordinator-db",
         }
+        # Historical digests did not bind the repository. New receipts do.
+        legacy_digest = hashlib.sha256(canonical(receipt)).hexdigest()
+        repository = spec.get("source_repository")
+        valid_repository = isinstance(repository, str) and REPOSITORY.fullmatch(repository)
+        if valid_repository:
+            receipt["sourceRepository"] = repository
         receipt_bytes = canonical(receipt)
         digest = hashlib.sha256(receipt_bytes).hexdigest()
+        # A published historical record is immutable. It may have the old
+        # collector's incorrect repository label; preserve original bytes
+        # and use the separately reviewed historical correction ledger.
+        existing = registry / "runs" / (run_id + ".json")
+        if existing.is_file():
+            old = json.loads(existing.read_text())
+            old_source = old.get("source", {})
+            old_digest = old.get("evidence", {}).get("receiptSha256")
+            if (old.get("runId") != run_id or old.get("kind") != "gpu-probe"
+                    or old.get("status") != "incomplete"
+                    or old_source.get("commit") != source_commit
+                    or old_digest not in (digest, legacy_digest)
+                    or old.get("evidence", {}).get("level") != "local-receipt-unverified"
+                    or (valid_repository and old_digest != legacy_digest
+                        and old_source.get("repository") != repository)):
+                raise ValueError("published run conflicts with coordinator receipt")
+            present += 1
+            continue
+        # The coordinator historically retained only a SHA, not a repository.
+        # Refuse unknown sources instead of guessing SalesSquad/agents.
+        if not valid_repository:
+            skipped += 1
+            continue
         run = {
             "schemaVersion": 1,
             "runId": run_id,
@@ -120,10 +152,10 @@ def emit_jobs(db: Path, registry: Path, inbox: Path, receipts: Path) -> dict:
             "kind": "gpu-probe",
             "capturedAt": observed,
             "status": "incomplete",
-            "source": {"repository": SOURCE, "commit": source_commit},
+            "source": {"repository": repository, "commit": source_commit},
             "evidence": {
                 "level": "local-receipt-unverified",
-                "ref": "https://github.com/SalesSquad/agents/commit/" + source_commit,
+                "ref": "https://github.com/" + repository + "/commit/" + source_commit,
                 "receiptSha256": digest,
             },
             "dataset": None, "evaluation": None, "artifact": None,
