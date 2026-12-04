@@ -1,0 +1,25 @@
+{
+  "schema": "butler.typed-shadow-http-receipt/v1",
+  "checks": [
+    "pinned server health",
+    "unauthenticated health refused",
+    "unauthenticated source refused",
+    "100 real encoder HTTP diagnostics",
+    "shared source and no authority",
+    "production mode refused",
+    "real full-document HTTP inference",
+    "document never grants authority",
+    "every returned source span digest independently verified",
+    "unknown contract hypothesis refused"
+  ],
+  "encoderModelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "contractModelSha256": "a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba",
+  "retrieverManifestSha256": "fc836fddf17fb51d7c82e1e6acf65efa5ac28cc9f8a0647b5c3ad7872d032e88",
+  "questions": 100,
+  "contractQuestions": 17,
+  "encoderMs": 10.962833010125905,
+  "contractMs": 35.025249992031604,
+  "externalRequests": 0,
+  "productionEligible": false,
+  "testedCommit": "3e1aeced49262cf058c3ed3c37873861aec47ed7"
+}

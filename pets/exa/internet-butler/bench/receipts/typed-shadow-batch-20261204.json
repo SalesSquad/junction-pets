@@ -1,0 +1,90 @@
+{
+  "schema": "butler.typed-shadow-batch-receipt/v1",
+  "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "results": [
+    {
+      "questions": 1,
+      "options": 3,
+      "repeats": 20,
+      "sourceEncodes": 1,
+      "p50Ms": 0.30018750112503767,
+      "p95Ms": 0.36929105408489704,
+      "sequentialP50Ms": 0.2930830232799053,
+      "speedup": 0.9763331990222567,
+      "batchParityMaxAbs": 0
+    },
+    {
+      "questions": 10,
+      "options": 36,
+      "repeats": 20,
+      "sourceEncodes": 1,
+      "p50Ms": 1.1577290133573115,
+      "p95Ms": 1.298332994338125,
+      "sequentialP50Ms": 3.0927080078981817,
+      "speedup": 2.671357435303105,
+      "batchParityMaxAbs": 0
+    },
+    {
+      "questions": 64,
+      "options": 234,
+      "repeats": 20,
+      "sourceEncodes": 1,
+      "p50Ms": 6.143708014860749,
+      "p95Ms": 6.269416015129536,
+      "sequentialP50Ms": 19.765915989410132,
+      "speedup": 3.2172616181627145,
+      "batchParityMaxAbs": 6.866552143547366e-8
+    },
+    {
+      "questions": 100,
+      "options": 366,
+      "repeats": 20,
+      "sourceEncodes": 1,
+      "p50Ms": 9.396062494488433,
+      "p95Ms": 9.567041997797787,
+      "sequentialP50Ms": 30.93241696478799,
+      "speedup": 3.29206164634733,
+      "batchParityMaxAbs": 6.866552143547366e-8
+    }
+  ],
+  "checks": [
+    "complete batch 1",
+    "no authority 1",
+    "one source encode 1",
+    "batch parity 1",
+    "complete batch 10",
+    "no authority 10",
+    "one source encode 10",
+    "batch parity 10",
+    "complete batch 64",
+    "no authority 64",
+    "one source encode 64",
+    "batch parity 64",
+    "complete batch 100",
+    "no authority 100",
+    "one source encode 100",
+    "batch parity 100",
+    "invalid request refused",
+    "invalid request refused",
+    "invalid request refused",
+    "invalid request refused",
+    "prefix exact",
+    "answer position retained",
+    "no common prefix",
+    "unknown probability not discarded",
+    "probability mass conserved"
+  ],
+  "gemma": "prefix planner tested; real model not loaded",
+  "externalRequests": 0,
+  "productionEligible": false,
+  "testedCommit": "6c8c52669d2c6dd60158a99e9529ed634c638d00",
+  "regression": {
+    "tests": 128,
+    "passed": 128,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "passed",
+    "build": "passed",
+    "environment": "macOS arm64; Node 26.13.0"
+  }
+}
