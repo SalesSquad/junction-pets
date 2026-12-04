@@ -1,0 +1,200 @@
+{
+  "schema": "butler.encoder-transfer/v1",
+  "seed": 20261204,
+  "source": {
+    "repository": "SalesSquad/warpfield",
+    "commit": "cf98d08866046244b357cd2c5f1443585ad8ba43",
+    "path": "src/lib/neural/weights.ts",
+    "blob": "adc5cea706071f2ebffe8a3820be7d2d826b0267",
+    "architecture": "warpfield-neural-v2"
+  },
+  "split": {
+    "train": {
+      "rows": 600,
+      "families": [
+        "rail",
+        "library",
+        "factory",
+        "warehouse",
+        "aviation",
+        "school",
+        "clinic",
+        "energy",
+        "fi",
+        "de"
+      ]
+    },
+    "valid": {
+      "rows": 180,
+      "families": [
+        "museum",
+        "port",
+        "sv"
+      ]
+    },
+    "test": {
+      "rows": 300,
+      "families": [
+        "garden",
+        "survey",
+        "satellite",
+        "fi-test",
+        "de-test"
+      ]
+    }
+  },
+  "arms": {
+    "lexical": {
+      "validation": {
+        "n": 180,
+        "accuracy": 1,
+        "balancedAccuracy": 1,
+        "brier": 1.954409405736551e-7,
+        "logLoss": 0.00021133083613558446,
+        "ece": 0.0002112325180339288,
+        "coverage": 1,
+        "selectiveAccuracy": 1,
+        "covered": 180,
+        "classes": [
+          60,
+          60,
+          60
+        ],
+        "hits": [
+          60,
+          60,
+          60
+        ],
+        "temperature": 0.5,
+        "threshold": 0.6
+      },
+      "test": {
+        "n": 300,
+        "accuracy": 1,
+        "balancedAccuracy": 1,
+        "brier": 0.000012345822612647875,
+        "logLoss": 0.001196126538828886,
+        "ece": 0.0011898937535895964,
+        "coverage": 1,
+        "selectiveAccuracy": 1,
+        "covered": 300,
+        "classes": [
+          100,
+          100,
+          100
+        ],
+        "hits": [
+          100,
+          100,
+          100
+        ]
+      },
+      "headParameters": 39
+    },
+    "encoder": {
+      "validation": {
+        "n": 180,
+        "accuracy": 0.42777777777777776,
+        "balancedAccuracy": 0.42777777777777776,
+        "brier": 0.3810970715307588,
+        "logLoss": 1.5618950776082046,
+        "ece": 0.2005500497029948,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "covered": 0,
+        "classes": [
+          60,
+          60,
+          60
+        ],
+        "hits": [
+          0,
+          22,
+          55
+        ],
+        "temperature": 8,
+        "threshold": 1.01
+      },
+      "test": {
+        "n": 300,
+        "accuracy": 0.41333333333333333,
+        "balancedAccuracy": 0.41333333333333333,
+        "brier": 0.3340952710990834,
+        "logLoss": 1.172458592571106,
+        "ece": 0.14498207981587447,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "covered": 0,
+        "classes": [
+          100,
+          100,
+          100
+        ],
+        "hits": [
+          17,
+          48,
+          59
+        ]
+      },
+      "headParameters": 1155
+    },
+    "hybrid": {
+      "validation": {
+        "n": 180,
+        "accuracy": 0.6,
+        "balancedAccuracy": 0.6,
+        "brier": 0.23626872389437245,
+        "logLoss": 0.7249038068112824,
+        "ece": 0.12481903727462984,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "covered": 0,
+        "classes": [
+          60,
+          60,
+          60
+        ],
+        "hits": [
+          28,
+          20,
+          60
+        ],
+        "temperature": 4,
+        "threshold": 1.01
+      },
+      "test": {
+        "n": 300,
+        "accuracy": 0.8033333333333333,
+        "balancedAccuracy": 0.8033333333333333,
+        "brier": 0.1671186238263337,
+        "logLoss": 0.5900427348066977,
+        "ece": 0.16462068318908754,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "covered": 0,
+        "classes": [
+          100,
+          100,
+          100
+        ],
+        "hits": [
+          83,
+          59,
+          99
+        ]
+      },
+      "headParameters": 1191
+    }
+  },
+  "selected": "lexical",
+  "qualification": "synthetic only; experimental; no promotion",
+  "elapsedMs": 15804,
+  "checks": [
+    "group disjoint",
+    "typed provider",
+    "unknown instructions refused",
+    "unsupported state refused",
+    "assets refused",
+    "100 outputs"
+  ]
+}
