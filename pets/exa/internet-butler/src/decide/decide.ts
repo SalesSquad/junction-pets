@@ -48,6 +48,8 @@ export interface Answer {
   box?: Box;
   confidence?: number;
   refused?: boolean;
+  /** Transport omitted this answer; keep refused=true for older fail-closed callers. */
+  missing?: boolean;
 }
 
 export interface DecisionResult {
@@ -98,6 +100,7 @@ export function toOpenAiQuestion(q: Question) {
 }
 
 export function fromOpenAiAnswer(a: any, q: Question): Answer {
+  if (a == null) return { name: q.name, kind: q.kind, missing: true, refused: true };
   if (a?.refusal || a?.type === "refusal") return { name: q.name, kind: q.kind, refused: true };
   if (q.kind === "yesno") return { name: q.name, kind: "yesno", p: a.probability };
   const probabilities = Object.fromEntries((a.probabilities ?? []).map((x: any) => [x.value ?? x.label, x.probability]));
@@ -145,7 +148,8 @@ export function toJevQuestion(q: Question) {
 }
 
 export function fromJevAnswer(a: any, q: Question): Answer {
-  if (!a) return { name: q.name, kind: q.kind, refused: true };
+  if (a == null) return { name: q.name, kind: q.kind, missing: true, refused: true };
+  if (a.refused || a.refusal || a.type === "refusal") return { name: q.name, kind: q.kind, refused: true };
   if (q.kind === "yesno") return { name: q.name, kind: "yesno", p: a.noul };
   if (q.kind === "box") return { name: q.name, kind: "box", box: { top: a.box.top, bottom: a.box.bottom, left: a.box.left, right: a.box.right }, confidence: a.confidence ?? undefined };
   if (q.kind === "choice") return { name: q.name, kind: "choice", choice: a.choice, probabilities: { ...a.probabilities }, confidence: a.confidence };
@@ -311,7 +315,7 @@ export interface JudgmentReceipt {
 export async function receiptsFor(purpose: string, state: unknown, questions: Question[], result: DecisionResult, at = new Date()): Promise<JudgmentReceipt[]> {
   const stateDigest = await sha256Hex(canonicalJson(state));
   return Promise.all(
-    questions.map(async (question, i) => ({
+    questions.map(async (question) => ({
       purpose,
       provider: result.provider,
       model: result.model,
@@ -319,7 +323,10 @@ export async function receiptsFor(purpose: string, state: unknown, questions: Qu
       questionDigest: await sha256Hex(canonicalJson(question)),
       state,
       stateDigest,
-      answer: result.answers[i]!,
+      answer: (() => {
+        const matching = result.answers.filter((a) => a.name === question.name && a.kind === question.kind);
+        return matching.length === 1 ? matching[0]! : { name: question.name, kind: question.kind, refused: true, missing: matching.length === 0 };
+      })(),
       at: at.toISOString(),
     })),
   );
@@ -359,10 +366,15 @@ export async function replayReceipts(receipts: JudgmentReceipt[], provider: Deci
   for (const rs of groups.values()) {
     const res = await provider.decide(rs[0]!.state, [rs[0]!.question]);
     rs.forEach((r) => {
-      const a = res.answers[0]!;
+      const matching = res.answers.filter((a) => a.name === r.question.name && a.kind === r.question.kind);
+      const a = matching.length === 1 ? matching[0]! : undefined;
+      if (!a || a.refused || a.missing || r.answer.refused || r.answer.missing) {
+        out.push({ name: r.question.name, purpose: r.purpose, original: r.answer, replayed: a, agree: false, note: "missing or refused judgment" });
+        return;
+      }
       let agree = false;
       if (r.answer.kind === "yesno" && a.p != null && r.answer.p != null) agree = band(a.p) === band(r.answer.p) || Math.abs(a.p - r.answer.p) <= tolerance;
-      else if (r.answer.kind === "choice") agree = a.choice === r.answer.choice;
+      else if (r.answer.kind === "choice") agree = a.choice != null && a.choice === r.answer.choice;
       else if (r.answer.kind === "score" && a.score != null && r.answer.score != null) agree = Math.abs(a.score - r.answer.score) <= 1;
       else if (r.answer.kind === "box" && a.box && r.answer.box) agree = iou(a.box, r.answer.box) >= 0.5;
       out.push({ name: r.question.name, purpose: r.purpose, original: r.answer, replayed: a, agree });
