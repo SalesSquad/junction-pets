@@ -69,13 +69,14 @@ def metrics(z,b,T=1.,threshold=0.):
         ids=np.minimum(9,(conf*10).astype(int))==i
         if ids.any(): ece+=float(ids.mean()*abs(conf[ids].mean()-hits[ids].mean()))
     return {"n":n,"accuracy":float(hits.mean()),"logLoss":float(loss),"brier":float(np.mean(brier)),"ece":ece,"coverage":float(selected.mean()),"selectiveAccuracy":float(hits[selected].mean()) if selected.any() else None,"answered":int(selected.sum())}
-def train(arm,tr,va,w0,b0,seed):
+def train(arm,tr,va,w0,b0,seed,init_head=None,select=True):
     lexical=arm=="lexical";tune=arm in ("fine_tuned","random_e2")
     rng=np.random.default_rng(seed)
     initw=rng.normal(0,.05,w0.shape) if arm=="random_e2" else w0.copy()
     initb=np.zeros_like(b0) if arm=="random_e2" else b0.copy()
     d=12 if lexical else 396;nw=initw.size
-    initial=np.r_[np.zeros(d),initw.ravel(),initb] if tune else np.zeros(d)
+    head0=np.zeros(d) if init_head is None else np.asarray(init_head).copy()
+    initial=np.r_[head0,initw.ravel(),initb] if tune else head0
     def parse(p):return (p[:d],p[d:d+nw].reshape(initw.shape),p[d+nw:]) if tune else (p,initw,initb)
     def objective(p):
         w,w2,b2=parse(p);z,aux=forward(tr,w2,b2,w,lexical);loss,g,_=nll(z,tr,grad=True)
@@ -100,7 +101,7 @@ def train(arm,tr,va,w0,b0,seed):
         steps[0]+=1
         if steps[0]%5==0:record(p)
     opt=minimize(objective,initial,jac=True,method="L-BFGS-B",callback=callback,options={"maxiter":60,"ftol":1e-10,"maxls":30})
-    record(opt.x);best=min(candidates,key=lambda x:x[0])[1];w,w2,b2=parse(best)
+    record(opt.x);best=min(candidates,key=lambda x:x[0])[1] if select else opt.x;w,w2,b2=parse(best)
     zv,_=forward(va,w2,b2,w,lexical)
     T=min([.5,.75,1,1.5,2,3,4,6,8],key=lambda t:nll(zv,va,t)[0])
     thresholds=[.6,.7,.8,.85,.9,.95,.98]
@@ -108,17 +109,25 @@ def train(arm,tr,va,w0,b0,seed):
     for t in thresholds:
         m=metrics(zv,va,T,t)
         if m["answered"]>=8 and m["selectiveAccuracy"]>=.95:threshold=t;break
-    return w,w2,b2,T,threshold,{"iterations":int(opt.nit),"optimizerSuccess":bool(opt.success),"validationCheckpointCandidates":len(candidates),"trainLoss":float(objective(best)[0]),"encoderDeltaL2":float(np.linalg.norm(w2-w0)),"encoderBiasDeltaL2":float(np.linalg.norm(b2-b0))}
+    return w,w2,b2,T,threshold,{"iterations":int(opt.nit),"optimizerSuccess":bool(opt.success),"validationCheckpointCandidates":len(candidates),"trainLoss":float(objective(best)[0]),"encoderDeltaL2":float(np.linalg.norm(w2-w0)),"encoderBiasDeltaL2":float(np.linalg.norm(b2-b0)),"finalEncoderDeltaL2":float(np.linalg.norm(parse(opt.x)[1]-w0)),"finalTrainLoss":float(objective(opt.x)[0])}
 def encode(x):return base64.b64encode(np.asarray(x,dtype="<f4").tobytes()).decode("ascii")
 def main():
-    a=argparse.ArgumentParser();a.add_argument("--node",required=True);a.add_argument("--out",required=True);a.add_argument("--seed",type=int,default=20261204);args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("--node",required=True);a.add_argument("--out",required=True);a.add_argument("--seed",type=int,default=20261204);a.add_argument("--augment",action="store_true");args=a.parse_args()
     start=time.monotonic();out=pathlib.Path(args.out);out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         path=pathlib.Path(tmp)/"inputs.json";subprocess.run([args.node,str(ROOT/"bench/prepare_clause_encoder.mjs"),str(path)],check=True,cwd=ROOT)
         inp=json.loads(path.read_text())
+    split,clusters=partition(inp["rows"],args.seed)
+    if args.augment:
+        with tempfile.TemporaryDirectory() as tmp:
+            path=pathlib.Path(tmp)/"inputs.json";admitted=pathlib.Path(tmp)/"train.json";admitted.write_text(json.dumps([r["index"] for r in split["train"]]))
+            subprocess.run([args.node,str(ROOT/"bench/prepare_clause_encoder.mjs"),str(path),str(admitted)],check=True,cwd=ROOT)
+            inp=json.loads(path.read_text())
+        assert all(r["index"] in {x["index"] for x in split["train"]} for r in inp["augment"])
+        split,clusters=partition(inp["rows"],args.seed)
     raw=(ROOT/"bench/models/warpfield-v2-encoder.json").read_bytes();back=json.loads(raw);w1,b1=unpack(back["layers"]["e1"]);w0,b0=unpack(back["layers"]["e2"])
     h=np.maximum(np.asarray(inp["vectors"],dtype=np.float64)@w1.T+b1,0)
-    split,clusters=partition(inp["rows"],args.seed);B={k:batch(v,h) for k,v in split.items()}
+    B={k:batch(v,h) for k,v in split.items()}
     report={"schema":"butler.clause-encoder-training/v1","seed":args.seed,"sourceSha256":inp["sourceSha256"],"backboneSha256":sha(raw),"backboneSource":back["source"],"split":{k:{"rows":len(v),"families":sorted(set(r["family"] for r in v)),"indices":[r["index"] for r in v],"pairs":sum(len(r["v"]) for r in v)} for k,v in split.items()},"clusters":len(clusters),"arms":{},"scope":"historical generator-recovered pilot only; no Jev output used as label; no independent human gold; not deployed"}
     # Read historical Jev correctness only AFTER all training and validation selection.
     trained={}
@@ -126,17 +135,29 @@ def main():
         w,w2,b2,T,t,details=train(arm,B["train"],B["valid"],w0,b0,args.seed)
         z,_=forward(B["valid"],w2,b2,w,arm=="lexical");report["arms"][arm]={"validation":metrics(z,B["valid"],T,t),"temperature":T,"threshold":t,**details}
         trained[arm]=(w,w2,b2,T,t)
+    if args.augment:
+        aug=inp["augment"]
+        assert len(aug)>100
+        report["augmentation"]={"rows":len(aug),"families":sorted(set(r["family"] for r in aug)),"scope":"known source-origin retrieval only; not generated legal applicability labels; exclusively training families"}
+        pre=batch(aug,h)
+        for arm in ("lexical","frozen","fine_tuned","random_e2"):
+            wpre,w2pre,b2pre,_,_,prestats=train(arm,pre,B["valid"],w0,b0,args.seed,select=False)
+            downstream="fine_tuned" if arm in ("fine_tuned","random_e2") else arm
+            w,w2,b2,T,t,details=train(downstream,B["train"],B["valid"],w2pre,b2pre,args.seed,init_head=wpre)
+            name=arm+"_aug";z,_=forward(B["valid"],w2,b2,w,arm=="lexical")
+            report["arms"][name]={"validation":metrics(z,B["valid"],T,t),"temperature":T,"threshold":t,"pretraining":prestats,"totalEncoderDeltaL2":float(np.linalg.norm(w2-w0)),**details}
+            trained[name]=(w,w2,b2,T,t)
     chosen=min(report["arms"],key=lambda k:report["arms"][k]["validation"]["logLoss"]);report["selectedByValidationNll"]=chosen
     for arm,(w,w2,b2,T,t) in trained.items():
-        z,_=forward(B["test"],w2,b2,w,arm=="lexical");report["arms"][arm]["test"]=metrics(z,B["test"],T,t)
+        z,_=forward(B["test"],w2,b2,w,arm.startswith("lexical"));report["arms"][arm]["test"]=metrics(z,B["test"],T,t)
     overlap=B["test"][2][:,0];report["overlapBaseline"]=metrics(overlap,B["test"])
     # Preserve the actual fine-tuned encoder even if the conventional baseline won.
-    w,w2,b2,T,t=trained["fine_tuned"];model={"schema":"butler.clause-encoder/v1","arm":"fine_tuned","sourceBlob":back["source"]["blob"],"e2Weight":encode(w2),"e2Bias":encode(b2),"w":np.asarray(w,dtype=np.float32).tolist(),"temperature":T,"threshold":t,"productionEligible":False}
+    export_arm="fine_tuned_aug" if args.augment else "fine_tuned";w,w2,b2,T,t=trained[export_arm];model={"schema":"butler.clause-encoder/v1","arm":"fine_tuned","trainingArm":export_arm,"sourceBlob":back["source"]["blob"],"e2Weight":encode(w2),"e2Bias":encode(b2),"w":np.asarray(w,dtype=np.float32).tolist(),"temperature":T,"threshold":t,"productionEligible":False}
     # Re-read exported float32 model for reference parity against JS on held-out clauses.
     w2q=np.frombuffer(base64.b64decode(model["e2Weight"]),dtype="<f4").reshape(w0.shape).astype(float);b2q=np.frombuffer(base64.b64decode(model["e2Bias"]),dtype="<f4").astype(float)
     zz,_=forward(B["test"],w2q,b2q,np.asarray(model["w"]),False)
     report["parity"]=[{"index":r["index"],"scores":zz[sl].tolist()} for r,sl in zip(split["test"],B["test"][3])]
-    report["elapsedSec"]=time.monotonic()-start
+    report["exportedArm"]=export_arm;report["exportedEncoderDeltaL2"]=float(np.linalg.norm(w2-w0));report["elapsedSec"]=time.monotonic()-start
     (out/"clause-encoder-v1.json").write_text(json.dumps(model,separators=(",",":"))+"\n")
     (out/"clause-encoder-training.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({k:v for k,v in report.items() if k!="parity"},indent=2))
