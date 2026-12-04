@@ -25,3 +25,6 @@ Previously unresolved operations qualification: isolated `node --test --test-con
 ## 3 December 2026 — Butler Intelligence, uncertainty and data programme
 
 Portable advisory planner tested at `4c36e1243f8212479b58116687553bbc6ae717c1`; 7/7 focused tests, 1,000 exhaustive cases and 4,096 cross-language parity cases. Full synthetic curriculum 2,066,012 histories (1,169,642 train) with independent scenario splits; four initial neural runs and two fine-tune runs, exact planner strongest, mined model not promoted. Actual SNLI pilot 2,153 pairs, 51.16% best test accuracy, all models fail selective acceptance. Private evidence and 44-member research bundle pinned in [Intelligence programme](docs/BUTLER-INTELLIGENCE-20261203.md). Full new-head suite, real provider calibration, rights-admitted larger corpus and storage transfer remain pending. No new paid calls, merge or deployment.
+
+
+4 Dec 2026 — Butler consolidation complete: all identified open Butler PRs merged, canonical tested product tree 6d17974db9b4de67a936b57d195814c9554d87a3. Read [docs/CHECKPOINT.md](docs/CHECKPOINT.md) for exact evidence, remaining gates and direct-main workflow. No production activation.

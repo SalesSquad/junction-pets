@@ -1,44 +1,67 @@
 # Internet Butler consolidation checkpoint — 2026-12-04
 
-Status: source/ownership checkpoint, not a release or completion certificate.
+**Source consolidation complete.** All three identified open Butler PRs are merged. The standalone repository has zero open PRs; an open-Butler search in junction-pets returned zero. This is a source milestone, not a production release.
 
-## Canonical repository and source layout
+Canonical maintained source: [SalesSquad/junction-pets:main/pets/exa/internet-butler](https://github.com/SalesSquad/junction-pets/tree/main/pets/exa/internet-butler). Standalone SalesSquad/internet-butler is historical/demo source. No parallel product fork or new PR for routine owned changes. Follow [AGENTS.md](../AGENTS.md) for owner-authorized direct-main landing, expected-head checks and retained material-risk gates.
 
-The owner-directed maintained location established by junction-pets #302 and #304 is `pets/exa/internet-butler/` on `SalesSquad/junction-pets:main`. The standalone repository is the historical/demo source. No separate product fork or duplicate runtime should be developed.
+## Landed revisions
 
-| Path | Responsibility |
+| Change | Main commit |
 | --- | --- |
-| src/decide | Typed judgments and compiler; experimental search results are advisory |
-| src/authority, src/lib/council.ts | Existing consent/grants/egress authority |
-| src/warrant, src/timetravel | Source-bound verification and temporal legal evidence |
-| src/memory, src/eval | Evidence retention and replay |
-| src/ui, relay | Existing product UI and host transport |
-| gemma, gpu | On-device and training workloads; model weights external |
-| bench, test | Research fixtures, receipts, focused and product tests |
-| scripts, docs | Existing operation and checkpoint guidance |
+| Canonical ownership, main-first policy, initial checkpoint | 57beb75f585e7a337214a616cec8ffa96e219b00 |
+| Junction #406 experimental Exa research | e72cd93af984405d761d5f05a8efc1f26d01ba58 |
+| Standalone #4 seven-file canonical transfer; benchmark helper moved to bench/lib | 494930feb5b19c42dc7c2905c788577d557ba21d |
+| Strict Exa type safety and question preflight fix | 266ee4afb64116e4b647bd93b84da18aa97beda1 |
+| Junction #407 Butler V3 | 000fcfcbc2c0e5ef950f12f0996219758bc8eed8 |
+| Standalone #4 historical source merge | e4557d8c6cfb1461249d8e1ce0b8bc18ca40e470 |
+| Standalone redirect/ownership checkpoint | 13af318b46d7106d44b0af042da56d3843c8141d |
 
-Keep tracked historical datasets/results in place. Do not bulk-move or delete pinned evidence. New bulky generated results belong in approved private artifact storage, referenced by digest.
+Historical standalone #1–#2 were synced to canonical #296; #3 is navigation. Canonical #302/#304 established the maintained location, #305 retained historical test configuration, #348 superseded #311. The latter is not a missing implementation.
 
-## Exact observed PR inventory
+## Qualified source
 
-| Repository | PR | Observed head | Disposition at checkpoint |
-| --- | --- | --- | --- |
-| internet-butler | #1, #2 | historical | merged in standalone and synced to junction-pets #296 |
-| internet-butler | #3 | historical | merged navigation guide |
-| internet-butler | #4 | cc74ef3e448b72a5dee7b87e9d8dad17b1eb4503 | open draft; exact Linux parity module 6/6 and 31 synthetic checks; canonical transfer/full adapter regression pending |
-| junction-pets | #296, #302, #304, #305, #348 | historical | merged; #311 superseded by #348 |
-| junction-pets | #406 | f1ce4a0668262dbab95b701fde03e09c33126c24 | open draft; separate experimental Exa research; no generic judge registration or production activation |
-| junction-pets | #407 | ad1f8f2bb27fbbc839c2edb2412057851214985a | open draft; V3 product and research; independent changed-risk review, latest full suite and live readiness outstanding |
+Tested combined commit `b57dc669911920fea944e75a9bc51bb11d59ffc9`, tree `6d17974db9b4de67a936b57d195814c9554d87a3`. GitHub readback proves the #407 merge has **the identical tree**. Checkpoint-only documentation follows the tested product tree.
 
-Observed canonical base: `4f487d9a242838c0e751f418ee360b3b0d35b8da`. Standalone base: `72828f6c1bbc042da48720b61b43f42d8993f40f`. Re-read all heads before integration.
+| Gate | Actual result |
+| --- | --- |
+| Chat Linux pinned Node 24.22.3 relocated parity validation | 6 passed, 31 existing synthetic checks |
+| Chat Linux pinned Node 24.22.3 exact stochastic planner | 7 passed incl. 1,000 exhaustive independent cases |
+| Mac mini exact combined decision tests, Node 24.22.1 | 19 passed, no skips/failures |
+| MacBook Pro Node 26.13.0 exact integrated Butler typecheck/build | both passed; 68 modules, nonfatal static/dynamic import warning |
+| Butler npm test | 180 passed, 0 failed, 3 skipped (optional Kättely/libsodium unavailable) |
+| Junction root validate | passed: 34 packages, 26 solutions, 204 authored evaluation cases |
+| Junction root npm test | 2,436 + 23 passed = 2,459; 0 failed, 7 skipped, exit 0 |
 
-## Integration order and acceptance
+Evidence SHA256:
+- Linux catalog: 5d09f6475dcc32c3d37d5dd999684d72d00ecfbc1124071ff8eedd38416ac5a5
+- Linux parity log: 6119b6e02d94a1464efb497321122b7dd4da340a84f4a926a6b662687854b1fa
+- Linux planner log: 76dd97740267e186790fb181e490900326463ebc025460a6c10ae4e1a7d3767c
+- Mini combined log: 32c9427a168e40e8fb110116ec7fc31cacc262ca701a72a4f84fc46fd775b2dd
+- Butler typecheck log: a0860afbe2bd5b868a98652c4d574830110c2df4793e1f263be4a10fe2364bbd
+- Butler test log: a2488df63502e90acf28ab0c603dd406f356b2fec8f66bf9f7c58b6cc1dd0c90
+- Butler build log: 43f74900e38efecdc8a1ea3d85fc8c3063db6b359a0b40a2649f7047e45f66ae
+- Root validate log: bd99d888ca98417725adb1b6bd0dc19e5ace22602cbd330aee371d7af30b6a17
+- Root final test log: 7b9abc3e013c2061a71dd53dcfc19f31bd2e1dfdd7712372fb4c250e00a25b78
 
-1. Reconcile #406 search-scoped research with #4's validation and public RFC benchmark. Preserve exact historical receipts and separate benchmark from production authority. Do not treat repeated questions as independent calibration. Use a single maintained search-scoped adapter; benchmark utilities are not providers.
-2. Transfer the distinct #4 identity/missing-answer fixes into the existing canonical typed decision contract after exact source comparison and focused regression. Preserve all stricter canonical behavior.
-3. Reconcile #407 against current main, preserve default-off research endpoints and grant/receipt/temporal fences, run exact changed-risk and existing required suite/review. Do not claim live authority, model promotion, or deployment from a source merge.
-4. Record actual main commits, remaining blockers and reproducible evidence here. No new PR for ordinary Butler work; see ../AGENTS.md.
+Earlier typecheck failed with six indexed-access errors in Exa Decisions; fixed with safe narrowing and strict input preflight plus regression tests. First root test: 2,429 pass, 3 failures (temp directory inside source, missing locked Eve dependencies), 7 skips; log c275a14f55ba1f834ad2f8a0bf2b837a84f2c1c54bf45bb734db9dd1130701a0. Final run used an external temp directory and separately installed exact public registry lock dependencies with scripts disabled. No assertions relaxed. No GitHub Actions, paid provider calls, activation, credentials or deployment. Local Chat had no private GitHub DNS route, so the exact full dependency closure used authorized Mac scratch; Linux focused tests used verified pinned binaries.
 
-Evidence: [standalone #4](https://github.com/SalesSquad/internet-butler/pull/4), [canonical #406](https://github.com/SalesSquad/junction-pets/pull/406), [canonical #407](https://github.com/SalesSquad/junction-pets/pull/407). Knowledge OS prior Linux qualification: `287c3a914406a2b82851936e884355fe58796b5f02efaf6efe700018bab66d1d`.
+## Maintained source layout
 
-No paid provider calls, activation, credentials, release, branch deletion or CI changes in this checkpoint.
+- src/decide: one typed provider contract; search-scoped Exa experiment advisory only; compiler and typed programme.
+- src/authority and src/lib/council.ts: existing consent, grant, and egress boundaries.
+- src/research, relay: opt-in research, explicit bounded tasks, evidence state; default-off production paths.
+- src/warrant, src/timetravel: dated evidence verification.
+- src/memory, src/eval: retention and replay.
+- gemma, gpu: local judge/training source; weights external.
+- bench/lib/exaParity.mjs: benchmark-only public parity metric and validation helper (not a registered production provider).
+- bench/results, bench/receipts: preserved historical source-bound evidence; do not bulk-move, delete or rewrite.
+- test, scripts, docs: qualification, operation, and this single checkpoint.
+
+Tested canonical subtree contained 430 tracked files; no tracked Python bytecode cache. Bench evidence dominates storage (~24.6 MB); preserve pinned history. New large generated outputs and private cassettes belong in existing approved private artifact stores referenced by digest.
+
+## Resume — do not repeat consolidation
+
+1. Recheck canonical main and this checkpoint, then inspect exact source owner and any new concurrent changes. Ordinary owned changes land directly on main per AGENTS.md.
+2. Keep the existing Luna/Jev search route; do not promote Exa search-scoped experiment or any learned policy from the small repeated public probes or synthetic results. Use the already existing held-out comparison methodology, own encoder/local judge and strong matched baselines.
+3. Qualification remaining: live positive CELLAR metadata/reviewer and authenticated enrolled receiver, durable production runtime, real provider calibration, full independent release/security acceptance. The source review covered changed authority, task lease, public research and warrant boundaries; it is not a complete independent production security certification. Preserve all live/default-off fences.
+4. Reuse the V3 research planner, typed programme and existing MLX/listwise components; no duplicate agent runtime, no private data egress, no model or production promotion without actual gates.
