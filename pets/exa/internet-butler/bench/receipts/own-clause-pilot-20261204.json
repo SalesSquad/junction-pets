@@ -1,0 +1,341 @@
+{
+  "schema": "butler.clause-encoder-training/v1",
+  "seed": 20261204,
+  "sourceSha256": "7cc56862f182df1fdf0451d223cf5eb5e768e87eea2d9e60c989c4e0f3b37636",
+  "backboneSha256": "21022b57153869ba12fec4461e2b1a7410e0a80601d2672bb22a48b54535620d",
+  "backboneSource": {
+    "repository": "SalesSquad/warpfield",
+    "commit": "cf98d08866046244b357cd2c5f1443585ad8ba43",
+    "path": "src/lib/neural/weights.ts",
+    "blob": "adc5cea706071f2ebffe8a3820be7d2d826b0267",
+    "architecture": "warpfield-neural-v2"
+  },
+  "split": {
+    "train": {
+      "rows": 33,
+      "families": [
+        "uk-uksi-2015-621-regulation-4",
+        "us-14-107.9",
+        "us-14-13.15",
+        "us-14-13.16",
+        "us-14-13.301",
+        "us-14-14.03",
+        "us-14-151.49",
+        "us-14-152.411",
+        "us-14-152.605",
+        "us-14-158.29",
+        "us-14-187.15",
+        "us-14-65.16"
+      ],
+      "indices": [
+        3,
+        4,
+        18,
+        19,
+        37,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        49,
+        50,
+        5,
+        9,
+        47,
+        55,
+        57,
+        15,
+        16,
+        35,
+        38,
+        21,
+        23,
+        14,
+        17,
+        0,
+        1,
+        20,
+        48,
+        34,
+        42
+      ],
+      "pairs": 145
+    },
+    "valid": {
+      "rows": 11,
+      "families": [
+        "uk-uksi-2002-2818-regulation-2",
+        "us-14-158.17"
+      ],
+      "indices": [
+        10,
+        11,
+        12,
+        13,
+        31,
+        32,
+        53,
+        56,
+        58,
+        59,
+        27
+      ],
+      "pairs": 24
+    },
+    "test": {
+      "rows": 11,
+      "families": [
+        "eu-32004R0261",
+        "us-14-151.7",
+        "us-14-158.95"
+      ],
+      "indices": [
+        2,
+        6,
+        7,
+        28,
+        30,
+        33,
+        36,
+        25,
+        29,
+        52,
+        54
+      ],
+      "pairs": 36
+    }
+  },
+  "clusters": 17,
+  "arms": {
+    "lexical": {
+      "validation": {
+        "n": 11,
+        "accuracy": 0.4772727272727273,
+        "logLoss": 0.7561605606108494,
+        "brier": 0.26136363636363635,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      },
+      "temperature": 0.5,
+      "threshold": 1.01,
+      "iterations": 10,
+      "optimizerSuccess": true,
+      "validationCheckpointCandidates": 4,
+      "trainLoss": 1.2632942061793924,
+      "encoderDeltaL2": 0,
+      "encoderBiasDeltaL2": 0,
+      "test": {
+        "n": 11,
+        "accuracy": 0.3409090909090909,
+        "logLoss": 1.134240840916274,
+        "brier": 0.32954545454545453,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      }
+    },
+    "frozen": {
+      "validation": {
+        "n": 11,
+        "accuracy": 0.4772727272727273,
+        "logLoss": 0.7561605606108494,
+        "brier": 0.26136363636363635,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      },
+      "temperature": 0.5,
+      "threshold": 1.01,
+      "iterations": 44,
+      "optimizerSuccess": true,
+      "validationCheckpointCandidates": 10,
+      "trainLoss": 1.2632942061793924,
+      "encoderDeltaL2": 0,
+      "encoderBiasDeltaL2": 0,
+      "test": {
+        "n": 11,
+        "accuracy": 0.3409090909090909,
+        "logLoss": 1.134240840916274,
+        "brier": 0.32954545454545453,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      }
+    },
+    "fine_tuned": {
+      "validation": {
+        "n": 11,
+        "accuracy": 0.4772727272727273,
+        "logLoss": 0.7561605606108494,
+        "brier": 0.26136363636363635,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      },
+      "temperature": 0.5,
+      "threshold": 1.01,
+      "iterations": 60,
+      "optimizerSuccess": false,
+      "validationCheckpointCandidates": 14,
+      "trainLoss": 1.2632942061793924,
+      "encoderDeltaL2": 0,
+      "encoderBiasDeltaL2": 0,
+      "test": {
+        "n": 11,
+        "accuracy": 0.3409090909090909,
+        "logLoss": 1.134240840916274,
+        "brier": 0.32954545454545453,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      }
+    },
+    "random_e2": {
+      "validation": {
+        "n": 11,
+        "accuracy": 0.4772727272727273,
+        "logLoss": 0.7561605606108494,
+        "brier": 0.26136363636363635,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      },
+      "temperature": 0.5,
+      "threshold": 1.01,
+      "iterations": 60,
+      "optimizerSuccess": false,
+      "validationCheckpointCandidates": 14,
+      "trainLoss": 1.2632942061793924,
+      "encoderDeltaL2": 25.419896076533544,
+      "encoderBiasDeltaL2": 1.4406425684918045,
+      "test": {
+        "n": 11,
+        "accuracy": 0.3409090909090909,
+        "logLoss": 1.134240840916274,
+        "brier": 0.32954545454545453,
+        "ece": 0,
+        "coverage": 0,
+        "selectiveAccuracy": null,
+        "answered": 0
+      }
+    }
+  },
+  "scope": "historical generator-recovered pilot only; no Jev output used as label; no independent human gold; not deployed",
+  "selectedByValidationNll": "lexical",
+  "overlapBaseline": {
+    "n": 11,
+    "accuracy": 0.22727272727272727,
+    "logLoss": 1.1539367824568016,
+    "brier": 0.33433743011756767,
+    "ece": 0.12864375402087017,
+    "coverage": 0.6363636363636364,
+    "selectiveAccuracy": 0.14285714285714285,
+    "answered": 7
+  },
+  "parity": [
+    {
+      "index": 2,
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 6,
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 7,
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 28,
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 30,
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 33,
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 36,
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 25,
+      "scores": [
+        0,
+        0
+      ]
+    },
+    {
+      "index": 29,
+      "scores": [
+        0,
+        0
+      ]
+    },
+    {
+      "index": 52,
+      "scores": [
+        0,
+        0
+      ]
+    },
+    {
+      "index": 54,
+      "scores": [
+        0,
+        0
+      ]
+    }
+  ],
+  "elapsedSec": 0.7217910420149565,
+  "testedCommit": "d9952e00bb662574f49871dfedb45ac5360b6540"
+}
