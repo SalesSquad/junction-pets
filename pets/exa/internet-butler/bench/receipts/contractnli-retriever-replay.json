@@ -1,0 +1,44 @@
+{
+  "schema": "butler.contractnli-retriever-replay/v1",
+  "manifestSha256": "fc836fddf17fb51d7c82e1e6acf65efa5ac28cc9f8a0647b5c3ad7872d032e88",
+  "modelSha256": "a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba",
+  "archiveSha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b",
+  "spanRankingMatches": 1462,
+  "spanRankingTotal": 1462,
+  "test": {
+    "n": 1462,
+    "accuracy": 0.7517099863201094,
+    "balancedAccuracy": 0.7335187690975168,
+    "confusion": [
+      [
+        536,
+        37,
+        90
+      ],
+      [
+        19,
+        101,
+        28
+      ],
+      [
+        118,
+        71,
+        462
+      ]
+    ],
+    "brierHalfSum": 0.16987965345913422,
+    "nll": 0.5752151920444758,
+    "ece": 0.026221015201473033,
+    "unknownRecall": 0.7096774193548387,
+    "falseUnknown": 0.14549938347718866,
+    "coverage": 0,
+    "accepted": 0,
+    "selectiveAccuracy": null,
+    "selectiveRiskUpper95IID": null
+  },
+  "chunks": 8,
+  "compressedBytes": 2892796,
+  "productionEligible": false,
+  "externalRequests": 0,
+  "testedCommit": "2a423018bc049cd4d54edc5b32bcc93529f344e8"
+}
