@@ -1,0 +1,1926 @@
+{
+  "schema": "butler.exa-parity.evidence/v1",
+  "testedCommit": "a26a658e78af6ed6995986c447ca2cdced90bd78",
+  "execution": {
+    "device": "authorized macOS arm64",
+    "node": "26.13.0",
+    "credentialRoute": "existing scripts/with-exa-key.sh, no secret recorded",
+    "exitCode": 0
+  },
+  "row": {
+    "kind": "row",
+    "target": "https://www.rfc-editor.org/rfc/rfc2606.html",
+    "n": 100,
+    "requestId": "395943ea66d4fa3f95e5fb3b72432899",
+    "baselineRequestId": "522a956b733df3dae265d41e070f8bcd",
+    "baselineMs": 278.49591599999997,
+    "baselineCost": 0.007,
+    "exaMs": 519.519666,
+    "exaCost": 0.007,
+    "costDelta": 0,
+    "searchResultDigest": "fe516dde3a9754b327c54a4125607b231eb78a9c7f94824dd825795cca12ea33",
+    "baselineResultDigest": "fe516dde3a9754b327c54a4125607b231eb78a9c7f94824dd825795cca12ea33",
+    "targetPresent": true,
+    "exaCoverage": 1,
+    "exa": {
+      "total": 100,
+      "ok": 100,
+      "missing": 0,
+      "refused": 0,
+      "invalid": 0,
+      "coverage": 1,
+      "accuracy": 1,
+      "accuracyAll": 1,
+      "brier": 0.0005027500000000007,
+      "logLoss": 0.017808201388937035,
+      "ece": 0.017550000000000524,
+      "scoreMAE": 0.02848484848484851,
+      "byKind": {
+        "yesno": {
+          "total": 34,
+          "ok": 34,
+          "missing": 0,
+          "refused": 0,
+          "invalid": 0,
+          "coverage": 1,
+          "accuracy": 1,
+          "accuracyAll": 1,
+          "brier": 0.00019852941176470601,
+          "logLoss": 0.012159377790472152,
+          "ece": 0.012058823529411455,
+          "scoreMAE": null
+        },
+        "choice": {
+          "total": 33,
+          "ok": 33,
+          "missing": 0,
+          "refused": 0,
+          "invalid": 0,
+          "coverage": 1,
+          "accuracy": 1,
+          "accuracyAll": 1,
+          "brier": 0.0001613636363636366,
+          "logLoss": 0.012354163512662202,
+          "ece": 0.012272727272727739,
+          "scoreMAE": null
+        },
+        "score": {
+          "total": 33,
+          "ok": 33,
+          "missing": 0,
+          "refused": 0,
+          "invalid": 0,
+          "coverage": 1,
+          "accuracy": 1,
+          "accuracyAll": 1,
+          "brier": 0.0011575757575757587,
+          "logLoss": 0.02908223933635752,
+          "ece": 0.028484848484848845,
+          "scoreMAE": 0.02848484848484851
+        }
+      }
+    },
+    "answers": [
+      {
+        "name": "q0",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q1",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q2",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.05,
+          "1": 0.95
+        },
+        "score": 0.95
+      },
+      {
+        "name": "q3",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.015
+      },
+      {
+        "name": "q4",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q5",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q6",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q7",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.005,
+          "no": 0.995
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q8",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.05,
+          "1": 0.95
+        },
+        "score": 0.95
+      },
+      {
+        "name": "q9",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.02
+      },
+      {
+        "name": "q10",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q11",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q12",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q13",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q14",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.06,
+          "1": 0.94
+        },
+        "score": 0.94
+      },
+      {
+        "name": "q15",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.015
+      },
+      {
+        "name": "q16",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q17",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q18",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q19",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q20",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q21",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.025
+      },
+      {
+        "name": "q22",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q23",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q24",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q25",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q26",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q27",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.015
+      },
+      {
+        "name": "q28",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q29",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q30",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q31",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q32",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q33",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.02
+      },
+      {
+        "name": "q34",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q35",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q36",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q37",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q38",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q39",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.02
+      },
+      {
+        "name": "q40",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q41",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q42",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.99
+      },
+      {
+        "name": "q43",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q44",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q45",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.015
+      },
+      {
+        "name": "q46",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q47",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q48",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q49",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.005,
+          "no": 0.995
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q50",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q51",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.02
+      },
+      {
+        "name": "q52",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q53",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q54",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q55",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q56",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.05,
+          "1": 0.95
+        },
+        "score": 0.95
+      },
+      {
+        "name": "q57",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.025
+      },
+      {
+        "name": "q58",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q59",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q60",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q61",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q62",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.06,
+          "1": 0.94
+        },
+        "score": 0.94
+      },
+      {
+        "name": "q63",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.02
+      },
+      {
+        "name": "q64",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q65",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q66",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q67",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q68",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.05,
+          "1": 0.95
+        },
+        "score": 0.95
+      },
+      {
+        "name": "q69",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.015
+      },
+      {
+        "name": "q70",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.98,
+          "no": 0.02
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q71",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q72",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q73",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q74",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.05,
+          "1": 0.95
+        },
+        "score": 0.95
+      },
+      {
+        "name": "q75",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.015
+      },
+      {
+        "name": "q76",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q77",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q78",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q79",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q80",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q81",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.015
+      },
+      {
+        "name": "q82",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q83",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q84",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q85",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q86",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q87",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.02
+      },
+      {
+        "name": "q88",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q89",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q90",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q91",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q92",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.05,
+          "1": 0.95
+        },
+        "score": 0.95
+      },
+      {
+        "name": "q93",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.02
+      },
+      {
+        "name": "q94",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.985,
+          "no": 0.015
+        },
+        "choice": "yes"
+      },
+      {
+        "name": "q95",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.99,
+          "1": 0.01
+        },
+        "score": 0.01
+      },
+      {
+        "name": "q96",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.995
+      },
+      {
+        "name": "q97",
+        "kind": "choice",
+        "status": "ok",
+        "probabilities": {
+          "yes": 0.01,
+          "no": 0.99
+        },
+        "choice": "no"
+      },
+      {
+        "name": "q98",
+        "kind": "score",
+        "status": "ok",
+        "probabilities": {
+          "0": 0.04,
+          "1": 0.96
+        },
+        "score": 0.96
+      },
+      {
+        "name": "q99",
+        "kind": "yesno",
+        "status": "ok",
+        "p": 0.025
+      }
+    ],
+    "comparators": [],
+    "sourceDigest": "586c0066ba2195656263eeeca503a85ce617ee5fe0d497f8286d565e2dc0e99b"
+  },
+  "summary": {
+    "kind": "summary",
+    "selection": {
+      "targetIndex": 0,
+      "batch": 100
+    },
+    "schema": "butler.exa-parity/v1",
+    "mode": "live",
+    "at": "2026-12-04T02:48:47.828Z",
+    "fixtureDigest": "8d7412aec77c9e36100d0047f9916a50562197bc657b5e69e2f804f683ba935c",
+    "rows": [
+      {
+        "target": "https://www.rfc-editor.org/rfc/rfc2606.html",
+        "n": 100,
+        "requestId": "395943ea66d4fa3f95e5fb3b72432899",
+        "baselineRequestId": "522a956b733df3dae265d41e070f8bcd",
+        "baselineMs": 278.49591599999997,
+        "baselineCost": 0.007,
+        "exaMs": 519.519666,
+        "exaCost": 0.007,
+        "costDelta": 0,
+        "searchResultDigest": "fe516dde3a9754b327c54a4125607b231eb78a9c7f94824dd825795cca12ea33",
+        "baselineResultDigest": "fe516dde3a9754b327c54a4125607b231eb78a9c7f94824dd825795cca12ea33",
+        "targetPresent": true,
+        "exaCoverage": 1,
+        "exa": {
+          "total": 100,
+          "ok": 100,
+          "missing": 0,
+          "refused": 0,
+          "invalid": 0,
+          "coverage": 1,
+          "accuracy": 1,
+          "accuracyAll": 1,
+          "brier": 0.0005027500000000007,
+          "logLoss": 0.017808201388937035,
+          "ece": 0.017550000000000524,
+          "scoreMAE": 0.02848484848484851,
+          "byKind": {
+            "yesno": {
+              "total": 34,
+              "ok": 34,
+              "missing": 0,
+              "refused": 0,
+              "invalid": 0,
+              "coverage": 1,
+              "accuracy": 1,
+              "accuracyAll": 1,
+              "brier": 0.00019852941176470601,
+              "logLoss": 0.012159377790472152,
+              "ece": 0.012058823529411455,
+              "scoreMAE": null
+            },
+            "choice": {
+              "total": 33,
+              "ok": 33,
+              "missing": 0,
+              "refused": 0,
+              "invalid": 0,
+              "coverage": 1,
+              "accuracy": 1,
+              "accuracyAll": 1,
+              "brier": 0.0001613636363636366,
+              "logLoss": 0.012354163512662202,
+              "ece": 0.012272727272727739,
+              "scoreMAE": null
+            },
+            "score": {
+              "total": 33,
+              "ok": 33,
+              "missing": 0,
+              "refused": 0,
+              "invalid": 0,
+              "coverage": 1,
+              "accuracy": 1,
+              "accuracyAll": 1,
+              "brier": 0.0011575757575757587,
+              "logLoss": 0.02908223933635752,
+              "ece": 0.028484848484848845,
+              "scoreMAE": 0.02848484848484851
+            }
+          }
+        },
+        "answers": [
+          {
+            "name": "q0",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q1",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q2",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.05,
+              "1": 0.95
+            },
+            "score": 0.95
+          },
+          {
+            "name": "q3",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.015
+          },
+          {
+            "name": "q4",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q5",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q6",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q7",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.005,
+              "no": 0.995
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q8",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.05,
+              "1": 0.95
+            },
+            "score": 0.95
+          },
+          {
+            "name": "q9",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.02
+          },
+          {
+            "name": "q10",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q11",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q12",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q13",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q14",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.06,
+              "1": 0.94
+            },
+            "score": 0.94
+          },
+          {
+            "name": "q15",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.015
+          },
+          {
+            "name": "q16",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q17",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q18",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q19",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q20",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q21",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.025
+          },
+          {
+            "name": "q22",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q23",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q24",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q25",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q26",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q27",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.015
+          },
+          {
+            "name": "q28",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q29",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q30",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q31",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q32",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q33",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.02
+          },
+          {
+            "name": "q34",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q35",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q36",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q37",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q38",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q39",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.02
+          },
+          {
+            "name": "q40",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q41",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q42",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.99
+          },
+          {
+            "name": "q43",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q44",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q45",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.015
+          },
+          {
+            "name": "q46",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q47",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q48",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q49",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.005,
+              "no": 0.995
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q50",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q51",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.02
+          },
+          {
+            "name": "q52",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q53",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q54",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q55",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q56",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.05,
+              "1": 0.95
+            },
+            "score": 0.95
+          },
+          {
+            "name": "q57",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.025
+          },
+          {
+            "name": "q58",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q59",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q60",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q61",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q62",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.06,
+              "1": 0.94
+            },
+            "score": 0.94
+          },
+          {
+            "name": "q63",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.02
+          },
+          {
+            "name": "q64",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q65",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q66",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q67",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q68",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.05,
+              "1": 0.95
+            },
+            "score": 0.95
+          },
+          {
+            "name": "q69",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.015
+          },
+          {
+            "name": "q70",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.98,
+              "no": 0.02
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q71",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q72",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q73",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q74",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.05,
+              "1": 0.95
+            },
+            "score": 0.95
+          },
+          {
+            "name": "q75",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.015
+          },
+          {
+            "name": "q76",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q77",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q78",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q79",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q80",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q81",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.015
+          },
+          {
+            "name": "q82",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q83",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q84",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q85",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q86",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q87",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.02
+          },
+          {
+            "name": "q88",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q89",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q90",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q91",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q92",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.05,
+              "1": 0.95
+            },
+            "score": 0.95
+          },
+          {
+            "name": "q93",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.02
+          },
+          {
+            "name": "q94",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.985,
+              "no": 0.015
+            },
+            "choice": "yes"
+          },
+          {
+            "name": "q95",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01
+            },
+            "score": 0.01
+          },
+          {
+            "name": "q96",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.995
+          },
+          {
+            "name": "q97",
+            "kind": "choice",
+            "status": "ok",
+            "probabilities": {
+              "yes": 0.01,
+              "no": 0.99
+            },
+            "choice": "no"
+          },
+          {
+            "name": "q98",
+            "kind": "score",
+            "status": "ok",
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.96
+            },
+            "score": 0.96
+          },
+          {
+            "name": "q99",
+            "kind": "yesno",
+            "status": "ok",
+            "p": 0.025
+          }
+        ],
+        "comparators": [],
+        "sourceDigest": "586c0066ba2195656263eeeca503a85ce617ee5fe0d497f8286d565e2dc0e99b"
+      }
+    ],
+    "note": "Repeated question variants are load probes, not independent samples. Search-wide answers are advisory only.",
+    "latency": {
+      "exaP50": 519.519666,
+      "exaP95": 519.519666
+    },
+    "cost": {
+      "known": 2,
+      "total": 0.014
+    }
+  },
+  "priorAttempt": {
+    "status": "receipt unavailable",
+    "maxSearchRequests": 10,
+    "cost": null
+  },
+  "offline": {
+    "testsPassed": 5,
+    "testsTotal": 5,
+    "pinnedLinuxNode": "24.22.3",
+    "independentSyntheticAssertions": 31
+  }
+}
