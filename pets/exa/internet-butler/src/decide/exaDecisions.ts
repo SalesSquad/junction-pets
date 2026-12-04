@@ -35,21 +35,22 @@ function stateOf(x: unknown): PublicSearch {
   return { kind: x.kind, query: x.query, targetUrl: x.targetUrl };
 }
 function questionWire(q: Question): Record<string, unknown> {
-  if (!/^[A-Za-z0-9_-]{1,64}$/.test(q.name) || typeof q.instructions !== "string" || !q.instructions.trim())
+  if (!obj(q) || typeof q.name !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(q.name) || typeof q.instructions !== "string" || !q.instructions.trim())
     throw new Error("invalid question");
   if (q.kind === "yesno") {
-    if ((q.yes !== undefined || q.no !== undefined) && (!q.yes?.trim() || !q.no?.trim())) throw new Error("Exa requires both binary criteria");
+    if ((q.yes !== undefined || q.no !== undefined) && (typeof q.yes !== "string" || typeof q.no !== "string" || !q.yes.trim() || !q.no.trim())) throw new Error("Exa requires both binary criteria");
     return { type: "noul", instructions: q.instructions,
       ...(q.yes && q.no ? { criteria: { true: q.yes, false: q.no } } : {}) };
   }
   if (q.kind === "choice") {
+    if (!obj(q.options)) throw new Error("invalid choice criteria");
     const entries = Object.entries(q.options);
     if (entries.length < 2 || entries.length > 255 || entries.some(([k,v]) => !k || !v || typeof v !== "string"))
       throw new Error("invalid choice criteria");
     return { type: "choice", instructions: q.instructions, criteria: q.options };
   }
   if (q.kind === "score") {
-    if (q.levels.length < 2 || q.levels.length > 10 || q.levels.some(x => typeof x !== "string" || !x))
+    if (!Array.isArray(q.levels) || q.levels.length < 2 || q.levels.length > 10 || Array.from(q.levels).some(x => typeof x !== "string" || !x))
       throw new Error("invalid score criteria");
     return { type: "score", instructions: q.instructions, criteria: q.levels };
   }
@@ -75,7 +76,7 @@ function decode(q: Question, a: unknown): Answer {
   if (!obj(a.legend) || Object.keys(a.legend).length !== keys.length ||
       keys.some(k => a.legend[k] !== q.levels[Number(k)]) || typeof a.score !== "number" ||
       !Number.isFinite(a.score) || a.score < 0 || a.score > keys.length-1 ||
-      Math.abs(a.score-keys.reduce((s,k)=>s+Number(k)*probabilities[k],0)) > 0.003) return nope;
+      Math.abs(a.score-Object.entries(probabilities).reduce((s,[k,p])=>s+Number(k)*p,0)) > 0.003) return nope;
   return {name:q.name,kind:q.kind,score:a.score,probabilities,confidence:a.confidence};
 }
 function evidenceOf(raw: unknown): Evidence[] {
@@ -95,13 +96,13 @@ export async function verifySearchReceipt(r: SearchReceipt): Promise<boolean> {
       r.requestDigest === await digest(r.request) && r.responseDigest === await digest(r.response) &&
       r.evidenceDigest === await digest(evidence) && r.evidenceDigest === await digest(r.evidence) &&
       r.requestId === (typeof raw.requestId === "string" && raw.requestId ? raw.requestId : null) &&
-      r.targetMatched === (evidence.length === 1 && evidence[0].url === req.targetUrl);
+      r.targetMatched === (evidence.length === 1 && evidence[0]?.url === req.targetUrl);
   } catch { return false; }
 }
 export function exactHistoricalEvidence(r: SearchReceipt, expected: {url:string;title:string;highlights:string}): boolean {
-  return r.targetMatched && r.evidence.length===1 && r.evidence[0].url===expected.url &&
-    r.evidence[0].title===expected.title &&
-    r.evidence[0].highlights.join("\n")===expected.highlights;
+  const source = r.evidence[0];
+  return r.targetMatched && r.evidence.length===1 && !!source && source.url===expected.url &&
+    source.title===expected.title && source.highlights.join("\n")===expected.highlights;
 }
 export function exaDecisions(config: Config): DecisionProvider & {
   decide(state: unknown, questions: Question[], assets?: Assets): Promise<SearchDecisionResult>;
@@ -109,9 +110,10 @@ export function exaDecisions(config: Config): DecisionProvider & {
   return { id:"exa-search-decisions", async decide(state, questions, assets) {
     const s = stateOf(state);
     if (assets && Object.keys(assets).length) throw new Error("image assets unsupported");
-    if (!questions.length || questions.length > 100 || new Set(questions.map(q=>q.name)).size !== questions.length)
+    if (!Array.isArray(questions) || !questions.length || questions.length > 100)
       throw new Error("invalid question count or duplicate names");
-    const wire = questions.map(q=>[q.name,questionWire(q)] as const);
+    const wire = Array.from(questions,q=>{ const value=questionWire(q); return [q.name,value] as const; });
+    if (new Set(wire.map(([name])=>name)).size !== wire.length) throw new Error("invalid question count or duplicate names");
     if (wire.some(x=>JSON.stringify(x).length>5000) || JSON.stringify(wire).length>15000) throw new Error("question limit");
     if (!config.apiKey || !await config.authorizePublicSearch(s)) throw new Error("public search not authorized");
     const body = { query:s.query, type:"auto", numResults:1, contents:{highlights:true},
@@ -128,7 +130,7 @@ export function exaDecisions(config: Config): DecisionProvider & {
     const ms = performance.now()-t0;
     const evidence = evidenceOf(raw);
     const requestId = obj(raw) && typeof raw.requestId==="string" && raw.requestId ? raw.requestId : null;
-    const targetMatched = evidence.length===1 && evidence[0].url===s.targetUrl;
+    const targetMatched = evidence.length===1 && evidence[0]?.url===s.targetUrl;
     const request = {targetUrl:s.targetUrl,body};
     const receipt: SearchReceipt = {scope:"retrieved-set-only",request,response:raw,
       requestDigest:await digest(request),responseDigest:await digest(raw),evidenceDigest:await digest(evidence),

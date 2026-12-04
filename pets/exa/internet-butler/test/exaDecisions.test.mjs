@@ -84,3 +84,10 @@ test("HTTP error is not retried and does not echo the response",async()=>{
   await assert.rejects(provider(raw,{fetchImpl:async()=>{calls++;return new Response("sensitive error",{status:400})}}).decide(state,qs),/HTTP 400; no automatic retry/);
   assert.equal(calls,1);
 });
+
+test("runtime question preflight rejects coercible names, sparse arrays and malformed criteria before authorization or fetch",async()=>{
+  let calls=0,authorizations=0;
+  const p=provider(raw,{authorizePublicSearch:()=>{authorizations++;return true},fetchImpl:async()=>{calls++;throw Error("unexpected")}});
+  for(const questions of [[{...qs[0],name:1},{...qs[0],name:"1"}],[qs[0],,qs[1]],[{...qs[1],options:["a","b"]}],[{...qs[2],levels:["low",,"high"]}],[{...qs[0],yes:1,no:"no"}]]) await assert.rejects(p.decide(state,questions));
+  assert.equal(calls,0); assert.equal(authorizations,0);
+});
