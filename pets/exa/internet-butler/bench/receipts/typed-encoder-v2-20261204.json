@@ -1,0 +1,364 @@
+{
+  "schema": "butler.typed-encoder-experiment/v2",
+  "dataset": {
+    "sha256": "96a993b3b83a4a41e7bf7a75000f684624e7e6ef80c8522b54f5450083f9fa6f",
+    "rows": 26370,
+    "excludedSharedOrInvalid": {
+      "test": 114,
+      "cal": 11
+    },
+    "retained": {
+      "train": 10500,
+      "dev": 340,
+      "cal": 831,
+      "test": 2190
+    },
+    "clusterCounts": {
+      "train": 452,
+      "dev": 31,
+      "cal": 30,
+      "test": 85
+    }
+  },
+  "seed": 20261204,
+  "epochs": 2,
+  "trainingRows": 13500,
+  "syntheticTrainingRows": 3000,
+  "history": [
+    {
+      "epoch": 1,
+      "trainNll": 1.0461916708687269,
+      "dev": {
+        "n": 790,
+        "accuracy": 0.4139240506329114,
+        "nll": 1.0890093587634349,
+        "brierHalfSum": 0.3177035310405061,
+        "ece": 0.13455705547412547,
+        "coverage": 0.6113924050632912,
+        "answered": 483,
+        "selectiveAccuracy": 0.515527950310559
+      },
+      "steps": 211
+    },
+    {
+      "epoch": 2,
+      "trainNll": 0.6762298501543423,
+      "dev": {
+        "n": 790,
+        "accuracy": 0.5113924050632911,
+        "nll": 1.1927626168452135,
+        "brierHalfSum": 0.3117998622152328,
+        "ece": 0.17296756811411002,
+        "coverage": 0.7126582278481013,
+        "answered": 563,
+        "selectiveAccuracy": 0.5648312611012434
+      },
+      "steps": 422
+    }
+  ],
+  "arms": {
+    "uniform": {
+      "calibration": {
+        "choice": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "clause": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "score": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "yesno": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        }
+      },
+      "test": {
+        "choice": {
+          "n": 150,
+          "accuracy": 0.25,
+          "nll": 1.3862943611198908,
+          "brierHalfSum": 0.375,
+          "ece": 0,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "clause": {
+          "n": 2190,
+          "accuracy": 0.3296679411405439,
+          "nll": 1.2315861873060974,
+          "brierHalfSum": 0.3351660294297281,
+          "ece": 0,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "score": {
+          "n": 150,
+          "accuracy": 0.25,
+          "nll": 1.3862943611198908,
+          "brierHalfSum": 0.375,
+          "ece": 0,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "yesno": {
+          "n": 150,
+          "accuracy": 0.33333333333333326,
+          "nll": 1.0986122886681096,
+          "brierHalfSum": 0.33333333333333337,
+          "ece": 0,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        }
+      }
+    },
+    "overlap": {
+      "calibration": {
+        "choice": {
+          "temperature": 1,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "clause": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "score": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "yesno": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        }
+      },
+      "test": {
+        "choice": {
+          "n": 150,
+          "accuracy": 0.2666666666666666,
+          "nll": 1.3793110421158483,
+          "brierHalfSum": 0.37333731677682486,
+          "ece": 0.0008148050371569182,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "clause": {
+          "n": 2190,
+          "accuracy": 0.4887440996345106,
+          "nll": 1.2007914570235234,
+          "brierHalfSum": 0.3266279314047515,
+          "ece": 0.13895310989749093,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "score": {
+          "n": 150,
+          "accuracy": 0.30111111111111105,
+          "nll": 1.3768758378957826,
+          "brierHalfSum": 0.3725937926312867,
+          "ece": 0.04149608662809834,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "yesno": {
+          "n": 150,
+          "accuracy": 0.4,
+          "nll": 1.0736004262376686,
+          "brierHalfSum": 0.3253122516384214,
+          "ece": 0.04208028690658433,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        }
+      }
+    },
+    "lexical": {
+      "calibration": {
+        "choice": {
+          "temperature": 6,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "clause": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "score": {
+          "temperature": 0.75,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "yesno": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        }
+      },
+      "test": {
+        "choice": {
+          "n": 150,
+          "accuracy": 0.2666666666666666,
+          "nll": 1.3795783030990478,
+          "brierHalfSum": 0.3733957968624541,
+          "ece": 0.0034901200118563347,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "clause": {
+          "n": 2190,
+          "accuracy": 0.5086192650576212,
+          "nll": 1.0844432689341454,
+          "brierHalfSum": 0.29457223371522834,
+          "ece": 0.035750482334631975,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "score": {
+          "n": 150,
+          "accuracy": 0.23666666666666666,
+          "nll": 1.3722070357497735,
+          "brierHalfSum": 0.37092523313675146,
+          "ece": 0.08687072702763339,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "yesno": {
+          "n": 150,
+          "accuracy": 0.4,
+          "nll": 1.1040889189379437,
+          "brierHalfSum": 0.3283108300073669,
+          "ece": 0.06726745343696788,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        }
+      }
+    },
+    "neural": {
+      "calibration": {
+        "choice": {
+          "temperature": 1.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "clause": {
+          "temperature": 1.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "score": {
+          "temperature": 2,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        },
+        "yesno": {
+          "temperature": 0.5,
+          "threshold": 1.01,
+          "calUpperRisk": null,
+          "accepted": 0
+        }
+      },
+      "test": {
+        "choice": {
+          "n": 150,
+          "accuracy": 0.35333333333333333,
+          "nll": 1.358224798077871,
+          "brierHalfSum": 0.366182865803663,
+          "ece": 0.04668738993321462,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "clause": {
+          "n": 2190,
+          "accuracy": 0.4958904109589041,
+          "nll": 1.1016841823127836,
+          "brierHalfSum": 0.29907085351531787,
+          "ece": 0.0306174967462088,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "score": {
+          "n": 150,
+          "accuracy": 0.31333333333333335,
+          "nll": 1.360797602269031,
+          "brierHalfSum": 0.36751059801207153,
+          "ece": 0.039515770292313165,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        },
+        "yesno": {
+          "n": 150,
+          "accuracy": 0.8266666666666667,
+          "nll": 0.481908052696229,
+          "brierHalfSum": 0.14788054788041105,
+          "ece": 0.07821344199923397,
+          "coverage": 0,
+          "answered": 0,
+          "selectiveAccuracy": null,
+          "upperRisk95IID": 1
+        }
+      }
+    }
+  },
+  "costExternalUsd": 0,
+  "qualification": "experimental, synthetic construction labels; no human gold; no Jev training labels; not deployed",
+  "calibrationNote": "Exact binomial bounds assume independent items; cluster dependence means descriptive only. No production authorization.",
+  "sharedSourceParityMaxAbs": 0,
+  "elapsedSec": 18.331412167055532,
+  "testedCommit": "d06cbea0e411fc8148a2b87e86d9bca956a0da84",
+  "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f"
+}
