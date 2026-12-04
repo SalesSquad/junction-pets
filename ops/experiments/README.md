@@ -29,3 +29,22 @@ Only source-pinned sanitized run envelopes enter Git; no private
 model weights or raw receipts. This is conditional on the Mac being
 online and on real producer receipts. Apple/Meta and manual GPU
 experiments remain unconnected until their own producers emit events.
+
+## Historical source corrections
+
+`source-reconciliations.json` is the separately reviewed correction index for
+four immutable Verda capacity records from PR #409. The coordinator stored only
+the commit SHA, and the original collector hardcoded SalesSquad/agents. For
+these four run IDs, use `resolvedSource` for source navigation, matching the
+original run ID, original source, and receipt SHA-256. All three exact commit
+objects were independently read from their actual GitHub repositories;
+all four retained private receipt byte digests matched their original records.
+The original metadata and private envelopes are unchanged so archive/replay
+identity remains intact. These are still incomplete, local-unverified
+capacity observations, not GPU execution or model results.
+
+New Verda coordinator specs must include an explicit
+`source_repository` in SalesSquad/owner-repo form in addition to the full
+commit SHA. Missing or invalid repository claims are not imported. The
+collector validates shape, not remote authentication or provider attestation.
+Already published exact receipt identities are preserved on replay.

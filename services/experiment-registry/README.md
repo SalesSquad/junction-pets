@@ -290,3 +290,12 @@ provider receipts, measured costs versus quality improvement, and
 failure -> quarantined-case -> next-training-plan feedback. Comparison
 across differing loss definitions remains prohibited without rescoring
 on the same frozen cohort.
+
+### Verda repository identity
+The coordinator must supply `source_repository` alongside `source_commit`
+for a new record. The collector no longer assigns a default repository.
+Missing/invalid source identities are unadmitted, not replaced with guessed
+values. A matching already published incomplete capacity record is retained
+without rewriting its envelope. Historical mislabelled records are reconciled
+in `ops/experiments/source-reconciliations.json` as separate immutable-source
+navigation evidence; they do not upgrade provider attestation or model status.

@@ -31,10 +31,10 @@ class VerdaCollectorTests(unittest.TestCase):
         self.inbox = self.root / "inbox"
         self.receipts = self.root / "receipts"
 
-    def insert(self, job_id="test-gpu-001", state="stopped", updated=1794610012.234, gpus=1):
+    def insert(self, job_id="test-gpu-001", state="stopped", updated=1794610012.234, gpus=1, repository="SalesSquad/agents"):
         con = sqlite3.connect(self.db)
         con.execute("INSERT INTO jobs VALUES (?,?,?,?,?)", (job_id, state, gpus, updated,
-                    json.dumps({"source_commit": "a" * 40, "ssh_key_id": "PRIVATE-SHOULD-NOT-APPEAR"})))
+                    json.dumps({"source_commit": "a" * 40, "source_repository": repository, "ssh_key_id": "PRIVATE-SHOULD-NOT-APPEAR"})))
         con.commit()
         con.close()
 
@@ -77,6 +77,65 @@ class VerdaCollectorTests(unittest.TestCase):
         self.assertEqual(out["envelopesCreated"], 0)
         self.assertEqual(out["existing"], 1)
 
+    def test_cross_repository_and_missing_source(self):
+        self.insert(job_id="other-project", repository="SalesSquad/internet-butler")
+        self.insert(job_id="missing-source", repository=None)
+        self.insert(job_id="bad-source", repository="OtherOrg/secret")
+        out = adapter.emit_jobs(self.db, self.reg, self.inbox, self.receipts)
+        self.assertEqual(out["envelopesCreated"], 1)
+        self.assertEqual(out["unadmitted"], 2)
+        r = json.loads(next(self.inbox.glob("*.json")).read_text())["run"]
+        self.assertEqual(r["source"]["repository"], "SalesSquad/internet-butler")
+        self.assertEqual(r["evidence"]["ref"], "https://github.com/SalesSquad/internet-butler/commit/" + "a"*40)
+        self.assertEqual(r["status"], "incomplete")
+        receipt = json.loads(next((self.receipts / "verda").glob("*.json")).read_text())
+        self.assertEqual(receipt["sourceRepository"], "SalesSquad/internet-butler")
+    def test_published_historical_replay_preserves_original(self):
+        self.insert(repository="SalesSquad/agents")
+        adapter.emit_jobs(self.db, self.reg, self.inbox, self.receipts)
+        envelope = next(self.inbox.glob("*.json"))
+        e = json.loads(envelope.read_text())
+        run = e["run"]
+        receipt = json.loads((self.receipts / e["receipt"]["path"]).read_text())
+        del receipt["sourceRepository"]
+        run["evidence"]["receiptSha256"] = hashlib.sha256(adapter.canonical(receipt)).hexdigest()
+        published = self.reg / "runs" / (run["runId"] + ".json")
+        published.write_text(json.dumps(run))
+        before = published.read_bytes()
+        envelope.unlink()
+        con = sqlite3.connect(self.db)
+        con.execute("UPDATE jobs SET spec=?", (json.dumps({"source_commit":"a"*40}),))
+        con.commit(); con.close()
+        self.assertEqual(adapter.emit_jobs(self.db, self.reg, self.inbox, self.receipts)["existing"], 1)
+        self.assertEqual(published.read_bytes(), before)
+        self.assertEqual(list(self.inbox.glob("*.json")), [])
+        run["evidence"]["receiptSha256"] = "b"*64
+        published.write_text(json.dumps(run))
+        with self.assertRaises(ValueError):
+            adapter.emit_jobs(self.db, self.reg, self.inbox, self.receipts)
+    def test_repository_change_cannot_replay_new_receipt(self):
+        self.insert(repository="SalesSquad/internet-butler")
+        adapter.emit_jobs(self.db, self.reg, self.inbox, self.receipts)
+        e = json.loads(next(self.inbox.glob("*.json")).read_text())
+        (self.reg / "runs" / (e["run"]["runId"] + ".json")).write_text(json.dumps(e["run"]))
+        con = sqlite3.connect(self.db)
+        con.execute("UPDATE jobs SET spec=?", (json.dumps({"source_commit":"a"*40,"source_repository":"SalesSquad/agents"}),))
+        con.commit(); con.close()
+        with self.assertRaises(ValueError):
+            adapter.emit_jobs(self.db, self.reg, self.inbox, self.receipts)
+    def test_historical_correction_index_matches_immutable_runs(self):
+        root = MODULE.parents[2] / "ops/experiments"
+        index = json.loads((root / "source-reconciliations.json").read_text())
+        self.assertFalse(index["providerAttestationVerified"])
+        self.assertEqual(len(index["records"]), 4)
+        self.assertEqual(len({x["runId"] for x in index["records"]}), 4)
+        for row in index["records"]:
+            run = json.loads((root / "runs" / (row["runId"] + ".json")).read_text())
+            self.assertEqual(run["source"], row["originalSource"])
+            self.assertEqual(run["evidence"]["receiptSha256"], row["receiptSha256"])
+            self.assertEqual(run["status"], "incomplete")
+            self.assertEqual(row["resolvedSource"]["commit"], run["source"]["commit"])
+            self.assertEqual(row["commitUrl"], "https://github.com/" + row["resolvedSource"]["repository"] + "/commit/" + run["source"]["commit"])
     def test_invalid_identifier_and_bad_source_are_skipped(self):
         self.insert(job_id="../../secret")
         self.insert(job_id="good-job", gpus=0)
