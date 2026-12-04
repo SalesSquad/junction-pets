@@ -1,0 +1,226 @@
+{
+  "schema": "butler.encoder-external-replay/v1",
+  "at": "2026-12-04T03:12:07.887Z",
+  "node": "v26.13.0",
+  "source": {
+    "repository": "SalesSquad/warpfield",
+    "commit": "cf98d08866046244b357cd2c5f1443585ad8ba43",
+    "path": "src/lib/neural/weights.ts",
+    "blob": "adc5cea706071f2ebffe8a3820be7d2d826b0267",
+    "architecture": "warpfield-neural-v2"
+  },
+  "modelSha256": "21022b57153869ba12fec4461e2b1a7410e0a80601d2672bb22a48b54535620d",
+  "headSha256": "a9507e00e90609664bfc8c61f0c651a625da7085b12e14cd9b525d411d5cfdb6",
+  "dataset": {
+    "n": 380,
+    "agreed": 296,
+    "excluded": 84,
+    "refs": [
+      {
+        "batch": 0,
+        "sourceSha256": "423ad9595ba81a62b5eaec4d59a7df3ed593eae2af2d06f6c601a661b45e8901",
+        "labelSha256": "d36fbb44965eacc07f51bae3f9d9b5133f53e4e36a007d100618d759fe0a1a3d"
+      },
+      {
+        "batch": 1,
+        "sourceSha256": "a74148d872c4a16a96ae2d1175d57090e72be70c84f6949758b238a873e79ce4",
+        "labelSha256": "278bf03352fcf2278f62f37a5d72daa4107fd2bddab4745f01cc6b23837e64e6"
+      },
+      {
+        "batch": 2,
+        "sourceSha256": "a22fe0b8c4e8dce48f6d253e45b1055ff1065b5a62692ec4c17b5a8fd3161e83",
+        "labelSha256": "867ffb77f5bc598984524ab42a047d430ae6a48a92ce93d3efee1a3ce0031839"
+      },
+      {
+        "batch": 3,
+        "sourceSha256": "19619d7b0ede8632008e25c73b94a0960b6d2187810c279374798fca6364e62d",
+        "labelSha256": "2458b6d5d98962d2f6ff69ca2966b29667576b798c771e4a92fcd09397167f74"
+      },
+      {
+        "batch": 4,
+        "sourceSha256": "1834d35e3d2cf22e39e99dccaaa51ad2d53173fcaca14fec354fbe6e9875f981",
+        "labelSha256": "9e06efb97abe214f57b6a73e2f1559a6a2b6704d74706c9f29ad23b498163a44"
+      },
+      {
+        "batch": 5,
+        "sourceSha256": "aecf570d9f2970fff12c2355e093f1f78dc7477429898f539bba606674167f5c",
+        "labelSha256": "87197409719ef710eba2686cfe2f2c9393e03bfd7385ad1637438fac0f2be68b"
+      },
+      {
+        "batch": 6,
+        "sourceSha256": "933c62e7e4c75a0c933b7c3f3994daee2ee26b0b2d16ecf1833d6550966e02aa",
+        "labelSha256": "c920fef114cc5a7db4f0bff12cd305adf09a427f9e717d57e69f2d4b9b082749"
+      },
+      {
+        "batch": 7,
+        "sourceSha256": "1127c6801a4c0a0c22bc3db0fa1f89ae6fcb56e0f5975ff442673fc349d274d0",
+        "labelSha256": "274f4e7ad0565be43d3fac1c02dd9dc194d2fcb47f9f3a1a40c23423fc132774"
+      },
+      {
+        "batch": 8,
+        "sourceSha256": "1125c2326dc565d3b26c75ec3d6d487aac4f19e30ee1cb30fb38a8ae0cc29660",
+        "labelSha256": "617796365f0a54dd3b281ce8d5908d4d2d0fd916d6e1b6734abc54d033cd01ff"
+      },
+      {
+        "batch": 9,
+        "sourceSha256": "07dbab651c0f943f17993ba1aacd3f71a8c77b5ccaaa17c64ad38a4a9209f711",
+        "labelSha256": "011afcd10e818ff4bc2c290e974219fec26075189ff382818a9375b2e7cd43ae"
+      },
+      {
+        "batch": 10,
+        "sourceSha256": "c9b92e614dcd3f83c0cc1ddc98b1977f66a7ddc7600d70dba959c2fa00bdb390",
+        "labelSha256": "94da1b7a2303bea724a46547820d9cf14ee4325be32cd31832482ae283ffa550"
+      },
+      {
+        "batch": 11,
+        "sourceSha256": "c1eaa8c139caf8860954196a66641cd81d0465594f650759e45d5a2e01c0e33d",
+        "labelSha256": "84c9ab62261fbbd5908e76a11418c5a4a747ec3f56aba2bc690fba08824ea4e1"
+      },
+      {
+        "batch": 12,
+        "sourceSha256": "a4637edb3a58afeee3157693d012de662c14b63448490e619af5e6fa733f1102",
+        "labelSha256": "1d5cf693a8d604ba88856ec7d3f31a62ddc876b4ddba5e9159472481b1c288ce"
+      },
+      {
+        "batch": 13,
+        "sourceSha256": "815c7b832926e7414c83316701c3dbf1728610168ae23afeb37261028c03abb5",
+        "labelSha256": "0c9d7c622756a1a1c1bb31d981145302d6ab1f230f31394ef89abffc46dd0ac6"
+      },
+      {
+        "batch": 14,
+        "sourceSha256": "8c1a961c8b4cfaa05a947b4b645247bd5397c6de45b09b05c9619385f19445f4",
+        "labelSha256": "56991e9bff2c104921bf0022e16dde83550445267e1809f935ec2f87d6e73fad"
+      },
+      {
+        "batch": 15,
+        "sourceSha256": "931c427af08885242f4bea0fd14ee49dba2533bf9ae17f55bd9164c6c041f508",
+        "labelSha256": "e0f73b50d9723792aea8cba15cd4e466688409c8f25e553a457b508b80f4ddb3"
+      }
+    ],
+    "openaiLabelsSha256": "9d2112144d14c62052d3c0e87ad472313eb8976208235d846bf31e177526ace2",
+    "rubric": "supports = unanimous states_rule yes unless both contradict; contradicts = unanimous contradicts; all other unanimous = unknown; first 1500 characters like historical benchmark",
+    "qualification": "historical dual-model agreement, not human truth; fixed external transfer test; not used in training or calibration"
+  },
+  "arms": {
+    "lexical": {
+      "n": 296,
+      "accuracy": 0.3547297297297297,
+      "balancedAccuracy": 0.3574260994953136,
+      "brier": 0.6003680120818877,
+      "logLoss": 7.134199983913323,
+      "ece": 0.5670942751672716,
+      "coverage": 0.9256756756756757,
+      "selectiveAccuracy": 0.33941605839416056,
+      "covered": 274,
+      "classes": [
+        219,
+        1,
+        76
+      ],
+      "hits": [
+        36,
+        0,
+        69
+      ],
+      "threshold": 0.6,
+      "amortizedFeatureCache": true,
+      "ms": {
+        "p50": 0.1738330000000019,
+        "p95": 0.3107080000000053
+      },
+      "supportVsOther": {
+        "n": 296,
+        "brier": 0.5928354946582834,
+        "accuracy": 0.3716216216216216
+      }
+    },
+    "encoder": {
+      "n": 296,
+      "accuracy": 0.19594594594594594,
+      "balancedAccuracy": 0.5145998558038932,
+      "brier": 0.4768385615696982,
+      "logLoss": 1.8332251745307726,
+      "ece": 0.3207443926939137,
+      "coverage": 0,
+      "selectiveAccuracy": null,
+      "covered": 0,
+      "classes": [
+        219,
+        1,
+        76
+      ],
+      "hits": [
+        24,
+        1,
+        33
+      ],
+      "threshold": 1.01,
+      "amortizedFeatureCache": true,
+      "ms": {
+        "p50": 3.2778339999999844,
+        "p95": 5.604791999999975
+      },
+      "supportVsOther": {
+        "n": 296,
+        "brier": 0.5321901633428302,
+        "accuracy": 0.2972972972972973
+      }
+    },
+    "hybrid": {
+      "n": 296,
+      "accuracy": 0.07094594594594594,
+      "balancedAccuracy": 0.3809581030201074,
+      "brier": 0.6896999839164184,
+      "logLoss": 2.340177160962493,
+      "ece": 0.720184570338288,
+      "coverage": 0,
+      "selectiveAccuracy": null,
+      "covered": 0,
+      "classes": [
+        219,
+        1,
+        76
+      ],
+      "hits": [
+        14,
+        1,
+        6
+      ],
+      "threshold": 1.01,
+      "amortizedFeatureCache": true,
+      "ms": {
+        "p50": 0.2086669999998776,
+        "p95": 0.3064999999999145
+      },
+      "supportVsOther": {
+        "n": 296,
+        "brier": 0.5260383517498928,
+        "accuracy": 0.28040540540540543
+      }
+    }
+  },
+  "externalRequests": 0,
+  "providerCostsUsd": 0,
+  "uniform": {
+    "n": 296,
+    "accuracy": 0.7398648648648649,
+    "balancedAccuracy": 0.3333333333333333,
+    "brier": 0.33333333333333226,
+    "logLoss": 1.0986122886681078,
+    "ece": 0.4065315315315326,
+    "coverage": 1,
+    "selectiveAccuracy": 0.7398648648648649,
+    "covered": 296,
+    "classes": [
+      219,
+      1,
+      76
+    ],
+    "hits": [
+      219,
+      0,
+      0
+    ]
+  },
+  "testedCommit": "a2d365818c1e6f22876f5f61a64fd85619312a6c"
+}
