@@ -85,8 +85,8 @@ def backward(p,b,aux,ds):
     dS=np.zeros_like(S);np.add.at(dS,G,dSG)
     return {"E":np.asarray(b["s"].T@(dS*(1-S*S)).reshape(-1,WIDTH)+b["q"].T@(dq*(1-Q*Q))),
             "W":F.T@dH,"b":dH.sum(axis=0),"v":H.T@ds}
-def fit(data,dev,epochs=3,seed=20261204,batch=64):
-    p=init(seed);m={k:np.zeros_like(v) for k,v in p.items()};v={k:np.zeros_like(x) for k,x in p.items()}
+def fit(data,dev,epochs=3,seed=20261204,batch=64,initial=None):
+    p=init(seed) if initial is None else {k:np.asarray(v,dtype=np.float32).copy() for k,v in initial.items()};m={k:np.zeros_like(v) for k,v in p.items()};v={k:np.zeros_like(x) for k,x in p.items()}
     rng=np.random.default_rng(seed);history=[];step=0;best=None;best_loss=float("inf")
     for ep in range(epochs):
         order=rng.permutation(len(data["rows"]));ls=[]
