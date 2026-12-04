@@ -118,3 +118,57 @@ primary outcome correct: heuristic 78 % (55–91), heuristic + judge 78 % (55–
 ## Cost and latency
 
 - openai-decisions: 663 requests, 520348 input tokens (≈ $0.0520 at $0.1/M uncached), latency p50 291 ms, p95 487 ms
+
+## Exa Decisions parity extension (2026-12-04)
+
+Sources: https://exa.ai/blog/exa-decisions and https://exa.ai/docs/search/decisions .
+Exa is Jev-powered and search-wide, not a result-level independent verifier. The launch post says EU
+endpoint unavailable; current docs say EU available. Treat region eligibility as unverified, do not send private data.
+The original 380-item judge study above is retained; no private/labelled corpus is transmitted.
+
+### Reproduce
+
+Offline (no network, no keys):
+```sh
+node bench/eval_exa_parity.mjs
+node --test test/exa-parity.test.mjs
+```
+
+Live public-only, authorized account and approved ordinary search cost:
+```sh
+BUTLER_EXA_PUBLIC_BENCHMARK=1 sh scripts/with-exa-key.sh node bench/eval_exa_parity.mjs --live
+```
+Or use an already-authorized process-scoped EXA_API_KEY. No secrets in arguments or outputs.
+Optional BUTLER_EXA_COMPARE_HOSTED=1 enables existing OpenAI/Jev adapters when corresponding keys are present;
+BUTLER_EXA_COMPARE_LOCAL=1 uses loopback only, no fallback (unsupported question types abstain).
+No hosted comparison or live search happens by default. Ten sequential Exa searches maximum per complete run;
+no retry or redirect; 30-second search timeout; costs are reported, not assumed zero. Hosted judge cost is null
+unless independently accounted for. Authorize those metered comparisons separately before enabling.
+
+### Design
+
+Two fixed public RFC targets, same query, four question counts (1, 10, 64, 100), three typed question kinds.
+Use the documented global decision prompt to name the exact target. On the returned result set,
+compare each available existing Butler judge on only that target's highlights. Exact URL match is required;
+absent/duplicate sources are excluded from paired grading, and target coverage is reported. Source, fixture
+and result-set digests are recorded; baseline vs enriched search result differences are visible. This is a
+small integration/load probe, not an independent calibration study: repeated variants are correlated and truth
+labels concern the whole RFC, not necessarily every returned highlight. Expand with human-reviewed
+public result-level labels and a held-out corpus before reporting real calibration or superiority.
+Track missing/refused/invalid separately; report both answered accuracy and all-question accuracy,
+normalized multiclass Brier, log loss, top-label ECE, ordinal MAE, coverage, wall-clock latency and known cost.
+p50/p95 are descriptive with only eight enriched searches; cost delta is descriptive, not an invoice.
+No changes to legal URL allowlists, warrant authorization, deterministic verification or runtime search routing.
+Search-wide probabilities are advisory and cannot admit a source or authorize an action.
+Missing adapter responses now fail closed; receipts are matched by question name/kind, not array index.
+Synthetic reference run: 31 assertions (V8, before final request-limit extension); fixture Brier 0.0375, coverage 1.0, accuracy 1.0, ECE 0.1833333; these are mock-derived, not model quality. Final five parity tests passed on pinned Linux Node 24.22.3 and macOS Node 26.13.0 with exact GitHub blob copies.
+
+### Verified live evidence — 2026-12-04 02:48 UTC
+
+Tested commit `a26a658e78af6ed6995986c447ca2cdced90bd78`; [raw receipt](receipts/exa-parity-20261204-rfc2606-100.json). Authorized existing macOS Keychain route; fixed public RFC 2606 only. Reproduce the two-call probe:
+
+```sh
+BUTLER_EXA_PUBLIC_BENCHMARK=1 sh scripts/with-exa-key.sh node bench/eval_exa_parity.mjs --live --target-index=0 --batch=100
+```
+
+Baseline 278.50 ms / $0.007; Decisions 519.52 ms / $0.007; equal result-set digests; 100/100 valid, 34 yes/no, 33 choice, 33 score; zero missing/refused/invalid. Accuracy 1.0, Brier 0.00050275, ECE 0.01755, log loss 0.0178082, score MAE 0.02848485. Confirmed cost $0.014. One timed pair does not establish a latency distribution; repeated claims do not establish calibration on independent examples. No live Butler comparator ran; loopback was unavailable and hosted comparisons were disabled. Earlier full-run attempt lost its remote session receipt (at most ten searches; cost unknown), so only this bounded run is verified. Full suite and independent held-out comparison remain outstanding. No private data was transmitted.
