@@ -13,6 +13,7 @@
  * Adapters for the real SAMPO and JUURI engines can implement JournalStore and the query interface.
  */
 import { canonicalJson, sha256Hex } from "../lib/council.ts";
+import { lexicalRank, reciprocalRankFusion } from "./ranking.ts";
 import type { TwoLaneResult } from "../warrant/compile.ts";
 import type { Quantity } from "../warrant/lanes.ts";
 
@@ -104,29 +105,6 @@ export class Hlc {
 }
 
 // ---------- retrieval ----------
-
-const tokens = (s: string) => (s.toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]{2,}/gu) ?? []);
-
-function bm25(query: string, docs: Array<{ id: string; text: string }>, k1 = 1.2, b = 0.75): Map<string, number> {
-  const q = [...new Set(tokens(query))];
-  const toks = docs.map((d) => tokens(d.text));
-  const avg = toks.reduce((s, t) => s + t.length, 0) / Math.max(1, toks.length);
-  const df = new Map<string, number>();
-  for (const t of toks) for (const w of new Set(t)) df.set(w, (df.get(w) ?? 0) + 1);
-  const scores = new Map<string, number>();
-  docs.forEach((d, i) => {
-    const t = toks[i]!;
-    let s = 0;
-    for (const w of q) {
-      const f = t.filter((x) => x === w).length;
-      if (!f) continue;
-      const idf = Math.log(1 + (docs.length - (df.get(w) ?? 0) + 0.5) / ((df.get(w) ?? 0) + 0.5));
-      s += (idf * f * (k1 + 1)) / (f + k1 * (1 - b + (b * t.length) / avg));
-    }
-    if (s > 0) scores.set(d.id, s);
-  });
-  return scores;
-}
 
 export type DenseFn = (text: string) => Promise<number[]>;
 const cosine = (a: number[], b: number[]) => {
@@ -261,17 +239,14 @@ export class EvidenceMemory {
   async query(tenant: string, text: string, opts: QueryOptions): Promise<Array<{ record: ClaimRecord; score: number }>> {
     const pool = [...this.records.values()].filter((r) => r.tenant === tenant && (opts.includeUnusable || this.usable(r, opts.at)));
     const docs = pool.map((r) => ({ id: r.id, text: `${r.statement} ${r.source?.quote ?? ""} ${r.instrument ?? ""} ${r.jurisdiction ?? ""}` }));
-    const lexical = [...bm25(text, docs)].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+    const lexical = lexicalRank(text, docs);
     let dense: string[] = [];
     if (opts.dense) {
       const qv = await opts.dense(text);
       const scored = await Promise.all(docs.map(async (d) => [d.id, cosine(qv, await opts.dense!(d.text))] as const));
       dense = scored.filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).map(([id]) => id);
     }
-    const rrf = new Map<string, number>();
-    for (const list of [lexical, dense]) list.forEach((id, i) => rrf.set(id, (rrf.get(id) ?? 0) + 1 / (60 + i + 1)));
-    return [...rrf]
-      .sort((a, b) => b[1] - a[1])
+    return reciprocalRankFusion([lexical, dense])
       .slice(0, opts.k ?? 5)
       .map(([id, score]) => ({ record: pool.find((r) => r.id === id)!, score }));
   }

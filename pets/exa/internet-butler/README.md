@@ -9,6 +9,20 @@ Built for Junction 2026: Exa's *Internet Butler* challenge. The same project can
 - **Gemma 4 E2B on the device** (LiteRT-LM on WebGPU) reads the user's own documents and drafts the reply. Documents never leave the browser. Chrome's built-in Prompt API is the alternative backend.
 - **The permission council** is the single choke point for everything that leaves the device or acts for the user. Grants are revocable. Every decision is written to a hash-chained receipt log, so a revoked grant provably blocks the next call.
 
+## V2 development candidate
+
+The first verified-execution wave is described in [V2 implementation and evidence](docs/BUTLER-V2-WAVE1.md): conservative temporal authority and an opt-in, authenticated public-research agent interface. The live EU metadata path and real provider execution are not yet qualified. This candidate does not send or execute external actions.
+
+## V3 research missions (development candidate)
+
+Use the existing durable task API to compose a bounded public research mission. `node scripts/investigate.mjs --compile="public question" --language=en` emits a four-facet manifest (en, fi, de); `--manifest=mission.json` only plans. With the existing authorized loopback task relay, `--prepare` creates local tasks and `--execute=2` explicitly advances at most two queued facets. Re-running the identical manifest reuses its task IDs. Uncertain delivery, expired observations and multiple captures require review. The evidence-cover optimizer selects a bounded subset of observed advisory sources, not proof of completeness. No external actions or automatic provider retries.
+
+For explicit dual retrieval, the operator must enable `BUTLER_PUBLIC_RESEARCH_DUAL=1` and the public research/task input must contain `retrieval: "dual"`. Two fixed search lanes run in parallel, exact captures are deduplicated and fused before existing strict reviews. Single retrieval remains the default. A failed lane prevents promotion. See [Wave 4](docs/BUTLER-V3-WAVE4.md) for experiments and limits.
+
+## Intelligence planning (research candidate)
+
+`node scripts/plan-research.mjs --input=assumptions.json` evaluates a bounded finite-horizon public-read planning problem under explicit uncertainty, with separate verification budget and a hold option. It does not execute tools, verify facts or confer authority. Use the existing task/Council interface only after independent evidence and real probability calibration. See [training programme and qualification](docs/BUTLER-INTELLIGENCE-20261203.md).
+
 ## Then · Now · Next: the time-aware rights butler
 
 Every assistant answers with today's internet, but a person's rights depend on **the law on the day it happened**. The panel at the top of the app answers with the official text as it stood on that date, shows today's text, names the instrument that changed it and lists changes already published but not yet in force. It then prepares a claim and a signed Warrant that you approve on this device.

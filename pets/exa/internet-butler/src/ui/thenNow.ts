@@ -90,6 +90,7 @@ const post = async (path: string, body: unknown) => {
   return j;
 };
 const officialText = async (url: string) => (await post("/api/official", { url })).text as string;
+const resolveEurlex = async (celex: string, date: string) => (await post("/api/official/resolve", { celex, date })).url as string;
 const defaultRecipient = (title: string) =>
   /flight|boarding|air/i.test(title) ? "claims@airline.example" : /wage|pay|employment|redundan/i.test(title) ? "payroll@employer.example" : /gdpr|data/i.test(title) ? "privacy@controller.example" : /credit card|fee/i.test(title) ? "disputes@card-issuer.example" : "claims@recipient.example";
 
@@ -252,7 +253,7 @@ export function mountThenNow(root: HTMLElement): void {
     c.approval = await authority.approve(c.grant!, c.proposal!, device!, true);
     const attempt = await authority.execute(c.grant!, c.proposal!, c.approval, `idem-${c.proposal!.id}`, async (p) => {
       // The receiver: re-fetch the pinned official version and verify by code.
-      const d = await verifyArtifact(p.body as WarrantArtifact, { recipient: p.receiver, revoked: new Set(), fetch: officialText });
+      const d = await verifyArtifact(p.body as WarrantArtifact, { recipient: p.receiver, revoked: new Set(), fetch: officialText, resolveEurlex });
       c.receiver = d;
       return { status: d.decision === "ACCEPT" ? "accepted" : "rejected", reference: d.decision === "ACCEPT" ? `CASE-${Date.now().toString(36).toUpperCase()}` : undefined };
     });
@@ -265,7 +266,7 @@ export function mountThenNow(root: HTMLElement): void {
     // What a receiver would conclude if it read today's page instead of the pinned version.
     const c = state.claim!;
     const nowUrl = state.result!.now.url;
-    const d = await verifyArtifact(c.artifact!, { recipient: c.proposal!.receiver, revoked: new Set(), fetch: async () => officialText(nowUrl) });
+    const d = await verifyArtifact(c.artifact!, { recipient: c.proposal!.receiver, revoked: new Set(), fetch: async () => officialText(nowUrl), resolveEurlex });
     c.dateBlind = d;
     render();
   }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildArtifact, generateDeviceKey, verifyArtifact, type WarrantArtifact } from "../src/warrant/artifact.ts";
+import { buildArtifact, generateDeviceKey, verifyArtifact, verifyEnrolledArtifact, mandateDigest, type WarrantArtifact } from "../src/warrant/artifact.ts";
 import { compileTwoLane } from "../src/warrant/compile.ts";
 
 const LEGAL = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261";
@@ -66,4 +66,48 @@ test("receiver can require a trusted, clean compiler build (CRACI provenance)", 
   assert.match((await verifyArtifact(clean, policy({ trustedCompilers: new Set(["other"]) }))).reasons[0]!, /not a trusted build/);
   const dirty = await buildArtifact(r, mandate, key, NOW, { name: "internet-butler-warrant", version: "0.1.0", commit: "abc123", dirty: true });
   assert.match((await verifyArtifact(dirty, policy({ trustedCompilers: new Set(["abc123"]) }))).reasons[0]!, /dirty tree/);
+});
+
+
+async function compiledFixture(){
+  let n=0;
+  const search=async()=>n++===0?answerLane:[{url:LEGAL,highlights:[]},{url:CURIA,highlights:[]}];
+  return compileTwoLane("How much compensation do I get if my short EU flight is 3 hours late?",search,fetchPage,{now:NOW});
+}
+test("a self-issued valid signature is not a receiver-enrolled mandate",async()=>{
+ const r=await compiledFixture(),key=await generateDeviceKey(),compiler={name:"internet-butler-warrant",version:"0.1.0",commit:"abc123",dirty:false};
+ const a=await buildArtifact(r,mandate,key,NOW,compiler);
+ let fetches=0;const strict=policy({fetch:async u=>{fetches++;return fetchPage(u)},trustedCompilers:new Set(["abc123"])});
+ assert.equal((await verifyEnrolledArtifact(a,strict)).decision,"REJECT");
+ const registry=new Map([[a.mandate.jti,await mandateDigest(a.mandate)]]);
+ const impostor=await buildArtifact(r,mandate,await generateDeviceKey(),NOW,compiler);
+ assert.equal((await verifyEnrolledArtifact(impostor,{...strict,registeredMandates:registry})).decision,"REJECT");
+ const changed=await buildArtifact(r,{...mandate,purpose:"different purpose"},key,NOW,compiler);
+ assert.equal((await verifyEnrolledArtifact(changed,{...strict,registeredMandates:registry})).decision,"REJECT");
+ assert.equal(fetches,0);
+ assert.equal((await verifyEnrolledArtifact(a,{...strict,registeredMandates:registry})).decision,"ACCEPT");
+ assert.ok(fetches>0);
+});
+test("signed invalid or future issue times fail before source retrieval",async()=>{
+ const r=await compiledFixture(),key=await generateDeviceKey();
+ const bad=await buildArtifact(r,{...mandate,expiresAt:"not-a-date"},key,NOW);
+ const future=await buildArtifact(r,mandate,key,new Date("2026-11-15T00:00:00Z"));
+ let fetches=0;
+ for(const a of [bad,future]){
+  const d=await verifyArtifact(a,policy({fetch:async u=>{fetches++;return fetchPage(u)}}));
+  assert.equal(d.decision,"REJECT");
+  assert.match(d.reasons.join(";"),/invalid mandate or issue validity/);
+ }
+ assert.equal(fetches,0);
+});
+test("duplicate displayed threshold quantities do not verify an unconfirmed premise at another index",async()=>{
+ const r=await compiledFixture(),key=await generateDeviceKey();
+ const threshold=r.premises.find(p=>p.premise.role==="threshold")??r.premises.find(p=>p.premise.role==="outcome")!;
+ assert.ok(threshold);
+ const first={...threshold,premise:{...threshold.premise,role:"threshold" as const}};
+ const unverified={...first,status:"unverified" as const,triangulation:{status:"not_found" as const}};
+ const a=await buildArtifact({...r,premises:[...r.premises,first,unverified]},mandate,key,NOW);
+ const d=await verifyArtifact(a,policy());
+ assert.equal(d.decision,"REJECT");
+ assert.match(d.reasons.join(";"),/at index .*not verified/);
 });

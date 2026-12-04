@@ -143,7 +143,7 @@ test("red team: a widened quote cannot carry a sibling tier's amount", async () 
 test("red team: an EU act is not the law before the year it was adopted", async () => {
   const { eurlexUrlOn } = await import("../src/warrant/pointInTime.ts");
   await assert.rejects(eurlexUrlOn("32007R1371", "2004-01-15", (async () => { throw new Error("offline"); }) as never), /404 not in force/);
-  assert.equal(await eurlexUrlOn("32007R1371", "2015-06-01", (async () => { throw new Error("offline"); }) as never), "http://publications.europa.eu/resource/celex/32007R1371");
+  await assert.rejects(eurlexUrlOn("32007R1371", "2015-06-01", (async () => { throw new Error("offline"); }) as never), /offline/);
 });
 
 test("red team: ages are ages (\"under 18 years old\" is a bound; \"aged 21 years\" is not a duration)", () => {

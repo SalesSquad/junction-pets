@@ -5,6 +5,8 @@ import { createServer } from "node:http";
 import { appendFileSync, readFileSync, existsSync } from "node:fs";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { exaMcpSearch } from "./exa-mcp.mjs";
+import { createPublicResearch } from "./public-research.mjs";
+import { createResearchTasks } from "./research-tasks.mjs";
 import { homedir } from "node:os";
 import { IMAGES_HEADER, localDecisions, logprobDecisions, openaiDecisions, typesafeJev } from "../src/decide/decide.ts";
 import { amendmentsAfter, thenNowNext, OFFICIAL_DOMAINS, REGISTRY } from "../src/timetravel/timetravel.ts";
@@ -12,7 +14,7 @@ import { announcedChanges, GOV_DOMAINS } from "../src/timetravel/announced.ts";
 import { nextSteps } from "../src/timetravel/nextSteps.ts";
 import { timeVerdict } from "../src/timetravel/verdict.ts";
 import { monthDate, relativeDate, spokenDate } from "../src/ui/voice.ts";
-import { isPointInTimeUrl, officialFetch } from "../src/warrant/pointInTime.ts";
+import { isPointInTimeUrl, officialFetch, eurlexUrlOn, validLawDate } from "../src/warrant/pointInTime.ts";
 
 loadDotEnv(new URL("../.env.local", import.meta.url));
 
@@ -89,10 +91,13 @@ const AGENT_CARD = {
   description: "Answers what a person was owed on the day it happened, from the official text as of that date; shows today's rule, what changed it and what is announced; finds where to send the claim and the time limit on the live web; prepares a claim the person approves.",
   ask: { method: "POST", path: "/api/agent/ask", input: { question: "plain words, any language", date: "YYYY-MM-DD (optional: read from the question, else today)", private: "true keeps the question on this machine (on-device judge and catalog only)", steps: "false skips the Exa next-step search" }, output: "covered, answer, then, now, changed, evidence {url, quote, asOf}, agreed, reviewNeeded, asked[], nextSteps[], needsHuman[]" },
   alsoOffers: [
+    { method: "POST", path: "/api/agent/research", for: "opt-in authenticated loopback public research; cited advisory claims only; no actions", enabled: false },
+    { method: "POST", path: "/api/agent/tasks", for: "durable public research and bounded evidence-change monitoring; explicit advance or resume only", enabled: false },
     { method: "POST", path: "/api/catalog/search", for: "find a right by meaning, on the device" },
     { method: "POST", path: "/api/announced", for: "announced, not-yet-in-force changes to a provision (Exa on government sites)" },
     { method: "POST", path: "/api/next-steps", for: "where to send a claim, the time limit, what was reported that day (Exa)" },
   ],
+  investigationClient: { schema: "butler.investigation/v1", script: "scripts/investigate.mjs", uses: "/api/agent/tasks", maxFacets: 6, default: "offline-plan", externalWrites: false },
   asksInTurn: [
     { agent: "Exa", for: "finding provisions on official domains, announced changes, next steps, news bounded to the event date" },
     { agent: "TypeSafe Jev", for: "typed judgments with probabilities (provision, clause, source checks)" },
@@ -127,14 +132,23 @@ let monitorSecret = "";
 /** Server-sent events for monitor webhooks (Exa Monitors -> relay -> open browser tabs). */
 const sseClients = new Set();
 
-export function createRelay() {
-  return createServer(async (req, res) => {
+export function createRelay(options = {}) {
+  const research = createPublicResearch({
+    token: process.env.BUTLER_PUBLIC_RESEARCH_TOKEN,
+    enabledHost: ["127.0.0.1","::1","localhost"].includes(HOST),
+    health: { exa: !!EXA_MODE, exaMode: EXA_MODE, typesafe: !!typesafe, writer: !!NEMOTRON_KEY },
+    writer: process.env.BUTLER_PUBLIC_RESEARCH_WRITER === "1",
+    dualSearch: process.env.BUTLER_PUBLIC_RESEARCH_DUAL === "1",
+    ...options.publicResearch,
+  });
+  const tasks = createResearchTasks({ research, path: process.env.BUTLER_RESEARCH_TASK_DB, ...options.researchTasks });
+  const server = createServer(async (req, res) => {
     const started = Date.now();
     const url = new URL(req.url ?? "/", "http://relay");
     // Method, path, status and latency only: no bodies, no queries, no keys.
     res.once("finish", () => console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`));
     try {
-      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, AGENT_CARD);
+      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled, dualSearch: research.dualSearch } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
       if (req.method === "GET" && url.pathname === "/api/knowledge") {
         // What has been collected for this agent to retrieve from: stored knowledge with counts, and the live sources.
         let catalog = null;
@@ -167,6 +181,20 @@ export function createRelay() {
         return;
       }
       if (req.method !== "POST") return send(res, 404, { error: "not found" });
+      if (url.pathname === "/api/agent/tasks") {
+        const denied = tasks.admit(req);
+        if (denied) return send(res,denied.status,{error:denied.error});
+        const {json} = await readJson(req,8192);
+        const result = await tasks.run(req,json);
+        return send(res,result.status,result.body??{error:result.error});
+      }
+      if (url.pathname === "/api/agent/research") {
+        const denied = research.admit(req);
+        if (denied) return send(res,denied.status,{error:denied.error});
+        const {json} = await readJson(req,8192);
+        const result = await research.run(req,json);
+        return send(res,result.status,result.body??{error:result.error});
+      }
       const { json: body, raw } = await readJson(req, url.pathname === "/api/decide" ? MAX_IMAGE_BODY : MAX_BODY);
 
       if (url.pathname === "/api/exa/search") {
@@ -371,6 +399,12 @@ export function createRelay() {
         return send(res, 200, { ...(await announcedCache.get(key)), searched: GOV_DOMAINS[jurisdiction] ?? [], today });
       }
 
+      if (url.pathname === "/api/official/resolve") {
+        if (typeof body.celex !== "string" || !/^3\d{4}[A-Z]\d{4}$/.test(body.celex) || !validLawDate(body.date))
+          return send(res,400,{error:"base CELEX and real YYYY-MM-DD date required"});
+        try { return send(res,200,{url:await eurlexUrlOn(body.celex,body.date,(url,init)=>fetch(url,init)),date:body.date}); }
+        catch { return send(res,422,{error:"EU temporal authority unresolved; review required"}); }
+      }
       if (url.pathname === "/api/official") {
         // Receiver-side re-check: only official point-in-time URLs, returned as plain official text.
         const target = typeof body.url === "string" ? body.url : "";
@@ -463,6 +497,8 @@ export function createRelay() {
       return send(res, status >= 400 && status < 600 ? status : 502, { error: String(err?.message ?? err).slice(0, 300) });
     }
   });
+  server.once("close",()=>tasks.close());
+  return server;
 }
 
 async function exa(path, payload) {

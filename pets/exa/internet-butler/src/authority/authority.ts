@@ -77,6 +77,9 @@ export interface Proposal {
 
 export interface Authorization {
   proposalId: string;
+  principal: string;
+  grantId: string;
+  grantDigest: string;
   proposalDigest: string;
   executor: string;
   approvedAt: string;
@@ -116,6 +119,20 @@ const keyAlg = (alg: Authorization["proof"]["alg"]) => (alg === "Ed25519" ? { na
 
 export const proposalDigest = (p: Proposal) => sha256Hex(canonicalJson(p));
 const approvalMessage = (a: Omit<Authorization, "proof">) => canonicalJson(a);
+const grantDigest = (g: AgentGrant) => sha256Hex(canonicalJson(g));
+const authDigest = (a: Authorization) => sha256Hex(canonicalJson(a));
+function validInstant(x: unknown): x is string {
+  if (typeof x !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(x)) return false;
+  const d = new Date(x);
+  return Number.isFinite(d.getTime()) && d.toISOString() === (x.includes(".") ? x : x.replace(/Z$/, ".000Z"));
+}
+function invalidProposal(p: Proposal, now: Date): string | null {
+  if (!p || typeof p.id !== "string" || !p.id || typeof p.receiver !== "string" || !p.receiver ||
+      !Number.isSafeInteger(p.version) || p.version < 1 || !validInstant(p.createdAt) || !validInstant(p.expiresAt)) return "invalid proposal";
+  if (new Date(p.createdAt) > now || new Date(p.createdAt) >= new Date(p.expiresAt)) return "invalid proposal validity";
+  if (now >= new Date(p.expiresAt)) return "proposal expired";
+  return null;
+}
 
 // ---------- the authority ----------
 
@@ -129,26 +146,43 @@ export class Authority {
   private executions = new Map<string, number>(); // grant jti -> count
   private revoked = new Set<string>();
   private readonly now: () => Date;
+  // This is a trusted in-process prototype. A valid self-supplied public key
+  // is NOT a registered device. Only locally issued approvals can execute.
+  private issuedApprovals = new Set<string>();
+  private usedApprovals = new Set<string>();
+  private attemptGrants = new Map<string, string>();
+  private receiptQueue: Promise<unknown> = Promise.resolve();
+  private executionQueue: Promise<unknown> = Promise.resolve();
 
   constructor(now: () => Date = () => new Date()) {
     this.now = now;
   }
 
   ledger(): readonly LedgerReceipt[] {
-    return this.receipts;
+    return structuredClone(this.receipts);
   }
 
   private async append(kind: LedgerReceipt["kind"], subject: string, digest?: string): Promise<LedgerReceipt> {
-    const last = this.receipts.at(-1);
-    const unsigned = { seq: (last?.seq ?? 0) + 1, at: this.now().toISOString(), kind, subject, digest, prevHash: last?.hash ?? "0".repeat(64) };
-    const r = { ...unsigned, hash: await sha256Hex(canonicalJson(unsigned)) };
-    this.receipts.push(r);
-    return r;
+    const next = this.receiptQueue.then(async () => {
+      const last = this.receipts.at(-1);
+      const unsigned = { seq: (last?.seq ?? 0) + 1, at: this.now().toISOString(), kind, subject, digest, prevHash: last?.hash ?? "0".repeat(64) };
+      const r = { ...unsigned, hash: await sha256Hex(canonicalJson(unsigned)) };
+      this.receipts.push(r);
+      return structuredClone(r);
+    });
+    this.receiptQueue = next.catch(() => undefined);
+    return next;
   }
 
   /** Check that the grant permits `action` towards `receiver` right now. Returns the reason when it does not. */
   check(grant: AgentGrant, action: Action, receiver?: string): string | null {
     const t = this.now();
+    if (!grant || typeof grant.jti !== "string" || !grant.jti || typeof grant.principal !== "string" || !grant.principal ||
+        !validInstant(grant.notBefore) || !validInstant(grant.expiresAt) || new Date(grant.notBefore) >= new Date(grant.expiresAt) ||
+        !Number.isSafeInteger(grant.limits?.maxExecutions) || grant.limits.maxExecutions < 1 ||
+        !Array.isArray(grant.authorization_details) || grant.authorization_details.some(d => !d || d.type !== "warrant_claim" ||
+          !Array.isArray(d.actions) || !Array.isArray(d.locations) || d.locations.some(x => typeof x !== "string" || !x) ||
+          typeof d.purpose !== "string" || !d.purpose)) return "invalid grant";
     if (this.revoked.has(grant.jti)) return `grant ${grant.jti} is revoked`;
     if (t < new Date(grant.notBefore)) return "grant not yet valid";
     if (t >= new Date(grant.expiresAt)) return "grant expired";
@@ -158,7 +192,8 @@ export class Authority {
   }
 
   async propose(grant: AgentGrant, p: Proposal): Promise<{ proposal: Proposal; digest: string }> {
-    const why = this.check(grant, "claim.propose", p.receiver);
+    grant = structuredClone(grant); p = structuredClone(p);
+    const why = invalidProposal(p, this.now()) ?? this.check(grant, "claim.propose", p.receiver);
     if (why) {
       await this.append("denied", `propose ${p.id}: ${why}`);
       throw new AuthorityError(why);
@@ -170,52 +205,93 @@ export class Authority {
 
   /** The person approves exactly this proposal version for this executor; the device key signs the digest. */
   async approve(grant: AgentGrant, p: Proposal, device: { keyPair: CryptoKeyPair; alg: Authorization["proof"]["alg"] }, userVerified: boolean, ttlMinutes = 60): Promise<Authorization> {
-    const why = this.check(grant, "claim.approve", p.receiver) ?? (userVerified ? null : "approval requires user verification");
+    grant = structuredClone(grant); p = structuredClone(p);
+    const why = invalidProposal(p, this.now()) ?? this.check(grant, "claim.approve", p.receiver) ??
+      (userVerified === true ? null : "approval requires user verification") ??
+      (Number.isSafeInteger(ttlMinutes) && ttlMinutes > 0 && ttlMinutes <= 1440 ? null : "invalid approval TTL");
     if (why) {
       await this.append("denied", `approve ${p.id}: ${why}`);
       throw new AuthorityError(why);
     }
     const t = this.now();
-    const core = { proposalId: p.id, proposalDigest: await proposalDigest(p), executor: p.receiver, approvedAt: t.toISOString(), expiresAt: new Date(t.getTime() + ttlMinutes * 60_000).toISOString() };
+    const core = { proposalId: p.id, principal: grant.principal, grantId: grant.jti, grantDigest: await grantDigest(grant),
+      proposalDigest: await proposalDigest(p), executor: p.receiver, approvedAt: t.toISOString(),
+      expiresAt: new Date(Math.min(t.getTime() + ttlMinutes * 60_000, new Date(grant.expiresAt).getTime(), new Date(p.expiresAt).getTime())).toISOString() };
     const signature = b64u(await crypto.subtle.sign(signAlg(device.alg), device.keyPair.privateKey, enc(approvalMessage(core))));
     const publicKey = await crypto.subtle.exportKey("jwk", device.keyPair.publicKey);
+    const auth: Authorization = { ...core, proof: { alg: device.alg, publicKey, signature, userVerified } };
+    const digest = await authDigest(auth);
+    // Re-check after asynchronous signature generation; no approval may be
+    // introduced after a grant was revoked while signing.
+    const recheck = this.check(grant, "claim.approve", p.receiver) ?? invalidProposal(p, this.now());
+    if (recheck || this.now() >= new Date(core.expiresAt)) {
+      await this.append("denied", `approve ${p.id}: ${recheck ?? "approval expired"}`);
+      throw new AuthorityError(recheck ?? "approval expired");
+    }
     await this.append("approved", `${p.id} v${p.version}`, core.proposalDigest);
-    return { ...core, proof: { alg: device.alg, publicKey, signature, userVerified } };
+    this.issuedApprovals.add(digest);
+    return structuredClone(auth);
   }
 
-  /** Everything is rechecked at submission time; any mismatch fails before the receiver is contacted. */
-  async execute(grant: AgentGrant, p: Proposal, auth: Authorization, idempotencyKey: string, send: SendFn): Promise<ExecutionAttempt> {
+  /** In-process serialization: no duplicate send, grant oversubscription or
+   * receipt fork even when requests arrive concurrently. Not a durable
+   * distributed executor: do not expose this prototype to untrusted clients.
+   */
+  execute(grant: AgentGrant, p: Proposal, auth: Authorization, idempotencyKey: string, send: SendFn): Promise<ExecutionAttempt> {
+    const g = structuredClone(grant), proposed = structuredClone(p), approval = structuredClone(auth);
+    const result = this.executionQueue.then(() => this.executeOne(g, proposed, approval, idempotencyKey, send));
+    this.executionQueue = result.catch(() => undefined);
+    return result;
+  }
+
+  private async executeOne(grant: AgentGrant, p: Proposal, auth: Authorization, idempotencyKey: string, send: SendFn): Promise<ExecutionAttempt> {
+    if (typeof idempotencyKey !== "string" || !idempotencyKey || idempotencyKey.length > 256) throw new AuthorityError("invalid idempotency key");
+    const digest = await proposalDigest(p), ad = await authDigest(auth), gd = await grantDigest(grant);
     const prior = this.attempts.get(idempotencyKey);
     if (prior) {
-      if (prior.proposalDigest !== (await proposalDigest(p))) throw new AuthorityError("idempotency key reused for different proposal terms");
-      return prior; // a retry returns the original attempt; nothing is sent twice
+      if (prior.proposalDigest !== digest || prior.authorizationDigest !== ad || this.attemptGrants.get(idempotencyKey) !== gd)
+        throw new AuthorityError("idempotency key reused for different proposal, grant or approval");
+      return structuredClone(prior);
     }
-    const digest = await proposalDigest(p);
+    const proofValid = await this.verifyApproval(auth);
+    // All checks below are synchronous until the attempt is reserved and
+    // send is invoked. Revocation can happen during verification, not after
+    // the final check and before invocation.
+    const t = this.now();
     const reasons = [
       this.check(grant, "claim.execute", p.receiver),
+      invalidProposal(p, t),
       auth.proposalDigest !== digest ? "proposal changed after approval; approval no longer applies" : null,
-      auth.executor !== p.receiver ? "approval is for another executor" : null,
-      this.now() >= new Date(auth.expiresAt) ? "approval expired" : null,
-      this.now() >= new Date(p.expiresAt) ? "proposal expired" : null,
+      auth.proposalId !== p.id || auth.executor !== p.receiver ? "approval is for another proposal or executor" : null,
+      auth.principal !== grant.principal || auth.grantId !== grant.jti || auth.grantDigest !== gd ? "approval is for another principal or grant" : null,
+      !validInstant(auth.approvedAt) || !validInstant(auth.expiresAt) || new Date(auth.approvedAt) > t || new Date(auth.approvedAt) >= new Date(auth.expiresAt) ? "invalid approval validity" : null,
+      t >= new Date(auth.expiresAt) ? "approval expired" : null,
       (this.executions.get(grant.jti) ?? 0) >= grant.limits.maxExecutions ? "grant execution limit reached" : null,
-      !auth.proof.userVerified ? "approval lacks user verification" : null,
-      (await this.verifyApproval(auth)) ? null : "approval proof does not verify",
+      auth.proof?.userVerified !== true ? "approval lacks user verification" : null,
+      proofValid ? null : "approval proof does not verify",
+      this.issuedApprovals.has(ad) ? null : "approval not issued by this trusted local authority",
+      this.usedApprovals.has(ad) ? "approval already used; reconcile original attempt" : null,
     ].filter((x): x is string => !!x);
     if (reasons.length) {
       await this.append("denied", `execute ${p.id}: ${reasons.join("; ")}`, digest);
       throw new AuthorityError(reasons.join("; "));
     }
+    this.executions.set(grant.jti, (this.executions.get(grant.jti) ?? 0) + 1);
+    this.usedApprovals.add(ad);
     let outcome: { status: AttemptStatus; reference?: string };
     try {
-      outcome = await send(p, idempotencyKey);
+      const reply = await send(structuredClone(p), idempotencyKey);
+      outcome = reply && ["accepted", "rejected", "unknown"].includes(reply.status) &&
+        (reply.reference === undefined || (typeof reply.reference === "string" && reply.reference.length <= 512))
+        ? reply : { status: "unknown" };
     } catch {
-      outcome = { status: "unknown" }; // a timeout after submission is not a failure we can assume
+      outcome = { status: "unknown" };
     }
-    this.executions.set(grant.jti, (this.executions.get(grant.jti) ?? 0) + 1);
-    const receipt = await this.append("executed", `${p.id} -> ${p.receiver}: ${outcome.status}${outcome.reference ? ` (${outcome.reference})` : ""}`, digest);
-    const attempt: ExecutionAttempt = { idempotencyKey, proposalDigest: digest, authorizationDigest: await sha256Hex(canonicalJson(auth)), status: outcome.status, receiverReference: outcome.reference, receiptSeq: receipt.seq };
+    const receipt = await this.append("executed", `${p.id} -> ${p.receiver}: ${outcome.status}`, digest);
+    const attempt: ExecutionAttempt = { idempotencyKey, proposalDigest: digest, authorizationDigest: ad, status: outcome.status, receiverReference: outcome.reference, receiptSeq: receipt.seq };
     this.attempts.set(idempotencyKey, attempt);
-    return attempt;
+    this.attemptGrants.set(idempotencyKey, gd);
+    return structuredClone(attempt);
   }
 
   async revoke(grant: AgentGrant): Promise<LedgerReceipt> {
