@@ -99,6 +99,7 @@ def main():
     ap.add_argument('--generated', action='store_true', help='run additional AST-generated mutants, excluding authored variants')
     ap.add_argument('--generated-limit', type=int, default=256)
     ap.add_argument('--generated-augmented', action='store_true', help='include generated-campaign boundary regressions')
+    ap.add_argument('--generated-totality', action='store_true', help='add separate malformed-input contract suite to augmented campaign')
     ap.add_argument('--plan-out', type=Path, help='new local generated plan file, written before testing')
     a = ap.parse_args()
     if not 1 <= a.workers <= 12:
@@ -109,6 +110,8 @@ def main():
         ap.error('generated limit must be between 1 and 256')
     if a.generated_augmented and (not a.generated or a.legacy_only):
         ap.error('--generated-augmented requires the paired generated campaign')
+    if a.generated_totality and not a.generated_augmented:
+        ap.error('--generated-totality requires --generated-augmented')
     raw = (a.gpu_dir/'decision_qualification.py').read_bytes()
     source = raw.decode('utf-8')
     tests = {n: (a.gpu_dir/n).read_bytes() for n in (LEGACY if a.legacy_only else EXTENDED)}
@@ -119,6 +122,10 @@ def main():
         name = 'test_qualification_generated_boundaries.py'
         tests[name] = (a.gpu_dir/name).read_bytes()
         suites['augmented'] = tests.copy()
+    if a.generated_totality:
+        name = 'test_qualification_totality.py'
+        tests[name] = (a.gpu_dir/name).read_bytes()
+        suites['totality'] = {name: tests[name]}
     variants = [(n,mutate(source,old,new)) for n,old,new in MUTANTS]
     generation = None
     if a.generated:
@@ -133,11 +140,13 @@ def main():
                       'available':available,'selected':len(variants),
                       'truncated':available>len(variants),'workers':a.workers,
                       'variants':[[n,hashlib.sha256(v.encode()).hexdigest()] for n,v in variants]}
+        if a.generated_totality:
+            generation['suiteTestSha256'] = {k:{n:hashlib.sha256(v).hexdigest() for n,v in s.items()} for k,s in suites.items()}
         with a.plan_out.open('x',encoding='utf-8') as f:
             json.dump(generation,f,indent=2)
             f.write('\n')
     baselines = {k: execute(source, v) for k,v in suites.items()}
-    expected_counts = {'legacy':8, 'extended':14, 'augmented':18}
+    expected_counts = {'legacy':8, 'extended':14, 'augmented':18, 'totality':3}
     if any(v['status'] != 'survived' or v.get('tests') != expected_counts[k] for k,v in baselines.items()):
         raise SystemExit('baseline not green; mutation result invalid')
     def run(variant):
@@ -151,10 +160,16 @@ def main():
         results = list(pool.map(run,variants))
     summary = {k:{state:sum(r[k]['status']==state for r in results)
                   for state in ('killed','survived','error','timeout')} for k in suites}
+    diagnostic = {}
+    if a.generated_totality:
+        detected = [r['id'] for r in results if any(r[k]['status']=='killed' for k in ('augmented','totality'))]
+        diagnostic = {'combinedAssertionDiagnostic': {'detected':len(detected), 'planned':len(results),
+                      'undetected':[r['id'] for r in results if r['id'] not in detected],
+                      'qualification':False}}
     print(json.dumps({'schema':'butler.qualification-mutation/v1','sourceSha256':hashlib.sha256(raw).hexdigest(),
                       'testSha256':{k:hashlib.sha256(v).hexdigest() for k,v in tests.items()},
                       'workers':a.workers,'baselines':baselines,'summary':summary,'results':results,
-                      **({'generation':generation} if generation is not None else {})},indent=2))
+                      **({'generation':generation} if generation is not None else {}), **diagnostic},indent=2))
     return int(any(v['error'] or v['timeout'] for v in summary.values()) or
                any(summary[k]['survived'] != 0 for k in ('extended','augmented') if k in summary))
 
