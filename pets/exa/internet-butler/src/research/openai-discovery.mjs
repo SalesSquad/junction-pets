@@ -8,7 +8,7 @@ const fail = () => { throw Error('invalid or incomplete public search capture');
 
 // Deliberately do not retain credentials, query strings, fragments, IP literals,
 // local names or model-provided titles. A domain-shaped URL is not proof of public DNS.
-function candidateUrl(raw) {
+export function candidateUrl(raw) {
   if (typeof raw !== 'string' || raw.length > 2048 || !raw.startsWith('https://') || /[\s\x00-\x1f\x7f?#\\]/.test(raw)) return null;
   try {
     const u = new URL(raw), h = u.hostname;

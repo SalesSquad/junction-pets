@@ -27,3 +27,8 @@ test('CLI holds empty candidate set with exit status 2',t=>{
 test('original investigation compile and offline plan remain usable',t=>{
  const {dir}=fixture(t);const r=invoke('--compile=public technical question','--language=fi');assert.equal(r.status,0,r.stderr);const m=JSON.parse(r.stdout);assert.equal(m.facets.length,4);const file=join(dir,'manifest.json');writeFileSync(file,r.stdout);const p=invoke('--manifest='+file);assert.equal(p.status,0,p.stderr);assert.equal(JSON.parse(p.stdout).providerCalls,0);assert.equal(JSON.parse(p.stdout).tasks.length,4);
 });
+test('existing CLI compares two captures offline and refuses mixed flags',t=>{
+ const {dir,file}=fixture(t);const exa=join(dir,'exa.json');writeFileSync(exa,JSON.stringify({results:[{url:'https://example.org/a',highlights:['source text']}]}));
+ const r=invoke('--search-capture='+file,'--exa-capture='+exa,'--data-scope=public');assert.equal(r.status,0,r.stderr);const p=JSON.parse(r.stdout);assert.equal(p.metrics.overlap,1);assert.equal(p.providerCalls,0);assert.equal(p.eligibleForEvidenceCover,false);
+ for(const args of [['--exa-capture='+exa,'--manifest='+file],['--search-capture='+file,'--encoder-ranking='+exa,'--data-scope=public'],['--search-capture='+file,'--exa-capture='+exa,'--data-scope=public','--execute=1']])assert.notEqual(invoke(...args).status,0);
+});

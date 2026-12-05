@@ -31,6 +31,19 @@ The capture must be the completed Responses JSON object with the `web_search_cal
 
 Focused qualification: `node --test --test-concurrency=4 test/openaiDiscovery*.test.mjs` (22/22 synthetic unit and actual CLI fixture tests in Node 22.16.0 on Linux; complete product suite and live provider capture not tested).
 
+
+### Offline provider comparison
+
+Use the existing research CLI on two reviewed public captures from the same intended question:
+
+```sh
+node scripts/investigate.mjs --search-capture=openai.json --exa-capture=exa.json --data-scope=public
+```
+
+The report compares distinct URL sets, overlap/Jaccard, Exa result order, OpenAI citation/consultation flags and repeated Exa highlight digests. Empty or disjoint sets or differing highlight digests at a repeated URL require review (exit 2); differences can be excerpt selection, not semantic contradictions. OpenAI relevance ranking, provider authenticity and same-query pairing are not established. Optional `--encoder-ranking=ranking.json` accepts a reviewed offline object with schema `butler.discovery-ranking/v1`, the three exact report `binding` fields, a 64-hex `modelSha256`, and unique `rankedUrls` from the exact candidate union; partial rankings remain explicit. This does not execute or qualify an encoder. The result remains discovery-only, not evidence-cover input, and never fetches or submits any provider requests. Do not equate agreement with truth or use these reports as training gold. No changes to Council, verified evidence, provider permission or production model selection.
+
+Focused local qualification at base 933b9cc446a03fb3265b5cc4dd1b50df589de488: Node 22.16.0, `node --test --test-concurrency=4 test/openaiDiscovery*.test.mjs test/searchComparison.test.mjs`, 32/32 passed including 1,024 exhaustive subset-pair cases. Synthetic fixtures, not a live OpenAI/Exa benchmark or new model training; complete product suite and live API/Dot not tested. Test log SHA256 4941ffea019eeed4eb0b1d5e41cc19125d7155fecaaff331b132ae1988ec3617. The ongoing encoder PR #418 retains its separate checkpoint and release gates.
+
 ## Intelligence planning (research candidate)
 
 `node scripts/plan-research.mjs --input=assumptions.json` evaluates a bounded finite-horizon public-read planning problem under explicit uncertainty, with separate verification budget and a hold option. It does not execute tools, verify facts or confer authority. Use the existing task/Council interface only after independent evidence and real probability calibration. See [training programme and qualification](docs/BUTLER-INTELLIGENCE-20261203.md).

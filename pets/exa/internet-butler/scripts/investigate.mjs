@@ -2,13 +2,12 @@
 import { readFileSync,statSync,openSync,fstatSync,readSync,closeSync,constants } from 'node:fs';
 import {compileInvestigation,normalizeInvestigation,runInvestigation} from '../src/research/investigation.mjs';
 import {importOpenAISearchCapture,MAX_CAPTURE_BYTES} from '../src/research/openai-discovery.mjs';
+import {compareSearchCaptures} from '../src/research/search-comparison.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(compile|language|manifest|prepare|execute|search-capture|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
-if(flags.has('search-capture')){
- const path=flags.get('search-capture');
- if(flags.size!==2||flags.get('data-scope')!=='public'||typeof path!=='string'||!path)throw Error('search capture requires explicit public scope and is offline only');
+for(const a of args){const m=a.match(/^--(compile|language|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+function readCapture(path){
+ if(typeof path!=='string'||!path)throw Error('capture file required');
  const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
- let result;
  try {
   const before=fstatSync(fd,{bigint:true});
   if(!before.isFile()||before.size<1n||before.size>BigInt(MAX_CAPTURE_BYTES))throw Error('bounded regular capture file required');
@@ -16,10 +15,15 @@ if(flags.has('search-capture')){
   while(offset<bytes.length){const n=readSync(fd,bytes,offset,bytes.length-offset,null);if(!n)throw Error('capture changed during read');offset+=n;}
   const extra=Buffer.alloc(1), n=readSync(fd,extra,0,1,null), after=fstatSync(fd,{bigint:true});
   if(n!==0||before.size!==after.size||before.mtimeNs!==after.mtimeNs||before.ctimeNs!==after.ctimeNs)throw Error('capture changed during read');
-  result=importOpenAISearchCapture(bytes,{dataScope:'public'});
+  return bytes;
  } finally { closeSync(fd); }
- console.log(JSON.stringify(result,null,2));if(result.status!=='candidates_ready')process.exitCode=2;
-}else if(flags.has('data-scope'))throw Error('data scope flag is only for search capture');
+}
+if(flags.has('search-capture')){
+ if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['search-capture','exa-capture','encoder-ranking','data-scope'].includes(k))||flags.has('encoder-ranking')&&!flags.has('exa-capture'))throw Error('search capture requires explicit public scope and is offline only');
+ const bytes=readCapture(flags.get('search-capture'));
+ const result=flags.has('exa-capture')?compareSearchCaptures(bytes,readCapture(flags.get('exa-capture')),{dataScope:'public',encoderBytes:flags.has('encoder-ranking')?readCapture(flags.get('encoder-ranking')):undefined}):importOpenAISearchCapture(bytes,{dataScope:'public'});
+ console.log(JSON.stringify(result,null,2));if(!['candidates_ready','comparison_ready'].includes(result.status))process.exitCode=2;
+}else if(['data-scope','exa-capture','encoder-ranking'].some(k=>flags.has(k)))throw Error('capture flags require search capture');
 else if(flags.has('compile')){
  if(flags.has('manifest')||flags.has('prepare')||flags.has('execute'))throw Error('compile is offline only');
  console.log(JSON.stringify(compileInvestigation(flags.get('compile'),flags.get('language')??'en'),null,2));
