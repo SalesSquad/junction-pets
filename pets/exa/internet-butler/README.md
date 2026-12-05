@@ -23,6 +23,8 @@ For explicit dual retrieval, the operator must enable `BUTLER_PUBLIC_RESEARCH_DU
 
 `node scripts/plan-research.mjs --input=assumptions.json` evaluates a bounded finite-horizon public-read planning problem under explicit uncertainty, with separate verification budget and a hold option. It does not execute tools, verify facts or confer authority. Use the existing task/Council interface only after independent evidence and real probability calibration. See [training programme and qualification](docs/BUTLER-INTELLIGENCE-20261203.md).
 
+For cross-product and multilingual model comparison, use [paired portfolio cohort diagnostics](docs/PORTFOLIO-COHORT-QUALIFICATION.md) on the same frozen V4 cases as the incumbent.
+
 ## Then · Now · Next: the time-aware rights butler
 
 Every assistant answers with today's internet, but a person's rights depend on **the law on the day it happened**. The panel at the top of the app answers with the official text as it stood on that date, shows today's text, names the instrument that changed it and lists changes already published but not yet in force. It then prepares a claim and a signed Warrant that you approve on this device.
