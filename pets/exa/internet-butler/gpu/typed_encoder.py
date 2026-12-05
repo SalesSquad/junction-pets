@@ -217,6 +217,8 @@ def save_model(path,p,meta):
         if not np.isfinite(x).all(): raise ValueError("nonfinite checkpoint tensor")
         arrays[k]={"shape":list(x.shape),"f32le":base64.b64encode(x.tobytes()).decode()}
     payload=json.dumps({"schema":SCHEMA,"productionEligible":False,"dimensions":[DIM,WIDTH,CHUNKS,HIDDEN],"arrays":arrays,**meta},separators=(",",":"),allow_nan=False)+"\n"
+    if len(payload.encode("utf-8")) > MAX_MODEL_BYTES:
+        raise ValueError("model exceeds byte limit")
     target=Path(path); tmp=None
     try:
         with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=target.parent,
