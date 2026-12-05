@@ -352,3 +352,53 @@ Reproduce with the existing pinned loopback server and
 Choose the next checkpoint on distinct development data; don't lower the
 threshold or train against these test labels. Lock the three-way query format
 and independent product-domain source-family sample before any new Jev calls.
+
+## Conditional decision head with construction-family exclusion
+
+Train an offline, factorized candidate: first infer whether a premise is
+sufficient, then distinguish entailment from contradiction among sufficient
+examples. Fit on 6,979 nonblank official CONFER training rows only (two
+upstream empty hypotheses excluded); select operating points on its 2,367
+validation rows only. The 2,348-row test had previously been used for the
+frozen diagnostic above, not for fitting or cutoff selection. UID and
+normalized exact premise are disjoint across the three splits. That alone is
+not semantic or template independence. UID and construction labels are not
+features for training; the UID is reused only for the already-fixed frozen
+encoder answer-order control and the construction labels only for exclusions.
+
+Forced decisions on the same test: unchanged frozen encoder 38.97%,
+hypothesis alone 87.56%, premise alone 75.77%, supervised text pair 92.21%,
+pair plus frozen scores 92.04%. A model that never reads the premise is
+already strong on this benchmark. Adding frozen scores did not improve
+accuracy over the text pair, so this is not evidence that the underlying
+encoder became stronger. When each of the five construction families was
+removed from training in turn, the target-family scores varied sharply.
+Type 5 fell from 95.60% to 13.69%, on the same 840 examples. Do not equate
+performance on new rows of known constructions with generalization. On 217
+exact-premise groups containing both a neutral and a decisive gold label,
+the candidate got every row right in 158 groups versus 19 for the frozen
+encoder. Those groups still use known construction families.
+
+At validation-selected thresholds .70 for contradiction and .65 for
+entailment, the candidate got 1,370/1,458 decisions right (93.96% selective
+precision) on test, and made a decisive prediction on 92.13% of test rows
+whose gold label was answerable. Test precision was 709/784 (90.43%) for
+contradiction and 661/674 (98.07%) for entailment; 88 of 861 gold-neutral
+rows received false decisive answers. This fails the 95% goal. No weights
+or runtime admission. Do not tune against this test again; next acceptance
+requires genuinely new, independently adjudicated source families and
+balanced matched examples that differ only in the supporting/counter
+evidence. The test did not call Jev and cannot be compared to its binary
+LegalBench replay.
+
+Reproduce from the published [CONFER revision](https://github.com/Conditional-NLI/CONFER/tree/e466a2f794da51e3cfc624a51196d6051283da1d/data/processed)
+(CC BY 4.0, Tara Azin, Daniel Dumitrescu, Diana Inkpen and Raj Singh).
+Place its three processed CSVs in one local directory and run from the
+Butler root, with the exact dependency versions in the receipt:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python bench/train_confer_decision_head.py --data-dir CONFER_PROCESSED
+```
+
+[Aggregate receipt](../bench/receipts/confer-decision-head-20261205.json)
+contains no row text, model weights, or new hosted calls.
