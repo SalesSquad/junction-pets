@@ -20,17 +20,25 @@ def chunks(text):
         raise ValueError("invalid bounded evidence")
     ws=text.split(); k=min(CHUNKS,len(ws))
     return [" ".join(ws[i*len(ws)//k:(i+1)*len(ws)//k]) for i in range(k)]+[""]*(CHUNKS-k)
-def lexical(s,q):
-    tok=lambda t: re.findall(r"[^\W_]+",t.lower(),re.UNICODE)
-    a,b=tok(s),tok(q); aa,bb=set(a),set(b); both=len(aa&bb)
-    an,bn={x for x in a if x.isdigit()},{x for x in b if x.isdigit()}
-    ag=set(zip(a,a[1:])); bg=set(zip(b,b[1:]))
+def _lexical_source(s):
+    lower=s.lower(); a=re.findall(r"[^\W_]+",lower,re.UNICODE)
+    aa=set(a); an={x for x in a if x.isdigit()}; ag=set(zip(a,a[1:]))
+    return lower,len(a),aa,an,ag
+
+def _lexical_with_source(source,q):
+    lower,na,aa,an,ag=source
+    qlower=q.lower(); b=re.findall(r"[^\W_]+",qlower,re.UNICODE)
+    bb=set(b); both=len(aa&bb); bn={x for x in b if x.isdigit()}
+    bg=set(zip(b,b[1:]))
     neg={"no","not","never","ei","nicht","kein","inte","without"}
     return [both/max(1,len(bb)),both/max(1,len(aa)),both/max(1,len(aa|bb)),
             len(ag&bg)/max(1,len(bg)),len(an&bn)/max(1,len(bn)),
             float(bool(bn-an)),float(bool(an)),float(bool(bn)),
-            float(bool(aa&neg)!=bool(bb&neg)),min(1,len(b)/max(1,len(a))),
-            float(q.lower() in s.lower()),min(1,len(a)/100)]
+            float(bool(aa&neg)!=bool(bb&neg)),min(1,len(b)/max(1,na)),
+            float(qlower in lower),min(1,na/100)]
+
+def lexical(s,q):
+    return _lexical_with_source(_lexical_source(s),q)
 def gold_indices(row, n):
     gold=row.get("gold")
     if (not isinstance(gold,(list,tuple)) or not gold
@@ -45,9 +53,10 @@ def pack(rows):
         cs=chunks(r["source"]); sources.extend(cs); mask.append([bool(c) for c in cs])
         if not 2<=len(r["options"])<=32:raise ValueError("invalid option group")
         gold_indices(r,len(r["options"]))
+        source_lex=_lexical_source(r["source"])
         for o in r["options"]:
             text=r["question"]+"\n"+o
-            opts.append(text); lex.append(lexical(r["source"],text));groups.append(i)
+            opts.append(text); lex.append(_lexical_with_source(source_lex,text));groups.append(i)
         offsets.append(len(opts))
     return {"s":VEC.transform(sources),"q":VEC.transform(opts),"lex":np.array(lex,np.float32),
             "g":np.asarray(groups,np.int32),"offsets":np.asarray(offsets,np.int32),
@@ -149,6 +158,7 @@ def prepare_source(p,text):
 def score_prepared(p,prepared,source,question,options):
     S,mask=prepared;Q=np.tanh(VEC.transform([question+"\n"+x for x in options])@p["E"])
     A=softmax(np.where(mask[None,:],Q@S.T/math.sqrt(WIDTH),-1e9),axis=1);C=A@S
-    L=np.asarray([lexical(source,question+"\n"+x) for x in options],np.float32)
+    source_lex=_lexical_source(source)
+    L=np.asarray([_lexical_with_source(source_lex,question+"\n"+x) for x in options],np.float32)
     F=np.concatenate([Q,C,Q*C,np.abs(Q-C),L],axis=1)
     return np.tanh(F@p["W"]+p["b"])@p["v"]
