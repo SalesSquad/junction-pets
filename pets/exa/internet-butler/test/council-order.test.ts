@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Council, MemoryCouncilStore, sha256Hex, canonicalJson } from "../src/lib/council.ts";
+import { Council, MemoryCouncilStore, sha256Hex, canonicalJson, type Receipt } from "../src/lib/council.ts";
 import type { Capability, GrantMode } from "../src/lib/types.ts";
 
 test("concurrent grants, revocation and subsequent decisions retain invocation order", async () => {
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });
   class Delayed extends MemoryCouncilStore {
-    override async saveGrants(grants: Record<Capability, GrantMode>) {
+    override async commitGrant(grants: Record<Capability, GrantMode>, receipt: Receipt) {
       if (grants["exa.search"] === "allow") await gate;
-      await super.saveGrants(grants);
+      await super.commitGrant(grants, receipt);
     }
   }
   const store = new Delayed();
@@ -46,9 +46,9 @@ test("action grant is read in queue order and hash binds invocation payload", as
 
 test("failed grant persistence is fail-closed in the current Council and queue recovers", async () => {
   class Faulty extends MemoryCouncilStore {
-    override async saveGrants(grants: Record<Capability, GrantMode>) {
+    override async commitGrant(grants: Record<Capability, GrantMode>, receipt: Receipt) {
       if (grants["action.send"] === "allow") throw new Error("storage failed");
-      await super.saveGrants(grants);
+      await super.commitGrant(grants, receipt);
     }
   }
   const c = new Council(new Faulty());
@@ -68,3 +68,66 @@ test("unknown persisted action grant is never authorization", async () => {
   await c.init();
   assert.equal((await c.checkAction("action.send", "action", true)).allowed, false);
 });
+
+test("failed escalation does not persist grant or orphan receipt across reload", async () => {
+  class Faulty extends MemoryCouncilStore {
+    override async commitGrant(grants: Record<Capability, GrantMode>, receipt: Receipt) {
+      if (grants["action.send"] === "allow") throw new Error("transaction aborted");
+      await super.commitGrant(grants, receipt);
+    }
+  }
+  const store = new Faulty();
+  const c = new Council(store);
+  await c.init();
+  await c.setGrant("action.send", "deny");
+  await assert.rejects(c.setGrant("action.send", "allow"), /transaction aborted/);
+  const reopened = new Council(store);
+  await reopened.init();
+  assert.equal(reopened.getGrants()["action.send"], "deny");
+  assert.equal(reopened.getReceipts().length, 1);
+  assert.equal((await reopened.checkAction("action.send", "action", true)).allowed, false);
+});
+
+test("stale Council cannot persist permission state or authorize a later action", async () => {
+  const store = new MemoryCouncilStore();
+  const one = new Council(store), stale = new Council(store);
+  await Promise.all([one.init(), stale.init()]);
+  await one.setGrant("action.send", "deny");
+  await assert.rejects(stale.setGrant("action.send", "allow"), /stale council receipt tail/);
+  await assert.rejects(stale.checkAction("action.send", "stale", true), /stale council receipt tail/);
+  const fresh = new Council(store);
+  await fresh.init();
+  assert.equal(fresh.getGrants()["action.send"], "deny");
+  assert.equal(fresh.getReceipts().length, 1);
+  assert.equal(await fresh.verifyChain(), null);
+});
+
+test("listener failure cannot invalidate a committed grant", async () => {
+  const store = new MemoryCouncilStore(), c = new Council(store);
+  await c.init();
+  const remove = c.onChange(() => { throw new Error("UI failure"); });
+  const result = await c.setGrant("action.send", "deny");
+  remove();
+  assert.equal(result.kind, "revoke");
+  assert.equal(c.getGrants()["action.send"], "deny");
+  assert.equal((await store.loadState()).grants["action.send"], "deny");
+  assert.equal(await c.verifyChain(), null);
+});
+
+test("failed local revoke is not silently persisted by another grant", async () => {
+  class Faulty extends MemoryCouncilStore {
+    override async commitGrant(grants: Record<Capability, GrantMode>, receipt: Receipt) {
+      if (receipt.capability === "action.send") throw new Error("transaction aborted");
+      await super.commitGrant(grants, receipt);
+    }
+  }
+  const store = new Faulty(), c = new Council(store);
+  await c.init();
+  await assert.rejects(c.setGrant("action.send", "deny"), /transaction aborted/);
+  assert.equal(c.getGrants()["action.send"], "deny");
+  await c.setGrant("exa.search", "deny");
+  assert.equal((await store.loadState()).grants["action.send"], "ask");
+  assert.equal(c.getGrants()["action.send"], "deny");
+  assert.equal((await c.checkAction("action.send", "local hold", true)).allowed, false);
+});
+

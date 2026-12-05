@@ -32,18 +32,37 @@ class IdbCouncilStore implements CouncilStore {
   constructor(db: IDBPDatabase) {
     this.db = db;
   }
-  async loadGrants() {
-    return ((await this.db.get("kv", "grants")) ?? {}) as Partial<Record<Capability, GrantMode>>;
+  async loadState() {
+    const tx = this.db.transaction(["kv", "receipts"], "readonly");
+    const [grants, receipts] = await Promise.all([
+      tx.objectStore("kv").get("grants"),
+      tx.objectStore("receipts").getAll(),
+      tx.done,
+    ]);
+    return { grants: (grants ?? {}) as Partial<Record<Capability, GrantMode>>, receipts: receipts as Receipt[] };
   }
-  async saveGrants(grants: Record<Capability, GrantMode>) {
-    await this.db.put("kv", grants, "grants");
-  }
-  async loadReceipts() {
-    return (await this.db.getAll("receipts")) as Receipt[];
+  async commitGrant(grants: Record<Capability, GrantMode>, receipt: Receipt) {
+    await this.writeReceipt(receipt, grants);
   }
   async appendReceipt(receipt: Receipt) {
-    // `add` (not `put`) refuses to overwrite an existing sequence number.
-    await this.db.add("receipts", receipt);
+    await this.writeReceipt(receipt);
+  }
+  private async writeReceipt(receipt: Receipt, grants?: Record<Capability, GrantMode>) {
+    // All writers serialize against the persisted receipt tail, including
+    // separate tabs. A stale snapshot cannot append at a newer sequence.
+    const tx = this.db.transaction(["kv", "receipts"], "readwrite");
+    const receipts = tx.objectStore("receipts");
+    const cursor = await receipts.openCursor(null, "prev");
+    const previous = cursor?.value as Receipt | undefined;
+    if (receipt.seq !== (previous?.seq ?? 0) + 1 || receipt.prevHash !== (previous?.hash ?? "0".repeat(64))) {
+      tx.abort();
+      await tx.done.catch(() => undefined);
+      throw new Error("stale council receipt tail");
+    }
+    const add = receipts.add(receipt);
+    // Both operations and tx.done must succeed; an add failure rolls back put.
+    if (grants) await Promise.all([add, tx.objectStore("kv").put(grants, "grants"), tx.done]);
+    else await Promise.all([add, tx.done]);
   }
 }
 

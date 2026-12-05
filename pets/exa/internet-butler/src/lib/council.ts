@@ -23,9 +23,9 @@ export interface Receipt {
 }
 
 export interface CouncilStore {
-  loadGrants(): Promise<Partial<Record<Capability, GrantMode>>>;
-  saveGrants(grants: Record<Capability, GrantMode>): Promise<void>;
-  loadReceipts(): Promise<Receipt[]>;
+  loadState(): Promise<{ grants: Partial<Record<Capability, GrantMode>>; receipts: Receipt[] }>;
+  /** Commit the grant projection and its audit receipt together, or neither. */
+  commitGrant(grants: Record<Capability, GrantMode>, receipt: Receipt): Promise<void>;
   appendReceipt(receipt: Receipt): Promise<void>;
 }
 
@@ -60,6 +60,7 @@ export function canonicalJson(value: unknown): string {
 export class Council {
   private grants: Record<Capability, GrantMode> = { ...DEFAULT_GRANTS };
   private receipts: Receipt[] = [];
+  private blocked = new Set<Capability>();
   private listeners = new Set<() => void>();
   private queue: Promise<unknown> = Promise.resolve();
 
@@ -72,8 +73,10 @@ export class Council {
   }
 
   async init(): Promise<void> {
-    this.grants = { ...DEFAULT_GRANTS, ...(await this.store.loadGrants()) };
-    this.receipts = await this.store.loadReceipts();
+    const state = await this.store.loadState();
+    this.grants = { ...DEFAULT_GRANTS, ...state.grants };
+    this.receipts = state.receipts;
+    this.blocked.clear();
   }
 
   onChange(fn: () => void): () => void {
@@ -82,7 +85,9 @@ export class Council {
   }
 
   getGrants(): Readonly<Record<Capability, GrantMode>> {
-    return this.grants;
+    const projection = { ...this.grants };
+    for (const capability of this.blocked) projection[capability] = "deny";
+    return projection;
   }
 
   getReceipts(): readonly Receipt[] {
@@ -92,14 +97,17 @@ export class Council {
   async setGrant(capability: Capability, mode: GrantMode): Promise<Receipt> {
     // Persist and receipt grants in invocation order, together with decisions.
     // A failed persistence operation must not leave this Council more permissive.
+    if (!Object.hasOwn(DEFAULT_GRANTS, capability) || !["allow", "ask", "deny"].includes(mode)) {
+      throw new Error("invalid grant");
+    }
     return this.serialize(async () => {
       const next = { ...this.grants, [capability]: mode };
       try {
-        await this.store.saveGrants(next);
-        this.grants = next;
-        return await this.append({ kind: mode === "deny" ? "revoke" : "grant", capability, subject: `mode=${mode}` });
+        return await this.append({ kind: mode === "deny" ? "revoke" : "grant", capability, subject: `mode=${mode}` }, next);
       } catch (error) {
-        this.grants = { ...this.grants, [capability]: "deny" };
+        // Local fail-closed hold, not a durable revoke. Do not silently
+        // persist it under some other capability's later grant receipt.
+        this.blocked.add(capability);
         throw error;
       }
     });
@@ -118,7 +126,7 @@ export class Council {
     const fields = payload && typeof payload === "object" ? Object.keys(payload as object).sort() : [];
     return this.serialize(async () => {
       const payloadHash = await sha256Hex(body);
-      const mode = this.grants[capability];
+      const mode = this.blocked.has(capability) ? "deny" : this.grants[capability];
       const allowed = mode === "allow";
       const receipt = await this.append({
         kind: allowed ? "allowed" : "denied",
@@ -146,7 +154,7 @@ export class Council {
     const body = payload === undefined ? undefined : canonicalJson(payload);
     return this.serialize(async () => {
       const payloadHash = body === undefined ? undefined : await sha256Hex(body);
-      const mode = this.grants[capability];
+      const mode = this.blocked.has(capability) ? "deny" : this.grants[capability];
       if (mode !== "allow" && mode !== "ask") {
         return { allowed: false, receipt: await this.append({ kind: "denied", capability, subject: `${subject} (revoked or invalid)`, payloadHash }) };
       }
@@ -164,9 +172,10 @@ export class Council {
   /** Recompute every hash; returns the first broken sequence number, or null when intact. */
   async verifyChain(): Promise<number | null> {
     let prev = GENESIS;
+    let seq = 0;
     for (const r of this.receipts) {
       const { hash, ...rest } = r;
-      if (rest.prevHash !== prev) return r.seq;
+      if (r.seq !== ++seq || rest.prevHash !== prev) return r.seq;
       if ((await sha256Hex(canonicalJson(rest))) !== hash) return r.seq;
       prev = hash;
     }
@@ -180,7 +189,7 @@ export class Council {
   }
 
   // Only called inside serialize; never enqueue recursively.
-  private async append(entry: Omit<Receipt, "seq" | "at" | "prevHash" | "hash">): Promise<Receipt> {
+  private async append(entry: Omit<Receipt, "seq" | "at" | "prevHash" | "hash">, grants?: Record<Capability, GrantMode>): Promise<Receipt> {
     const last = this.receipts.at(-1);
     const unsigned = {
       ...entry,
@@ -189,9 +198,18 @@ export class Council {
       prevHash: last?.hash ?? GENESIS,
     };
     const receipt: Receipt = { ...unsigned, hash: await sha256Hex(canonicalJson(unsigned)) };
-    await this.store.appendReceipt(receipt);
+    if (grants) {
+      await this.store.commitGrant(grants, receipt);
+      this.grants = grants;
+      this.blocked.delete(entry.capability);
+    } else {
+      await this.store.appendReceipt(receipt);
+    }
     this.receipts = [...this.receipts, receipt];
-    this.listeners.forEach((fn) => fn());
+    // Notification failure cannot undo an already committed transaction.
+    for (const listener of this.listeners) {
+      try { listener(); } catch { console.error("Council change listener failed"); }
+    }
     return receipt;
   }
 }
@@ -200,16 +218,23 @@ export class Council {
 export class MemoryCouncilStore implements CouncilStore {
   grants: Partial<Record<Capability, GrantMode>> = {};
   receipts: Receipt[] = [];
-  async loadGrants() {
-    return { ...this.grants };
+  async loadState() {
+    return { grants: { ...this.grants }, receipts: structuredClone(this.receipts) };
   }
-  async saveGrants(grants: Record<Capability, GrantMode>) {
+  private checkTail(receipt: Receipt) {
+    const last = this.receipts.at(-1);
+    if (receipt.seq !== (last?.seq ?? 0) + 1 || receipt.prevHash !== (last?.hash ?? GENESIS)) {
+      throw new Error("stale council receipt tail");
+    }
+  }
+  async commitGrant(grants: Record<Capability, GrantMode>, receipt: Receipt) {
+    this.checkTail(receipt);
+    const copy = structuredClone(receipt);
     this.grants = { ...grants };
-  }
-  async loadReceipts() {
-    return [...this.receipts];
+    this.receipts.push(copy);
   }
   async appendReceipt(receipt: Receipt) {
-    this.receipts.push(receipt);
+    this.checkTail(receipt);
+    this.receipts.push(structuredClone(receipt));
   }
 }
