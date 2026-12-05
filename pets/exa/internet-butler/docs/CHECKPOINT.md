@@ -362,3 +362,8 @@ python3 bench/mutation_qualification.py --workers 4 --generated --generated-augm
 ```
 
 The optional totality campaign binds suite-specific hashes in the generated plan, preserves all prior outcomes, and emits `combinedAssertionDiagnostic` with qualification false. Campaign exit remains nonzero for unresolved prior-suite errors. Plan SHA256 `e5403bbf8029d6b88c65c4d39978dad488305a23f523ae9d7113af63a33e165c`, combined receipt `e0710d34d0f98cf1e5b2ad1a5a05d661885911ed3852f79c5d8b1f39932ccc64`. Exact prior and new receipt/plan bytes (7 files, 308331 bytes) copied to existing owner-private iCloud Drive `Agents/receipts/butler-totality-20261205-e0710d34`; producer readback verified all bytes, manifest SHA256 `fe2402aec45991347f3b56575ddb6a13d12ba756706e16eacc2070bf39fcfb7f`. Remote sync and UpCloud replication not verified. These exposed generated cases are not independent semantic labels. Next: fresh holdout mutants and authenticated owner/runner admission into existing Conductor/Work route. No training, dispatch, deployment or promotion claimed.
+
+
+## 5 December — scoped hybrid retrieval V1 (research only)
+
+[Exact source, replay and reproduction](../bench/HYBRID-RETRIEVAL-20261205.md). Existing EvidenceIndex and encoder unchanged; opt-in char/word TF-IDF and passage-option encoder with tie-aware weighted reciprocal rank fusion. 16/16 focused tests, 12 actual processes, 6,000 synthetic scope/citation/rank oracle checks with zero differences. Exposed #419 replay: char 36/48, fixed hybrid 33/48, warm encoder 31/48, dev-selected hybrid 30/48. Keep strongest sparse baseline, no new model, admission, live route or promotion. Fresh independent human-adjudicated multilingual full retrieval still required.
