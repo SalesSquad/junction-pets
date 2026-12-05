@@ -1,0 +1,74 @@
+function check(ok,msg){if(!ok)throw Error(msg);}
+
+function sha(s){return typeof s==="string"&&/^[0-9a-f]{40}$/.test(s);}
+
+function name(s){return typeof s==="string"&&/^SalesSquad\/[A-Za-z0-9_.-]+$/i.test(s);}
+
+function path(s){return typeof s==="string"&&s.length>0&&s.length<=1024&&!s.includes("\\")&&!/[\x00-\x1f\x7f]/.test(s)&&s.split("/").every(p=>p&&p!=="."&&p!=="..");}
+
+function str(s,n=16000){return typeof s==="string"&&s.length<=n;}
+
+function index(rows,key,label){const m=new Map();for(const r of rows){const k=key(r);check(k!=null&&!m.has(k),"duplicate/missing "+label);m.set(k,r);}return m;}
+
+function buildPortfolio(reg,cap,review){
+  check(reg?.schema_version===1&&Array.isArray(reg.projects)&&Array.isArray(reg.github_inventory),"invalid project registry");
+  check(cap?.schema==="sales-squad.github-capability-source/v1"&&Array.isArray(cap.repositories),"invalid source projection");
+  check(review?.schema==="knowledge-os.repository-capability-review/v1"&&Array.isArray(review.rows),"invalid capability review");
+  check(str(cap.observed_at,64)&&str(review.observedDate,64),"missing observation clock");
+  check(cap.repositories.length<=4096&&reg.projects.length<=4096&&reg.github_inventory.length<=8192&&review.rows.length<=16384,"portfolio limit");
+  const projects=index(reg.projects,x=>x.id,"project");
+  const members=index(reg.github_inventory.filter(x=>name(x.name)),x=>String(x.provider_repository_id),"repository identity");
+  index([...members.values()],x=>x.name.toLowerCase(),"repository name");
+  const repos=index(cap.repositories,x=>String(x.id),"source identity");
+  index(cap.repositories,x=>x.repo?.toLowerCase(),"source name");
+  check(repos.size===members.size,"registry/source membership differs");
+  const byReview=new Map();
+  for(const r of review.rows){
+    const owner=members.get(String(r.repoId));
+    check(owner&&name(r.repo)&&owner.name.toLowerCase()===r.repo.toLowerCase(),"review identity mismatch");
+    check(["merged","candidate_only"].includes(r.disposition)&&sha(r.revision)&&sha(r.observedDefault)&&path(r.implementation?.path)&&sha(r.implementation?.blob)&&str(r.capabilityId,256)&&str(r.capability)&&str(r.evidence),"invalid review");
+    if(r.disposition==="merged")check(r.revision===r.observedDefault,"merged review revision mismatch");
+    const rows=byReview.get(String(r.repoId))??[];
+    rows.push({capabilityId:r.capabilityId,description:r.capability,disposition:r.disposition,revision:r.revision,path:r.implementation.path,blob:r.implementation.blob,evidence:r.evidence,observedDate:review.observedDate,qualificationRevision:sha(r.qualificationRevision)?r.qualificationRevision:null});
+    byReview.set(String(r.repoId),rows);
+  }
+  let sourcePointers=0,declaredIds=0;
+  const records=[];
+  for(const [id,r] of repos){
+    const m=members.get(id),p=projects.get(m?.project_id);
+    check(/^[1-9]\d*$/.test(id)&&m&&name(r.repo)&&m.name.toLowerCase()===r.repo.toLowerCase()&&p,"unresolved source membership");
+    check(sha(r.head)&&sha(r.tree_sha)&&str(r.default_branch,256)&&r.default_branch.length>0&&typeof r.archived==="boolean"&&typeof m.archived==="boolean"&&r.archived===m.archived&&r.default_branch===m.default_branch,"source identity or state mismatch");
+    check(str(p.id,256)&&str(p.name,512)&&str(p.summary??"")&&Array.isArray(r.source_refs)&&r.source_refs.length<=4096,"invalid repository metadata");
+    index(r.source_refs,s=>s.path,"source path");
+    const sources=r.source_refs.map(s=>{
+      check(path(s.path)&&sha(s.blob_sha)&&(s.bytes===undefined||(Number.isSafeInteger(s.bytes)&&s.bytes>=0)),"invalid source pointer");
+      const ids=s.declared_ids??[];
+      check(Array.isArray(ids)&&ids.length<=4096&&ids.every(x=>str(x,512)&&x.length>0),"invalid capability identifiers");
+      sourcePointers++;declaredIds+=ids.length;
+      return {path:s.path,blob:s.blob_sha,revision:r.head,declaredIds:[...ids]};
+    });
+    records.push({repositoryId:id,repo:r.repo,branch:r.default_branch,archived:r.archived,revision:r.head,tree:r.tree_sha,observedAt:cap.observed_at,project:{id:p.id,name:p.name,summary:p.summary??"",mappingStatus:m.mapping_status??"unknown"},sources,reviews:byReview.get(id)??[]});
+  }
+  return {records,coverage:{repositories:records.length,projects:projects.size,mappedProjects:new Set(records.map(x=>x.project.id)).size,sourcePointers,declaredIds,reviews:review.rows.length,archived:records.filter(x=>x.archived).length}};
+}
+
+function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false}={},rank){
+  check(str(query,1000)&&str(repo,256)&&str(project,256)&&Number.isInteger(limit)&&limit>=1&&limit<=20&&typeof includeArchived==="boolean"&&typeof includeCandidates==="boolean","invalid query");
+  check(query.trim()||repo||project,"explicit query or scope required");check(!repo||name(repo),"invalid repository scope");
+  const pool=portfolio.records.filter(x=>(includeArchived||!x.archived)&&(!repo||x.repo.toLowerCase()===repo.toLowerCase())&&(!project||x.project.id===project));
+  const reviewsFor=x=>x.reviews.filter(y=>includeCandidates||y.disposition==="merged");
+  const docs=pool.map(x=>({id:x.repositoryId,text:[x.repo,x.project.id,x.project.name,x.project.summary,...x.sources.flatMap(s=>[s.path,...s.declaredIds]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ")}));
+  const byId=new Map(pool.map(x=>[x.repositoryId,x]));
+  const ids=query.trim()?rank(query,docs):pool.map(x=>x.repositoryId);
+  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
+    const row=byId.get(id);
+    // Show matching source pointers ahead of generic README/AGENTS pointers.
+    // Stable fallback preserves all metadata in the in-memory projection.
+    const pointerDocs=row.sources.map((v,i)=>({id:String(i),text:[v.path,...v.declaredIds].join(" ")}));
+    const matched=query.trim()?rank(query,pointerDocs).map(Number):[];
+    const ordered=[...new Set([...matched,...row.sources.map((_,i)=>i)])].map(i=>row.sources[i]);
+    return {...row,sources:ordered.slice(0,24),sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:reviewsFor(row).slice(0,16),reviewCount:reviewsFor(row).length};
+  })};
+}
+
+export { buildPortfolio, searchPortfolio };
