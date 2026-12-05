@@ -7,6 +7,7 @@ import { LocalModel } from "../src/lib/localModel.ts";
 import { redact } from "../src/lib/redact.ts";
 import { strictCitationJudgments } from "../src/lib/strictResearch.ts";
 import { reviewCrossSources, validCrossReviewBudget } from "./cross-source-review.mjs";
+import { buildConflictDossier } from "./conflict-dossier.mjs";
 const paths=new Map([["/api/exa/search","exa.search"],["/api/typesafe/judge","typesafe.judge"],["/api/write","writer.hosted"]]);
 const loopback=new Set(["127.0.0.1","::1","::ffff:127.0.0.1"]);
 const safeToken=s=>typeof s==="string"&&/^[A-Za-z0-9_.~-]{32,256}$/.test(s);
@@ -73,6 +74,7 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
      return checked;
    }):undefined;
    if(wantsCross&&await council.verifyChain()!==null)return {status:500,error:"receipt chain integrity failure"};
+   const conflictDossier=crossReview?.status==="conflict"?buildConflictDossier(crossReview,allClaims,result.evidence):null;
    const claims=crossReview&&crossReview.status!=="no_conflict_detected"?[]:allClaims.filter(c=>c.verdict==="supported"&&c.needsReview===false);
    const sourceDigest=source=>sha256Hex(canonicalJson({url:source.url,title:source.title,highlights:source.highlights,publishedDate:source.publishedDate}));
    const boundClaims=await Promise.all(claims.map(async c=>{
@@ -84,7 +86,7 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
    }));
    const citedIds=new Set(claims.map(c=>c.sourceId));
    const sources=await Promise.all(result.evidence.filter(e=>citedIds.has(e.id)).map(async e=>({id:e.id,title:e.title,url:e.url,highlights:e.highlights.slice(),publishedDate:e.publishedDate,sourceSha256:await sourceDigest(e),judgment:e.judgment,provenance:e.provenance})));
-   return {status:200,body:{schema:"butler.public-research/v1",requestSha256:await sha256Hex(canonicalJson({...normalizePublicResearchInput(body),...(wantsCross?{crossReviewBudget:crossBudget}:{})})),retrieval:result.retrieval,...(crossReview?{crossReview}:{}),captureMode:fetchRelay?"injected-transport-unattested":"local-relay-provider-path",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
+   return {status:200,body:{schema:"butler.public-research/v1",requestSha256:await sha256Hex(canonicalJson({...normalizePublicResearchInput(body),...(wantsCross?{crossReviewBudget:crossBudget}:{})})),retrieval:result.retrieval,...(crossReview?{crossReview}:{}),...(conflictDossier?{conflictDossier}:{}),captureMode:fetchRelay?"injected-transport-unattested":"local-relay-provider-path",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
      handler:result.handler,reason:result.stoppedReason?"research incomplete; review required":undefined,
      claims:boundClaims,sources,omittedClaimCount:allClaims.length-claims.length,droppedSourceCount:result.dropped.length,
      proposal:claims.length?{kind:"human-review-draft",requiresApproval:true,executed:false,body:claims.map(c=>c.text).join("\n"),recipient:null}:null,

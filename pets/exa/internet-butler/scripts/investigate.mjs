@@ -4,7 +4,7 @@ import {compileInvestigation,normalizeInvestigation,runInvestigation} from '../s
 import {importOpenAISearchCapture,MAX_CAPTURE_BYTES} from '../src/research/openai-discovery.mjs';
 import {compareSearchCaptures} from '../src/research/search-comparison.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(compile|language|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(compile|language|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
  const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
@@ -18,7 +18,13 @@ function readCapture(path){
   return bytes;
  } finally { closeSync(fd); }
 }
-if(flags.has('search-capture')){
+if(flags.has('conflict-dossier')){
+ if(flags.size!==3||!flags.has('reviewed-applicability')||flags.get('data-scope')!=='public')throw Error('conflict classification requires two public offline inputs');
+ const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
+ const {classifyReviewedConflict}=await import('../relay/conflict-dossier.mjs');
+ console.log(JSON.stringify(classifyReviewedConflict(parse(flags.get('conflict-dossier')),parse(flags.get('reviewed-applicability'))),null,2));
+}else if(flags.has('reviewed-applicability'))throw Error('reviewed applicability requires conflict dossier');
+else if(flags.has('search-capture')){
  if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['search-capture','exa-capture','encoder-ranking','data-scope'].includes(k))||flags.has('encoder-ranking')&&!flags.has('exa-capture'))throw Error('search capture requires explicit public scope and is offline only');
  const bytes=readCapture(flags.get('search-capture'));
  const result=flags.has('exa-capture')?compareSearchCaptures(bytes,readCapture(flags.get('exa-capture')),{dataScope:'public',encoderBytes:flags.has('encoder-ranking')?readCapture(flags.get('encoder-ranking')):undefined}):importOpenAISearchCapture(bytes,{dataScope:'public'});

@@ -37,9 +37,10 @@ test('direct request requires operator opt-in, authorization and exact public in
  assert.equal(validatePublicResearchInput({...input,crossReviewBudget:2}).status,400);assert.equal(calls.length,0);
 });
 test('default path unchanged; contradiction opt-in blocks whole packet after first cross call',async()=>{
- const old=fixture();const baseline=await old.h.run(req,input);assert.equal(baseline.body.status,'research_ready',JSON.stringify(baseline.body));assert.equal(baseline.body.claims.length,2);assert.equal(old.crossCalls().length,0);assert.equal(Object.hasOwn(baseline.body,'crossReview'),false);
+ const old=fixture();const baseline=await old.h.run(req,input);assert.equal(baseline.body.status,'research_ready',JSON.stringify(baseline.body));assert.equal(baseline.body.claims.length,2);assert.equal(old.crossCalls().length,0);assert.equal(Object.hasOwn(baseline.body,'crossReview'),false);assert.equal(Object.hasOwn(baseline.body,'conflictDossier'),false);
  const {h,calls,crossCalls}=fixture();const request={...input,crossReviewBudget:2};const r=await h.run(req,request);
  assert.equal(r.status,200);assert.equal(r.body.status,'review_required');assert.equal(r.body.crossReview.status,'conflict');assert.equal(r.body.crossReview.plannedPairs,2);assert.equal(crossCalls().length,1);assert.equal(r.body.claims.length,0);assert.equal(r.body.proposal,null);assert.equal(r.body.omittedClaimCount,2);
+ assert.equal(r.body.conflictDossier.status,'review_required');assert.equal(r.body.conflictDossier.original.excerpt,a.highlights[0]);assert.equal(r.body.conflictDossier.alternate.excerpt,b.highlights[0]);assert.equal(r.body.conflictDossier.alternate.excerptSha256,r.body.crossReview.checks[0].highlightSha256);assert.equal(r.body.sources.length,0);
  assert.equal(r.body.requestSha256,createHash('sha256').update(canonicalJson(request)).digest('hex'));assert.equal(r.body.receiptChainVerified,true);assert.equal(r.body.receipts.filter(x=>x.subject==='Check alternate public source').length,1);
  assert.ok(r.body.receipts.every(x=>x.capability!=='action.send'));assert.ok(calls.every(x=>!JSON.stringify(x.headers).includes(token)));
 });
