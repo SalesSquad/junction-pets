@@ -425,3 +425,38 @@ python3 bench/train_mutation_cross_repo_diagnostic.py --prior-dir PRIOR --incumb
 Next: genuinely unseen source repositories, balanced error/survival cases and
 independently reviewed original repair spans; calibrate risk/coverage on
 separate data, preserve incumbent. No deployed controller or paid dispatch.
+
+### Fresh numeric/field mutation and independent-reference diagnostic
+
+Actual Linux sandbox, four processes (CPU quota 4), gate blob
+`6cf8680ffee1ea2c43bfcf021685323e5975f3ce`. Frozen seed 2026120501
+and distinct literal-scaling/field-substitution operators, 6505 assess
+and 4115 rollback inputs, 10620 clean-source comparisons, zero differences
+or exceptions. Source-selected fresh 66 structurally distinct variants:
+26 numeric-scale (26 detected), 40 field-substitution (38 detected).
+One mutant violates totality, counted as a contract deviation, not an
+assertion kill. 64/66 have at least one decision/activation/rollback
+deviation. Two remaining variants only change failure identifiers:
+schema -> schema__missing and coverage -> coverage__missing. Subsequent
+separate explicit checks on invalid schema and coverage detected both;
+not part of the frozen original campaign. This is diagnostic evidence,
+not independent source-family or release qualification. No gate change.
+
+Script SHA256 `8f4af0bcb0476f6991b5530e36758e738655e0422cd52c9f495e1e4fa3619698`;
+Git blob `62aea646355f97cf73dafaa9f160af0099040947`.
+Frozen plan SHA256 `2ef268b9c1a9ce0ea96e6c88ecfe2233c338b6f651441d6149429b79a298dc6a`;
+receipt `a50933bb9d9183e2bfa900e23d91ecfe4e4036c343b71402a8834d139dc55341`;
+follow-up failure reason receipt
+`8f423a5a84dd53b815bc30332f9b13f4f11a6541f816501c4a9b067044eb1e21`.
+Run the exact script and exact gate beside each other in fresh private
+scratch, normal Python interpreter, not -O. This version deliberately
+requires a new fresh-evidence output directory. Original Linux receipts
+are local sandbox artifacts; remote archive not verified. Prior archived
+model runs and gate remain unchanged. No promotion or dispatch.
+
+Existing Mac Repo Control responded with 576 checkout observations. The
+canonical-name original-junction candidate was verified against its exact
+GitHub remote, but its local HEAD 4f487d9a242838c0e751f418ee360b3b0d35b8da
+was dirty and no canonical Work was listed for that checkout. Do not
+overwrite, choose another checkout by name, or dispatch a paid task
+without the actual owning Work/admission. No controller deployment.
