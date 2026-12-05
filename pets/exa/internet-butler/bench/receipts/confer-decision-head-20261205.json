@@ -1,0 +1,797 @@
+{
+  "datasetRevision": "e466a2f794da51e3cfc624a51196d6051283da1d",
+  "encoderSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "exactPremiseOverlapAcrossSplits": 0,
+  "excludedBlankHypotheses": {
+    "test": 0,
+    "train": 2,
+    "validation": 0
+  },
+  "externalDomainQualification": false,
+  "familyExclusion": {
+    "type1": {
+      "seenFamily": {
+        "accuracyAmongPredictions": 0.9538834951456311,
+        "confusion": {
+          "C": {
+            "C": 178,
+            "N": 2
+          },
+          "E": {},
+          "N": {
+            "C": 17,
+            "N": 215
+          }
+        },
+        "correct": {
+          "C": 178,
+          "N": 215
+        },
+        "count": 412,
+        "falseDecisiveOnUnknown": 17,
+        "gold": {
+          "C": 180,
+          "N": 232
+        },
+        "knownDecisiveCoverage": 0.9888888888888889,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.9128205128205128,
+          "E": null,
+          "N": 0.9907834101382489
+        },
+        "prediction": {
+          "C": 195,
+          "N": 217
+        },
+        "review": 0
+      },
+      "unseenFamily": {
+        "accuracyAmongPredictions": 0.9150485436893204,
+        "confusion": {
+          "C": {
+            "C": 179,
+            "N": 1
+          },
+          "E": {},
+          "N": {
+            "C": 34,
+            "N": 198
+          }
+        },
+        "correct": {
+          "C": 179,
+          "N": 198
+        },
+        "count": 412,
+        "falseDecisiveOnUnknown": 34,
+        "gold": {
+          "C": 180,
+          "N": 232
+        },
+        "knownDecisiveCoverage": 0.9944444444444445,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.8403755868544601,
+          "E": null,
+          "N": 0.9949748743718593
+        },
+        "prediction": {
+          "C": 213,
+          "N": 199
+        },
+        "review": 0
+      }
+    },
+    "type2": {
+      "seenFamily": {
+        "accuracyAmongPredictions": 0.9656862745098039,
+        "confusion": {
+          "C": {
+            "C": 168
+          },
+          "E": {},
+          "N": {
+            "C": 10,
+            "E": 4,
+            "N": 226
+          }
+        },
+        "correct": {
+          "C": 168,
+          "N": 226
+        },
+        "count": 408,
+        "falseDecisiveOnUnknown": 14,
+        "gold": {
+          "C": 168,
+          "N": 240
+        },
+        "knownDecisiveCoverage": 1.0,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.9438202247191011,
+          "E": 0.0,
+          "N": 1.0
+        },
+        "prediction": {
+          "C": 178,
+          "E": 4,
+          "N": 226
+        },
+        "review": 0
+      },
+      "unseenFamily": {
+        "accuracyAmongPredictions": 0.7181372549019608,
+        "confusion": {
+          "C": {
+            "C": 168
+          },
+          "E": {},
+          "N": {
+            "C": 12,
+            "E": 103,
+            "N": 125
+          }
+        },
+        "correct": {
+          "C": 168,
+          "N": 125
+        },
+        "count": 408,
+        "falseDecisiveOnUnknown": 115,
+        "gold": {
+          "C": 168,
+          "N": 240
+        },
+        "knownDecisiveCoverage": 1.0,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.9333333333333333,
+          "E": 0.0,
+          "N": 1.0
+        },
+        "prediction": {
+          "C": 180,
+          "E": 103,
+          "N": 125
+        },
+        "review": 0
+      }
+    },
+    "type3": {
+      "seenFamily": {
+        "accuracyAmongPredictions": 0.9656862745098039,
+        "confusion": {
+          "C": {
+            "C": 164,
+            "N": 4
+          },
+          "E": {
+            "E": 7,
+            "N": 9
+          },
+          "N": {
+            "E": 1,
+            "N": 223
+          }
+        },
+        "correct": {
+          "C": 164,
+          "E": 7,
+          "N": 223
+        },
+        "count": 408,
+        "falseDecisiveOnUnknown": 1,
+        "gold": {
+          "C": 168,
+          "E": 16,
+          "N": 224
+        },
+        "knownDecisiveCoverage": 0.9293478260869565,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 1.0,
+          "E": 0.875,
+          "N": 0.9449152542372882
+        },
+        "prediction": {
+          "C": 164,
+          "E": 8,
+          "N": 236
+        },
+        "review": 0
+      },
+      "unseenFamily": {
+        "accuracyAmongPredictions": 0.8284313725490197,
+        "confusion": {
+          "C": {
+            "C": 163,
+            "E": 1,
+            "N": 4
+          },
+          "E": {
+            "N": 16
+          },
+          "N": {
+            "C": 6,
+            "E": 43,
+            "N": 175
+          }
+        },
+        "correct": {
+          "C": 163,
+          "N": 175
+        },
+        "count": 408,
+        "falseDecisiveOnUnknown": 49,
+        "gold": {
+          "C": 168,
+          "E": 16,
+          "N": 224
+        },
+        "knownDecisiveCoverage": 0.8913043478260869,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.9644970414201184,
+          "E": 0.0,
+          "N": 0.8974358974358975
+        },
+        "prediction": {
+          "C": 169,
+          "E": 44,
+          "N": 195
+        },
+        "review": 0
+      }
+    },
+    "type4": {
+      "seenFamily": {
+        "accuracyAmongPredictions": 0.6321428571428571,
+        "confusion": {
+          "C": {
+            "C": 43
+          },
+          "E": {
+            "E": 58,
+            "N": 46
+          },
+          "N": {
+            "C": 57,
+            "N": 76
+          }
+        },
+        "correct": {
+          "C": 43,
+          "E": 58,
+          "N": 76
+        },
+        "count": 280,
+        "falseDecisiveOnUnknown": 57,
+        "gold": {
+          "C": 43,
+          "E": 104,
+          "N": 133
+        },
+        "knownDecisiveCoverage": 0.6870748299319728,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.43,
+          "E": 1.0,
+          "N": 0.6229508196721312
+        },
+        "prediction": {
+          "C": 100,
+          "E": 58,
+          "N": 122
+        },
+        "review": 0
+      },
+      "unseenFamily": {
+        "accuracyAmongPredictions": 0.40714285714285714,
+        "confusion": {
+          "C": {
+            "C": 11,
+            "N": 32
+          },
+          "E": {
+            "E": 1,
+            "N": 103
+          },
+          "N": {
+            "C": 31,
+            "N": 102
+          }
+        },
+        "correct": {
+          "C": 11,
+          "E": 1,
+          "N": 102
+        },
+        "count": 280,
+        "falseDecisiveOnUnknown": 31,
+        "gold": {
+          "C": 43,
+          "E": 104,
+          "N": 133
+        },
+        "knownDecisiveCoverage": 0.08163265306122448,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.2619047619047619,
+          "E": 1.0,
+          "N": 0.43037974683544306
+        },
+        "prediction": {
+          "C": 42,
+          "E": 1,
+          "N": 237
+        },
+        "review": 0
+      }
+    },
+    "type5": {
+      "seenFamily": {
+        "accuracyAmongPredictions": 0.955952380952381,
+        "confusion": {
+          "C": {
+            "C": 167,
+            "E": 1
+          },
+          "E": {
+            "E": 636,
+            "N": 4
+          },
+          "N": {
+            "C": 8,
+            "E": 24
+          }
+        },
+        "correct": {
+          "C": 167,
+          "E": 636
+        },
+        "count": 840,
+        "falseDecisiveOnUnknown": 32,
+        "gold": {
+          "C": 168,
+          "E": 640,
+          "N": 32
+        },
+        "knownDecisiveCoverage": 0.995049504950495,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.9542857142857143,
+          "E": 0.962178517397882,
+          "N": 0.0
+        },
+        "prediction": {
+          "C": 175,
+          "E": 661,
+          "N": 4
+        },
+        "review": 0
+      },
+      "unseenFamily": {
+        "accuracyAmongPredictions": 0.13690476190476192,
+        "confusion": {
+          "C": {
+            "C": 98,
+            "N": 70
+          },
+          "E": {
+            "C": 3,
+            "E": 2,
+            "N": 635
+          },
+          "N": {
+            "C": 17,
+            "N": 15
+          }
+        },
+        "correct": {
+          "C": 98,
+          "E": 2,
+          "N": 15
+        },
+        "count": 840,
+        "falseDecisiveOnUnknown": 17,
+        "gold": {
+          "C": 168,
+          "E": 640,
+          "N": 32
+        },
+        "knownDecisiveCoverage": 0.12747524752475248,
+        "nonReviewCoverage": 1.0,
+        "perLabelPrecision": {
+          "C": 0.8305084745762712,
+          "E": 1.0,
+          "N": 0.020833333333333332
+        },
+        "prediction": {
+          "C": 118,
+          "E": 2,
+          "N": 720
+        },
+        "review": 0
+      }
+    }
+  },
+  "forcedLabelDiagnostics": {
+    "frozenEncoder": {
+      "accuracyAmongPredictions": 0.38969335604770017,
+      "confusion": {
+        "C": {
+          "C": 446,
+          "E": 67,
+          "N": 214
+        },
+        "E": {
+          "C": 65,
+          "E": 23,
+          "N": 672
+        },
+        "N": {
+          "C": 306,
+          "E": 109,
+          "N": 446
+        }
+      },
+      "correct": {
+        "C": 446,
+        "E": 23,
+        "N": 446
+      },
+      "count": 2348,
+      "falseDecisiveOnUnknown": 415,
+      "gold": {
+        "C": 727,
+        "E": 760,
+        "N": 861
+      },
+      "knownDecisiveCoverage": 0.4041694687289845,
+      "nonReviewCoverage": 1.0,
+      "perLabelPrecision": {
+        "C": 0.5458996328029376,
+        "E": 0.11557788944723618,
+        "N": 0.33483483483483484
+      },
+      "prediction": {
+        "C": 817,
+        "E": 199,
+        "N": 1332
+      },
+      "review": 0
+    },
+    "hypothesisOnly": {
+      "accuracyAmongPredictions": 0.8756388415672913,
+      "confusion": {
+        "C": {
+          "C": 722,
+          "N": 5
+        },
+        "E": {
+          "E": 644,
+          "N": 116
+        },
+        "N": {
+          "C": 112,
+          "E": 59,
+          "N": 690
+        }
+      },
+      "correct": {
+        "C": 722,
+        "E": 644,
+        "N": 690
+      },
+      "count": 2348,
+      "falseDecisiveOnUnknown": 171,
+      "gold": {
+        "C": 727,
+        "E": 760,
+        "N": 861
+      },
+      "knownDecisiveCoverage": 0.9186281102891728,
+      "nonReviewCoverage": 1.0,
+      "perLabelPrecision": {
+        "C": 0.8657074340527577,
+        "E": 0.9160739687055477,
+        "N": 0.8508014796547472
+      },
+      "prediction": {
+        "C": 834,
+        "E": 703,
+        "N": 811
+      },
+      "review": 0
+    },
+    "neutral": {
+      "accuracyAmongPredictions": 0.3666950596252129,
+      "confusion": {
+        "C": {
+          "N": 727
+        },
+        "E": {
+          "N": 760
+        },
+        "N": {
+          "N": 861
+        }
+      },
+      "correct": {
+        "N": 861
+      },
+      "count": 2348,
+      "falseDecisiveOnUnknown": 0,
+      "gold": {
+        "C": 727,
+        "E": 760,
+        "N": 861
+      },
+      "knownDecisiveCoverage": 0.0,
+      "nonReviewCoverage": 1.0,
+      "perLabelPrecision": {
+        "C": null,
+        "E": null,
+        "N": 0.3666950596252129
+      },
+      "prediction": {
+        "N": 2348
+      },
+      "review": 0
+    },
+    "pairAndFrozenEncoder": {
+      "accuracyAmongPredictions": 0.9203577512776832,
+      "confusion": {
+        "C": {
+          "C": 720,
+          "E": 1,
+          "N": 6
+        },
+        "E": {
+          "E": 701,
+          "N": 59
+        },
+        "N": {
+          "C": 92,
+          "E": 29,
+          "N": 740
+        }
+      },
+      "correct": {
+        "C": 720,
+        "E": 701,
+        "N": 740
+      },
+      "count": 2348,
+      "falseDecisiveOnUnknown": 121,
+      "gold": {
+        "C": 727,
+        "E": 760,
+        "N": 861
+      },
+      "knownDecisiveCoverage": 0.9562878278412912,
+      "nonReviewCoverage": 1.0,
+      "perLabelPrecision": {
+        "C": 0.8866995073891626,
+        "E": 0.9589603283173734,
+        "N": 0.9192546583850931
+      },
+      "prediction": {
+        "C": 812,
+        "E": 731,
+        "N": 805
+      },
+      "review": 0
+    },
+    "premiseOnly": {
+      "accuracyAmongPredictions": 0.7576660988074957,
+      "confusion": {
+        "C": {
+          "C": 610,
+          "E": 89,
+          "N": 28
+        },
+        "E": {
+          "C": 107,
+          "E": 594,
+          "N": 59
+        },
+        "N": {
+          "C": 259,
+          "E": 27,
+          "N": 575
+        }
+      },
+      "correct": {
+        "C": 610,
+        "E": 594,
+        "N": 575
+      },
+      "count": 2348,
+      "falseDecisiveOnUnknown": 286,
+      "gold": {
+        "C": 727,
+        "E": 760,
+        "N": 861
+      },
+      "knownDecisiveCoverage": 0.9414929388029589,
+      "nonReviewCoverage": 1.0,
+      "perLabelPrecision": {
+        "C": 0.625,
+        "E": 0.8366197183098592,
+        "N": 0.8685800604229608
+      },
+      "prediction": {
+        "C": 976,
+        "E": 710,
+        "N": 662
+      },
+      "review": 0
+    },
+    "textPair": {
+      "accuracyAmongPredictions": 0.92206132879046,
+      "confusion": {
+        "C": {
+          "C": 721,
+          "N": 6
+        },
+        "E": {
+          "E": 704,
+          "N": 56
+        },
+        "N": {
+          "C": 95,
+          "E": 26,
+          "N": 740
+        }
+      },
+      "correct": {
+        "C": 721,
+        "E": 704,
+        "N": 740
+      },
+      "count": 2348,
+      "falseDecisiveOnUnknown": 121,
+      "gold": {
+        "C": 727,
+        "E": 760,
+        "N": 861
+      },
+      "knownDecisiveCoverage": 0.9583053127101546,
+      "nonReviewCoverage": 1.0,
+      "perLabelPrecision": {
+        "C": 0.883578431372549,
+        "E": 0.9643835616438357,
+        "N": 0.9226932668329177
+      },
+      "prediction": {
+        "C": 816,
+        "E": 730,
+        "N": 802
+      },
+      "review": 0
+    }
+  },
+  "hostedCalls": 0,
+  "mixedPremiseGroups": {
+    "candidate": {
+      "groups": 217,
+      "groupsEntirelyCorrect": 158,
+      "rows": 487
+    },
+    "frozenEncoder": {
+      "groups": 217,
+      "groupsEntirelyCorrect": 19,
+      "rows": 487
+    }
+  },
+  "numpy": "2.3.5",
+  "pins": {
+    "test": [
+      "0daf1ce4b0f97cdd4eafda78f6c4da831cbeef8ee444f2050fd313dbf0436dc5",
+      2348
+    ],
+    "train": [
+      "9b3e45cee136da05c34873275d991bb039b9820332c721f27cc1bdfd2d493138",
+      6981
+    ],
+    "validation": [
+      "f9fc142e9709ffe9750666b526deb232717623a456bea6da866c181e7a9ed444",
+      2367
+    ]
+  },
+  "productionEligible": false,
+  "schema": "butler.confer-decision-head/v1",
+  "scipy": "1.17.0",
+  "sklearn": "1.8.0",
+  "testPreviouslyUsedForFrozenDiagnostic": true,
+  "testSelective": {
+    "accuracyAmongPredictions": 0.9396433470507545,
+    "confusion": {
+      "C": {
+        "C": 709,
+        "review": 18
+      },
+      "E": {
+        "E": 661,
+        "review": 99
+      },
+      "N": {
+        "C": 75,
+        "E": 13,
+        "review": 773
+      }
+    },
+    "correct": {
+      "C": 709,
+      "E": 661
+    },
+    "count": 2348,
+    "falseDecisiveOnUnknown": 88,
+    "gold": {
+      "C": 727,
+      "E": 760,
+      "N": 861
+    },
+    "knownDecisiveCoverage": 0.9213180901143242,
+    "nonReviewCoverage": 0.620954003407155,
+    "perLabelPrecision": {
+      "C": 0.9043367346938775,
+      "E": 0.9807121661721068,
+      "N": null
+    },
+    "prediction": {
+      "C": 784,
+      "E": 674
+    },
+    "review": 890
+  },
+  "validationSelectedThresholds": {
+    "C": 0.7,
+    "E": 0.65
+  },
+  "validationSelective": {
+    "accuracyAmongPredictions": 0.963245492371706,
+    "confusion": {
+      "C": {
+        "C": 748,
+        "E": 1,
+        "review": 19
+      },
+      "E": {
+        "E": 641,
+        "review": 79
+      },
+      "N": {
+        "C": 35,
+        "E": 17,
+        "review": 827
+      }
+    },
+    "correct": {
+      "C": 748,
+      "E": 641
+    },
+    "count": 2367,
+    "falseDecisiveOnUnknown": 52,
+    "gold": {
+      "C": 768,
+      "E": 720,
+      "N": 879
+    },
+    "knownDecisiveCoverage": 0.9341397849462365,
+    "nonReviewCoverage": 0.6092099704267004,
+    "perLabelPrecision": {
+      "C": 0.9553001277139208,
+      "E": 0.9726858877086495,
+      "N": null
+    },
+    "prediction": {
+      "C": 783,
+      "E": 659
+    },
+    "review": 925
+  }
+}

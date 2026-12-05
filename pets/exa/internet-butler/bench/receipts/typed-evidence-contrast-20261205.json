@@ -1,0 +1,383 @@
+{
+  "arms": {
+    "frozen": {
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 105,
+            "predicted": 337
+          },
+          "entailment": {
+            "correct": 67,
+            "predicted": 173
+          },
+          "neutral": {
+            "correct": 228,
+            "predicted": 690
+          }
+        },
+        "correct": 400,
+        "decisive_on_unknown": 172,
+        "group_count": 400,
+        "groups_entirely_correct": 5,
+        "known": 800,
+        "known_decisions": 338,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "steps": 0,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 129,
+            "predicted": 393
+          },
+          "entailment": {
+            "correct": 35,
+            "predicted": 102
+          },
+          "neutral": {
+            "correct": 314,
+            "predicted": 945
+          }
+        },
+        "correct": 478,
+        "decisive_on_unknown": 166,
+        "group_count": 480,
+        "groups_entirely_correct": 0,
+        "known": 960,
+        "known_decisions": 329,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "tensor_sha256": "a77a19f52e7218fa1d12e68ad78fffcf0ce155ad151a8709e04dc87daa3fdca5",
+      "training_groups": 0
+    },
+    "human_rows": {
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 234,
+            "predicted": 571
+          },
+          "entailment": {
+            "correct": 208,
+            "predicted": 407
+          },
+          "neutral": {
+            "correct": 102,
+            "predicted": 222
+          }
+        },
+        "correct": 544,
+        "decisive_on_unknown": 298,
+        "group_count": 400,
+        "groups_entirely_correct": 16,
+        "known": 800,
+        "known_decisions": 680,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "human_validation_nll": [
+        1.052825927734375,
+        1.0388275384902954,
+        1.0608965158462524
+      ],
+      "pair_weight": 0,
+      "selected_epoch": 2,
+      "steps": 201,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 89,
+            "predicted": 267
+          },
+          "entailment": {
+            "correct": 393,
+            "predicted": 1172
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 1
+          }
+        },
+        "correct": 482,
+        "decisive_on_unknown": 480,
+        "group_count": 480,
+        "groups_entirely_correct": 0,
+        "known": 960,
+        "known_decisions": 959,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "tensor_sha256": "349c4b1a634361051fe7a2cb2be69a66adf44624b332e759ae979a3c5bf5051f",
+      "training_groups": 1607
+    },
+    "mixed_contrast": {
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 134,
+            "predicted": 341
+          },
+          "entailment": {
+            "correct": 201,
+            "predicted": 403
+          },
+          "neutral": {
+            "correct": 179,
+            "predicted": 456
+          }
+        },
+        "correct": 514,
+        "decisive_on_unknown": 221,
+        "group_count": 400,
+        "groups_entirely_correct": 3,
+        "known": 800,
+        "known_decisions": 523,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "human_validation_nll": [
+        1.058120608329773,
+        1.0468767881393433,
+        1.09207022190094
+      ],
+      "pair_weight": 0.5,
+      "selected_epoch": 2,
+      "steps": 291,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 7,
+            "predicted": 10
+          },
+          "entailment": {
+            "correct": 473,
+            "predicted": 1401
+          },
+          "neutral": {
+            "correct": 5,
+            "predicted": 29
+          }
+        },
+        "correct": 485,
+        "decisive_on_unknown": 475,
+        "group_count": 480,
+        "groups_entirely_correct": 0,
+        "known": 960,
+        "known_decisions": 936,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "tensor_sha256": "d1adf6c31063f27a158b8d70be0513cfa3d63656c4a0a2489fbbf2677dc66448",
+      "training_groups": 2327
+    },
+    "mixed_rows": {
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 197,
+            "predicted": 498
+          },
+          "entailment": {
+            "correct": 187,
+            "predicted": 368
+          },
+          "neutral": {
+            "correct": 131,
+            "predicted": 334
+          }
+        },
+        "correct": 515,
+        "decisive_on_unknown": 269,
+        "group_count": 400,
+        "groups_entirely_correct": 5,
+        "known": 800,
+        "known_decisions": 597,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "human_validation_nll": [
+        1.048634648323059,
+        1.0575162172317505,
+        1.0591926574707031
+      ],
+      "pair_weight": 0,
+      "selected_epoch": 1,
+      "steps": 291,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 36,
+            "predicted": 107
+          },
+          "entailment": {
+            "correct": 198,
+            "predicted": 596
+          },
+          "neutral": {
+            "correct": 246,
+            "predicted": 737
+          }
+        },
+        "correct": 480,
+        "decisive_on_unknown": 234,
+        "group_count": 480,
+        "groups_entirely_correct": 0,
+        "known": 960,
+        "known_decisions": 469,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "tensor_sha256": "6502a6e927554a8a6eedc1c13248dedb63dcc53df494fd2b20eaf7aeb2b9f3bb",
+      "training_groups": 2327
+    }
+  },
+  "audit": {
+    "dev": {
+      "ambiguous_group_excluded": 1,
+      "input_groups": 200,
+      "retained_groups": 199
+    },
+    "test": {
+      "input_groups": 400,
+      "retained_groups": 400
+    },
+    "train": {
+      "ambiguous_group_excluded": 44,
+      "cross_split_group_excluded": 8,
+      "input_groups": 1659,
+      "retained_groups": 1607
+    }
+  },
+  "cad_revision": "6f232a1d2a11462a30ce08fb4825b734ab30828e",
+  "encoder_sha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "hans_tested_here": false,
+  "hosted_calls": 0,
+  "numpy": "2.3.5",
+  "pins": {
+    "hans.tsv": "c55b62feef9913070e88f38938dc2492018c945ac81f70139346472494124e79",
+    "original/dev.tsv": "27ef042f87b7181c79609b56734caed8fb9c09ba2627d0fe876f7248141fdff7",
+    "original/test.tsv": "07154b31ea7cf1bb0ac33e37bec143b928edbf2c964a73988973e5c0fe039b07",
+    "original/train.tsv": "016b1657b1c0eb89e163aa194e5e2da6ca890fd6e97ee42c33de914e7e0a7ce6",
+    "revised_premise/dev.tsv": "71574ca354961e571c6d7008cbe1eabcc1c1e955a926db6d11a1cb9657cf5033",
+    "revised_premise/test.tsv": "808f4689dcfe71da62bc9395260fe45dd6f3771f0d867783dff913cb8d2fe7aa",
+    "revised_premise/train.tsv": "8d5875ce955c7f0f6a6e631c19feb2ca2cfdeb73042c8f507debcf0eb4e5947d"
+  },
+  "production_qualified": false,
+  "schema": "butler.typed-evidence-contrast/v1",
+  "synthetic_sha256": "d6c0783db35417738b3ae4cd9991ddd1db9cac8a2a6e488191b75fc63140b4f2"
+}

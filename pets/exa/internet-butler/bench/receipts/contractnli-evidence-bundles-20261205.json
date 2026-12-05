@@ -1,0 +1,181 @@
+{
+  "admission": {
+    "archiveSha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b",
+    "documentClusters": {
+      "cal": 23,
+      "dev": 23,
+      "test": 83,
+      "train": 321
+    },
+    "documents": {
+      "cal": 23,
+      "dev": 23,
+      "test": 86,
+      "train": 423
+    },
+    "excluded": {
+      "dev": 15,
+      "test": 37
+    },
+    "licenseFilesSha256": {
+      "LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "TERMS": "b86e5b9bd7d2c49fd0d60e1d0842b7f64746abc8b206451acbe9080027cc49c8"
+    },
+    "nearDuplicateCosine": 0.9
+  },
+  "checkpoint_sha256": "a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba",
+  "context_max_spans": 8,
+  "development_grid": {
+    "0.0": {
+      "annotated": 222,
+      "annotated_spans": 487,
+      "any": 217,
+      "complete": 173,
+      "multi_annotated": 131,
+      "multi_complete": 87,
+      "retained_spans": 400,
+      "unreachable_at_budget": 1
+    },
+    "0.05": {
+      "annotated": 222,
+      "annotated_spans": 487,
+      "any": 217,
+      "complete": 173,
+      "multi_annotated": 131,
+      "multi_complete": 87,
+      "retained_spans": 399,
+      "unreachable_at_budget": 1
+    },
+    "0.1": {
+      "annotated": 222,
+      "annotated_spans": 487,
+      "any": 217,
+      "complete": 173,
+      "multi_annotated": 131,
+      "multi_complete": 87,
+      "retained_spans": 400,
+      "unreachable_at_budget": 1
+    },
+    "0.2": {
+      "annotated": 222,
+      "annotated_spans": 487,
+      "any": 218,
+      "complete": 172,
+      "multi_annotated": 131,
+      "multi_complete": 85,
+      "retained_spans": 397,
+      "unreachable_at_budget": 1
+    },
+    "0.3": {
+      "annotated": 222,
+      "annotated_spans": 487,
+      "any": 218,
+      "complete": 170,
+      "multi_annotated": 131,
+      "multi_complete": 83,
+      "retained_spans": 392,
+      "unreachable_at_budget": 1
+    }
+  },
+  "fixed_decision_threshold": 0.8,
+  "hosted_calls": 0,
+  "perturbation": {
+    "annotation_removal": {
+      "mean_original_label_probability_loss": 0.13546691834926605,
+      "original_label_probability_loss_over_0_1": 380,
+      "prediction_flips": 157,
+      "switched_to_unknown": 123
+    },
+    "annotation_removal_excess_vs_placebo": {
+      "mean_original_label_probability_loss": 0.12157540023326874,
+      "original_label_probability_loss_over_0_1": 338,
+      "prediction_flips": 150,
+      "switched_to_unknown": 113
+    },
+    "base_correct": 621,
+    "budgets": {
+      "annotated_chars": 333749,
+      "placebo_chars": 276309,
+      "spans_replaced": 1317
+    },
+    "labels_after_intervention_independently_reviewed": false,
+    "placebo": {
+      "mean_original_label_probability_loss": 0.013891519978642464,
+      "original_label_probability_loss_over_0_1": 104,
+      "prediction_flips": 66,
+      "switched_to_unknown": 33
+    },
+    "rows": 788
+  },
+  "prior_exposed_test": true,
+  "production_qualified": false,
+  "schema": "butler.contractnli-evidence-bundles/v1",
+  "selected_diversity_penalty": 0.0,
+  "test": {
+    "annotated_priority": {
+      "decisions": {
+        "fixed_decisive": 453,
+        "fixed_decisive_correct": 404,
+        "fixed_decisive_on_unknown": 42,
+        "forced_correct": 1096,
+        "forced_decisive_on_unknown": 187,
+        "rows": 1462
+      },
+      "evidence": {
+        "annotated": 811,
+        "annotated_spans": 1600,
+        "any": 811,
+        "complete": 809,
+        "multi_annotated": 452,
+        "multi_complete": 450,
+        "retained_spans": 1584,
+        "unreachable_at_budget": 2
+      }
+    },
+    "diverse": {
+      "decisions": {
+        "fixed_decisive": 454,
+        "fixed_decisive_correct": 405,
+        "fixed_decisive_on_unknown": 42,
+        "forced_correct": 1099,
+        "forced_decisive_on_unknown": 187,
+        "rows": 1462
+      },
+      "evidence": {
+        "annotated": 811,
+        "annotated_spans": 1600,
+        "any": 802,
+        "complete": 675,
+        "multi_annotated": 452,
+        "multi_complete": 321,
+        "retained_spans": 1390,
+        "unreachable_at_budget": 2
+      }
+    },
+    "top8": {
+      "decisions": {
+        "fixed_decisive": 454,
+        "fixed_decisive_correct": 405,
+        "fixed_decisive_on_unknown": 42,
+        "forced_correct": 1099,
+        "forced_decisive_on_unknown": 187,
+        "rows": 1462
+      },
+      "evidence": {
+        "annotated": 811,
+        "annotated_spans": 1600,
+        "any": 802,
+        "complete": 675,
+        "multi_annotated": 452,
+        "multi_complete": 321,
+        "retained_spans": 1390,
+        "unreachable_at_budget": 2
+      }
+    }
+  },
+  "test_rows": 1462,
+  "trained_ranker_counts": {
+    "negative": 120042,
+    "positive": 8341
+  }
+}
