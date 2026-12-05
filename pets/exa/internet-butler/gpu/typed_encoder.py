@@ -3,7 +3,7 @@
 The model is deliberately not a legal authority or a production DecisionProvider.
 One evidence representation per group; learned query/option attention and shared head.
 """
-import base64, json, math, re, time
+import base64, hashlib, json, math, re, time
 from pathlib import Path
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
@@ -12,6 +12,9 @@ from scipy.special import logsumexp, softmax
 DIM, WIDTH, CHUNKS, HIDDEN = 4096, 32, 4, 48
 UNKNOWN = "Insufficient evidence to decide"
 SCHEMA = "butler.typed-encoder/v2"
+MAX_MODEL_BYTES = 4 * 1024 * 1024
+MODEL_FIELDS = {"schema", "productionEligible", "dimensions", "arrays"}
+_UNPINNED = object()
 VEC = HashingVectorizer(n_features=DIM, analyzer="char_wb", ngram_range=(2,4),
                         alternate_sign=True, norm="l2", dtype=np.float32,
                         lowercase=True)
@@ -39,12 +42,23 @@ def gold_indices(row, n):
         raise ValueError("invalid gold option indices")
     return np.asarray(gold,dtype=np.intp)
 
+def unknown_index(row, n):
+    if "unknown" not in row:
+        return None
+    u = row["unknown"]
+    if type(u) is not int or not 0 <= u < n:
+        raise ValueError("invalid unknown option index")
+    return u
+
 def pack(rows):
     sources,opts,lex,groups,offsets,mask=[],[],[],[],[0],[]
     for i,r in enumerate(rows):
         cs=chunks(r["source"]); sources.extend(cs); mask.append([bool(c) for c in cs])
-        if not 2<=len(r["options"])<=32:raise ValueError("invalid option group")
-        gold_indices(r,len(r["options"]))
+        options = r["options"]
+        if not isinstance(options, (list, tuple)) or not 2 <= len(options) <= 32:
+            raise ValueError("invalid option group")
+        gold_indices(r,len(options))
+        unknown_index(r,len(options))
         for o in r["options"]:
             text=r["question"]+"\n"+o
             opts.append(text); lex.append(lexical(r["source"],text));groups.append(i)
@@ -122,7 +136,7 @@ def metrics(scores,b,T=1.,threshold=0.):
         best=int(np.argmax(p));tops=np.flatnonzero(p==p.max());correct=float(np.isin(tops,gold).mean())
         hit.append(correct);conf.append(float(p.max()));nll.append(float(logsumexp(z)-logsumexp(z[gold])))
         y=np.zeros(len(p));y[gold]=1/len(gold);br.append(float(((p-y)**2).sum()/2))
-        u=r.get("unknown");unknown.append(u is not None and best==u)
+        u=unknown_index(r,len(z));unknown.append(u is not None and best==u)
         selected.append(len(tops)==1 and p.max()>=threshold and not unknown[-1])
     h=np.array(hit);c=np.array(conf);s=np.array(selected);e=0.
     for j in range(10):
@@ -132,11 +146,42 @@ def metrics(scores,b,T=1.,threshold=0.):
             "ece":e,"coverage":float(s.mean()),"answered":int(s.sum()),
             "selectiveAccuracy":float(h[s].mean()) if s.any() else None}
 def save_model(path,p,meta):
+    if not isinstance(meta, dict) or MODEL_FIELDS.intersection(meta):
+        raise ValueError("reserved model metadata")
     arrays={k:{"shape":list(v.shape),"f32le":base64.b64encode(v.astype("<f4").tobytes()).decode()} for k,v in p.items()}
-    Path(path).write_text(json.dumps({"schema":SCHEMA,"productionEligible":False,"dimensions":[DIM,WIDTH,CHUNKS,HIDDEN],"arrays":arrays,**meta},separators=(",",":"))+"\n")
-def load_model(path):
-    j=json.loads(Path(path).read_text());shapes={k:v.shape for k,v in init().items()}
-    if j.get("schema")!=SCHEMA or j.get("productionEligible") is not False or j.get("dimensions")!=[DIM,WIDTH,CHUNKS,HIDDEN]:raise ValueError("unqualified model")
+    Path(path).write_text(json.dumps({"schema":SCHEMA,"productionEligible":False,"dimensions":[DIM,WIDTH,CHUNKS,HIDDEN],"arrays":arrays,**meta},separators=(",",":"),allow_nan=False)+"\n")
+def _unique_pairs(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate model JSON key")
+        obj[key] = value
+    return obj
+
+def _reject_constant(_):
+    raise ValueError("nonfinite model JSON value")
+
+def _finite_float(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("nonfinite model JSON value")
+    return result
+
+def load_model(path, expected_sha256=_UNPINNED):
+    # Verify and decode the same bounded byte snapshot, not a second file read.
+    with Path(path).open("rb") as stream:
+        raw = stream.read(MAX_MODEL_BYTES + 1)
+    if len(raw) > MAX_MODEL_BYTES:
+        raise ValueError("model exceeds byte limit")
+    if expected_sha256 is not _UNPINNED and (
+            not isinstance(expected_sha256, str) or hashlib.sha256(raw).hexdigest() != expected_sha256):
+        raise ValueError("model digest mismatch")
+    j = json.loads(raw.decode("utf-8", "strict"), object_pairs_hook=_unique_pairs,
+                   parse_constant=_reject_constant, parse_float=_finite_float)
+    shapes = {"E": (DIM, WIDTH), "W": (4 * WIDTH + 12, HIDDEN),
+              "b": (HIDDEN,), "v": (HIDDEN,)}
+    if not isinstance(j,dict) or j.get("schema")!=SCHEMA or j.get("productionEligible") is not False or j.get("dimensions")!=[DIM,WIDTH,CHUNKS,HIDDEN]:raise ValueError("unqualified model")
+    if not isinstance(j.get("arrays"),dict) or set(j["arrays"])!=set(shapes):raise ValueError("invalid model tensor set")
     p={}
     for k,shape in shapes.items():
         a=j["arrays"][k];x=np.frombuffer(base64.b64decode(a["f32le"],validate=True),dtype="<f4")
