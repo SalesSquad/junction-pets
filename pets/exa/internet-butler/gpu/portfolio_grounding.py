@@ -122,3 +122,33 @@ class EvidenceIndex:
     def _result(verdict, reason, citations):
         return {'verdict': verdict, 'reason': reason, 'citations': citations,
                 'advisoryOnly': True, 'productionEligible': False}
+
+
+def encoder_span_ranker(question, model_path, model_sha256):
+    """Opt-in local ranking of already verified spans, not a decision provider.
+
+    Return known-vs-unknown log odds from the existing typed encoder, not a
+    calibrated confidence. EvidenceIndex retains all citations and the verdict.
+    """
+    from typed_encoder import load_model, prepare_source, score_prepared
+    from typed_shadow import compile_question
+    from scipy.special import logsumexp
+    if not isinstance(question, str) or not question.strip() or len(question) > 6000:
+        raise ValueError('invalid ranking question')
+    if not hex_digest(model_sha256):
+        raise ValueError('explicit model digest required')
+    p, _ = load_model(model_path, expected_sha256=model_sha256)
+
+    def rank(claimed, spans):
+        q = compile_question({'name': 'rank', 'kind': 'yesno',
+                              'instructions': question + '\nClaimed value: ' + claimed})
+        if not isinstance(spans, tuple) or not 1 <= len(spans) <= MAX_CANDIDATES:
+            raise ValueError('invalid ranking span count')
+        for span in spans:
+            z = score_prepared(p, prepare_source(p, span), span, q['question'], q['options'])
+            value = float(logsumexp(z[:2]) - z[2])
+            if not math.isfinite(value):
+                raise ValueError('invalid encoder ranking score')
+            yield value
+
+    return rank
