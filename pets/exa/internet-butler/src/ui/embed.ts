@@ -34,18 +34,34 @@ export async function copyText(text: string): Promise<boolean> {
   } catch {
     /* not permitted here: use the selection command */
   }
+  // Snapshot after the async attempt: a slow rejection must not restore stale focus.
+  const active = document.activeElement;
+  const selection = document.getSelection();
+  const anchor = selection?.anchorNode;
+  const focus = selection?.focusNode;
+  const anchorOffset = selection?.anchorOffset ?? 0;
+  const focusOffset = selection?.focusOffset ?? 0;
   const box = document.createElement("textarea");
   box.value = text;
   box.setAttribute("readonly", "");
   box.style.cssText = "position:fixed;top:0;left:0;opacity:0";
-  document.body.append(box);
-  box.select();
-  let ok = false;
   try {
-    ok = document.execCommand("copy");
+    document.body.append(box);
+    box.select();
+    return document.execCommand("copy");
   } catch {
-    ok = false;
+    return false;
+  } finally {
+    box.remove();
+    // A user copy handler may deliberately move focus; do not steal it back.
+    const remaining = document.activeElement;
+    if (remaining === document.body || remaining === active) {
+      if (remaining !== active && active?.isConnected && "focus" in active && typeof active.focus === "function") {
+        try { active.focus({ preventScroll: true }); } catch { /* a stale target cannot change the copy result */ }
+      }
+      if (anchor?.isConnected && focus?.isConnected) {
+        try { selection?.setBaseAndExtent(anchor, anchorOffset, focus, focusOffset); } catch { /* offsets may have changed */ }
+      }
+    }
   }
-  box.remove();
-  return ok;
 }
