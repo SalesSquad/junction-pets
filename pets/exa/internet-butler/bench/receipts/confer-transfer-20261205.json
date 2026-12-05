@@ -1,0 +1,422 @@
+{
+  "schema": "butler.confer-transfer/v1",
+  "datasetRevision": "e466a2f794da51e3cfc624a51196d6051283da1d",
+  "datasetSha256": "0daf1ce4b0f97cdd4eafda78f6c4da831cbeef8ee444f2050fd313dbf0436dc5",
+  "dataset": "CONFER processed test / CC BY 4.0",
+  "encoderSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "distinctExactPremises": 1845,
+  "threshold": 0.8,
+  "artifactCalibration": {
+    "count": 2348,
+    "gold": {
+      "E": 760,
+      "N": 861,
+      "C": 727
+    },
+    "review": 2348,
+    "prediction": {},
+    "correct": {},
+    "falseDecisiveOnUnknown": 0,
+    "confusion": {
+      "E": {
+        "review": 760
+      },
+      "C": {
+        "review": 727
+      },
+      "N": {
+        "review": 861
+      }
+    },
+    "accuracyAmongPredictions": null,
+    "nonReviewCoverage": 0.0,
+    "knownDecisiveCoverage": 0.0,
+    "perLabelPrecision": {
+      "E": null,
+      "C": null,
+      "N": null
+    }
+  },
+  "fixedResearchThreshold": {
+    "count": 2348,
+    "gold": {
+      "E": 760,
+      "N": 861,
+      "C": 727
+    },
+    "review": 2348,
+    "prediction": {},
+    "correct": {},
+    "falseDecisiveOnUnknown": 0,
+    "confusion": {
+      "E": {
+        "review": 760
+      },
+      "C": {
+        "review": 727
+      },
+      "N": {
+        "review": 861
+      }
+    },
+    "accuracyAmongPredictions": null,
+    "nonReviewCoverage": 0.0,
+    "knownDecisiveCoverage": 0.0,
+    "perLabelPrecision": {
+      "E": null,
+      "C": null,
+      "N": null
+    }
+  },
+  "forcedLabelDiagnostic": {
+    "count": 2348,
+    "gold": {
+      "E": 760,
+      "N": 861,
+      "C": 727
+    },
+    "review": 0,
+    "prediction": {
+      "N": 1332,
+      "E": 199,
+      "C": 817
+    },
+    "correct": {
+      "E": 23,
+      "N": 446,
+      "C": 446
+    },
+    "falseDecisiveOnUnknown": 415,
+    "confusion": {
+      "E": {
+        "N": 672,
+        "E": 23,
+        "C": 65
+      },
+      "C": {
+        "E": 67,
+        "N": 214,
+        "C": 446
+      },
+      "N": {
+        "C": 306,
+        "N": 446,
+        "E": 109
+      }
+    },
+    "accuracyAmongPredictions": 0.38969335604770017,
+    "nonReviewCoverage": 1.0,
+    "knownDecisiveCoverage": 0.4041694687289845,
+    "perLabelPrecision": {
+      "E": 0.11557788944723618,
+      "C": 0.5458996328029376,
+      "N": 0.33483483483483484
+    }
+  },
+  "alwaysNeutralControl": {
+    "count": 2348,
+    "gold": {
+      "E": 760,
+      "N": 861,
+      "C": 727
+    },
+    "review": 0,
+    "prediction": {
+      "N": 2348
+    },
+    "correct": {
+      "N": 861
+    },
+    "falseDecisiveOnUnknown": 0,
+    "confusion": {
+      "E": {
+        "N": 760
+      },
+      "C": {
+        "N": 727
+      },
+      "N": {
+        "N": 861
+      }
+    },
+    "accuracyAmongPredictions": 0.3666950596252129,
+    "nonReviewCoverage": 1.0,
+    "knownDecisiveCoverage": 0.0,
+    "perLabelPrecision": {
+      "E": null,
+      "C": null,
+      "N": 0.3666950596252129
+    }
+  },
+  "byTypeAtFixedThreshold": {
+    "type1_again": {
+      "count": 204,
+      "gold": {
+        "N": 120,
+        "C": 84
+      },
+      "review": 204,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {},
+        "C": {
+          "review": 84
+        },
+        "N": {
+          "review": 120
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type1_possessive": {
+      "count": 208,
+      "gold": {
+        "N": 112,
+        "C": 96
+      },
+      "review": 208,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {},
+        "C": {
+          "review": 96
+        },
+        "N": {
+          "review": 112
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type2_again": {
+      "count": 204,
+      "gold": {
+        "N": 120,
+        "C": 84
+      },
+      "review": 204,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {},
+        "C": {
+          "review": 84
+        },
+        "N": {
+          "review": 120
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type2_possessive": {
+      "count": 204,
+      "gold": {
+        "N": 120,
+        "C": 84
+      },
+      "review": 204,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {},
+        "C": {
+          "review": 84
+        },
+        "N": {
+          "review": 120
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type3_again": {
+      "count": 204,
+      "gold": {
+        "N": 104,
+        "C": 84,
+        "E": 16
+      },
+      "review": 204,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {
+          "review": 16
+        },
+        "C": {
+          "review": 84
+        },
+        "N": {
+          "review": 104
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type3_possessive": {
+      "count": 204,
+      "gold": {
+        "N": 120,
+        "C": 84
+      },
+      "review": 204,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {},
+        "C": {
+          "review": 84
+        },
+        "N": {
+          "review": 120
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type4_possessive": {
+      "count": 280,
+      "gold": {
+        "E": 104,
+        "N": 133,
+        "C": 43
+      },
+      "review": 280,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {
+          "review": 104
+        },
+        "C": {
+          "review": 43
+        },
+        "N": {
+          "review": 133
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type5_again": {
+      "count": 420,
+      "gold": {
+        "E": 320,
+        "C": 84,
+        "N": 16
+      },
+      "review": 420,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {
+          "review": 320
+        },
+        "C": {
+          "review": 84
+        },
+        "N": {
+          "review": 16
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    },
+    "type5_possessive": {
+      "count": 420,
+      "gold": {
+        "E": 320,
+        "C": 84,
+        "N": 16
+      },
+      "review": 420,
+      "prediction": {},
+      "correct": {},
+      "falseDecisiveOnUnknown": 0,
+      "confusion": {
+        "E": {
+          "review": 320
+        },
+        "C": {
+          "review": 84
+        },
+        "N": {
+          "review": 16
+        }
+      },
+      "accuracyAmongPredictions": null,
+      "nonReviewCoverage": 0.0,
+      "knownDecisiveCoverage": 0.0,
+      "perLabelPrecision": {
+        "E": null,
+        "C": null,
+        "N": null
+      }
+    }
+  },
+  "liveJev": false,
+  "trainingUpdates": 0,
+  "hostedCalls": 0,
+  "productionEligible": false,
+  "elapsedMs": 2313
+}

@@ -313,3 +313,42 @@ set partitioned by source family, with identical approved inputs and pinned
 model revisions; include unknown/contradiction, language and task cohorts.
 Measure per-polarity precision, coverage, cost and p50/p95 before any admission.
 No model weights, provider routing, permissions or production policy changed.
+
+## Exact same-excerpt Jev replay and fresh conditional transfer
+
+Historical baseline: offline replay of **1,604** unambiguously matched
+LegalBench binary labels with actual stored Jev 1.14.0 answers and newly
+executed local V2 predictions, same excerpt, predicate wording and compiled
+program for each pair. The two archived provider score vectors plus compiled
+task identify the source request; the cassette request keys are recomputed
+and all signature multiplicities checked. Exclude **323** rows with ambiguous
+joins rather than guessing; **841** distinct exact excerpts in the retained
+set, not 841 confirmed independent document clusters. At a prespecified .80
+threshold, Jev answered 1,197, of which 1,146 correct (95.74% selective
+precision; 74.63% coverage), 11 false yes, 40 false no. The own incumbent
+artifact kept all 1,604 in review; its deployed-style shadow policy is
+deliberately unqualified. The binary labels have no unknown class, the
+stored Jev responses are historic, and the subset is selected by joinability.
+Not a live provider/production claim. Historical latency is not compared;
+local loopback is reported only for this execution.
+
+Fresh to this wave: upstream [CONFER](https://github.com/Conditional-NLI/CONFER)
+processed test, 2,348 conditional-presupposition examples (1,845 distinct
+exact premises; E=760, C=727, N=861), 9 construction strata. CC BY 4.0,
+credit the dataset authors. Public authored/curated benchmark, not a bespoke
+independent human audit or proof of pretraining non-overlap. This set was not
+used for threshold or weight selection here. Three genuine alternatives plus
+the model's own separate uncertainty mass. Existing policy and an analytical
+.80 threshold both predicted none. Forcing a known class produced 915/2,348
+(38.97%) vs always neutral 861/2,348 (36.67%), and falsely marked 415/861
+gold neutrals as entailment or contradiction. No current Jev result for this
+dataset; do not compare this score with historical Jev. No corpus text committed.
+
+Reproduce with the existing pinned loopback server and
+`node bench/replay_jev_incumbent.mjs`, or with the external CSV pin via
+`python bench/eval_confer_transfer.py --csv PINNED_TEST.csv`. See
+[paired receipt](../bench/receipts/jev-incumbent-paired-20261205.json) and
+[transfer receipt](../bench/receipts/confer-transfer-20261205.json).
+Choose the next checkpoint on distinct development data; don't lower the
+threshold or train against these test labels. Lock the three-way query format
+and independent product-domain source-family sample before any new Jev calls.
