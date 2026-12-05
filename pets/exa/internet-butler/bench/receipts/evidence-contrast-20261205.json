@@ -1,0 +1,541 @@
+{
+  "arms": {
+    "contrast_loss": {
+      "hans": {
+        "all": {
+          "correct": 15000,
+          "rows": 30000
+        },
+        "constituent": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "lexical_overlap": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "subsequence": {
+          "correct": 5000,
+          "rows": 10000
+        }
+      },
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 202,
+            "predicted": 450
+          },
+          "entailment": {
+            "correct": 244,
+            "predicted": 479
+          },
+          "neutral": {
+            "correct": 131,
+            "predicted": 271
+          }
+        },
+        "correct": 577,
+        "decisive_on_unknown": 269,
+        "group_count": 400,
+        "groups_entirely_correct": 21,
+        "known": 800,
+        "known_decisions": 660,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "optimizer_iterations": 48,
+      "pair_weight": 0.5,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 240,
+            "predicted": 720
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 240,
+            "predicted": 720
+          }
+        },
+        "correct": 480,
+        "decisive_on_unknown": 240,
+        "group_count": 480,
+        "groups_entirely_correct": 0,
+        "known": 960,
+        "known_decisions": 480,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "training_groups": 1607
+    },
+    "hypothesis_only": {
+      "hans": {
+        "all": {
+          "correct": 15000,
+          "rows": 30000
+        },
+        "constituent": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "lexical_overlap": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "subsequence": {
+          "correct": 5000,
+          "rows": 10000
+        }
+      },
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 400,
+            "predicted": 1200
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 400,
+        "decisive_on_unknown": 400,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 800,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "optimizer_iterations": 0,
+      "pair_weight": 0,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 480,
+            "predicted": 1440
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 480,
+        "decisive_on_unknown": 480,
+        "group_count": 480,
+        "groups_entirely_correct": 0,
+        "known": 960,
+        "known_decisions": 960,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "training_groups": 1607
+    },
+    "mixed_contrast_loss": {
+      "hans": {
+        "all": {
+          "correct": 15000,
+          "rows": 30000
+        },
+        "constituent": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "lexical_overlap": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "subsequence": {
+          "correct": 5000,
+          "rows": 10000
+        }
+      },
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 202,
+            "predicted": 446
+          },
+          "entailment": {
+            "correct": 247,
+            "predicted": 488
+          },
+          "neutral": {
+            "correct": 129,
+            "predicted": 266
+          }
+        },
+        "correct": 578,
+        "decisive_on_unknown": 271,
+        "group_count": 400,
+        "groups_entirely_correct": 21,
+        "known": 800,
+        "known_decisions": 663,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "optimizer_iterations": 59,
+      "pair_weight": 0.5,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 480,
+            "predicted": 480
+          },
+          "entailment": {
+            "correct": 480,
+            "predicted": 480
+          },
+          "neutral": {
+            "correct": 480,
+            "predicted": 480
+          }
+        },
+        "correct": 1440,
+        "decisive_on_unknown": 0,
+        "group_count": 480,
+        "groups_entirely_correct": 480,
+        "known": 960,
+        "known_decisions": 960,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "training_groups": 2327
+    },
+    "mixed_row_loss": {
+      "hans": {
+        "all": {
+          "correct": 15000,
+          "rows": 30000
+        },
+        "constituent": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "lexical_overlap": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "subsequence": {
+          "correct": 5000,
+          "rows": 10000
+        }
+      },
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 201,
+            "predicted": 452
+          },
+          "entailment": {
+            "correct": 249,
+            "predicted": 501
+          },
+          "neutral": {
+            "correct": 123,
+            "predicted": 247
+          }
+        },
+        "correct": 573,
+        "decisive_on_unknown": 277,
+        "group_count": 400,
+        "groups_entirely_correct": 19,
+        "known": 800,
+        "known_decisions": 676,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "optimizer_iterations": 52,
+      "pair_weight": 0,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 480,
+            "predicted": 480
+          },
+          "entailment": {
+            "correct": 480,
+            "predicted": 480
+          },
+          "neutral": {
+            "correct": 480,
+            "predicted": 480
+          }
+        },
+        "correct": 1440,
+        "decisive_on_unknown": 0,
+        "group_count": 480,
+        "groups_entirely_correct": 480,
+        "known": 960,
+        "known_decisions": 960,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "training_groups": 2327
+    },
+    "row_loss": {
+      "hans": {
+        "all": {
+          "correct": 15000,
+          "rows": 30000
+        },
+        "constituent": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "lexical_overlap": {
+          "correct": 5000,
+          "rows": 10000
+        },
+        "subsequence": {
+          "correct": 5000,
+          "rows": 10000
+        }
+      },
+      "human": {
+        "by_label": {
+          "contradiction": {
+            "correct": 201,
+            "predicted": 448
+          },
+          "entailment": {
+            "correct": 248,
+            "predicted": 490
+          },
+          "neutral": {
+            "correct": 127,
+            "predicted": 262
+          }
+        },
+        "correct": 576,
+        "decisive_on_unknown": 273,
+        "group_count": 400,
+        "groups_entirely_correct": 19,
+        "known": 800,
+        "known_decisions": 665,
+        "non_abstained": 1200,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_selective": {
+        "by_label": {
+          "contradiction": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 0,
+            "predicted": 0
+          }
+        },
+        "correct": 0,
+        "decisive_on_unknown": 0,
+        "group_count": 400,
+        "groups_entirely_correct": 0,
+        "known": 800,
+        "known_decisions": 0,
+        "non_abstained": 0,
+        "rows": 1200,
+        "unknown": 400
+      },
+      "human_validation_cutoffs": {},
+      "optimizer_iterations": 50,
+      "pair_weight": 0,
+      "synthetic_transfer": {
+        "by_label": {
+          "contradiction": {
+            "correct": 240,
+            "predicted": 720
+          },
+          "entailment": {
+            "correct": 0,
+            "predicted": 0
+          },
+          "neutral": {
+            "correct": 240,
+            "predicted": 720
+          }
+        },
+        "correct": 480,
+        "decisive_on_unknown": 240,
+        "group_count": 480,
+        "groups_entirely_correct": 0,
+        "known": 960,
+        "known_decisions": 480,
+        "non_abstained": 1440,
+        "rows": 1440,
+        "unknown": 480
+      },
+      "training_groups": 1607
+    }
+  },
+  "cad_revision": "6f232a1d2a11462a30ce08fb4825b734ab30828e",
+  "discard_audit": {
+    "dev": {
+      "ambiguous_group_excluded": 1,
+      "input_groups": 200,
+      "retained_groups": 199
+    },
+    "test": {
+      "input_groups": 400,
+      "retained_groups": 400
+    },
+    "train": {
+      "ambiguous_group_excluded": 44,
+      "cross_split_group_excluded": 8,
+      "input_groups": 1659,
+      "retained_groups": 1607
+    }
+  },
+  "hans_revision": "7299f6f657089ce06a0f98e7e81f8d0f5b7741ce",
+  "hosted_calls": 0,
+  "pins": {
+    "hans.tsv": "c55b62feef9913070e88f38938dc2492018c945ac81f70139346472494124e79",
+    "original/dev.tsv": "27ef042f87b7181c79609b56734caed8fb9c09ba2627d0fe876f7248141fdff7",
+    "original/test.tsv": "07154b31ea7cf1bb0ac33e37bec143b928edbf2c964a73988973e5c0fe039b07",
+    "original/train.tsv": "016b1657b1c0eb89e163aa194e5e2da6ca890fd6e97ee42c33de914e7e0a7ce6",
+    "revised_premise/dev.tsv": "71574ca354961e571c6d7008cbe1eabcc1c1e955a926db6d11a1cb9657cf5033",
+    "revised_premise/test.tsv": "808f4689dcfe71da62bc9395260fe45dd6f3771f0d867783dff913cb8d2fe7aa",
+    "revised_premise/train.tsv": "8d5875ce955c7f0f6a6e631c19feb2ca2cfdeb73042c8f507debcf0eb4e5947d"
+  },
+  "production_qualified": false,
+  "schema": "butler.evidence-contrast/v1",
+  "synthetic_groups": {
+    "dev": 240,
+    "test": 480,
+    "train": 720
+  },
+  "synthetic_sha256": "d6c0783db35417738b3ae4cd9991ddd1db9cac8a2a6e488191b75fc63140b4f2",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  }
+}
