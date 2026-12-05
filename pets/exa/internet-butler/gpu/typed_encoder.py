@@ -31,14 +31,20 @@ def lexical(s,q):
             float(bool(bn-an)),float(bool(an)),float(bool(bn)),
             float(bool(aa&neg)!=bool(bb&neg)),min(1,len(b)/max(1,len(a))),
             float(q.lower() in s.lower()),min(1,len(a)/100)]
+def gold_indices(row, n):
+    gold=row.get("gold")
+    if (not isinstance(gold,(list,tuple)) or not gold
+        or any(type(g) is not int or not 0<=g<n for g in gold)
+        or len(set(gold))!=len(gold)):
+        raise ValueError("invalid gold option indices")
+    return np.asarray(gold,dtype=np.intp)
+
 def pack(rows):
     sources,opts,lex,groups,offsets,mask=[],[],[],[],[0],[]
     for i,r in enumerate(rows):
         cs=chunks(r["source"]); sources.extend(cs); mask.append([bool(c) for c in cs])
-        if not 2<=len(r["options"])<=32 or not r["gold"]:raise ValueError("invalid option group")
-        gold=r["gold"]
-        if any(type(g) is not int or not 0<=g<len(r["options"]) for g in gold) or len(set(gold))!=len(gold):
-            raise ValueError("invalid gold option indices")
+        if not 2<=len(r["options"])<=32:raise ValueError("invalid option group")
+        gold_indices(r,len(r["options"]))
         for o in r["options"]:
             text=r["question"]+"\n"+o
             opts.append(text); lex.append(lexical(r["source"],text));groups.append(i)
@@ -71,7 +77,7 @@ def loss_gradient(scores,b):
     grad=np.zeros_like(scores); total=0.
     for i,row in enumerate(b["rows"]):
         lo,hi=b["offsets"][i:i+2]; z=scores[lo:hi].astype("d"); p=softmax(z)
-        gold=np.asarray(row["gold"],int)
+        gold=gold_indices(row,len(z))
         # Compute the conditional gold distribution independently: its mass
         # can underflow in the full softmax even for finite model scores.
         z-=z.max()
@@ -112,7 +118,7 @@ def score_all(p,data,batch=96):
 def metrics(scores,b,T=1.,threshold=0.):
     hit=[];nll=[];br=[];conf=[];selected=[];unknown=[]
     for i,r in enumerate(b["rows"]):
-        lo,hi=b["offsets"][i:i+2];z=scores[lo:hi].astype("d")/T;z-=z.max();p=softmax(z);gold=r["gold"]
+        lo,hi=b["offsets"][i:i+2];z=scores[lo:hi].astype("d")/T;z-=z.max();p=softmax(z);gold=gold_indices(r,len(z))
         best=int(np.argmax(p));tops=np.flatnonzero(p==p.max());correct=float(np.isin(tops,gold).mean())
         hit.append(correct);conf.append(float(p.max()));nll.append(float(logsumexp(z)-logsumexp(z[gold])))
         y=np.zeros(len(p));y[gold]=1/len(gold);br.append(float(((p-y)**2).sum()/2))
