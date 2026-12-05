@@ -115,3 +115,67 @@ passed 115/134 regression functions, with the same 19 failures on this
 environment. The gold patch was not used. No official SWE-bench score, no
 live use, and no comparison of this partial replay with the leaderboard.
 [Local replay receipt](../bench/receipts/swebench-lite-sympy-12454-local-20261205.json).
+
+## Annotator-context decision diagnosis
+
+Use the same [ContractNLI archive](https://stanfordnlp.github.io/contract-nli/)
+and the existing duplicate-screened split. The eight-passage control keeps the
+same document, query, checkpoint, and passage count; it inserts the marked
+spans into that budget when they exist. Unknown questions keep identical
+retrieved context. There is no gold signal or empty-context marker for
+those questions. This is diagnostic information unavailable in deployment.
+A secondary, explicitly exploratory one-passage comparison checks whether the
+existing model is being distracted by the seven extra passages.
+
+The optional local NLI comparator uses [MiniLM2-L6-H768](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768)
+(Apache-2.0) at revision `b95119ce93d3e065de6214e38cd4a97b0f2f2c6d`, the provider's
+`onnx/model_quint8_avx2.onnx`, `tokenizer.json` and `config.json`.
+Save those files as `model.onnx`, `tokenizer.json` and `config.json` in a
+local comparator directory. The explicit [artifact pins](../bench/receipts/contractnli-oracle-minilm-pins-20261205.json)
+are required. The model was run using ONNX Runtime 1.23.2 and Tokenizers
+0.22.1, with a 256-token limit. Do not equate its available context window to
+the full source text presented to the other models. No cloud requests used
+contract text or labels.
+
+```sh
+python3 bench/compare_contractnli_oracle.py \
+  --archive contract-nli.zip --checkpoints bench/models \
+  --pretrained pretrained --pretrained-pins bench/receipts/contractnli-oracle-minilm-pins-20261205.json \
+  --out oracle-comparison
+python3 bench/compare_contractnli_single_span.py \
+  --archive contract-nli.zip --checkpoint bench/models/contractnli-transfer.json
+```
+
+The sparse model trains on out-of-fold retrieved contexts. Model thresholds
+and all-model agreement use the retrieved calibration split, never the
+public test. That split has prior project exposure; neither diagnostic
+supports a release claim. Decisive coverage for the product goal is measured
+over questions with a supported or contradicted answer; the correct
+`NotMentioned` response and incorrect yes/no calls on it are reported
+separately. This prevents a false-affirmation increase from masquerading as
+coverage.
+
+[Paired decision receipt](../bench/receipts/contractnli-oracle-decision-20261205.json)
+and [one-passage diagnostic](../bench/receipts/contractnli-oracle-single-span-20261205.json).
+1,462 matched English NDA cases from 86 filtered test documents.
+
+| Decision system | Retrieved context | Annotator-assisted context |
+|---|---:|---:|
+| Butler transfer checkpoint | 75.17% | 74.97% |
+| Sparse char classifier | 70.79% | 71.07% |
+| Local quantized MiniLM NLI | 44.46% | 45.08% |
+
+All paired public-test interval estimates cross zero for the context swap.
+Butler with one retrieved passage reduced false yes/no calls on the 651
+NotMentioned questions from 187 to 98. Overall accuracy was 75.44%;
+accuracy on answerable cases was only 67.82%. Replacing the one retrieved
+passage with an annotated one raised that last figure only to 68.06%.
+A narrower context trades false affirmative decisions for missed known
+cases; it is not a production replacement.
+
+Ungated three-model agreement had 90.38% precision (141/156), only 17.76%
+coverage on answerable questions and 12 false yes/no calls on unknowns.
+The predeclared confidence screen accepted zero. These outputs suggest
+training or replacing the decision stage, with hard not-mentioned and
+exception cases, rather than buying more retrieval capacity for this domain.
+No frontier API was run; a matching first-party benchmark remains separate.
