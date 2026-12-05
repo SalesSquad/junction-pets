@@ -179,3 +179,40 @@ The predeclared confidence screen accepted zero. These outputs suggest
 training or replacing the decision stage, with hard not-mentioned and
 exception cases, rather than buying more retrieval capacity for this domain.
 No frontier API was run; a matching first-party benchmark remains separate.
+
+## Factorized decision training
+
+`python3 bench/train_contractnli_factorized_decision.py --archive contract-nli.zip --checkpoint bench/models/contractnli-transfer.json --out factorized`
+
+The two local supervised heads estimate (1) whether the document supplies
+a decisive answer and (2) support vs contradiction when it does. They
+use full eight-passage context, separate top-passage text, hypothesis
+identity, and word/character retrieval signals. Decision-training contexts
+are built from three document-cluster out-of-fold relevance models;
+vectorizer vocabularies use the training documents only. The sparse
+three-way classifier is trained on the same features. The incumbent blend
+is selected on dev without supervised fitting on incumbent scores for
+its own training documents. The threshold is chosen on calibration only.
+The public test remains historically exposed, not a release holdout or
+world-ranking claim.
+
+[Run receipt](../bench/receipts/contractnli-factorized-decision-20261205.json).
+7,191 supervised training decisions; 391 development, 391 calibration,
+1,462 historic test decisions. The development-selected arm uses C=2,
+unknown-class weight 2, and 25% incumbent logits. The original run trained
+locally in 172.752 s. The flat sparse optimizer reached its iteration
+limit; its reported checkpoint is a bounded comparison, not a fully tuned
+upper bound.
+
+| Model on the same retrieved evidence | Raw accuracy | Wrong yes/no on 651 unknowns | Passed selective calibration |
+|---|---:|---:|---:|
+| Current Butler transfer | 75.17% | 187 | 0 |
+| Flat supervised sparse | 83.65% | 138 | 0 |
+| Factorized candidate | 83.72% | 113 | 0 |
+
+Paired improvement over the incumbent: +8.55 percentage points
+(cluster bootstrap 95% [+6.42, +10.67]; 83 clusters). Improvement over the
+matched flat baseline is negligible in raw accuracy; the tradeoff is
+fewer false yes/no calls but slightly lower balanced accuracy against that
+flat baseline. Report both. This run neither qualifies for deployment nor
+verifies the 95% / coverage objective or a public top-10 rank.
