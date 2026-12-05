@@ -367,3 +367,61 @@ The optional totality campaign binds suite-specific hashes in the generated plan
 ## 5 December — scoped hybrid retrieval V1 (research only)
 
 [Exact source, replay and reproduction](../bench/HYBRID-RETRIEVAL-20261205.md). Existing EvidenceIndex and encoder unchanged; opt-in char/word TF-IDF and passage-option encoder with tie-aware weighted reciprocal rank fusion. 16/16 focused tests, 12 actual processes, 6,000 synthetic scope/citation/rank oracle checks with zero differences. Exposed #419 replay: char 36/48, fixed hybrid 33/48, warm encoder 31/48, dev-selected hybrid 30/48. Keep strongest sparse baseline, no new model, admission, live route or promotion. Fresh independent human-adjudicated multilingual full retrieval still required.
+
+### Mutation triage encoder transfer — 2026-12-05
+
+Research-only observed synthetic test outcomes, not human-adjudicated semantic
+labels or real defect prevalence. Exact encoder blob
+`bccd40a5f53658076e9aecfdad8da89f935fa8f3`; incumbent weight blob
+`7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4`, SHA256
+`2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f`.
+Actual native MacBook Pro, four worker processes per experiment. Both
+experiments use four scratch and four warm seeds, dev-NLL selection, no
+test-based selection. 576 + 960 = 1536 optimizer updates across 16 runs.
+The first diagnostic uses prior measured augmented-suite outcomes and
+fresh numeric-scale and field-substitution variants (disjoint original
+source lines and mutation operator families; same source module).
+82/14/8 train/dev/test rows; all eight test outcomes are assertion kills.
+Uniform 33.33%, incumbent 0%, prior-frequency, char TF-IDF logistic, scratch
+and warm all 100%. NLL incumbent 1.30158, prior-frequency .25300, lexical
+.17899, scratch .11230, warm .22395. Test is too small and single-class.
+Receipt `c45c94b541af24dc9ab2c66fb1031a2523a1b85fea8453f9a836fbcf6ef70380`.
+
+Second diagnostic separates entire repositories: 146 Butler train (67 kills,
+61 survivors, 18 errors), 13 JUURI dev (6/7/0), 24 Taimi test (10/14/0).
+Historic exposed mutations, not blind independent data. Verified exact variant
+hashes and all JUURI/Taimi original observation bytes from existing ChaosLab
+bundles. Test accuracy/NLL: incumbent 8.33%/1.20826, prior-frequency
+41.67%/.83832, char TF-IDF logistic 41.67%/.85236, scratch 41.67%/.78398,
+warm 58.33%/.73156. Warm detects the correct prior outcome in only 2/10
+kill cases and 12/14 survivor cases. No reliable error-class evidence.
+No model admission or promotion. Do not select candidates on these test results.
+Receipt `1ea935f0ce60c53c723c9ae2d16f9a40070833d5a0eb5b600a9b90b70db1e134`;
+dataset `5d078083f19e95ec8a1671566c6cffbf2af869bea796d438ea36de35f978d672`.
+All candidate saves reload with exact scoring parity and threshold 1.01.
+
+Private iCloud Model Library package
+`AI/Model Library/packages/butler-mutation-triage-20261205-1ea935f0`,
+manifest SHA256 `7f1f37688c465549745008a89c9b8ae21154576f177b4d1fff12e281027c4db0`;
+existing model-package helper verified all 12 members, 3002799 bytes,
+complete true, pairing unknown, runnable false (manifest does not prove runtime).
+Evaluation data and exact receipts preserved separately in
+`Agents/receipts/butler-mutation-triage-20261205-1ea935f0`,
+7 files, 216593 bytes, manifest SHA256
+`63825bbbbcf8cee1f1238518e9daba6d8e27478ef9a9d5bb124f987c0fecf1ec`.
+Producer readback only; cross-device sync and UpCloud replication not verified.
+
+Reproduce from exact Butler source; retrieve archived prior receipt directory
+`Agents/receipts/butler-totality-20261205-e0710d34` and exact incumbent bytes.
+For cross-repo inputs stage pinned JUURI source (blob 2a1501c7bff10092f9be6cffab1facecaa6ef2fb),
+Taimi base source (480c67d4f37cb2fabdd27f2339b4bba2ef0f6194) as
+juuri.rs and taimi.rs; from ChaosLab 27ed1d57955461405ab131fb21d2c433fadc8519
+stage JUURI and Taimi mutation pilot scripts as juuri-pilot.py and taimi-pilot.py
+and their private evidence bundles as juuri-bundle.json and taimi-bundle.json.
+```sh
+python3 bench/train_mutation_triage_diagnostic.py --prior PRIOR/combined.json --incumbent INCUMBENT.json --out NEW_DIR
+python3 bench/train_mutation_cross_repo_diagnostic.py --prior-dir PRIOR --incumbent INCUMBENT.json --inputs INPUTS --out NEW_CROSS_REPO_DIR
+```
+Next: genuinely unseen source repositories, balanced error/survival cases and
+independently reviewed original repair spans; calibrate risk/coverage on
+separate data, preserve incumbent. No deployed controller or paid dispatch.
