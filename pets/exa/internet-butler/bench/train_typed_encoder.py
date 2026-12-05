@@ -58,7 +58,7 @@ def synthetic(split,n,seed):
       "test":["Under {e}, the register shows {v} units as its {f}."]}
     for i in range(n):
         kind=["yesno","choice","score"][i%3]
-        names=[split+"-"+str(r.randrange(10000,99999)) for _ in range(3)]
+        names=[split+"-"+str(x) for x in r.sample(range(10000,99999),3)]
         fields=["quota","reserve"];f=fields[i%2];other=fields[1-i%2];vals=r.sample(range(11,99),3)
         records={(e,f):vals[j] for j,e in enumerate(names)}
         records.update({(e,other):vals[(j+1)%3] for j,e in enumerate(names)})
