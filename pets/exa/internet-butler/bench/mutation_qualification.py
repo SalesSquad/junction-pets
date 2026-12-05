@@ -96,32 +96,67 @@ def main():
     ap.add_argument('--gpu-dir', type=Path, default=Path(__file__).resolve().parents[1]/'gpu')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--legacy-only', action='store_true')
+    ap.add_argument('--generated', action='store_true', help='run additional AST-generated mutants, excluding authored variants')
+    ap.add_argument('--generated-limit', type=int, default=256)
+    ap.add_argument('--generated-augmented', action='store_true', help='include generated-campaign boundary regressions')
+    ap.add_argument('--plan-out', type=Path, help='new local generated plan file, written before testing')
     a = ap.parse_args()
     if not 1 <= a.workers <= 12:
         ap.error('workers must be between 1 and 12')
+    if a.generated != (a.plan_out is not None):
+        ap.error('--generated requires --plan-out, and vice versa')
+    if not 1 <= a.generated_limit <= 256:
+        ap.error('generated limit must be between 1 and 256')
+    if a.generated_augmented and (not a.generated or a.legacy_only):
+        ap.error('--generated-augmented requires the paired generated campaign')
     raw = (a.gpu_dir/'decision_qualification.py').read_bytes()
     source = raw.decode('utf-8')
     tests = {n: (a.gpu_dir/n).read_bytes() for n in (LEGACY if a.legacy_only else EXTENDED)}
     suites = {'legacy': {n: tests[n] for n in LEGACY}}
     if not a.legacy_only:
-        suites['extended'] = tests
-    baselines = {k: execute(source, v) for k,v in suites.items()}
-    if any(v['status'] != 'survived' for v in baselines.values()):
-        raise SystemExit('baseline not green; mutation result invalid')
+        suites['extended'] = tests.copy()
+    if a.generated_augmented:
+        name = 'test_qualification_generated_boundaries.py'
+        tests[name] = (a.gpu_dir/name).read_bytes()
+        suites['augmented'] = tests.copy()
     variants = [(n,mutate(source,old,new)) for n,old,new in MUTANTS]
+    generation = None
+    if a.generated:
+        from mutation_generation import candidates
+        variants, available = candidates(source, exclude=[s for _,s in variants],
+                                         limit=a.generated_limit)
+        if not variants:
+            raise SystemExit('no additional generated mutants')
+        generation = {'schema':'butler.qualification-mutation-plan/v1',
+                      'sourceSha256':hashlib.sha256(raw).hexdigest(),
+                      'testSha256':{k:hashlib.sha256(v).hexdigest() for k,v in tests.items()},
+                      'available':available,'selected':len(variants),
+                      'truncated':available>len(variants),'workers':a.workers,
+                      'variants':[[n,hashlib.sha256(v.encode()).hexdigest()] for n,v in variants]}
+        with a.plan_out.open('x',encoding='utf-8') as f:
+            json.dump(generation,f,indent=2)
+            f.write('\n')
+    baselines = {k: execute(source, v) for k,v in suites.items()}
+    expected_counts = {'legacy':8, 'extended':14, 'augmented':18}
+    if any(v['status'] != 'survived' or v.get('tests') != expected_counts[k] for k,v in baselines.items()):
+        raise SystemExit('baseline not green; mutation result invalid')
     def run(variant):
         n, mutated = variant
-        return {'id':n, 'sha256':hashlib.sha256(mutated.encode()).hexdigest(),
-                **{k:execute(mutated,v) for k,v in suites.items()}}
+        observed = {k:execute(mutated,v) for k,v in suites.items()}
+        for k,r in observed.items():
+            if r.get('status') in ('killed','survived') and r.get('tests') != baselines[k]['tests']:
+                r['status'] = 'error'
+        return {'id':n, 'sha256':hashlib.sha256(mutated.encode()).hexdigest(), **observed}
     with ThreadPoolExecutor(max_workers=a.workers) as pool:
         results = list(pool.map(run,variants))
     summary = {k:{state:sum(r[k]['status']==state for r in results)
                   for state in ('killed','survived','error','timeout')} for k in suites}
     print(json.dumps({'schema':'butler.qualification-mutation/v1','sourceSha256':hashlib.sha256(raw).hexdigest(),
                       'testSha256':{k:hashlib.sha256(v).hexdigest() for k,v in tests.items()},
-                      'workers':a.workers,'baselines':baselines,'summary':summary,'results':results},indent=2))
+                      'workers':a.workers,'baselines':baselines,'summary':summary,'results':results,
+                      **({'generation':generation} if generation is not None else {})},indent=2))
     return int(any(v['error'] or v['timeout'] for v in summary.values()) or
-               ('extended' in summary and summary['extended']['survived'] != 0))
+               any(summary[k]['survived'] != 0 for k in ('extended','augmented') if k in summary))
 
 
 if __name__ == '__main__':
