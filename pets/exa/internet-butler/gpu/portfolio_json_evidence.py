@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import json
 import re
 
-from portfolio_grounding import EvidenceIndex, Observation, Scope, hex_digest, sha
+from portfolio_grounding import EvidenceIndex, Observation, Scope, hex_digest, sha, MAX_SPAN_BYTES
 
 MAX_JSON_BYTES = 256 * 1024
 MAX_FILES = 32
@@ -147,7 +147,7 @@ class StructuredEvidence:
             except ValueError:
                 unresolved.add(b.scope)
                 continue
-            if len(encoded) > 6000:
+            if len(encoded) > 6000 or end - start > MAX_SPAN_BYTES:
                 unresolved.add(b.scope)
                 continue
             observed.append(Observation(b.scope, encoded, b.source_sha256, start, end, sha(raw[start:end])))
@@ -157,6 +157,8 @@ class StructuredEvidence:
         try:
             verified_claim = canonical(claimed)
         except ValueError:
+            return EvidenceIndex._result('abstain', 'unsupported_exact_scalar', [])
+        if len(verified_claim) > 6000:
             return EvidenceIndex._result('abstain', 'unsupported_exact_scalar', [])
         if not isinstance(scope, Scope):
             raise ValueError('invalid claim scope')
