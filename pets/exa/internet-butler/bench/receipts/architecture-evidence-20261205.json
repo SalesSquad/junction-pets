@@ -1,0 +1,52 @@
+{
+  "schema": "butler.architecture-evidence-summary/v1",
+  "productionEligible": false,
+  "encoderCommit": "6568c7e6c8db837d94becc6e72f028c68719453a",
+  "encoderBlob": "79881214fb1c24b8fbad44df1aedb9c228e42c68",
+  "scriptBlob": "9a9333810f73716e5aa7881434b803189b6fb75b",
+  "scriptSha256": "83820ae1896b131cd4ed6a7bff417c815cb0d326cea9000fab6ce70306ad1691",
+  "fullReceiptSha256": "f22dee28627486c2c3f3b0ece5a6d1943e3f89a1cbae3f48b15b4dd403131840",
+  "modelSha256": "994d681107ca0f86f315becdcd40159a6e8f1eb35599f05433665cc754de74ae",
+  "modelBytes": 735838,
+  "initialCheckpoint": null,
+  "host": "Chat Linux x86_64",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "parameters": 137888,
+  "workers": 4,
+  "trials": 8,
+  "epochs": 4,
+  "optimizerUpdates": 480,
+  "elapsedSec": 21.309921608,
+  "selectedSeed": 20261205,
+  "datasets": {
+    "train": {
+      "n": 960,
+      "sha256": "06c930313196ada29898cd81ad0e39a751499f36f26b71cb549395e119fe8e24"
+    },
+    "dev": {
+      "n": 240,
+      "sha256": "09a8f4e0aa5f15997b2e655daab69940feef2ba1e85fb6d0f39f81281cf57f7e"
+    },
+    "test": {
+      "n": 360,
+      "sha256": "2b816d9fff4674f8b941804eec7f1691372879e94f5a8fd2aace93c4714d7293"
+    }
+  },
+  "test": {
+    "uniformAccuracy": 0.3333333333333333,
+    "lexicalAccuracy": 0.3333333333333333,
+    "initialAccuracy": 0.32222222222222224,
+    "trainedAccuracy": 0.39166666666666666,
+    "initialNll": 1.0989920383654146,
+    "trainedNll": 1.0907072230668897,
+    "trainedSelectiveAccuracy": 0.37650602409638556,
+    "trainedCoverage": 0.9222222222222223
+  },
+  "calibrationThreshold": 1.01,
+  "checkpointReloadExact": true,
+  "limitations": "Constructed labels and split-specific templates, fictional project names, no independent real labels, no incumbent production checkpoint, no provider calls, no full root test; full raw receipt and model kept in current Chat sandbox only; no cloud persistence verified."
+}
