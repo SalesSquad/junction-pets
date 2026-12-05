@@ -1,0 +1,361 @@
+{
+  "schema": "butler.incumbent-head-transfer/v1",
+  "sourceRevision": "511cd5692423f510ccca553a4e02dcaa3e7ebadb",
+  "sourceBlob": "918c7608b5beda603a1cc08d32135c68a6baf9bb",
+  "baseModelBlob": "7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4",
+  "baseModelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "dataset": {
+    "train": {
+      "n": 1800,
+      "sha256": "bcea39b6bf51bcb2a06ff15d35d70b8e6900ab8658249f9ef3265708579988f4",
+      "families": [
+        "access",
+        "archive",
+        "schema"
+      ]
+    },
+    "dev": {
+      "n": 300,
+      "sha256": "e92b4f5ed4d7e340c2c61214793f8fcddcc1fa1af01f9ad4ce0d6568e410c9a4",
+      "families": [
+        "latency"
+      ]
+    },
+    "cal": {
+      "n": 300,
+      "sha256": "dbca8d3f2e87ddbf2ec54d1a4a61d3c197084fe4930936a42c63b82e102f8e10",
+      "families": [
+        "backup"
+      ]
+    },
+    "test": {
+      "n": 600,
+      "sha256": "c9fb651389716e76b4c1f03f87b49fff6238d648b2a4cb87b60d822e8bce8e3e",
+      "families": [
+        "migration",
+        "render"
+      ]
+    }
+  },
+  "workerPids": [
+    97160,
+    97161,
+    97162,
+    97163
+  ],
+  "trials": [
+    {
+      "trial": 0,
+      "lambdaAnchor": 0,
+      "pid": 97163,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.4066666666666667,
+        "nll": 1.1133470265887169,
+        "brierHalfSum": 0.3376428640480739,
+        "ece": 0.07473638361069587,
+        "coverage": 0.8833333333333333,
+        "answered": 265,
+        "selectiveAccuracy": 0.37735849056603776
+      }
+    },
+    {
+      "trial": 1,
+      "lambdaAnchor": 0.0001,
+      "pid": 97162,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.38333333333333336,
+        "nll": 1.0917864529108057,
+        "brierHalfSum": 0.3310478621587512,
+        "ece": 0.0175802839557077,
+        "coverage": 0.78,
+        "answered": 234,
+        "selectiveAccuracy": 0.3547008547008547
+      }
+    },
+    {
+      "trial": 2,
+      "lambdaAnchor": 0.001,
+      "pid": 97160,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.3433333333333333,
+        "nll": 1.0985542532571984,
+        "brierHalfSum": 0.33331531565816686,
+        "ece": 0.012059874751135069,
+        "coverage": 0.8,
+        "answered": 240,
+        "selectiveAccuracy": 0.3458333333333333
+      }
+    },
+    {
+      "trial": 3,
+      "lambdaAnchor": 0.005,
+      "pid": 97161,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.33666666666666667,
+        "nll": 1.0987010428635513,
+        "brierHalfSum": 0.33335642960923384,
+        "ece": 0.024711113419860375,
+        "coverage": 1.0,
+        "answered": 300,
+        "selectiveAccuracy": 0.33666666666666667
+      }
+    },
+    {
+      "trial": 4,
+      "lambdaAnchor": 0.01,
+      "pid": 97161,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.3333333333333333,
+        "nll": 1.0982733981033106,
+        "brierHalfSum": 0.33326608997265944,
+        "ece": 0.04662313981293369,
+        "coverage": 1.0,
+        "answered": 300,
+        "selectiveAccuracy": 0.3333333333333333
+      }
+    },
+    {
+      "trial": 5,
+      "lambdaAnchor": 0.03,
+      "pid": 97161,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.3333333333333333,
+        "nll": 1.1000103239967456,
+        "brierHalfSum": 0.3341426894757268,
+        "ece": 0.07154903452119771,
+        "coverage": 0.9966666666666667,
+        "answered": 299,
+        "selectiveAccuracy": 0.33444816053511706
+      }
+    },
+    {
+      "trial": 6,
+      "lambdaAnchor": 0.05,
+      "pid": 97160,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.33,
+        "nll": 1.1025436715320558,
+        "brierHalfSum": 0.335208867187777,
+        "ece": 0.09688914355490418,
+        "coverage": 0.9833333333333333,
+        "answered": 295,
+        "selectiveAccuracy": 0.3288135593220339
+      }
+    },
+    {
+      "trial": 7,
+      "lambdaAnchor": 0.1,
+      "pid": 97161,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.36,
+        "nll": 1.1077465678038918,
+        "brierHalfSum": 0.3370055936933646,
+        "ece": 0.0774557223032432,
+        "coverage": 0.93,
+        "answered": 279,
+        "selectiveAccuracy": 0.34408602150537637
+      }
+    },
+    {
+      "trial": 8,
+      "lambdaAnchor": 0.3,
+      "pid": 97160,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.36,
+        "nll": 1.1294214459480096,
+        "brierHalfSum": 0.34145641499191615,
+        "ece": 0.10041077371451039,
+        "coverage": 0.69,
+        "answered": 207,
+        "selectiveAccuracy": 0.3333333333333333
+      }
+    },
+    {
+      "trial": 9,
+      "lambdaAnchor": 1,
+      "pid": 97161,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.36666666666666664,
+        "nll": 1.1924195712535777,
+        "brierHalfSum": 0.35479880062317515,
+        "ece": 0.14623573811102744,
+        "coverage": 0.3466666666666667,
+        "answered": 104,
+        "selectiveAccuracy": 0.38461538461538464
+      }
+    },
+    {
+      "trial": 10,
+      "lambdaAnchor": 3,
+      "pid": 97160,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.37,
+        "nll": 1.2416731604207165,
+        "brierHalfSum": 0.3661657705408468,
+        "ece": 0.17306200695831986,
+        "coverage": 0.27666666666666667,
+        "answered": 83,
+        "selectiveAccuracy": 0.3855421686746988
+      }
+    },
+    {
+      "trial": 11,
+      "lambdaAnchor": 10,
+      "pid": 97161,
+      "dev": {
+        "n": 300,
+        "accuracy": 0.37,
+        "nll": 1.265552302800243,
+        "brierHalfSum": 0.3717973838007708,
+        "ece": 0.1891650502111948,
+        "coverage": 0.23333333333333334,
+        "answered": 70,
+        "selectiveAccuracy": 0.38571428571428573
+      }
+    }
+  ],
+  "selected": {
+    "trial": 1,
+    "lambdaAnchor": 0.0001,
+    "pid": 97162,
+    "dev": {
+      "n": 300,
+      "accuracy": 0.38333333333333336,
+      "nll": 1.0917864529108057,
+      "brierHalfSum": 0.3310478621587512,
+      "ece": 0.0175802839557077,
+      "coverage": 0.78,
+      "answered": 234,
+      "selectiveAccuracy": 0.3547008547008547
+    }
+  },
+  "headWeights": [
+    -1.59508216381073,
+    0.18641141057014465,
+    0.9661186933517456,
+    0.6763519644737244,
+    0.8130088448524475,
+    1.9187544584274292,
+    0.27430373430252075,
+    -0.26275312900543213,
+    0.6576091647148132,
+    -1.0423951148986816,
+    -0.49198880791664124,
+    -1.1454291343688965,
+    -0.5030655860900879,
+    -0.09079131484031677,
+    -0.19305293262004852,
+    2.510179281234741,
+    -1.4016621112823486,
+    -0.3580250144004822,
+    -2.300255537033081,
+    -0.8239184021949768,
+    1.2973620891571045,
+    -0.2876438498497009,
+    -2.3320446014404297,
+    1.4279454946517944,
+    -1.5687602758407593,
+    -0.8195824027061462,
+    -0.7310176491737366,
+    -0.923267662525177,
+    -0.28537118434906006,
+    0.08938776701688766,
+    0.5265578031539917,
+    -0.4689730703830719,
+    -1.3396861553192139,
+    -0.2060527503490448,
+    -1.2700408697128296,
+    -0.5391346216201782,
+    -0.9971653819084167,
+    -2.4285008907318115,
+    0.9731393456459045,
+    1.2087006568908691,
+    -0.274109810590744,
+    0.9065472483634949,
+    0.9628116488456726,
+    -3.580364942550659,
+    -0.6072290539741516,
+    -1.7782297134399414,
+    -1.7822116613388062,
+    1.3613349199295044
+  ],
+  "frozenTensors": [
+    "E",
+    "W",
+    "b"
+  ],
+  "calibration": {
+    "temperature": 1,
+    "threshold": 1.01,
+    "upperRisk": null
+  },
+  "test": {
+    "incumbent": {
+      "n": 600,
+      "accuracy": 0.3433333333333333,
+      "nll": 1.4136905268313977,
+      "brierHalfSum": 0.41876789225314714,
+      "ece": 0.2959387101677914,
+      "coverage": 0.17833333333333334,
+      "answered": 107,
+      "selectiveAccuracy": 0.3644859813084112
+    },
+    "trained": {
+      "n": 600,
+      "accuracy": 0.32666666666666666,
+      "nll": 1.1472572932225849,
+      "brierHalfSum": 0.3484255651533362,
+      "ece": 0.12165453322631309,
+      "coverage": 0.18333333333333332,
+      "answered": 110,
+      "selectiveAccuracy": 0.2636363636363636
+    },
+    "trainedCalibrated": {
+      "n": 600,
+      "accuracy": 0.32666666666666666,
+      "nll": 1.1472572932225849,
+      "brierHalfSum": 0.3484255651533362,
+      "ece": 0.12165453322631309,
+      "coverage": 0.0,
+      "answered": 0,
+      "selectiveAccuracy": null
+    },
+    "fittedLexical": {
+      "n": 600,
+      "accuracy": 0.3333333333333333,
+      "nll": 1.0980346983861171,
+      "brierHalfSum": 0.3331399965119312,
+      "ece": 0.0024790943353854566,
+      "coverage": 0.0,
+      "answered": 0,
+      "selectiveAccuracy": null
+    },
+    "uniform": {
+      "n": 600,
+      "accuracy": 0.3333333333333333,
+      "nll": 1.0986122886681096,
+      "brierHalfSum": 0.3333333333333334,
+      "ece": 0.0,
+      "coverage": 0.0,
+      "answered": 0,
+      "selectiveAccuracy": null
+    }
+  },
+  "productionEligible": false,
+  "promotion": "none",
+  "exportedThreshold": 1.01,
+  "externalCalls": 0,
+  "elapsedSec": 96.11500808398705,
+  "limits": "Fictional status statements, not TimeLaw/ContractNLI or natural data. Twelve regularization trials, four process workers, dev-only selection, untouched test. Only v updated. Do not activate; compare against original domain holdouts before considering any promotion."
+}

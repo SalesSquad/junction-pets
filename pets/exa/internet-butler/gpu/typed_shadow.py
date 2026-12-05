@@ -4,7 +4,6 @@ One source encoding per request; unknown is distinct from low confidence.
 No external calls, no implicit fallback, no persisted request text.
 """
 import hashlib, json, math, re, time
-from pathlib import Path
 from typing import Protocol
 
 UNKNOWN="Insufficient evidence to decide"
@@ -77,9 +76,7 @@ def decode(q,raw,cal):
 class EncoderBackend:
     def __init__(self,path,sha256):
         from typed_encoder import load_model
-        raw=Path(path).read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=sha256:raise ValueError("model digest mismatch")
-        self.p,self.meta=load_model(path)
+        self.p,self.meta=load_model(path,expected_sha256=sha256)
         self.id="own-shared-chunk-attention/v2";self.sha256=sha256;self.calibration=self.meta["calibration"]
     def score_batch(self,source,qs):
         from typed_encoder import prepare_source, VEC, lexical, WIDTH

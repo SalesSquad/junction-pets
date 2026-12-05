@@ -1,3 +1,33 @@
+# Butler consolidated research checkpoint — 5 December 2026
+
+**Resume from this section.** Canonical owner: `SalesSquad/junction-pets/main/pets/exa/internet-butler`. One implementation, no duplicate product or release lane. This checkpoint consolidates source, research receipts and decisions; it is **not production or 95% qualification**.
+
+| Lane | Retained evidence / decision |
+|---|---|
+| Exact metadata and evidence scope | V4 typed scope, byte-span and revision verification; deterministic baseline solves constructed 648-case root benchmark. No semantic parity claim. |
+| Evidence retrieval | Existing trained per-hypothesis retriever: 94.67% on exposed 225 span pairs; keep over new 84.44% learned encoder. Full ranking on untouched corpus pending. |
+| Semantic inference | 80.85% on exposed 1,462 ContractNLI cases; original 75.17%, warm 76.20%, per-hypothesis sparse 80.10%. Ensemble research only. |
+| Self-correction | Full-document alternative 74.35%; dev-selected policy is no-op (0 escalations, 0 corrected, 0 regressions, 280 errors remain). Preserve baseline; no false improvement claim. |
+| Admission / persistence | PR #410 missing single-snapshot pin and unknown-index checks reconciled atop atomic checkpoint writer, score validation and later changes; prior frozen-head transfer negative result retained. |
+| Qualification | V4 strict source-bound gate and 31/31 requirement mutations; calibration threshold 1.01, zero authorized coverage. No live model replacement. |
+| Portfolio knowledge | Existing Knowledge OS projection adapter and exact scope ranker validation; no separate registry. |
+
+### Resume order
+1. Keep production route, weights, authority and default-off fences unchanged. Preserve all history below.
+2. Build independent human-reviewed source-family/hypothesis holdout with evidence spans, contradictions, temporal and unknown labels; avoid previously exposed cohorts. Use existing V4 qualification contract rather than invent a second gate.
+3. Compare existing learned retriever, sparse specialist and warm encoder on matched source access; export safe estimator format and verify deterministic replay before any shadow integration.
+4. Train a disagreement/error critic against out-of-fold predictions, not the exposed test; compare selective re-retrieval and actual matched stronger-model escalation, track corrected and regressed counts, cost and latency.
+5. Freeze policy and score once on independent test. No promotion without the existing qualification and release/security review.
+
+### Current consolidation evidence
+Evaluated base fe2bae3f73db1b2501790fb689f217902deabfcf; landing base 5249ba8e71014755cd02ff96d18bf897d33254bd retains concurrent portfolio ranker correction. Candidate encoder a968c8a4c6a09a592fb2f6a9aff1bc0ae0f57f43, typed shadow 4a7bed97cbbeb4de631d9f288b744730439349c9, contract shadow 2c7cf681649141bdd77d49ac9a18b688a67c87ec, admission tests fde4db57ba5d1ca792350e0a1685b24c3287b615. Preserve atomic checkpoint writes and later numerical guards. Retain PR #410's original transfer script and negative receipt unmodified (head transfer 32.67% vs 34.33% incumbent; not qualified). PR branch superseded by this scoped consolidation; do not merge its stale encoder wholesale.
+
+Self-correction diagnostic extends existing `bench/train_semantic_ensemble.py` (00e7490cc953b47ad0b984c543635e6349b17016) with `bench/self_correction.py` (e619a22ebd34cd10d2fbb52a34d4f1606ac01ea2), tests 61faf77b30d1962e154ce59c3c9c4b31d4e3a4dd. Reuses pinned original ContractNLI archive and model; 7,191/391/391/1,462 rows; 321/23/23/83 disjoint source clusters. Four actual CPU warm fits / 128 optimizer updates, train-only full-document character specialist, policy selected on dev only. No-op policy [0,1,0] chosen, test unchanged at 1,182/1,462. Entire alternate view scored offline, not measured conditional runtime/cost. No new independent test, no live provider calls, no 95% claim. Sparse estimators not exported. The v2 receipt legacy field ensembleTestClusterRisk refers to corrected policy (identical here). Reproduce with existing semantic ensemble command in new approved scratch. 31/31 focused unit tests, real pinned original checkpoint load and refusal smoke passed. Log SHA256 673c9de2de7ae7d58e8f27a6beb94fd79ddbe3b4223063b3082544877fc20648. Full root suite and independent security/release review not performed for this combined revision.
+
+[Private full receipt](https://github.com/SalesSquad/work-archive/blob/54f552f29384f9eee022a422fbf881a9baf3f99d/dot-recovery/2026-12-05/butler-consolidation-self-correction-0554.json), original receipt SHA256 dbd97896d9123b75b06626fc9f98b370a0bdd6f28978d9c2b27aece158b89423. Warm checkpoint aec6f114f3d85bf77f963661617b1251f886da9711f531e2658b28acdf130323 (identical to previous). Eleven files locally verified at private iCloud Models/butler-consolidation-20261205-0554; cloud synchronization unverified. Historical checkpoints follow verbatim.
+
+---
+
 # Internet Butler consolidation checkpoint — 2026-12-04
 
 **Source consolidation complete.** All three identified open Butler PRs are merged. The standalone repository has zero open PRs; an open-Butler search in junction-pets returned zero. This is a source milestone, not a production release.

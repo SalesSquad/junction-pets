@@ -3,7 +3,7 @@
 The model is deliberately not a legal authority or a production DecisionProvider.
 One evidence representation per group; learned query/option attention and shared head.
 """
-import base64, json, math, os, re, tempfile, time
+import base64, hashlib, json, math, os, re, tempfile, time
 from pathlib import Path
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
@@ -47,12 +47,19 @@ def gold_indices(row, n):
         raise ValueError("invalid gold option indices")
     return np.asarray(gold,dtype=np.intp)
 
+def unknown_index(row,n):
+    if "unknown" not in row:return None
+    u=row["unknown"]
+    if type(u) is not int or not 0<=u<n:raise ValueError("invalid unknown option index")
+    return u
+
 def pack(rows):
     sources,opts,lex,groups,offsets,mask=[],[],[],[],[0],[]
     for i,r in enumerate(rows):
         cs=chunks(r["source"]); sources.extend(cs); mask.append([bool(c) for c in cs])
-        if not 2<=len(r["options"])<=32:raise ValueError("invalid option group")
+        if not isinstance(r["options"],(list,tuple)) or not 2<=len(r["options"])<=32:raise ValueError("invalid option group")
         gold_indices(r,len(r["options"]))
+        unknown_index(r,len(r["options"]))
         source_lex=_lexical_source(r["source"])
         for o in r["options"]:
             text=r["question"]+"\n"+o
@@ -162,7 +169,7 @@ def metrics(scores,b,T=1.,threshold=0.):
         best=int(np.argmax(p));tops=np.flatnonzero(p==p.max());correct=float(np.isin(tops,gold).mean())
         hit.append(correct);conf.append(float(p.max()));nll.append(float(logsumexp(z)-logsumexp(z[gold])))
         y=np.zeros(len(p));y[gold]=1/len(gold);br.append(float(((p-y)**2).sum()/2))
-        u=r.get("unknown");unknown.append(u is not None and best==u)
+        u=unknown_index(r,len(z));unknown.append(u is not None and best==u)
         selected.append(len(tops)==1 and p.max()>=threshold and not unknown[-1])
     h=np.array(hit);c=np.array(conf);s=np.array(selected);e=0.
     for j in range(10):
@@ -219,8 +226,15 @@ def save_model(path,p,meta):
     finally:
         if tmp is not None: tmp.unlink(missing_ok=True)
 
-def load_model(path):
-    j=_checkpoint_json(Path(path).read_text(encoding="utf-8"))
+MAX_MODEL_BYTES=4*1024*1024
+_UNPINNED=object()
+def load_model(path,expected_sha256=_UNPINNED):
+    with Path(path).open("rb") as stream:
+        raw=stream.read(MAX_MODEL_BYTES+1)
+    if len(raw)>MAX_MODEL_BYTES:raise ValueError("model exceeds byte limit")
+    if expected_sha256 is not _UNPINNED and (not isinstance(expected_sha256,str) or hashlib.sha256(raw).hexdigest()!=expected_sha256):
+        raise ValueError("model digest mismatch")
+    j=_checkpoint_json(raw.decode("utf-8","strict"))
     if (not isinstance(j,dict) or j.get("schema")!=SCHEMA or j.get("productionEligible") is not False
         or j.get("dimensions")!=[DIM,WIDTH,CHUNKS,HIDDEN]
         or not all(type(d) is int for d in j["dimensions"])):

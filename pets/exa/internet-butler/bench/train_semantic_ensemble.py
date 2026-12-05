@@ -15,6 +15,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from train_contractnli import load,retrieve_data,make_rows,metric,cluster_ci,ARCHIVE,labels_of,SEED
 import typed_encoder as enc
+from self_correction import route,choose,changes,full_view
 PIN="a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba"
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def nll(p,y):
@@ -88,7 +89,7 @@ def main():
     arg=a.parse_args();start=time.monotonic()
     if sha(arg.initial)!=PIN:raise ValueError("incumbent mismatch")
     initial,_=enc.load_model(arg.initial)
-    docs,labels,provenance=load(arg.archive);retrieve_data(docs,labels);rows,_=make_rows(docs,labels)
+    docs,labels,provenance=load(arg.archive);retrieve_data(docs,labels);rows,rankers=make_rows(docs,labels)
     groups=group_check(rows);print("ROWS", {k:len(v) for k,v in rows.items()},groups,flush=True)
     # Identical candidate evidence for every comparator. Keep exposed test out of selection.
     data={k:enc.pack(v) for k,v in rows.items()}
@@ -125,12 +126,19 @@ def main():
         if not np.allclose(pred[k]["perHypothesis"].sum(1),1):raise ValueError("missing hypothesis")
     choice=select_blend(pred["dev"],Y["dev"])
     for k in pred:pred[k]["ensemble"]=apply_blend(pred[k],choice)
-    threshold,cal=qualify(pred["cal"]["ensemble"],rows["cal"])
-    report={"schema":"butler.semantic-ensemble/v1","productionEligible":False,"testPreviouslyExposed":True,"archiveSha256":ARCHIVE,"initialSha256":PIN,"provenance":provenance,"rows":{k:len(v) for k,v in rows.items()},"clusters":groups,"runs":[x[0] for x in runs],"updates":sum(x[0]["updates"] for x in runs),"warmSelected":chosen,"blendDevOnly":list(choice),"calibrationThreshold":threshold,"calibrationGrid":cal,"arms":{}}
+    full=full_view(docs,labels,rankers,rows)
+    policy=choose(pred["dev"]["ensemble"],full["dev"],Y["dev"])
+    correction={}
+    for k in pred:
+        pred[k]["fullView"]=full[k]
+        pred[k]["corrected"],mask=route(pred[k]["ensemble"],full[k],policy)
+        correction[k]=changes(pred[k]["ensemble"],pred[k]["corrected"],mask,Y[k])
+    threshold,cal=qualify(pred["cal"]["corrected"],rows["cal"])
+    report={"schema":"butler.semantic-ensemble/v2","productionEligible":False,"testPreviouslyExposed":True,"archiveSha256":ARCHIVE,"initialSha256":PIN,"provenance":provenance,"rows":{k:len(v) for k,v in rows.items()},"clusters":groups,"runs":[x[0] for x in runs],"updates":sum(x[0]["updates"] for x in runs),"warmSelected":chosen,"blendDevOnly":list(choice),"calibrationThreshold":threshold,"calibrationGrid":cal,"arms":{},"correctionPolicy":list(policy),"correctionAudit":correction}
     for arm in pred["dev"]:
-        report["arms"][arm]={k:metric(pred[k][arm],rows[k],threshold if arm=="ensemble" else 1.01) for k in pred}
+        report["arms"][arm]={k:metric(pred[k][arm],rows[k],threshold if arm=="corrected" else 1.01) for k in pred}
         report["arms"][arm]["vsIncumbentExposedTest"]=cluster_ci(pred["test"][arm],pred["test"]["incumbent"],rows["test"])
-    report["ensembleTestClusterRisk"]=cluster_risk(pred["test"]["ensemble"],rows["test"],threshold)
+    report["ensembleTestClusterRisk"]=cluster_risk(pred["test"]["corrected"],rows["test"],threshold)
     report["limitations"]="Old test is exposed; fixed hypotheses; no new independent labels or provider comparison. Calibration clusters too few to establish 5% risk. Sparse estimators not exported; only warm research checkpoint saved, not the ensemble."
     arg.out.mkdir(parents=True,exist_ok=False)
     enc.save_model(arg.out/"warm.json",p,{"experiment":"semantic-ensemble-warm","datasetSha256":ARCHIVE,"calibration":{"yesno":{"temperature":1,"threshold":1.01}},"seed":chosen["seed"]})
