@@ -19,6 +19,18 @@ Use the existing durable task API to compose a bounded public research mission. 
 
 For explicit dual retrieval, the operator must enable `BUTLER_PUBLIC_RESEARCH_DUAL=1` and the public research/task input must contain `retrieval: "dual"`. Two fixed search lanes run in parallel, exact captures are deduplicated and fused before existing strict reviews. Single retrieval remains the default. A failed lane prevents promotion. See [Wave 4](docs/BUTLER-V3-WAVE4.md) for experiments and limits.
 
+## Native Search discovery (offline capture)
+
+Use the existing research CLI to import a public, already-authorized OpenAI Responses API search capture without contacting any provider:
+
+```sh
+node scripts/investigate.mjs --search-capture=public-response.json --data-scope=public
+```
+
+The capture must be the completed Responses JSON object with the `web_search_call.action.sources` inclusion from the [OpenAI web search contract](https://developers.openai.com/api/docs/guides/tools-web-search). It is not a Chat transcript or an Agents API session. This command produces bounded, deduplicated HTTPS URL candidates, distinguishes cited from consulted sources and binds the exact input bytes with SHA-256. It rejects incomplete/malformed captures, unexpected tool calls and combined execute/prepare flags. Query-bearing, fragment-bearing, credential-bearing, literal-IP and obvious local URLs are omitted rather than rewritten. Domain-shaped URLs are not proof of public DNS or permission; only import reviewed public captures. The adapter does not prove a provider ran, authenticate a capture, export model answer text as quotations, fetch pages, or qualify candidates for the existing evidence cover. Source text must be independently acquired and validated under the existing Council and strict source-review path before any claim is promoted. Empty candidate sets exit 2. Existing Exa, private mode, task service and action permissions are unchanged; no live OpenAI adapter activation or provider spending.
+
+Focused qualification: `node --test --test-concurrency=4 test/openaiDiscovery*.test.mjs` (22/22 synthetic unit and actual CLI fixture tests in Node 22.16.0 on Linux; complete product suite and live provider capture not tested).
+
 ## Intelligence planning (research candidate)
 
 `node scripts/plan-research.mjs --input=assumptions.json` evaluates a bounded finite-horizon public-read planning problem under explicit uncertainty, with separate verification budget and a hold option. It does not execute tools, verify facts or confer authority. Use the existing task/Council interface only after independent evidence and real probability calibration. See [training programme and qualification](docs/BUTLER-INTELLIGENCE-20261203.md).
