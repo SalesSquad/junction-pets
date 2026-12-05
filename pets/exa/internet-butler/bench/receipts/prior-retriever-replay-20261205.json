@@ -1,0 +1,396 @@
+{
+  "schema": "butler.prior-model-replay/v1",
+  "sourcePins": {
+    "manifest": "78b32d1ca938c8d1b4ae539c9bee80fe9d635c95b2600d6237cc87c84fd2d8c6",
+    "bodies": "97448826a43adf84cdd0c0dfd93499c3242542186e3118284299ab76f6fd37e8",
+    "vectors": "38697f9d1d57439b9f737e256ed95a297f02cbbf25da04dcc975ccc6ec27b2c1",
+    "encoder": "a4825d1299caf74858fd89a501ca8d7c508a672d7308e9674f6f00c4b03a4a1e"
+  },
+  "modelFiles": 16,
+  "uniqueModels": 15,
+  "workers": 4,
+  "queries": 32,
+  "sourceFamilies": 8,
+  "baseline": {
+    "E5": {
+      "hit1": 17,
+      "recall5": 21,
+      "recall10": 22,
+      "recall20": 25,
+      "mrr": 0.6017022569897524,
+      "languageHit1": {
+        "en": 10,
+        "fi": 7
+      }
+    },
+    "V3Hybrid": {
+      "hit1": 17,
+      "recall5": 22,
+      "recall10": 23,
+      "recall20": 24,
+      "mrr": 0.606751325149267,
+      "languageHit1": {
+        "en": 10,
+        "fi": 7
+      }
+    }
+  },
+  "individual": [
+    {
+      "group": "semantic",
+      "path": "butler-consolidation-20261205-0554/warm.json",
+      "modelSha256": "aec6f114f3d85bf77f963661617b1251f886da9711f531e2658b28acdf130323",
+      "historicalReceiptSha256": "dbd97896d9123b75b06626fc9f98b370a0bdd6f28978d9c2b27aece158b89423",
+      "metrics": {
+        "hit1": 3,
+        "recall5": 10,
+        "recall10": 12,
+        "recall20": 16,
+        "mrr": 0.20102412933182467,
+        "languageHit1": {
+          "en": 3,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/initial/hard-20261205.json",
+      "modelSha256": "05f3324ba789655298393ef268f6ab045604d0279792377a0ea8cb8f4699a8a8",
+      "historicalReceiptSha256": "81ad2ac7205e756256fa597b4b415c2cffd706793ae2f82783a30c1eabaf48db",
+      "metrics": {
+        "hit1": 4,
+        "recall5": 10,
+        "recall10": 13,
+        "recall20": 17,
+        "mrr": 0.2243349956270433,
+        "languageHit1": {
+          "en": 3,
+          "fi": 1
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/initial/hard-20261206.json",
+      "modelSha256": "375604a901778e5d4dffe0f6e9a2b704beba5405e38ebc5166ce614320e4139d",
+      "historicalReceiptSha256": "81ad2ac7205e756256fa597b4b415c2cffd706793ae2f82783a30c1eabaf48db",
+      "metrics": {
+        "hit1": 6,
+        "recall5": 10,
+        "recall10": 13,
+        "recall20": 17,
+        "mrr": 0.26151618840828755,
+        "languageHit1": {
+          "en": 5,
+          "fi": 1
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/initial/random-20261205.json",
+      "modelSha256": "c9b028cba6e144ae60c99c8718f9deddff17c45196e5d9999826426a42f0f2d6",
+      "historicalReceiptSha256": "81ad2ac7205e756256fa597b4b415c2cffd706793ae2f82783a30c1eabaf48db",
+      "metrics": {
+        "hit1": 4,
+        "recall5": 9,
+        "recall10": 14,
+        "recall20": 16,
+        "mrr": 0.2298629574587072,
+        "languageHit1": {
+          "en": 4,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/initial/random-20261206.json",
+      "modelSha256": "d4a1b9d0028222b27b1dbbcf575eaa5e589fc93557ef1afc738c28804187bfa0",
+      "historicalReceiptSha256": "81ad2ac7205e756256fa597b4b415c2cffd706793ae2f82783a30c1eabaf48db",
+      "metrics": {
+        "hit1": 3,
+        "recall5": 8,
+        "recall10": 11,
+        "recall20": 17,
+        "mrr": 0.19721656504323473,
+        "languageHit1": {
+          "en": 3,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/replay/mixed25-20261205.json",
+      "modelSha256": "b3e90d493314888514ba928ce8171f1810786b296a94aee023856cd7b94dccee",
+      "historicalReceiptSha256": "7fe0d03ee046d00abaa011433db4787451effdd93bafe3e3ded1245fbc1b0c46",
+      "metrics": {
+        "hit1": 3,
+        "recall5": 10,
+        "recall10": 12,
+        "recall20": 16,
+        "mrr": 0.20300236426639776,
+        "languageHit1": {
+          "en": 3,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/replay/mixed25-20261206.json",
+      "modelSha256": "3f499d33e497af3b2f1c7e8930a49d09d144f1d5d2f3e48e7abc55110c9472f4",
+      "historicalReceiptSha256": "7fe0d03ee046d00abaa011433db4787451effdd93bafe3e3ded1245fbc1b0c46",
+      "metrics": {
+        "hit1": 3,
+        "recall5": 10,
+        "recall10": 12,
+        "recall20": 16,
+        "mrr": 0.201857807012266,
+        "languageHit1": {
+          "en": 3,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/replay/random-20261205.json",
+      "modelSha256": "4410ad4955563b313a423e2b831a836a527ca18090012cd2f72f540fdaca43c2",
+      "historicalReceiptSha256": "7fe0d03ee046d00abaa011433db4787451effdd93bafe3e3ded1245fbc1b0c46",
+      "metrics": {
+        "hit1": 3,
+        "recall5": 9,
+        "recall10": 12,
+        "recall20": 17,
+        "mrr": 0.19948431593063373,
+        "languageHit1": {
+          "en": 3,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "contract",
+      "path": "butler-contractnli-continuation-20261205-0358/replay/random-20261206.json",
+      "modelSha256": "2a34910f8a84730e0a19916904f2542d9984ff547288251445401f292fc09eb8",
+      "historicalReceiptSha256": "7fe0d03ee046d00abaa011433db4787451effdd93bafe3e3ded1245fbc1b0c46",
+      "metrics": {
+        "hit1": 3,
+        "recall5": 9,
+        "recall10": 12,
+        "recall20": 17,
+        "mrr": 0.19957605517846574,
+        "languageHit1": {
+          "en": 3,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "path": "butler-root-scope-binding-20261205-0430/current/scratch.json",
+      "modelSha256": "d3301ee18df53e21219ff69fa11e20c952b31f614274745f9ad335efd2402120",
+      "historicalReceiptSha256": "d165c54d3a01ec35af1dc6444f32257f832584fd83bf147f1363262e87c5ab89",
+      "metrics": {
+        "hit1": 0,
+        "recall5": 1,
+        "recall10": 3,
+        "recall20": 6,
+        "mrr": 0.047437607857413966,
+        "languageHit1": {
+          "en": 0,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "path": "butler-root-scope-binding-20261205-0430/current/warm.json",
+      "modelSha256": "bff3f55f51b8fd5256671875aa64104c00d6d5659dc60ff304a890a21dd9c6ac",
+      "historicalReceiptSha256": "d165c54d3a01ec35af1dc6444f32257f832584fd83bf147f1363262e87c5ab89",
+      "metrics": {
+        "hit1": 7,
+        "recall5": 13,
+        "recall10": 15,
+        "recall20": 21,
+        "mrr": 0.30339160520673386,
+        "languageHit1": {
+          "en": 6,
+          "fi": 1
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "path": "butler-root-scope-binding-20261205-0430/prior/scratch.json",
+      "modelSha256": "79f40b75a27069d826b513bd5ee79755602f5aa3ae5a042cb91fc38587f5b79c",
+      "historicalReceiptSha256": "697e30b1845637d06ab376b953920b80a23c7c0b5f381084baae0f880d9a6690",
+      "metrics": {
+        "hit1": 1,
+        "recall5": 2,
+        "recall10": 8,
+        "recall20": 10,
+        "mrr": 0.08989496968889414,
+        "languageHit1": {
+          "en": 0,
+          "fi": 1
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "path": "butler-root-scope-binding-20261205-0430/prior/warm.json",
+      "modelSha256": "c235b14d1b581d9e224d7a345a4345b184006eb28d075c6e6d636eb10c75a854",
+      "historicalReceiptSha256": "697e30b1845637d06ab376b953920b80a23c7c0b5f381084baae0f880d9a6690",
+      "metrics": {
+        "hit1": 6,
+        "recall5": 9,
+        "recall10": 15,
+        "recall20": 19,
+        "mrr": 0.25932512141647196,
+        "languageHit1": {
+          "en": 6,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "span",
+      "path": "butler-span-pair-diagnostic-20261205/scratch.json",
+      "modelSha256": "a733cc27012b4e9ce0b7cc5bdc1c3b8e3bbe6a7b56cf8a52b0936fb595de9ea2",
+      "historicalReceiptSha256": "bf5cdb867bdd2b6a6b586eed707cf297ad0f8eeb9d58cd18a7f069db21790662",
+      "metrics": {
+        "hit1": 0,
+        "recall5": 0,
+        "recall10": 3,
+        "recall20": 8,
+        "mrr": 0.04373118029202251,
+        "languageHit1": {
+          "en": 0,
+          "fi": 0
+        }
+      }
+    },
+    {
+      "group": "span",
+      "path": "butler-span-pair-diagnostic-20261205/warm.json",
+      "modelSha256": "be2f6b027160a1132dba9596a973f148a28ed236f2ef6c300d08925aad42b86d",
+      "historicalReceiptSha256": "bf5cdb867bdd2b6a6b586eed707cf297ad0f8eeb9d58cd18a7f069db21790662",
+      "metrics": {
+        "hit1": 1,
+        "recall5": 6,
+        "recall10": 10,
+        "recall20": 14,
+        "mrr": 0.13361228749726695,
+        "languageHit1": {
+          "en": 1,
+          "fi": 0
+        }
+      }
+    }
+  ],
+  "groups": {
+    "semantic": {
+      "hit1": 3,
+      "recall5": 10,
+      "recall10": 12,
+      "recall20": 16,
+      "mrr": 0.20102412933182467,
+      "languageHit1": {
+        "en": 3,
+        "fi": 0
+      }
+    },
+    "contract": {
+      "hit1": 3,
+      "recall5": 10,
+      "recall10": 13,
+      "recall20": 16,
+      "mrr": 0.2059330176310747,
+      "languageHit1": {
+        "en": 3,
+        "fi": 0
+      }
+    },
+    "scope": {
+      "hit1": 0,
+      "recall5": 9,
+      "recall10": 11,
+      "recall20": 22,
+      "mrr": 0.12660473807925154,
+      "languageHit1": {
+        "en": 0,
+        "fi": 0
+      }
+    },
+    "span": {
+      "hit1": 0,
+      "recall5": 2,
+      "recall10": 7,
+      "recall20": 11,
+      "mrr": 0.06314554181810553,
+      "languageHit1": {
+        "en": 0,
+        "fi": 0
+      }
+    }
+  },
+  "priorEnsemble": {
+    "hit1": 3,
+    "recall5": 12,
+    "recall10": 14,
+    "recall20": 16,
+    "mrr": 0.22913819863179596,
+    "languageHit1": {
+      "en": 3,
+      "fi": 0
+    }
+  },
+  "combined": {
+    "hit1": 16,
+    "recall5": 22,
+    "recall10": 23,
+    "recall20": 27,
+    "mrr": 0.6045774218846004,
+    "languageHit1": {
+      "en": 9,
+      "fi": 7
+    }
+  },
+  "matchedAdditive": {
+    "hit1": 15,
+    "recall5": 22,
+    "recall10": 22,
+    "recall20": 27,
+    "mrr": 0.5777143992398927,
+    "languageHit1": {
+      "en": 9,
+      "fi": 6
+    }
+  },
+  "denseCharControl": {
+    "hit1": 17,
+    "recall5": 22,
+    "recall10": 23,
+    "recall20": 24,
+    "mrr": 0.6127042394691168,
+    "languageHit1": {
+      "en": 10,
+      "fi": 7
+    }
+  },
+  "paired": {
+    "corrected": 0,
+    "regressed": 1
+  },
+  "matchedPaired": {
+    "corrected": 0,
+    "regressed": 2
+  },
+  "labels": "exposed weak span annotations; prior-model training overlap not excluded; additive/control are post-hoc diagnostics",
+  "productionEligible": false,
+  "trainingAdmitted": false
+}
