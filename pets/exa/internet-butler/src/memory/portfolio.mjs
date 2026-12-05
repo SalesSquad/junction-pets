@@ -52,6 +52,20 @@ function buildPortfolio(reg,cap,review){
   return {records,coverage:{repositories:records.length,projects:projects.size,mappedProjects:new Set(records.map(x=>x.project.id)).size,sourcePointers,declaredIds,reviews:review.rows.length,archived:records.filter(x=>x.archived).length}};
 }
 
+// Treat a future learned ranker as advisory: it may only reorder a subset of
+// the exact candidate IDs supplied to it, never introduce or duplicate IDs.
+function checkedRank(rank,query,docs){
+  const allowed=new Set(docs.map(d=>d.id));
+  const ids=rank(query,docs);
+  check(Array.isArray(ids)&&ids.length<=allowed.size,"invalid ranked IDs");
+  const seen=new Set(),result=[];
+  for(const id of ids){
+    check(typeof id==="string"&&allowed.has(id)&&!seen.has(id),"invalid ranked IDs");
+    seen.add(id);result.push(id);
+  }
+  return result;
+}
+
 function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false}={},rank){
   check(str(query,1000)&&str(repo,256)&&str(project,256)&&Number.isInteger(limit)&&limit>=1&&limit<=20&&typeof includeArchived==="boolean"&&typeof includeCandidates==="boolean","invalid query");
   check(query.trim()||repo||project,"explicit query or scope required");check(!repo||name(repo),"invalid repository scope");
@@ -59,13 +73,13 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
   const reviewsFor=x=>x.reviews.filter(y=>includeCandidates||y.disposition==="merged");
   const docs=pool.map(x=>({id:x.repositoryId,text:[x.repo,x.project.id,x.project.name,x.project.summary,...x.sources.flatMap(s=>[s.path,...s.declaredIds]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ")}));
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
-  const ids=query.trim()?rank(query,docs):pool.map(x=>x.repositoryId);
+  const ids=query.trim()?checkedRank(rank,query,docs):pool.map(x=>x.repositoryId);
   return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
     const row=byId.get(id);
     // Show matching source pointers ahead of generic README/AGENTS pointers.
     // Stable fallback preserves all metadata in the in-memory projection.
     const pointerDocs=row.sources.map((v,i)=>({id:String(i),text:[v.path,...v.declaredIds].join(" ")}));
-    const matched=query.trim()?rank(query,pointerDocs).map(Number):[];
+    const matched=query.trim()?checkedRank(rank,query,pointerDocs).map(Number):[];
     const ordered=[...new Set([...matched,...row.sources.map((_,i)=>i)])].map(i=>row.sources[i]);
     return {...row,sources:ordered.slice(0,24),sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:reviewsFor(row).slice(0,16),reviewCount:reviewsFor(row).length};
   })};
