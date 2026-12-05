@@ -1,0 +1,114 @@
+{
+  "actualSnapshot": {
+    "audit": {
+      "identity": {
+        "complete": true,
+        "exact_comparisons": 0,
+        "familyConflicts": 0,
+        "manifest_sha256": "fb1f2a25af4a871213fc9bc257be04cddd416c9a89e8089442d6310f87c47eff",
+        "matches": 0,
+        "matchesBySplit": {},
+        "parentConflicts": 0,
+        "possible_cross_split_pairs": 1116,
+        "posting_visits": 0,
+        "receiptSha256": "ca22db015d3bae7975602681d55303482d0562bb7380550d7d0f566d0ca4b44a",
+        "status": "no_conflict_in_declared_metric",
+        "threshold": [
+          1,
+          1
+        ]
+      },
+      "marker_exact": {
+        "complete": true,
+        "exact_comparisons": 166,
+        "familyConflicts": 0,
+        "manifest_sha256": "1482ad92ce8171728cc3770c936bffe8b4515e2392935861233f524c0bb4f757",
+        "matches": 99,
+        "matchesBySplit": {
+          "dev/holdout": 14,
+          "dev/train": 28,
+          "holdout/train": 57
+        },
+        "parentConflicts": 0,
+        "possible_cross_split_pairs": 1116,
+        "posting_visits": 166,
+        "receiptSha256": "993b37084aeb27fc6ad92d027c18071df730fea20fe9e1ae93e43204c7cd6f06",
+        "status": "conflicts",
+        "threshold": [
+          1,
+          1
+        ]
+      },
+      "marker_one_bit": {
+        "complete": true,
+        "exact_comparisons": 893,
+        "familyConflicts": 0,
+        "manifest_sha256": "1482ad92ce8171728cc3770c936bffe8b4515e2392935861233f524c0bb4f757",
+        "matches": 374,
+        "matchesBySplit": {
+          "dev/holdout": 79,
+          "dev/train": 100,
+          "holdout/train": 195
+        },
+        "parentConflicts": 0,
+        "possible_cross_split_pairs": 1116,
+        "posting_visits": 1388,
+        "receiptSha256": "49d62e3ad35d5e7b3e99e1bcacd96d39de950d189cf01cfaef486b5e06f46c75",
+        "status": "conflicts",
+        "threshold": [
+          2,
+          3
+        ]
+      }
+    },
+    "complete": true,
+    "distinctMarkerPatterns": {
+      "dev": 5,
+      "test": 10,
+      "train": 9
+    },
+    "lineageClearInDeclaredScope": true,
+    "observations": {
+      "dev": 12,
+      "test": 18,
+      "train": 30
+    },
+    "productionEligible": false,
+    "schema": "butler.root-split-diagnostic/v1",
+    "semanticIndependenceEstablished": false,
+    "testPreviouslyExposed": true,
+    "testRowsWithSeenTrainMarkerPattern": 15,
+    "training_authorized": false
+  },
+  "budgetStopVerified": true,
+  "lanes": [
+    {
+      "crossSplitPairChecks": 290933,
+      "manifests": 250,
+      "observations": 12153,
+      "pid": 532,
+      "seedStart": 8000
+    },
+    {
+      "crossSplitPairChecks": 291704,
+      "manifests": 250,
+      "observations": 12048,
+      "pid": 531,
+      "seedStart": 8250
+    },
+    {
+      "crossSplitPairChecks": 306987,
+      "manifests": 250,
+      "observations": 12685,
+      "pid": 533,
+      "seedStart": 8500
+    },
+    {
+      "crossSplitPairChecks": 293472,
+      "manifests": 250,
+      "observations": 12172,
+      "pid": 534,
+      "seedStart": 8750
+    }
+  ]
+}
