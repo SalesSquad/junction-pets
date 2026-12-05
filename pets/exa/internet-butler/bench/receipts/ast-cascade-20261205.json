@@ -1,0 +1,1054 @@
+{
+  "schema": "butler.ast-cascade-receipt/v1",
+  "protocol_sha256": "1e6922de34a60b64436b1e616924b02627ef959022733046f1468a3966dd00e2",
+  "model_sha256": "53ab415af056b84e1f1c171ba996c5d3f92da4aa3a923c8c3c6e7b2f70fc13c9",
+  "rows": {
+    "train": 2106,
+    "dev": 612,
+    "test": 875
+  },
+  "trials": [
+    {
+      "features": "base",
+      "model": "flat",
+      "parameter": 0.1,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.7140522875816994,
+        "macro_f1": 0.3368305811513548,
+        "nll": 1.3808277705473084,
+        "confusion": [
+          [
+            7,
+            6,
+            0
+          ],
+          [
+            28,
+            430,
+            0
+          ],
+          [
+            65,
+            76,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9828174719599141,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "flat",
+      "parameter": 0.1,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.4133986928104575,
+        "macro_f1": 0.26995125095949507,
+        "nll": 1.5753811983724946,
+        "confusion": [
+          [
+            8,
+            2,
+            3
+          ],
+          [
+            199,
+            237,
+            22
+          ],
+          [
+            124,
+            9,
+            8
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9761476606411899,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "flat",
+      "parameter": 1.0,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.7156862745098039,
+        "macro_f1": 0.33801261426893414,
+        "nll": 1.665300794725418,
+        "confusion": [
+          [
+            7,
+            6,
+            0
+          ],
+          [
+            27,
+            431,
+            0
+          ],
+          [
+            60,
+            81,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9836227932264581,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "flat",
+      "parameter": 1.0,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.576797385620915,
+        "macro_f1": 0.3222547365444335,
+        "nll": 1.7141518572267416,
+        "confusion": [
+          [
+            7,
+            3,
+            3
+          ],
+          [
+            92,
+            338,
+            28
+          ],
+          [
+            99,
+            34,
+            8
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9858388672064698,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "cascade",
+      "parameter": 0.1,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.6977124183006536,
+        "macro_f1": 0.3296145294917066,
+        "nll": 1.288893983639754,
+        "confusion": [
+          [
+            7,
+            6,
+            0
+          ],
+          [
+            38,
+            420,
+            0
+          ],
+          [
+            64,
+            77,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9825580958186659,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "cascade",
+      "parameter": 0.1,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.43300653594771243,
+        "macro_f1": 0.29847628501800455,
+        "nll": 1.2537032034341353,
+        "confusion": [
+          [
+            8,
+            0,
+            5
+          ],
+          [
+            185,
+            241,
+            32
+          ],
+          [
+            116,
+            9,
+            16
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9732274062882259,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "cascade",
+      "parameter": 1.0,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.7156862745098039,
+        "macro_f1": 0.33801261426893414,
+        "nll": 1.6026056320452793,
+        "confusion": [
+          [
+            7,
+            6,
+            0
+          ],
+          [
+            27,
+            431,
+            0
+          ],
+          [
+            60,
+            81,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9832326688865207,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "cascade",
+      "parameter": 1.0,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.5016339869281046,
+        "macro_f1": 0.2967251958737463,
+        "nll": 1.5932314068770523,
+        "confusion": [
+          [
+            8,
+            2,
+            3
+          ],
+          [
+            144,
+            292,
+            22
+          ],
+          [
+            108,
+            26,
+            7
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9785802364053766,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "trees",
+      "parameter": 4,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.7450980392156863,
+        "macro_f1": 0.28598306679209784,
+        "nll": 1.052596048814608,
+        "confusion": [
+          [
+            0,
+            13,
+            0
+          ],
+          [
+            2,
+            456,
+            0
+          ],
+          [
+            5,
+            136,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9855657443877937,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "trees",
+      "parameter": 4,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.3660130718954248,
+        "macro_f1": 0.25894575885448773,
+        "nll": 1.048478853411122,
+        "confusion": [
+          [
+            6,
+            0,
+            7
+          ],
+          [
+            85,
+            197,
+            176
+          ],
+          [
+            120,
+            0,
+            21
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9780330515945878,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "trees",
+      "parameter": 8,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.7173202614379085,
+        "macro_f1": 0.30104309425917464,
+        "nll": 1.1231105715719234,
+        "confusion": [
+          [
+            1,
+            12,
+            0
+          ],
+          [
+            20,
+            438,
+            0
+          ],
+          [
+            54,
+            87,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9887954649207629,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "base",
+      "model": "trees",
+      "parameter": 8,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.545751633986928,
+        "macro_f1": 0.31618229257091995,
+        "nll": 1.1488039793683134,
+        "confusion": [
+          [
+            6,
+            2,
+            5
+          ],
+          [
+            96,
+            319,
+            43
+          ],
+          [
+            120,
+            12,
+            9
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9825606110295064,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "ast",
+      "model": "flat",
+      "parameter": 0.1,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.46895424836601307,
+        "macro_f1": 0.26429917201644776,
+        "nll": 2.844445217935833,
+        "confusion": [
+          [
+            8,
+            5,
+            0
+          ],
+          [
+            179,
+            279,
+            0
+          ],
+          [
+            134,
+            7,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.964705375449008,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 50,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.4166666666666667
+      }
+    },
+    {
+      "features": "ast",
+      "model": "flat",
+      "parameter": 0.1,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.3954248366013072,
+        "macro_f1": 0.24021354955597138,
+        "nll": 4.264858096834766,
+        "confusion": [
+          [
+            11,
+            2,
+            0
+          ],
+          [
+            227,
+            231,
+            0
+          ],
+          [
+            136,
+            5,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.963818729682532,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "ast",
+      "model": "flat",
+      "parameter": 1.0,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.3431372549019608,
+        "macro_f1": 0.21295032603279826,
+        "nll": 6.065678677788631,
+        "confusion": [
+          [
+            6,
+            7,
+            0
+          ],
+          [
+            254,
+            204,
+            0
+          ],
+          [
+            141,
+            0,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9446528708606755,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 50,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.4166666666666667
+      }
+    },
+    {
+      "features": "ast",
+      "model": "flat",
+      "parameter": 1.0,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.2238562091503268,
+        "macro_f1": 0.15742594533386337,
+        "nll": 7.6094428857733645,
+        "confusion": [
+          [
+            9,
+            4,
+            0
+          ],
+          [
+            306,
+            128,
+            24
+          ],
+          [
+            141,
+            0,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9517524311748893,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 50,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.4166666666666667
+      }
+    },
+    {
+      "features": "ast",
+      "model": "cascade",
+      "parameter": 0.1,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.4068627450980392,
+        "macro_f1": 0.2433972178434138,
+        "nll": 2.587712634725719,
+        "confusion": [
+          [
+            11,
+            2,
+            0
+          ],
+          [
+            220,
+            238,
+            0
+          ],
+          [
+            130,
+            11,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9680424707786716,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "ast",
+      "model": "cascade",
+      "parameter": 0.1,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.20098039215686275,
+        "macro_f1": 0.14626969739227444,
+        "nll": 4.603644453519598,
+        "confusion": [
+          [
+            13,
+            0,
+            0
+          ],
+          [
+            338,
+            110,
+            10
+          ],
+          [
+            141,
+            0,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9570943606677753,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 50,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.4166666666666667
+      }
+    },
+    {
+      "features": "ast",
+      "model": "cascade",
+      "parameter": 1.0,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.2826797385620915,
+        "macro_f1": 0.1886696273951176,
+        "nll": 5.231370601230805,
+        "confusion": [
+          [
+            10,
+            3,
+            0
+          ],
+          [
+            295,
+            163,
+            0
+          ],
+          [
+            141,
+            0,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.955991363358594,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 50,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.4166666666666667
+      }
+    },
+    {
+      "features": "ast",
+      "model": "cascade",
+      "parameter": 1.0,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.17647058823529413,
+        "macro_f1": 0.14231877424846287,
+        "nll": 7.736023343551426,
+        "confusion": [
+          [
+            11,
+            0,
+            2
+          ],
+          [
+            334,
+            93,
+            31
+          ],
+          [
+            137,
+            0,
+            4
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.951156880293891,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 50,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.4166666666666667
+      }
+    },
+    {
+      "features": "ast",
+      "model": "trees",
+      "parameter": 4,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.7483660130718954,
+        "macro_f1": 0.2853582554517134,
+        "nll": 1.1021772961603267,
+        "confusion": [
+          [
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            458,
+            0
+          ],
+          [
+            0,
+            141,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.975101607363383,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "ast",
+      "model": "trees",
+      "parameter": 4,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.37254901960784315,
+        "macro_f1": 0.2302463276108957,
+        "nll": 1.034850617846355,
+        "confusion": [
+          [
+            9,
+            0,
+            4
+          ],
+          [
+            207,
+            219,
+            32
+          ],
+          [
+            135,
+            6,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9769791636554023,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    },
+    {
+      "features": "ast",
+      "model": "trees",
+      "parameter": 8,
+      "balanced": false,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.7483660130718954,
+        "macro_f1": 0.28616057482036866,
+        "nll": 1.1631227209122097,
+        "confusion": [
+          [
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            458,
+            0
+          ],
+          [
+            3,
+            138,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9807673441604952,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 50,
+        "top_quarter_unresolved": 1,
+        "survivor_recall_at_quarter": 0.4166666666666667
+      }
+    },
+    {
+      "features": "ast",
+      "model": "trees",
+      "parameter": 8,
+      "balanced": true,
+      "dev": {
+        "pairs": 612,
+        "accuracy": 0.6405228758169934,
+        "macro_f1": 0.3219469795740982,
+        "nll": 1.0515628536630444,
+        "confusion": [
+          [
+            10,
+            2,
+            1
+          ],
+          [
+            74,
+            382,
+            2
+          ],
+          [
+            98,
+            43,
+            0
+          ]
+        ],
+        "mutants": 204,
+        "mutant_class_counts": [
+          11,
+          120,
+          73
+        ],
+        "survivor_ap_known": 0.9907692646715188,
+        "top_quarter_budget": 51,
+        "top_quarter_survivors": 51,
+        "top_quarter_unresolved": 0,
+        "survivor_recall_at_quarter": 0.425
+      }
+    }
+  ],
+  "selected": {
+    "features": "base",
+    "model": "cascade",
+    "parameter": 1.0,
+    "balanced": false,
+    "dev": {
+      "pairs": 612,
+      "accuracy": 0.7156862745098039,
+      "macro_f1": 0.33801261426893414,
+      "nll": 1.6026056320452793,
+      "confusion": [
+        [
+          7,
+          6,
+          0
+        ],
+        [
+          27,
+          431,
+          0
+        ],
+        [
+          60,
+          81,
+          0
+        ]
+      ],
+      "mutants": 204,
+      "mutant_class_counts": [
+        11,
+        120,
+        73
+      ],
+      "survivor_ap_known": 0.9832326688865207,
+      "top_quarter_budget": 51,
+      "top_quarter_survivors": 51,
+      "top_quarter_unresolved": 0,
+      "survivor_recall_at_quarter": 0.425
+    }
+  },
+  "test": {
+    "pairs": 875,
+    "accuracy": 0.8377142857142857,
+    "macro_f1": 0.4535895749325554,
+    "nll": 0.7302288394203401,
+    "confusion": [
+      [
+        44,
+        14,
+        0
+      ],
+      [
+        34,
+        689,
+        0
+      ],
+      [
+        83,
+        11,
+        0
+      ]
+    ],
+    "mutants": 125,
+    "mutant_class_counts": [
+      1,
+      68,
+      56
+    ],
+    "survivor_ap_known": 0.9967027633229791,
+    "top_quarter_budget": 31,
+    "top_quarter_survivors": 29,
+    "top_quarter_unresolved": 2,
+    "survivor_recall_at_quarter": 0.4264705882352941
+  },
+  "trainingAdmitted": false,
+  "productionEligible": false,
+  "limits": [
+    "exposed historical holdout",
+    "three source modules; dependent pairs",
+    "baseline coverage is not mutant activation",
+    "no automatic skip or authority"
+  ]
+}
