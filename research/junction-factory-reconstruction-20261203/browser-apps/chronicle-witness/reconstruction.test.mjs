@@ -1,0 +1,1 @@
+import test from'node:test';import assert from'node:assert/strict';import{asOf,lexical}from'./reconstruction.mjs';test('temporal and lexical',()=>{let r=[{page_id:'p',revision_id:'1',revised_at:'2020-01-01T00:00:00Z',body:'old'}];assert.equal(asOf(r,'p','2020-01-02T00:00:00Z').revision_id,'1');assert.deepEqual(lexical('old','new'),{added:['new'],removed:['old']})});

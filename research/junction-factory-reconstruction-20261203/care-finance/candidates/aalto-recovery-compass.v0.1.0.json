@@ -1,0 +1,74 @@
+{
+  "irVersion": "factory-reconstruction-ir/0.1.0",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "lane": "care-finance",
+  "status": "INTERMEDIATE_CONTRACT",
+  "factoryPr203Available": false,
+  "axiomPr125Available": false,
+  "id": "aalto-recovery-compass",
+  "kind": "AgentIRCandidate",
+  "sources": [
+    {
+      "path": "solutions/aalto-recovery-compass/src/compass.mjs",
+      "gitBlobSha": "8fa78bb2c2b887cdef0ef70aab83aae82250f3dc"
+    },
+    {
+      "path": "solutions/aalto-recovery-compass/src/vault.mjs",
+      "gitBlobSha": "165ba78929e7d97e11b249440667c900bdce29e0"
+    },
+    {
+      "path": "solutions/aalto-recovery-compass/tests/compass.test.mjs",
+      "gitBlobSha": "26bdf2603473bbe2eeb1e061baabcf2d158fce81"
+    }
+  ],
+  "preconditions": [
+    "active in-memory schema v1 session",
+    "enumerated energy/action choices",
+    "explicit confirmation and consent for later transitions"
+  ],
+  "stateData": [
+    "checkin",
+    "chosen action",
+    "unsent local draft",
+    "erased flag",
+    "fixed no-transport/no-clinical-inference flags"
+  ],
+  "operations": [
+    "checkIn",
+    "proposeAction",
+    "chooseAction",
+    "previewShare",
+    "consentDraft",
+    "revoke",
+    "clearAll",
+    "publicSafetyHelp"
+  ],
+  "outputs": [
+    "immutable next session",
+    "proposal or preview",
+    "stable refusal reason",
+    "local discard/clear proof"
+  ],
+  "failures": [
+    "invalid choice/session/scope/recipient",
+    "missing check-in/action/confirmation/consent"
+  ],
+  "authority": [
+    "general wellbeing information only",
+    "no clinical inference, diagnosis, monitoring, transport, persistence or provider access"
+  ],
+  "dependencies": [
+    "Node 22 structuredClone only"
+  ],
+  "algorithm": [
+    "validate active session",
+    "copy-on-write transition",
+    "invalidate draft on changed choice",
+    "allowlist two share fields",
+    "never authorize data release"
+  ],
+  "baseline": [
+    "node --test solutions/aalto-recovery-compass/tests/*.test.mjs"
+  ],
+  "reconstruction": "reconstructed/recovery-compass.mjs"
+}

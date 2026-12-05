@@ -1,0 +1,5 @@
+const choices=new Set(['pause','movement','contact','outdoors']), levels=new Set(['lower','steady','higher','prefer-not-to-say']);
+export const initial=()=>({checkin:null,action:null,draft:null,erased:false,hasOutboundTransport:false,dataReleaseAuthorized:false,clinicalInferencePerformed:false});
+export function checkIn(s,{energy,wish}={}){if(s.erased)return {ok:false,reason:'NO_ACTIVE_SESSION'};if(!levels.has(energy)||!choices.has(wish))return {ok:false,reason:'INVALID_USER_CHOICE'};return {ok:true,session:{...structuredClone(s),checkin:{energy,wish},action:null,draft:null}}}
+export function choose(s,confirmed){if(!s.checkin)return {ok:false,reason:'CHECK_IN_REQUIRED'};if(confirmed!==true)return {ok:false,reason:'EXPLICIT_CHOICE_REQUIRED'};return {ok:true,session:{...structuredClone(s),action:{id:s.checkin.wish,status:'CHOSEN_BY_USER',automatedExecution:false},draft:null}}}
+export function clear(s){if(s.erased)return {ok:false,reason:'NO_ACTIVE_SESSION'};return {ok:true,session:{...initial(),erased:true},proof:'IN_MEMORY_STATE_CLEARED'}}

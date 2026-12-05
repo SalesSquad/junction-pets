@@ -1,0 +1,1173 @@
+{
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "tree": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "scope": "research-only, no execution or activation",
+  "files": 273,
+  "structuredPinsVerified": 691,
+  "structuredPinMismatches": [
+    {
+      "path": "solutions/s-pankki-rahasaa-coach/ARCHITECTURE.md",
+      "declared": "d9c2dacd3a7ad27bf552e5b31441a45404152319",
+      "expected": "d9c2dacd1df595f2a7609b6025e896d21ed7f4b5"
+    }
+  ],
+  "secretPatternHits": [],
+  "invalidTextPaths": [],
+  "lanes": [
+    {
+      "lane": "browser-apps",
+      "patchSHA256": "ebe72680f823b891c6263730ee499bceded7fd5b65ba6a3bbf745f97ed377d1c",
+      "files": 72
+    },
+    {
+      "lane": "care-finance",
+      "patchSHA256": "a2ce072c189e335fb9d40f3c10f588e98b288931bf393fbaca80c828faf2ac32",
+      "files": 15
+    },
+    {
+      "lane": "industrial-motion",
+      "patchSHA256": "972866956fdeb559e63193ac0bb8fcf3aad3327fd9e4e035a9c92ec4da07586c",
+      "files": 24
+    },
+    {
+      "lane": "native-tools-experiments",
+      "patchSHA256": "d61c22792865ccb42759c6228c7d9148260a1226c8cd5f0becfa99f92aadb1ed",
+      "files": 4
+    },
+    {
+      "lane": "pet-packages",
+      "patchSHA256": "a9a73bb193f0ad7927ab2ad81eb4d1a4e9946988f818d7228bbd72769c329a3b",
+      "files": 41
+    },
+    {
+      "lane": "research-market",
+      "patchSHA256": "fb9159e222020c3585630d8fe1a56990d574035fc1979a6b1707d25874d3e790",
+      "files": 28
+    },
+    {
+      "lane": "shared-services",
+      "patchSHA256": "b81b1cf948a38b386566077438d9010aa372d43c92cff55932b5e15ca63dbaec",
+      "files": 36
+    },
+    {
+      "lane": "spatial-evidence",
+      "patchSHA256": "6469e221b2c8cbdb702adf1b05745ad72dc12cf7160851d549e64c9df9b33695",
+      "files": 8
+    },
+    {
+      "lane": "trade-ledger",
+      "patchSHA256": "9ec1a01da653738f9226420a7ad9592bef80baf6f28f0cead8628fd30975ddc7",
+      "files": 24
+    },
+    {
+      "lane": "unlisted-aiven",
+      "patchSHA256": "c5982e9f4ef7a2610eac121ef93b9849748141cfc82077a4cc1320801ee7ef97",
+      "files": 4
+    },
+    {
+      "lane": "unlisted-services",
+      "patchSHA256": "ecd8debdd863055b1c5f2b62604950f7383ffcb14d88b057b9d4791b47722fa1",
+      "files": 17
+    }
+  ],
+  "sourceTree": "d9d0bd43f8c5c98d90a29fcc874615c8877f0719",
+  "qualification": "Worker-reported execution only. Independent import scope, UTF-8/JSON parse, structured source pin verification performed. No full runtime, canonical Factory IR, or Axiom inference parity claim.",
+  "excludedFromParity": [
+    "solutions/s-pankki-rahasaa-coach: missing implementation in pinned Junction tree; erroneous architecture blob in worker report retained as received"
+  ],
+  "factoryCompilerTask": "task_e_6b10bc65da44832684bf5372bf383781",
+  "artifacts": [
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/01-07-evidence.v1.json",
+      "sha256": "768c4f9884c2a6f26d1c284b44f84431952d64b9a05fde2d58fd1ea893a94bd7"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/01-green-edge/capability-ir.v1.json",
+      "sha256": "e2416695a1b99d9ad03d5051404213e440c70e9bbf7fc9d712b09f6890d554f1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/01-green-edge/reconstruction.v1.mjs",
+      "sha256": "10732f4ea20a9ec2edc48a395c68c94e9c0982a6bd5cd86a0645ceb312bfcfb0"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/02-inspect-action/capability-ir.v1.json",
+      "sha256": "16ff81e62cc0272f1504258234ffe56ff7e3641c6d5c10fc303f406b52ff3956"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/02-inspect-action/reconstruction.v1.mjs",
+      "sha256": "19270cdb274b215e3bdeda9b4a7254e228d8aee8b98d90fe21b9133f64091e8a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/03-proofmatch/capability-ir.v1.json",
+      "sha256": "26223d285ed8893e7f39eeed68a4d41d799b52443c20f9685b2f85eb2396328f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/03-proofmatch/reconstruction.v1.mjs",
+      "sha256": "a85008562535fe0bc9e552d760d1ee3f3fb1b157eef96f7a96515225f7607e8b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/04-motionbridge/capability-ir.v1.json",
+      "sha256": "d659df4ebe7b14e1a4a611e163a74f081dd6b222260289076e82d3d7d71e3130"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/04-motionbridge/reconstruction.v1.mjs",
+      "sha256": "4f94952fe8ad1d663279763cb7e101bdccc1ab96fa4f3e8ac29fc3416441d311"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/05-hand-force-lab/capability-ir.v1.json",
+      "sha256": "c50eecc69f700cf8e3b2340f6561b0482cd94f6a9ba0bfeb1b1c51206d777c93"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/05-hand-force-lab/reconstruction.v1.mjs",
+      "sha256": "d903bd6cc37662e230c2d0272fcf8481694332dad00f35b52b200fcf76f2bf00"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/06-spread-director/capability-ir.v1.json",
+      "sha256": "53905ebd0eb61413cee69b67e8ccebba7ce8a9461a0428e154df616380740cbc"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/06-spread-director/reconstruction.v1.mjs",
+      "sha256": "652a5fe504adf3ff4f6353ea512f1a3b8633e7f7a13d7b2f82b0bfee199d5137"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/07-lumo/capability-ir.v1.json",
+      "sha256": "267b408f46cdba01fe0cfbc7657ae3d060c0295384e73a25ef6d7da0860d7d16"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/07-lumo/reconstruction.v1.mjs",
+      "sha256": "af80d74440199599ac2de944a7487c5b14664d29cb6a695258614864646aa010"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/aimo-trade/evidence.v1.json",
+      "sha256": "26ea85962420f6964b29949780afca11727b9aed061aa051e26fea6198c1707c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/aimo-trade/product-ir.v0.1.0.json",
+      "sha256": "0b5620f2ac13ec1b05ddc293547fef6b7e31ad27369a0b539af4149dfed7da68"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/aimo-trade/reconstruction.mjs",
+      "sha256": "d066574ecc4862a3f67d2ea6393cdc121ccdaeca79f088057686230ef76ef612"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/aimo-trade/reconstruction.test.mjs",
+      "sha256": "5cb0473c070a6123d578d88e12a286f135a6d61a1ea4572f8c99878e4b1daca9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/banker/capability-ir.v1.json",
+      "sha256": "2a08ddae2eecba84bcfc2ae75e9d7ef64f69f9402b81486752db1496b881204e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/banker/evidence.v1.json",
+      "sha256": "25f709db5a00cb0ea5aaf96ce17472e12a80cf2e46baa4779aa4b0ea3edbad3b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/banker/reconstruction.mjs",
+      "sha256": "cd1fc61dd83775a83a82aca27381fee9e23d49f5de92bb100e461d9ce5076c6c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/banker/reconstruction.test.mjs",
+      "sha256": "deca9fe782ddebc084d8a86261aad89413c87138f5b08261ff94f12f2c300e7d"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/chronicle-witness/evidence.v1.json",
+      "sha256": "1c21a8070c2af517835375e66171a5d8d9caf48a6269e6256fd9f855f5469e1a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/chronicle-witness/product-ir.v0.1.0.json",
+      "sha256": "9fc1b9e66b83df4b269fbae186bc0b6cd3debfd25a51bc2f216ae2f3678a979b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/chronicle-witness/reconstruction.mjs",
+      "sha256": "2bdada66f7819da8e8c30b6327d3f8b631163d7abb6a064150c2be1eb095b6ed"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/chronicle-witness/reconstruction.test.mjs",
+      "sha256": "eed0b93fa78c6d3212dd7d21e0e79094bafdc952c84967db7ae3a6e7c99722ce"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/earned-trust/evidence.v1.json",
+      "sha256": "204a8cfa783c9e84cfb983be8998e1949f315733b8982da4f7c1f4486d75eef0"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/earned-trust/product-ir.v0.1.0.json",
+      "sha256": "71a5282baf7818895ec15522417084b1a17288d8288340e82b8949c89fb9464a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/earned-trust/reconstruction.mjs",
+      "sha256": "c5b2553b78a0357a492c24472b87e2f6634823f1d7724dc3f27f2157a6239ec1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/earned-trust/reconstruction.test.mjs",
+      "sha256": "ec0107fdead974c6a2bece55cff13c6713c4addeec7e0e4614cf011cc1527c9f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/inspect-batch/capability-ir.v1.json",
+      "sha256": "2e59a54e4f2a5708e1efd8c8f2fc37f2d39a538fea91943bae926cb07ca42ea4"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/inspect-batch/evidence.v1.json",
+      "sha256": "3868a41bcafa102f7fea1cab1084779c0d078e032b7a7b8f407a1f733140046a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/inspect-batch/reconstruction.mjs",
+      "sha256": "e94529e297da911cbf9e0f0269894c8c80767cf16007a20747af5910ac825956"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/inspect-batch/reconstruction.test.mjs",
+      "sha256": "9b7378ecf6be8dcc08c20a786fb3996cd07ff3bd09b95b5f0b50b711918e5dbc"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/meta-lens/capability-ir.v1.json",
+      "sha256": "19dca9a1edc751d665e56205ffeb1d1f87ad2a5c2c14becd257bdb85b9abdce8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/meta-lens/evidence.v1.json",
+      "sha256": "ef8d942409854ec2516317ac24d3a4dcdcc175121d02a608b2fee7ffd3c111b2"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/meta-lens/reconstruction.mjs",
+      "sha256": "6541fe7059223918df570719d689fd5dfbcf529f3dea584dbe3850b897c11ee1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/meta-lens/reconstruction.test.mjs",
+      "sha256": "2cd36b4fc5405330704342864dd5d6b7af1ad8182ca00f4ed6e448998a7fe8e5"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/reconstruction-a.test.mjs",
+      "sha256": "3e507d0788c75bbe6564862cb11869ddd43d650b79e8c7942a95069e7f0b6f72"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/recovery-compass/capability-ir.v1.json",
+      "sha256": "f49da22253c7ce64dce7445e92b476561b245927b7f3e3c84851be63c86b3b4f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/recovery-compass/evidence.v1.json",
+      "sha256": "99e6942927d67f2dd509b6ecda3d673dd1ace06b35aea937168cf07fe3ab1434"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/recovery-compass/reconstruction.mjs",
+      "sha256": "e5d8c70540e1d651405f7604f8d27014dfe74f7eadb14901bffa55aee7856bc4"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/recovery-compass/reconstruction.test.mjs",
+      "sha256": "5d412e3e8f0e37f753893ec5878da8a3485e69e768686d71bef777bdd46bfd95"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/roundlens/capability-ir.v1.json",
+      "sha256": "5a74322ff112e6b13d0d6add31432f683dfa40df4689b6a4ec67843b1e198835"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/roundlens/evidence.v1.json",
+      "sha256": "5c5c4eb6e0a23bf6f5eda2eddd88eb1b8a6f5fe3b9aef4a51808baca9f219aab"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/roundlens/reconstruction.mjs",
+      "sha256": "41275c1d661d5a2259289533adae08da6e31cf332c2ba599de7357274e18dffc"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/roundlens/reconstruction.test.mjs",
+      "sha256": "1062ed1ff956bc8f24badc54910c4a50f307b71ad60d1ff6907d5b461b4390d8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/sama/evidence.v1.json",
+      "sha256": "f4c0b580d7bec9446d2b9fb390e8d060da18b12f829cf49f6bae4fe2450f12ef"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/sama/product-ir.v0.1.0.json",
+      "sha256": "42f32f3477e4c5d28466a1d3d138ca2aa561bc0e1c9db080216d0250fa72c89e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/sama/reconstruction.mjs",
+      "sha256": "752558c64e304668ee52efa1e5d4cb9fcd67b8628f48799d3926367adfd678a1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/sama/reconstruction.test.mjs",
+      "sha256": "ec24c849b5af656e9af779ef0c1ed3d0efa5406499d417a12023b14d6e0a454c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/stoa-atlas/evidence.v1.json",
+      "sha256": "550d6a2b4cb8ec857f450f12137f213337e829de3efe581a3ec6c73738c25bcb"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/stoa-atlas/product-ir.v0.1.0.json",
+      "sha256": "86856afcfc254e67312d10afa89a2fb6d3363b73cb0a1e9e6d8ff9ce94f3b380"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/stoa-atlas/reconstruction.mjs",
+      "sha256": "d8a5afb5da0e31130b4563761a2df69bef4d9e92366eaf78e7b071d431e940d6"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/stoa-atlas/reconstruction.test.mjs",
+      "sha256": "2369a568adb05fa9e39e55b952d0b48ed6edc7aeb8128fd4d05b6ea056476005"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse/capability-ir.v1.json",
+      "sha256": "f2fa6955875130b812b6deedc082c90d883618c8123c359fce7e1a4231bd0592"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse/evidence.v1.json",
+      "sha256": "a9662d97f9ac7e2a04fde697ede25a2d3022a8e332beb3c1c66c9fb8cafe00b1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse/reconstruction.mjs",
+      "sha256": "467f1b5b5e25ace6e266b5ac995c5d480fb590f07d3fd68881d9eced1f068405"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse/reconstruction.test.mjs",
+      "sha256": "1b62b4a0d7b90c24cdca06b4488f3069d9419301b9755654a21628708041fe70"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse-replay/evidence.v1.json",
+      "sha256": "eed204d54cf266dea28faa1e9105307f14ac1871d2d072151b6fe99cfc914574"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse-replay/product-ir.v0.1.0.json",
+      "sha256": "aeb66f9844b14394818d856c32ce9506214cc37970ab78f8d118a5215332e973"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse-replay/reconstruction.mjs",
+      "sha256": "997f483c32115d333a675275f06ad505695fec5a2df2c9abfcb953e06dbb93ff"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/supplypulse-replay/reconstruction.test.mjs",
+      "sha256": "9bb77d297a52fdcd5ea36ea635cd5cd02550f997c30b756f5bdfdead0fb8265d"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/traffic-forensics/capability-ir.v1.json",
+      "sha256": "526a0fe4fdb75b459e3187ea228486e86bd9e947e5be43e907bccc6ebbcb00ca"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/traffic-forensics/evidence.v1.json",
+      "sha256": "171d1609addc91f720bce88e1b5f3ee12dbbaa7b6c45be8c3b4fe41743ed7e30"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/traffic-forensics/reconstruction.mjs",
+      "sha256": "c8df83f07588aeaa5e186d2956fced419e13a961a30e7a9c63aca361326341a8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/traffic-forensics/reconstruction.test.mjs",
+      "sha256": "6e0765aaed200f004269e175786c9db5883185900864aada8824be39c104bcda"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/valio-portfolio/evidence.v1.json",
+      "sha256": "574ad11fc773e94d3edbcaf98872f9eb2fdda3ab429805bba855a425ad3862d3"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/valio-portfolio/product-ir.v0.1.0.json",
+      "sha256": "fea9f7236dba7a4494dd47bf74415f11806397e87ea21b731113f3fbb46601ff"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/valio-portfolio/reconstruction.mjs",
+      "sha256": "2a56e5d8653c0c493ada624244e52f21915c501fc01a6e26d4197d8a936b32aa"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/browser-apps/valio-portfolio/reconstruction.test.mjs",
+      "sha256": "34c2a6f9ceb955b2ba9212a5f3f01cfcb3ea2be42b309954ee87557d038d09ca"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/README.md",
+      "sha256": "9a94635a71bb2a72aecb354b060da155582a8675cd777582b8baec6b437be195"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/candidates/aalto-humanoid-policy.v0.1.0.json",
+      "sha256": "f9a5f82856bc3eb95bb8e2e7624a6481c6065d4f3fe34d9fa08526c6715af509"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/candidates/aalto-recovery-compass.v0.1.0.json",
+      "sha256": "e2082e49c6ba564b5d9d632ff04e6a1dc1502f0e02043e1040f150dad98eb327"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/candidates/astrazeneca-care-equity.v0.1.0.json",
+      "sha256": "35c9f7a7e5bc8d503a4b6e31c7109a993e51b7fbf7ceb462877c97a37a3b5f73"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/candidates/s-pankki-economic-trainer.v0.1.0.json",
+      "sha256": "0f0d5fbebcb4d786d01b4868836dda2e23561ca9015a1b20487c1a73a871d741"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/candidates/s-pankki-rahasaa-coach.v0.1.0.json",
+      "sha256": "4bf44cb5fe0f9216218c51f1243a8a448e03495b1e05c777492edb8814a83e7d"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/evidence/counterexamples.json",
+      "sha256": "473f4c7fb6a6c4b94c386b137aa9b17938f6457c039d1bfddb9cf4121c0131f6"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/evidence/run.json",
+      "sha256": "b191cac6ff1cbe18a7d6ca5eee1cbc18f558add0863ad6b134e2914e7e552832"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/reconstructed/care-equity.mjs",
+      "sha256": "b564c119f880de7bd0b35bd794f18f6d5e3d15b6b26990cc6f071d28213f2ede"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/reconstructed/economic-trainer.mjs",
+      "sha256": "aa08212066bf76eb00c5e1811aacb4693eb20da47ad502afd302ae79fba3a4b5"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/reconstructed/humanoid_policy.py",
+      "sha256": "d81ee7d14999ea41d537695433e876a0ab4d4aff92389ac51e6e77c6a681d250"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/reconstructed/rahasaa-router.mjs",
+      "sha256": "cdf55edb7a3e7a834dd714fa53313a7584e4b823db20647bc0fb074995a34ca8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/reconstructed/recovery-compass.mjs",
+      "sha256": "ff9a85365cfb1efeeb279442dfcbffee16ab3b69a4399d0fbb2aeb5c841a7041"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/tests/reconstruction.test.mjs",
+      "sha256": "920db527b4437f5225c6ea68ca12287a3dcdf32f86e3cb64ba4d5482d2991680"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/care-finance/tests/test_humanoid.py",
+      "sha256": "60f854ed851c73d838e5064353f490fe180f052df6ae7bc98696fe982824fb1a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/arduino-green-edge/candidate.py",
+      "sha256": "8fad7883132dab7b0ebe860d3dc09f0b74c1d3ea1707501adc359f28e59bc3e0"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/arduino-green-edge/capability-ir.v0.1.0.json",
+      "sha256": "231f336c47eb56f03ef351e3e087ea5d5c3af9ca16eedc4bf502fe67de6fe0de"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/arduino-green-edge/evidence.md",
+      "sha256": "794c59a6813e335be225e3a0dcd7225dea9d88b60443c8521d2d38c6297ccdec"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/arduino-green-edge/test_candidate.py",
+      "sha256": "08e8c342e20b8b19bb956df04254fb5dbf10c499e7c9c089238969bf7d136892"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-freight-optimizer/candidate.py",
+      "sha256": "41541ee0081b5c1250d3eecca11827d3db25aa2590593c711e9aabd20ba0dc64"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-freight-optimizer/capability-ir.v0.1.0.json",
+      "sha256": "c2a257b7b9b5ea156956657fb31e996321ab61c14eb00cc365e1f32e16604cce"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-freight-optimizer/evidence.md",
+      "sha256": "92f85755bcc3aeebc8e69d8562f7903d6d616683032d68d6b264b889f8c694c6"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-freight-optimizer/test_candidate.py",
+      "sha256": "b146b666a464c3756de086d21e3aee6b1695e5404f1ec5cd73e9506d6a5f83a4"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-spreadguard-live/capability-ir.v1.json",
+      "sha256": "2862c191f61aabb87e5a969698fa9d17ccaaf1ba3e7ff2e11004768d78792a84"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-spreadguard-live/evidence.v1.json",
+      "sha256": "bd9b375dc037d123d68d71bcfb805f9c44a3939bd4e35c3fb714b88bdc82a5e7"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-spreadguard-live/reconstruction.py",
+      "sha256": "3849218d9cd7be7011a54ed90ac01b3d53d83fb9cd476b02f274d92167e5d991"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/bahn-spreadguard-live/test_reconstruction.py",
+      "sha256": "b94a399db6cd55b2d9842151398421c3cc407afe2a4c56dfbf9959b9fa6a8436"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/intel-physical-ai/capability-ir.v1.json",
+      "sha256": "808d8171df36086d5849e9ce02b9f739ee4bbc796f59953d1a7b576bb1a9a1e9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/intel-physical-ai/differential.test.mjs",
+      "sha256": "ce73ac6d502f92eea79ad9faac346ffd5169597caeea2c5d11a71ddca381a96b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/intel-physical-ai/evidence.v1.json",
+      "sha256": "bd555dbdf88a683f08b41d09af232a26d04cf25787da8625f9cd2f9b87f859bf"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/intel-physical-ai/reconstruction.mjs",
+      "sha256": "9126d38641c1bac08394fd7b2031aef64a4f0876e8b15ed78862a6f67d347f2d"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-hand-force-lab/candidate.py",
+      "sha256": "668422f7f7967649b55c30ba0e561203940a7d3274d672ef4a28dd7e8d8bbd24"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-hand-force-lab/evidence.v1.json",
+      "sha256": "a529dfaade8cdd5b19645b1363aa174c7ef9e6f98434bad172aabdc6a3d39482"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-hand-force-lab/product-ir.v1.json",
+      "sha256": "5e52d34858c85fbdde53c8db57044cc741ac15bfc6041adb76efda3362db6a8b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-hand-force-lab/test_candidate.py",
+      "sha256": "20ae821482504f6df507fd103f8d1d52b3fc49525abebe03051ce18070178616"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-teleoperation-gym/candidate.mjs",
+      "sha256": "eade273eb4377092e4787236cb500f5435a500f675a1faa5311be7e2fd60a3c9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-teleoperation-gym/evidence.v1.json",
+      "sha256": "6dd9739a4a2801ce6fa5c72958bdce0ca505a9364d501a3cc0cb2f040579e18b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-teleoperation-gym/product-ir.v1.json",
+      "sha256": "a0cd210d807c352a695bae403696a2d561a9ff4dfab884e83f97ce784cb27c63"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-teleoperation-gym/test_candidate.mjs",
+      "sha256": "60ac5fba68d489066c64c53b3c6126669f18e8b37e8d7d4ef334191c07caeb99"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/native-tools-experiments/README.md",
+      "sha256": "5e762221b3504f19a6e943e84fddf85b8a9f8396bf7829c1f40b6933c2fce7ff"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/native-tools-experiments/reconstruct.py",
+      "sha256": "e1ff23ad2b28236fb034f3de2a880869e03eee2885fd68c7c28c99c4b19fd643"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/native-tools-experiments/registry.json",
+      "sha256": "920ad690636ecd8ac3209bfb6a4be49a57054cbc16723f6017809070028eb910"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/native-tools-experiments/test_reconstruction.py",
+      "sha256": "77b8702dbcd5a0478c3688dba06e9cdb4c284a02179e2b9d39c1a0e993a81043"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/README.md",
+      "sha256": "f9e1d778a4d93415a8b69aab7d587bc7438bd01a338cb246bef9c9b449af36d5"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/agent-ir.schema.json",
+      "sha256": "09f9710ea765ed6ddf9a41bcf57fc7f5372ec0d3eed257a6903ee349d67b9c3a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/aalto-university.agent-ir.json",
+      "sha256": "af3af7f0fe1b5a8d58dfd1dc6f7c6762ea9addce9a9f45db4d82aa1881d417ee"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/afterquery.agent-ir.json",
+      "sha256": "11af1482773c4ba05c6bc846314fa1a5a79aefc77f250848a5637c0b47064413"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/aiven.agent-ir.json",
+      "sha256": "e20e2ad623b33ad96068e998a8e10a3604d92eec95ead1c8e30e333b3960e2f1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/arduino.agent-ir.json",
+      "sha256": "e7c9ccefe37952527349684837db913eba0bb70a93ec976c662b1420e87d7b92"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/astrazeneca.agent-ir.json",
+      "sha256": "b203b51102c837eb65075490826935a1e1c04bc477d0d2ff25235cae3f25968b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/atech-dev.agent-ir.json",
+      "sha256": "3896966ffdcad822aeca5b3f346876e176e84fdd6260452afaf83baad454ba09"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/bahn-express.agent-ir.json",
+      "sha256": "1a903e067a42ecd01f8176199f9181b3d3959f2d4aec70567e20e082344cf272"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/cala.agent-ir.json",
+      "sha256": "54d297953b41b9a4f5e6d87c32ed910d4c2abf86bf861d106d37085262a24a06"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/city-of-espoo.agent-ir.json",
+      "sha256": "f421ebec19dc6bd0e5bf0a1329321ca20b96eb84e332db29020d5f00d4f94bbc"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/cloudinary.agent-ir.json",
+      "sha256": "785e7c74f14f3a46d92b332653613884078a4cff23e3d2b63955483593194ffb"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/context-dev.agent-ir.json",
+      "sha256": "08e62db6445f5e2f2e90b668ee36c4f1ff1eaa8343b2b06ed07c95676e61d96d"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/craci.agent-ir.json",
+      "sha256": "46a5b705feba7610e592bba33a4bbed98eb4d03520a5bfa5c671177d1448e8be"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/exa.agent-ir.json",
+      "sha256": "f54c036f232558485ec6c2970712afc4b81ced4290369acaa390520dd6875c31"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/featherless.agent-ir.json",
+      "sha256": "e123615d9ec4b91f2a07de7976a1593b3044ebca76622c797d8856808129fa49"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/google-deepmind.agent-ir.json",
+      "sha256": "01f01f02ce44dffb9aadba0d5675c27de7f842bb92fefea5afa9e054fa812a56"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/hostinger.agent-ir.json",
+      "sha256": "f09be293731f155514641deb0aa79bb6f2b50baeafb968b01f25752a8fb49dee"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/ignite-next.agent-ir.json",
+      "sha256": "83bdb3399bf24b3fc14cdaa5e39a795905b963ccfbe353d6225ea07f8ddd45b8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/intel.agent-ir.json",
+      "sha256": "bd51b9cc811f970a9210933586febc0371271f33632982a1df8d595197197cef"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/ironshard.agent-ir.json",
+      "sha256": "14b79ac14ea7da772e91aae0873ea6652d2524932611b33dc5b71d42b5dec696"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/mariadb.agent-ir.json",
+      "sha256": "14faf94c266074a75091304e0607b85518ff6401dad6e965cbe5ab58d41e3e6b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/meta.agent-ir.json",
+      "sha256": "e2ed505eeb862079d3440372e087cb3c3a4eba4526e7fc3ffdc08895fcf07c72"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/modal.agent-ir.json",
+      "sha256": "7911899693eaa70b65bcb497d307ceaef579ef6bb5812869c114b728cf153fe9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/nvidia.agent-ir.json",
+      "sha256": "8c0ef7f787117762bca4061841fd80e22d5039c03bc5ca35a6c15b2c3c41fb1b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/openai-codex.agent-ir.json",
+      "sha256": "e23509f806ad56e3dcb8ffb5fd0b62506705ee34c3862b8cd4b1135fdaeb88c7"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/oxylabs.agent-ir.json",
+      "sha256": "d1f3b05b91170c130887f46be99fb4ea7b6df48d8c46ec7bf44ae3a8a27d5017"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/qualia.agent-ir.json",
+      "sha256": "c2d8233ce9efb8752e1f120eaf0e033ed5d86f2231f2cc93111acb2bf862dacb"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/rokoko.agent-ir.json",
+      "sha256": "74f0ee48b895a7f92a77760b963e0c7cd6729526ac898a082599ab4586f87335"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/s-pankki.agent-ir.json",
+      "sha256": "256e8a5afbbc351fe26359e8e5ea8559b45c4195f1f73d5c660fe5e8331132e1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/scailab.agent-ir.json",
+      "sha256": "b005b4cf8c60239cf189294749cd9e66bebc906f1ffdc5a95203203ee855ebac"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/stoa.agent-ir.json",
+      "sha256": "5ebd909e8be22fe442945fef19363b939ea631751011c23946d1eb323259da1a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/tieto.agent-ir.json",
+      "sha256": "862da774e27e4bdd5268288149a98201afa95ecc44ee7b9c1563fcf0efd75b45"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/valio-aimo.agent-ir.json",
+      "sha256": "b4fdbaf9fea4e6d66f6314c202d730fee6a2c414694eaa614956db758649ae94"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/verda.agent-ir.json",
+      "sha256": "fc5590be29d16aee4210c9a4a7795e177033f24d2238f2d1d3823d4f4dd6e2b7"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/candidates/wendy.agent-ir.json",
+      "sha256": "f0609e2966b1ac359cc1307e39649ff122ac2b0d1ef24ec6054297fa24a6b0b4"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/evidence-20261203.json",
+      "sha256": "55b8c03459f94d4d4f9ff14449bb8f44a2b89482699c9df3f8d79946513aa6b6"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/generate.mjs",
+      "sha256": "2e631629c983521a6600d3877ad19acd916a12f156f0163c698feec7aed7fb7f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/original-baseline.json",
+      "sha256": "a4126b8e32ebf5780687fca6dfde2c6247dcd9e6bf69c1421cb901d3d937c26b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/pet-packages.test.mjs",
+      "sha256": "cdb747bd3d0bfedec64e0ee8851a74b7bb9e1f0c612cd6559d5fad83ea8906a5"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/pet-packages/runtime.mjs",
+      "sha256": "d0a38e9e8141e9d46811424cb5d2944f5b1a2262235de0808d3d9300531b2eb2"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/cala-founder-opportunity-graph/baseline.test.mjs",
+      "sha256": "03c10bac5f3fb8253fd2aff077d0d280750b22031edcd68d0a882253dfcb785f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/cala-founder-opportunity-graph/candidate.mjs",
+      "sha256": "53b39158490fefe14541e6441a3c5102eb8c2ae45f1977de2460ed552b940082"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/cala-founder-opportunity-graph/capability-ir.v1.json",
+      "sha256": "96e69a551c8d426efb9e832fedd8c3f7f08ba2ac5bb0f5d03380948ae1934252"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/cala-founder-opportunity-graph/evidence.md",
+      "sha256": "1f5de974bfae4b6bc5a10631575f967c0f1f198c5c6c47c9d38a861628a5a427"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/context-dev-live-web-decision/candidate.json",
+      "sha256": "ae07664c05e31e3d164b3eb9ffc453768b6b306d7c27090aa05ad7683b2e1c93"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/context-dev-live-web-decision/evidence.json",
+      "sha256": "a481e34f16b145a60263f105531e43d5da1d34416648e3c390efc4f972d8f0a6"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/context-dev-live-web-decision/reconstruct.mjs",
+      "sha256": "f59896e7d6dbc5b91ac6845093c16de90ccaea83855dfe348060f0cc78529bbb"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/context-dev-live-web-decision/test.mjs",
+      "sha256": "f0a1c01f26ec08d33cf4d7bb38b0dcde1340ad4ad62987eac038a5ae038eb065"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/espoo-proofmatch/baseline.test.mjs",
+      "sha256": "97b3f6ed0c23b4b6f6140d442dad0ba7a125101b435df518dbcf1431b8f85413"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/espoo-proofmatch/candidate.mjs",
+      "sha256": "4995dec59f5f489eb8ce94b437df8bf3679460bd2a136fb7f7f42ce3aa9f377c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/espoo-proofmatch/capability-ir.v1.json",
+      "sha256": "1025a3d2d7e75c1071b5f8eba794e8ed194252b3b2601419265a0687c7b8084f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/espoo-proofmatch/evidence.md",
+      "sha256": "b8bc62a2cb29ffee9852cfbdf5fd23b724dba4de4e8151ea08f22a6693de4b1e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/exa-internet-butler/candidate.json",
+      "sha256": "c5962144532da22845946247748296964333c3ebcee5bf10e7744d8269df7575"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/exa-internet-butler/evidence.json",
+      "sha256": "663a3464a9913cc4a0c5f7eee6d90669e9bc685e72ae679dbccb9109529022e8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/exa-internet-butler/reconstruct.mjs",
+      "sha256": "629237685519c85698a548e0bab0c4ec4da12c183a7194a3bd609beedf3cd860"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/exa-internet-butler/test.mjs",
+      "sha256": "02abd31f0c0dec7aaae43a3d30ff96401d2873405ea96a30eb93ec2742198e64"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/baseline-reference.mjs",
+      "sha256": "63a82fdad7bf3f1bc4093ee5cdde77c4bb7cb8170c0a291fae5364e41e5113c2"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/capability-ir.v0.1.0.json",
+      "sha256": "d094b85d0fdf87097c88f5ac5919bf51fad785451cfc84c0138a0944fe39cf06"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/differential.test.mjs",
+      "sha256": "c811da00040eca2665bb3a7a0507342a3c571011b0f5a8454bb4a8213f2b3df4"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/evidence.v1.json",
+      "sha256": "b512f6750b2a7ef2fad66ed1dc111faed4263f23c478c427be6f1a7bacb9932e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/fixtures/original-vectors.json",
+      "sha256": "8e66e9236c7a3ab18d003ecd24b97397f1474dac24bc16b63c5021d8666d7801"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/reconstruction.mjs",
+      "sha256": "869534f565f646c1d99b4efe42b6aaaa011be8473eb3905df570a2b47c6cfea3"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/baseline-reference.mjs",
+      "sha256": "83bbee8b8fdb48e4629d44f1dc7915e411910bc8d6109def9775d63256dfaa49"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/capability-ir.v0.1.0.json",
+      "sha256": "c5061ea1f68550439dee05e0b22ff9f4743913131f73337b9cf6562b99f5bfa2"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/differential.test.mjs",
+      "sha256": "522caff384deb2f4adf11649d8ff9deadc08b9f694f5292b3f2c6aa0d98686dd"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/evidence.v1.json",
+      "sha256": "07b1c70a174f35ab3f47adb7fe87d6adc2fe547582630375bbd3ce8e0ab46da2"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/fixtures/original-vectors.json",
+      "sha256": "c32b83bbe4bcd5a7386efdc3b4b182f1a3591d85b2dfe181cd40de719784a555"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/reconstruction.mjs",
+      "sha256": "8770853a8b2b4607a0b14713537325e7f1ac12a3928da61485c3055372933ff8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/README.md",
+      "sha256": "65eb1e5c8f63dca5631e520f22bd043c36f10208b57f0c9dab161bb179c99ed5"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/aiven-platform/differential.test.mjs",
+      "sha256": "2779bb4e6604bb41d9e96352dc1e20183b1c15d6ea5ffdb2bc286f216ca44b60"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/aiven-platform/router.ir.json",
+      "sha256": "e78b9f1769a750c7eecfed91195803b158f06575bc31ceaf11e2872b2a96c523"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/aiven-platform/untrusted-framing-reconstruction.mjs",
+      "sha256": "9404858bd032f5d2090ef7df865b7e7b5a06f56afa1cd9ef7aef616b6cacd790"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/council/candidate_v1.py",
+      "sha256": "dc96c74e6ad20cb1289e96340dd4fac2ab4f0b3c0c99fcefba2390d762a003b5"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/council/capability-ir.v1.json",
+      "sha256": "8a8ab30f62d65926739cf81902c3d2b25ba76ff2133bc5d247e4238cf8fe866e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/council/differential_test.py",
+      "sha256": "878669a9d1ae162e6e0978fad25692f1cf0821cc71a1b0febbda820a37a1dc13"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/counterexamples.json",
+      "sha256": "fdbaf0534b0881528be7e3c87699191923cb10ec88c1bc45aff21edbf5528da9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/demo-host/ir.json",
+      "sha256": "e258d22e7561562552817f1592c7803947943cb50217fb70fd34d511b640c605"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/demo-host/reconstruction.py",
+      "sha256": "675f77b1954cdd5c3063f2fa044a10d3089643c506ac37f0d29e8efcabe9bb8e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/demo-host/test_reconstruction.py",
+      "sha256": "c958500e88bfb73264a8df2c6439087b27c706fcf12caa7b89d769aaea4436c3"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/dispatch-ledger/candidate_v1.mjs",
+      "sha256": "2ae7d70447543bc5c0c91c2c14cdab5c4b3376631d8c33b0dce66f9a1ebf060c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/dispatch-ledger/capability-ir.v1.json",
+      "sha256": "f9d82f6da7384bbbc5de6045147ad9b2bb0cd72c86be1f98cbcf3fdf79cc6905"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/dispatch-ledger/differential.test.mjs",
+      "sha256": "98a558a53d6a9d4b64f26dae2e2d7e4f6e098132fed6968d91663c07f4ace585"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/evidence-kit/differential.test.mjs",
+      "sha256": "80fe42d2e75fdf3ef320cb1d8b062ea3e33654941356180a592164c31380ec6e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/evidence-kit/legacy-preserver-reconstruction.mjs",
+      "sha256": "73ea99885d1be1cffc3ace1c87f0d211c740d13292acf372567a0ffe9e495a3b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/evidence-kit/legacy-preserver.ir.json",
+      "sha256": "719d315534b1d84f6838c908960c3f20128d5961d5c231c791d2df81c763d49a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/evidence.json",
+      "sha256": "ca04a126315d3327236e9276cf0a79ef4ba2eaacbf6798a5a1384f12f51d60f4"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/execution-evidence.v1.json",
+      "sha256": "7d541c956560b1f9600506321bf712b6dfb3343211b98fcd6eaa21af144aba70"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/lens-learning/ir.json",
+      "sha256": "cffd136abeaf8c4bc2a17a88ab1bed307d217440fcbc3f8f1abc127b2905fcc9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/lens-learning/reconstruction.py",
+      "sha256": "b30836c8f937dec0d768fb0a44db30aab9847b49fef4efe50448275b2a49cb81"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/lens-learning/test_reconstruction.py",
+      "sha256": "bb2edca0f1927647512f5ef6a0c8ab55e9d5bea30c165cfca1e9ac0b7be9bcf8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/meta-spatial/ir.json",
+      "sha256": "3c973e89f5e02c7565d3469cc4af635f309372a42b08daf8f7ef37713756d950"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/meta-spatial/reconstruction.py",
+      "sha256": "bec222094e6b6668883bb2ad7e7850b6c1197f5983ed96e1a00f77f68cd02e04"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/meta-spatial/test_reconstruction.py",
+      "sha256": "309ad821ea2cb723e61c3c47ff651ce22a803148708116d01e672f843c0b9d88"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/nemotron-vl/contract.json",
+      "sha256": "776f37b554c867b7d2eef7f587cf9b679fc36200aa16e0be3f11fffaa499b141"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/nemotron-vl/reconstructed.mjs",
+      "sha256": "038e0c0025d9b428c0c272be5b7f71caa61deb3172433faab34fb65b898bf504"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/nemotron-vl/reconstruction.test.mjs",
+      "sha256": "88b67535ba5e7f2acd69178df3922466e57ab53d021f7a2d729bcb6fb4a146c4"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/pet-voice/contract.json",
+      "sha256": "c1fdc4e2cb19755ef99622510328984d87274c13a335bbcae6a71a31a84b3028"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/pet-voice/evidence.json",
+      "sha256": "d467320e4f0c57d529bf00700d8faf0f67c857fe3890662b1136076afd578cd7"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/pet-voice/reconstructed.py",
+      "sha256": "79fa43c88fd86776c57bd9e3b780d11b873373cb8dc66878ff198843a1bf0973"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/pet-voice/test_reconstruction.py",
+      "sha256": "5a14923b5a3657f9d82e13d00699d7e80b1104f350b48bdb0cb2a1ff7882faee"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/stoa-nvidia/contract.json",
+      "sha256": "425f947db81ea423cc9789abcae60f657a30048df93a85b4ba0f3df6727656a2"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/stoa-nvidia/reconstructed.mjs",
+      "sha256": "4cfa52729b1863ef83356aa474382edda67d962358b1ff58110630ef5aab16fe"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/stoa-nvidia/reconstruction.test.mjs",
+      "sha256": "47830d6d413019493e51c82568afb6dad25fbc1600d4cb9cc129dd8607051338"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/shared-services/verification.json",
+      "sha256": "20f3f86a33208971502dffc5a0320764b3cd4590b2f9269ccb4ff96cbf556a8c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/README.md",
+      "sha256": "9dc5f0fee12f457dbec8eda27708c06455f46b0636aa52b328bb02507474a0fd"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/evidence-kit-spatial-techniques.v1.json",
+      "sha256": "1779d8c1ff4b15bbc3cdb3da356436c02b147eba06ed23221704c6b69e804638"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/meta-find-verify.intermediate-contract.v1.json",
+      "sha256": "8b285801ecbe65ff89a843f8269e8e7587a921232989e61b3907fc61a8d3819f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/package.json",
+      "sha256": "69139afa0662fa489870889ac3aa3b57f42b74d0d631e05882159cd54a222c8b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/src/meta-find-verify.mjs",
+      "sha256": "7a4a70f9536dd328c41081d599bdd4554fe1f7321a87e084ee327a7c843e8eae"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/src/stoa-grounding.mjs",
+      "sha256": "44576ace7c778e5869cadea9344ea010ae7bbae4ba83b5eeeb410c72ac816d1a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/stoa-blueprint-studio.intermediate-contract.v1.json",
+      "sha256": "505acc0cd11cbe8edc7fdeb1f52832dfccce3e10b934f61c55ceb2f0fd169ffc"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/tests/reconstruction.test.mjs",
+      "sha256": "f855fbaa914663bb5977bc28a2f411b361e250b3efdafb6e0aca9e7ad37c41f8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/README.md",
+      "sha256": "a121f0e86705634b5d3021e3d0017ab5eff178a2ce2e15905c2492cd1d0fcb38"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/afterquery-break-the-agent/capability-ir.v1.json",
+      "sha256": "89aff62054f2942b78dfe3cf3fe52f185bebc7f40c10231c22464d579179d3e3"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/afterquery-break-the-agent/fixtures/original-cases.v1.json",
+      "sha256": "f591cbd0e0ec2c27d69943292a3aab55f5811a6d0b451099720f5b3c2ccef866"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/afterquery-break-the-agent/fixtures/original-challenge-output.v1.json",
+      "sha256": "f1edf5f702614e8fd1a658920eabcedd8b564ec8ba312ed1feaa0421b575ece8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/afterquery-break-the-agent/reconstructed.mjs",
+      "sha256": "31eed97d89696d952f9d6395677d7b9c6ca5aa92ba150236f504eb0f4673634e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/afterquery-break-the-agent/tests/reconstruction.test.mjs",
+      "sha256": "0309f259b6b951c3add91cff225f91034dcb376b669d5cb4baced9e8b613448c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/aiven-flight-recorder/capability-ir.v1.json",
+      "sha256": "dc25596459f22e00cc140dfdae06fd197d0140bdd9ddcb0746a518d963098741"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/aiven-flight-recorder/fixtures/original-baseline.v1.json",
+      "sha256": "e435d89456a47262aae9df6a9d2d0c7a4caa8d1800085304c55a44a786fa112b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/aiven-flight-recorder/reconstructed.py",
+      "sha256": "6ee0e9df885e0dfaddf831688d625f445bea2f80844fd1ea4d2d93a3adba8f56"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/aiven-flight-recorder/tests/test_reconstruction.py",
+      "sha256": "ce4f53e1d7decd538a028ae94e938a166e61165c06336ee602d07a136668694a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/banker/capability-ir.v1.json",
+      "sha256": "b7ad3c7902fb3c18057fcca1621f3aec56287987f3d482afd2bd489462887616"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/banker/differential.test.mjs",
+      "sha256": "f023f79e244a0b839072fc261c3dda916c56f1d291ce1aa3d9b16085b413ec92"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/banker/reconstruction.mjs",
+      "sha256": "fdb27885b963e5e7bd3ace35e9a00db4c1b5bb47b137ddcc9f91fba3de6b6d5a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/evidence.v1.json",
+      "sha256": "3affee5dfb85a847540eb2e065e5302ac1ebee6921d1e68ee206a61afd434aa7"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/tieto-earned-trust/README.md",
+      "sha256": "30ac68585c9d896dbcc212f9e78f94e9541fdaeb102de6ca7bc2e878a3c9a109"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/tieto-earned-trust/candidate.mjs",
+      "sha256": "2d3a6461e3b8df026ea284e678c5e84041a11abefa6e50dabbd2cafc4f7bc5d8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/tieto-earned-trust/candidate.test.mjs",
+      "sha256": "da3da9f8eeafdebc6ea74f6cec9b5cab8eb8b91681eee34dda29d3316e187493"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/tieto-earned-trust/capability-ir.v1.json",
+      "sha256": "e8e34c7cf6511162761384d4bc7d4579b312c65ceff3d904105b38ec6cafae3a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/tieto-earned-trust/evidence.v1.json",
+      "sha256": "7c0466d481368341f95a7f819c4af9380be39b1e6293fb011adb5041236c7ca8"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/valio-trusted-trade/README.md",
+      "sha256": "27bd0dddf46c1f0579c9af7902b65a5eb92246588b224472116ec7cda9bf0c8c"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/valio-trusted-trade/candidate.mjs",
+      "sha256": "32d87ff980d595cff45fb163dcfd8447abfde874b9dfca9e7bc6ccb001b6c7e0"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/valio-trusted-trade/candidate.test.mjs",
+      "sha256": "96c96baf81e3e98c3e93bf4fed085246f5e826d314bbbe20203385d310047a0a"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/valio-trusted-trade/evidence.v1.json",
+      "sha256": "82313f606559a6370d2d1b72d5025675ef33e1823c2ec403a9021600369e5527"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/trade-ledger/valio-trusted-trade/product-ir.v1.json",
+      "sha256": "9bbcfb606dd3c76dadc0968c9a34ae5fd48a4bd4899a16bf9e00d166136ef220"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-aiven/README.md",
+      "sha256": "bb71924e2d1539fab0e712fdcbd1814f64430e606ee802e4ebf23250bfcde692"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-aiven/candidate.mjs",
+      "sha256": "ca41fdc7ab58cb7658567cb46ebd44948fb17b654a7461ab9147b4531beb2b5d"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-aiven/differential.test.mjs",
+      "sha256": "99e748e32cf5eff8c076e0f59be5993aa25b18639417d68acc0a76db91759757"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-aiven/reconstruction.ir.json",
+      "sha256": "594647e1f311fd4c24fb7d5fdc2451e5e7f25fb8a16fa9b98e71e7ef7e668320"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/README.md",
+      "sha256": "b69126bad4d03531a0e01a7ff484fbd88514cc1b9dabdf2632532641c80715d6"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/chibi-bridge/candidate.mjs",
+      "sha256": "9c8420ee1f2a11bfff46e2eb364b3c835489a05f01ade3771fc8f29da9277aa9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/chibi-bridge/ir.json",
+      "sha256": "cb0d83f1f1f449beb60f8118f871f8cdeb8e4ecc63dcc9ae943bcaed9a01cff0"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/differential.test.mjs",
+      "sha256": "06ea398a0b32af6b5d94c9946494dfa9b4e6ada7e810233b81db74d4032a577e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/eval-runner/candidate.mjs",
+      "sha256": "7db972a8ae655d2520a08fec52ceb6fb2749a9f49f77f291e48f4eeb9a7de486"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/eval-runner/ir.json",
+      "sha256": "5639b96d3e9ec66042542cb9aaf75ef921e2f02891c4fe604ff499ef762a7348"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/experiment-registry/candidate.mjs",
+      "sha256": "4724bba3eb1b39c9b8490b02a8b4f058eda94a716924359aa1776d8ba24549c9"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/experiment-registry/ir.json",
+      "sha256": "128c6becdc593868af5d0b1c977a45a1ac6c6263cf2992e83e4067f3a6deec0f"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/fleet-control/candidate.mjs",
+      "sha256": "588757835d3d59b2a1f2be31820670c1cdf796e17d11827d5b9db7d21d23f32e"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/fleet-control/ir.json",
+      "sha256": "7ba548f2c24074c7143e561492a3e7d8b2972b292d27cdf942090b1ffa3c3b5b"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/pet-adapters/candidate.mjs",
+      "sha256": "c2ef36ce14979882508c54e0d603290348d94f28cc1d49d168839cd6367e19e0"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/pet-adapters/ir.json",
+      "sha256": "10bc6c97fafde079921aa060e287323e50f3fcdbbaa107fd9d7f0a8134ddacbf"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/provider-pilot/candidate.py",
+      "sha256": "6006e4076936ae64f92caca92ae8fde02c2ad4b3fa7931f30589f49ca6c3d4d1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/provider-pilot/differential_test.py",
+      "sha256": "1eb4e9a33e77ba2254d5a6e7607966cf3eca964f364041cf3840d343a1979fb2"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/provider-pilot/ir.json",
+      "sha256": "d29bafbd529bc2792e376a868d90a112510e0604173e85f3e93b99a34cfb7bbb"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/submission-gate/candidate.mjs",
+      "sha256": "fa99aac903099094769685d81f9818d9b7ff52617e7226b19d8643106782abe1"
+    },
+    {
+      "path": "research/junction-factory-reconstruction-20261203/unlisted-services/submission-gate/ir.json",
+      "sha256": "b4d52915858901d27cc7733bccf082f3979a212d0afc700b422381447d08d5c4"
+    }
+  ]
+}

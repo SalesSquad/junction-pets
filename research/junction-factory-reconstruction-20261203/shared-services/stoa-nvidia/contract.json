@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "junction.intermediate-contract.v1",
+  "unit": "stoa-nvidia",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sources": [
+    {
+      "path": "services/stoa-nvidia/index.mjs",
+      "gitBlobSha": "8179b3a720b82ef4f4eddc89972cf37e0b7850ec"
+    },
+    {
+      "path": "services/stoa-nvidia/fixture.mjs",
+      "gitBlobSha": "5b284db05ebe97d56aad6d276adb265936da7aae"
+    },
+    {
+      "path": "services/stoa-nvidia/cli.mjs",
+      "gitBlobSha": "572ed5c90ebd1c8ca8252326488b3581ee7a34b1"
+    }
+  ],
+  "executableBaselineRef": "prepareStoaDrawingTask/runStoaNvidiaDrawing",
+  "reconstruction": "reconstructed.mjs",
+  "contract": "Finite Stoa-to-NVIDIA drawing delegation",
+  "authority": "offline reconstruction only; no provider/production authority",
+  "knownGaps": [
+    "Not equivalent to whole source implementation; subset explicitly scoped."
+  ]
+}

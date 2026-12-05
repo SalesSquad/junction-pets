@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.oxylabs",
+    "slug": "oxylabs",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/oxylabs/pet.json",
+      "gitBlobSha": "fde68aa4c6201a82c945b21f6d99fbce9f6e6beb"
+    },
+    {
+      "path": "pets/oxylabs/AGENTS.md",
+      "gitBlobSha": "2cc4e89b7b749c9cc31dc6a7ec6026a468964a1a"
+    },
+    {
+      "path": "pets/oxylabs/evals.json",
+      "gitBlobSha": "98235df20696315ad36071e7557565035c777cb8"
+    },
+    {
+      "path": "pets/oxylabs/collection-plan.mjs",
+      "gitBlobSha": "d68239810798a19d6a6ef56b352b5d6cb6dcb656"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-oxylabs/plugin.json",
+      "gitBlobSha": "9f29988da73369f19af83191dbe5d2c91a8b2001"
+    },
+    {
+      "path": "plugins/junction-oxylabs/assets/source-manifest.json",
+      "gitBlobSha": "a621e5c1aa0a2ecacced0f78bc0d1eb2a0719256"
+    },
+    {
+      "path": "plugins/junction-oxylabs/skills/junction-oxylabs-companion/SKILL.md",
+      "gitBlobSha": "0789050bf30a80bc237cee35938b01c1df6692ca"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "reviewCollectionPlan",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-oxylabs/plugin.json",
+      "plugins/junction-oxylabs/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/oxylabs/collection-plan.mjs",
+    "exports": [
+      "reviewCollectionPlan"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "d68239810798a19d6a6ef56b352b5d6cb6dcb656"
+  }
+}

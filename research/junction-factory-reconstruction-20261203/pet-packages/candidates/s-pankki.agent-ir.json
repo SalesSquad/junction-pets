@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.s-pankki",
+    "slug": "s-pankki",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/s-pankki/pet.json",
+      "gitBlobSha": "28e6fc1493a03d24dc02f02a872a93f860b7d540"
+    },
+    {
+      "path": "pets/s-pankki/AGENTS.md",
+      "gitBlobSha": "8eb2376f99c4fc29ae4ec42674a67b24f43472d1"
+    },
+    {
+      "path": "pets/s-pankki/evals.json",
+      "gitBlobSha": "ce35062608f305af143bb928c69e509ad5b9ca17"
+    },
+    {
+      "path": "pets/s-pankki/sms-guidance.mjs",
+      "gitBlobSha": "f7b204d290ecf636f1470e2374c4287072235df0"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-s-pankki/plugin.json",
+      "gitBlobSha": "5b5400969bd9f66dcdfdd3bb4bdae1c90a4e806f"
+    },
+    {
+      "path": "plugins/junction-s-pankki/assets/source-manifest.json",
+      "gitBlobSha": "9c7198b88305bc1bd4f2e9f39078f98f73eea330"
+    },
+    {
+      "path": "plugins/junction-s-pankki/skills/junction-s-pankki-companion/SKILL.md",
+      "gitBlobSha": "d8b37982cf3afb640896e56b3a73ce3ce96a57de"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "reviewFictionalSms",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-s-pankki/plugin.json",
+      "plugins/junction-s-pankki/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/s-pankki/sms-guidance.mjs",
+    "exports": [
+      "reviewFictionalSms"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "f7b204d290ecf636f1470e2374c4287072235df0"
+  }
+}

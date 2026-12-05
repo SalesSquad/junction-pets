@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "factory-reconstruction.ir/v1",
+  "unit": "pet-adapters",
+  "classification": "intermediate-contract-reconstructed-from-junction-source",
+  "source": {
+    "repository": "SalesSquad/junction-pets",
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "verification": "git-rev-parse-head-and-blob-pins",
+    "files": [
+      {
+        "path": "services/pet-adapters/registry.mjs",
+        "gitBlobSha1": "4cbe740ad8645eab5bd4d8d33239ffa55b03faf2"
+      },
+      {
+        "path": "services/pet-adapters/registry.test.mjs",
+        "gitBlobSha1": "29af44daf1dcea0db574af89d55d7ab8ba61b826"
+      },
+      {
+        "path": "services/pet-adapters/aiven/adapter.mjs",
+        "gitBlobSha1": "fd236aebbe5acb374582d3d473866071caea01f9"
+      },
+      {
+        "path": "services/pet-adapters/aiven/adapter.test.mjs",
+        "gitBlobSha1": "7097df53b570b35daccec763cefab09768746868"
+      },
+      {
+        "path": "services/pet-adapters/aiven/smoke-gates.mjs",
+        "gitBlobSha1": "511a530da495676f67c7ac0415a8b45b1330a71b"
+      }
+    ]
+  },
+  "contract": {
+    "state": {
+      "inputs": "JSON-compatible values plus explicitly injected effects",
+      "outputs": "JSON-compatible result or typed validation error",
+      "externalEffects": "none in reconstructed candidate"
+    },
+    "behavior": [
+      "discover 34 immutable offline capabilities",
+      "bound JSON input depth/bytes/nodes",
+      "rank two pinned Aiven documents without network"
+    ],
+    "publicApi": [
+      "discoverCapabilities",
+      "getCapability",
+      "executeCapability",
+      "rankAivenDocs"
+    ],
+    "invariants": [
+      "fail closed on malformed input",
+      "do not acquire credentials",
+      "do not perform live provider, deployment, promotion, or remote-write actions"
+    ]
+  },
+  "candidate": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/pet-adapters/candidate.mjs",
+    "independent": true,
+    "coverage": "executable core algorithm subset; omissions listed in README.md"
+  },
+  "differentialTest": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/differential.test.mjs"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "factory-reconstruction.ir/v1",
+  "unit": "eval-runner",
+  "classification": "intermediate-contract-reconstructed-from-junction-source",
+  "source": {
+    "repository": "SalesSquad/junction-pets",
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "verification": "git-rev-parse-head-and-blob-pins",
+    "files": [
+      {
+        "path": "services/eval-runner/runner.mjs",
+        "gitBlobSha1": "67650a8c1868781538fe526edc37ad75720ca4ec"
+      },
+      {
+        "path": "services/eval-runner/runner.test.mjs",
+        "gitBlobSha1": "95a134de75c8646ba9081a26778274c35342cb42"
+      },
+      {
+        "path": "services/eval-runner/public-behavior-capture.mjs",
+        "gitBlobSha1": "a0ba1da7f7801a59729098d75d284a08db9a8ba4"
+      },
+      {
+        "path": "services/eval-runner/public-behavior-capture.test.mjs",
+        "gitBlobSha1": "e0d0f67d05163f305d88e81004f76a4e80b9ddf4"
+      },
+      {
+        "path": "services/eval-runner/haiku-public-smoke.mjs",
+        "gitBlobSha1": "49852f1088908c7c94bd7b4d0858941554d01c0d"
+      },
+      {
+        "path": "services/eval-runner/haiku-public-smoke.test.mjs",
+        "gitBlobSha1": "badf598031ef529ca5d24edddc8b4910c42f7574"
+      }
+    ]
+  },
+  "contract": {
+    "state": {
+      "inputs": "JSON-compatible values plus explicitly injected effects",
+      "outputs": "JSON-compatible result or typed validation error",
+      "externalEffects": "none in reconstructed candidate"
+    },
+    "behavior": [
+      "validate source-bound manifest",
+      "preview or authorize/reauthorize each invocation",
+      "never qualify unattested output"
+    ],
+    "publicApi": [
+      "runBatch",
+      "capturePublicBehavior"
+    ],
+    "invariants": [
+      "fail closed on malformed input",
+      "do not acquire credentials",
+      "do not perform live provider, deployment, promotion, or remote-write actions"
+    ]
+  },
+  "candidate": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/eval-runner/candidate.mjs",
+    "independent": true,
+    "coverage": "executable core algorithm subset; omissions listed in README.md"
+  },
+  "differentialTest": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/differential.test.mjs"
+  }
+}

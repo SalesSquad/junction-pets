@@ -1,0 +1,16 @@
+{
+  "irVersion": "0.1.0",
+  "kind": "intermediate-agent-contract",
+  "factoryAvailability": "Factory PR 203 and Axiom PR 125 were not available in this checkout; no Product IR/Agent IR was found",
+  "id": "context-dev-live-web-decision",
+  "source": {"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","paths":[{"path":"solutions/context-dev-live-web-decision/engine.mjs","gitBlobSHA":"400a9a70099ff1ce5ad36b2910a93f9f2f09bd1c"},{"path":"solutions/context-dev-live-web-decision/fixtures.mjs","gitBlobSHA":"21560955799a79530509b1113393759e6c214c7d"},{"path":"solutions/context-dev-live-web-decision/engine.test.mjs","gitBlobSHA":"5ef2f62b792e8515c111bd6e59ea0d1af25e4355"}]},
+  "executableBaseline":"node --test solutions/context-dev-live-web-decision/engine.test.mjs",
+  "preconditions":["UTF-8 JSON string <=32768 bytes","mode is SYNTHETIC_REPLAY","two to eight allowlisted snapshots, resolving to exactly north and coast","RFC3339 millisecond UTC timestamps and evidence age <=300000ms"],
+  "stateData":{"input":["mode","asOf","snapshots[]"],"snapshot":["mode","id","url","httpStatus","jsonSuccess","partial","observedAt","cacheOriginAt","currency","priceCents","inventory","leadDays","confidence","text"],"constants":{"quantity":40,"budgetCents":60000,"maxLeadDays":5,"minConfidence":90,"ttlMs":300000}},
+  "operations":["decide(json)","canonical(value)","semantic(snapshot)","change(before,after)","memo(result)"],
+  "outputs":{"accepted":"REVIEW with winner, sorted candidates, constraints and deterministic SHA-256 hashes","rejected":"REFUSE with reason, null winner, false actionAuthorized, empty candidates"},
+  "failures":["bounded-json-required","invalid-json","invalid-envelope","source-not-allowlisted","failed-or-partial-output","invalid-time","stale-evidence","unknown-or-invalid-field","spend-overflow","conflicting-duplicate","missing-source","no-eligible-source"],
+  "authorityBoundaries":["pure deterministic policy","no network, clock, model, purchase, webhook, monitoring, or outbound authority","winner is only a candidate for human review"],
+  "dependencies":["Web Crypto SHA-256","TextEncoder","JSON parser"],
+  "controlFlow":["refuse oversized/non-JSON input","validate exact envelope and exact snapshot shapes","validate allowlist, transport success, time, typed bounds and duplicates","compute constraints and evidence hashes","sort eligible candidates by total, lead time, id","emit REVIEW or REFUSE; never authorize action"]
+}

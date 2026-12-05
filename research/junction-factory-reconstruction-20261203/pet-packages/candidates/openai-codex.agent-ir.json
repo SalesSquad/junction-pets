@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.openai-codex",
+    "slug": "openai-codex",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/openai-codex/pet.json",
+      "gitBlobSha": "cedde111c32da9bcb650348d3ff6a8f4f62a80c7"
+    },
+    {
+      "path": "pets/openai-codex/AGENTS.md",
+      "gitBlobSha": "6c56e736218255f7de39684b84453f484d41a978"
+    },
+    {
+      "path": "pets/openai-codex/evals.json",
+      "gitBlobSha": "f5da242c76d46713cdd72fad729dd67db3c30a21"
+    },
+    {
+      "path": "pets/openai-codex/handoff.mjs",
+      "gitBlobSha": "95d71411d37f639e83db1a6e597daa6ba5295c01"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-openai-codex/plugin.json",
+      "gitBlobSha": "3077af26d123824386f6aeb8942606cb968b525b"
+    },
+    {
+      "path": "plugins/junction-openai-codex/assets/source-manifest.json",
+      "gitBlobSha": "76d193d9f4533ab589558a7fb41191ff356d4a45"
+    },
+    {
+      "path": "plugins/junction-openai-codex/skills/junction-openai-codex-companion/SKILL.md",
+      "gitBlobSha": "f4668550f9cf092f5129ea275fa1aaac6c4ed217"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "verifySyntheticHandoff",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-openai-codex/plugin.json",
+      "plugins/junction-openai-codex/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/openai-codex/handoff.mjs",
+    "exports": [
+      "verifySyntheticHandoff"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "95d71411d37f639e83db1a6e597daa6ba5295c01"
+  }
+}

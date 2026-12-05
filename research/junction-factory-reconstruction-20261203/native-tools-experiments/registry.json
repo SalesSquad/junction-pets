@@ -1,0 +1,1588 @@
+{
+  "schema": "junction.factory-reconstruction.native-tools-experiments.intermediate.v1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sourceVerification": {
+    "actualHeadMatchesRequired": true,
+    "objectType": "commit",
+    "factoryPr203IrAvailable": false,
+    "axiomPr125ArtifactsAvailable": false
+  },
+  "candidate": {
+    "path": "research/junction-factory-reconstruction-20261203/native-tools-experiments/reconstruct.py",
+    "interface": "JSON-in/JSON-out CLI",
+    "independent": true
+  },
+  "units": [
+    {
+      "id": "catalog",
+      "sourceRoot": "apps/catalog",
+      "sourceTree": "c3ae6d14d6aa877bad18df1ef2c2ed902fa1ddae",
+      "runtimeClass": "portable-node",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "parse exactly one bounded junction slug",
+        "resolve explicit/default selection fail closed"
+      ],
+      "sourceFiles": [
+        {
+          "path": "apps/catalog/README.md",
+          "gitBlob": "afc3f03ffb79a849b5cc1a2e8c773a1c921c5134",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/WEBMCP.md",
+          "gitBlob": "7c5e1424bb0bae56bd52df132e74e52ff30e5cf0",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/index.html",
+          "gitBlob": "4d93ae59b2077178232c10c272a8cc9e282fdfde",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/package.json",
+          "gitBlob": "5f3bae78773ba6b74f5649ed9cd480127c3319d2",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/public/THIRD_PARTY_NOTICES.txt",
+          "gitBlob": "bccd2879b7c05025fc10c7b802e4275b1000767e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/public/assets/company-mascots.png",
+          "gitBlob": "aaab07121c01626c5a5d155f08a9c87b7cdb2d12",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/App.tsx",
+          "gitBlob": "9dfd002b233d07bc5353f95da426f36691090853",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/catalog.ts",
+          "gitBlob": "3e57c57e8d9c125b7df01438244322e5588105b9",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/components/CompanyList.tsx",
+          "gitBlob": "2ef7bbfb63b9b82de07ca1550af8208952eaa4bf",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/components/Icons.tsx",
+          "gitBlob": "2798ae367f97b1954b9d81aa9bb732df49283022",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/components/PetArt.tsx",
+          "gitBlob": "5244012f94d1c8994af7aa6050a9b40579d88352",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/components/PetDetail.tsx",
+          "gitBlob": "547a1bf039318723952af6e938e2aa8755887634",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/components/QrDialog.tsx",
+          "gitBlob": "87505a1140db299d003a170874a1f0d58f6ef0f8",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/main.tsx",
+          "gitBlob": "41b4c97330a4635ffb9679b4af1a9ef385f41f16",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/paths.ts",
+          "gitBlob": "b97a4d08f03cb68773653d5e07079f620a59d25d",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/selection.d.mts",
+          "gitBlob": "6d43c06683baa07b6314cb87e7f28be2ff7a6fac",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/selection.mjs",
+          "gitBlob": "3e535c3cb2cd6af2d2e16c5494df6ff6f57926a6",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/styles.css",
+          "gitBlob": "a8e33a3a0cc7ab3d1a1bf9b17ec8981f8eadd90f",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/types.ts",
+          "gitBlob": "5a8347fbeeb3e40db6c797ce5b05e6c14166c69d",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/vite-env.d.ts",
+          "gitBlob": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/webmcp.test.mjs",
+          "gitBlob": "293cb44aa7447444307035da58367ff203cda44e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/src/webmcp.ts",
+          "gitBlob": "7e67581faeb18918a0b57f91365476f375e9fc91",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/tsconfig.json",
+          "gitBlob": "eec292fda4c4fb289db03def8464892b43994dff",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/catalog/vite.config.ts",
+          "gitBlob": "e9ce34ad2e7a1d9f712f73f463ef677d2dbc4ea2",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "browser entry excluded; pure selection and WebMCP projection"
+    },
+    {
+      "id": "collaboration-demo",
+      "sourceRoot": "apps/collaboration-demo",
+      "sourceTree": "59521178ae674f7d2588a272e03b272a48a941ba",
+      "runtimeClass": "browser-host",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "render immutable transcript/team projection"
+      ],
+      "sourceFiles": [
+        {
+          "path": "apps/collaboration-demo/app.js",
+          "gitBlob": "e13eec3ff316194220cea8faa01313d612a52fb1",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/collaboration-demo/index.html",
+          "gitBlob": "adcb44b3056baa9998c8cbbe9d0f48d93cbc6d3a",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/collaboration-demo/style.css",
+          "gitBlob": "f236ba3c54db059bd353c91f81861e22ecf0101c",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "intermediate DOM playback contract; no standalone tests"
+    },
+    {
+      "id": "knowledge-os",
+      "sourceRoot": "apps/knowledge-os",
+      "sourceTree": "4b726d916e0df820112e358154ad8cddcb24d1c2",
+      "runtimeClass": "portable-node+private-host",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "authorize owner-private session",
+        "validate exact dataset snapshot selector",
+        "project source-attributed metadata"
+      ],
+      "sourceFiles": [
+        {
+          "path": "apps/knowledge-os/README.md",
+          "gitBlob": "3ba26f8c9f1037eef3f7053f438e1b319b7084bb",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/knowledge-os/host-adapter.d.mts",
+          "gitBlob": "80d6973db4c8f2eea00b1c56ecdd1f34a877ba69",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/knowledge-os/host-adapter.mjs",
+          "gitBlob": "1bf0b771b59a1b8e3a4f7d76be37a57a54306bee",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/knowledge-os/host-adapter.test.mjs",
+          "gitBlob": "7236de42a22820e19934cc9d94944af36cd98acc",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/knowledge-os/public/app.mjs",
+          "gitBlob": "df85f297ef2d917dfa42832aeab2687decfd12d0",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/knowledge-os/public/index.html",
+          "gitBlob": "bb860f558fc1ef0ba4cf352c01bcee5e02b8723a",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/knowledge-os/public/style.css",
+          "gitBlob": "b4602e90cd58599f965bc089e117f757a2e46643",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "portable handler tests use injected readers; live authorization/readers excluded"
+    },
+    {
+      "id": "meta-lens-apple",
+      "sourceRoot": "apps/meta-lens-apple",
+      "sourceTree": "687845d74d1bfafaf41bfc61b02f8aa570f41bb0",
+      "runtimeClass": "swift-portable+apple-native",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "admit evidence by capture epoch",
+        "advance guide session state",
+        "derive ARKit spatial observation"
+      ],
+      "sourceFiles": [
+        {
+          "path": "apps/meta-lens-apple/.codex/environments/environment.toml",
+          "gitBlob": "f8a041a47940a02bb84ac2d346f1e53a1db03e47",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/.gitignore",
+          "gitBlob": "3569e31ea25a67feb712b0c3738764ac121809b7",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/ARKIT_SCREEN_CONTEXT.md",
+          "gitBlob": "df054c7fd67dafb8b5a7d8ad7f5b8c776e18f931",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/.gitignore",
+          "gitBlob": "77d3a74d5ce4dd2e025b3f7321b9bb475ed2518e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/Info.plist",
+          "gitBlob": "3f800cfdb10396dffdd272f4fa728472128eafd3",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/README.md",
+          "gitBlob": "fb8ad1041d4da1d5b7c2f0299d6c34b98a7dcea6",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/Resources/charger-label.mp4",
+          "gitBlob": "95a74a80e7cfd43e780b664e08548da96697af86",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/Sources/ChibiDATMockApp.swift",
+          "gitBlob": "a30d25474c6486c1090d53edabf91699ce05a5e3",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/Sources/DATCaptureModel.swift",
+          "gitBlob": "b062a47587094339e4d1eca6bfa8dac2bc0225d1",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/Tests/DATIntegrationTests.swift",
+          "gitBlob": "8ce579c5f8e88e1051c74c1150837cdd063bfeb4",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/VERIFICATION.json",
+          "gitBlob": "89a3d86aa90eb94c032ec7b7fe8572eb8599e73b",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/auto-execution.json",
+          "gitBlob": "4558be2060d3cc90a8128a2c90c3190558a5d4e4",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/auto-selector-source-review.json",
+          "gitBlob": "2b87f73f306cd03449ab4660d6cc939ca1802fb5",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/auto-xctest.log",
+          "gitBlob": "c84b12a69bd7a58306e050dc654fbda6f42ca3db",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/diagnostic-execution.json",
+          "gitBlob": "79476a3d4d6594a795e9dd2fd76c41455ebedcd1",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/diagnostic-source-review.json",
+          "gitBlob": "a407a2fe97a463c071b8c45fad42104828d3cd2b",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/diagnostic-xctest.log",
+          "gitBlob": "e4950d807c0aaaac4c9b22453a2b2eb007888fa6",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/first-execution.json",
+          "gitBlob": "8987664a252e632c3b5f6935b4f8e77bbb0b2cb3",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/first-xctest.log",
+          "gitBlob": "1a1b55572bf3674089f8ff3e980dc44b76b893d5",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/sdk-diagnosis-review.json",
+          "gitBlob": "8274269f34c2cb9ed0a21aa32debed90eaec4760",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/selector-execution.json",
+          "gitBlob": "3992921a4be5dcef420b6606087cb8b4fef55218",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/evidence/20261114-continuation/selector-xctest.log",
+          "gitBlob": "19166ed163d0b6aa69deb4a93af0f34f3a66a789",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/scripts/generate_project.py",
+          "gitBlob": "ac3a94b8cd01ede4b01493f84db7f7e4057e2c52",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/DATMockApp/scripts/generate_video.py",
+          "gitBlob": "e17041916728df1a5a5e1ab8fe7c0079a1692bad",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Examples/iOS/ChibiLensDemoApp.swift",
+          "gitBlob": "9c23ea72b8c40467dce6723cc2e724df3d1ef679",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/GUIDE.md",
+          "gitBlob": "cd1bba9884f316a00c5e4eb5f52ea2284a6a5269",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/PRODUCT_VISION.md",
+          "gitBlob": "ae646400ef3d903c3cfeb136703f9e60de59dd63",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Package.swift",
+          "gitBlob": "05ab00f69ca251a948f4a74317df30df5b42bd50",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/README.md",
+          "gitBlob": "3f3fc725fc4f10ca587349d0392dc9b5985e5bf8",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensARKit/PhoneSpatialCapture.swift",
+          "gitBlob": "d793aa1b57f60131fa1d72bdb33f67a512693221",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensARKit/PhoneSpatialObservation.swift",
+          "gitBlob": "49198c6577354cd0ace93ca3b1a926984a9cbb18",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensCore/CaptureEpoch.swift",
+          "gitBlob": "0de99f1b0a845b48c89285a55845510a28c0d729",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensCore/Demo.swift",
+          "gitBlob": "b5ea5dac2fb46a8eb66977d4d419883c1c862c3b",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensCore/Evidence.swift",
+          "gitBlob": "d7364fbc2149cbefd57456d40fe8adf7fd28f2d3",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensCore/GuideSession.swift",
+          "gitBlob": "537d35fbdb8bc0d75f5e3b98750bf8202da83a93",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensDesktop/ChibiLensDesktop.swift",
+          "gitBlob": "4538cd2193c7b2e2eeb4dfb707acfe5b7b1ab250",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensReplay/main.swift",
+          "gitBlob": "5279c08574bb3f87d4be6ec9a66eeb85c8a1a5b1",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensUI/LensGuideModel.swift",
+          "gitBlob": "85bca2d085af22fc522dac67ea1e2af449f2f54c",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensUI/LensReplayView.swift",
+          "gitBlob": "f35a73934918377b8bb1f8cd85f6abe4cb990c02",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Sources/ChibiLensUI/PhoneLensGuideView.swift",
+          "gitBlob": "ccb2fae1f2c05f6786dba4671248247561e12267",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Tests/ChibiLensARKitTests/PhoneSpatialObservationTests.swift",
+          "gitBlob": "1bfbe1499c62365688898e99627e2b67b62122f6",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Tests/ChibiLensCoreTests/CaptureEpochTests.swift",
+          "gitBlob": "adcf7de262108e137fa7f4a2e5d24acb06b25051",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/Tests/ChibiLensCoreTests/EvidenceTests.swift",
+          "gitBlob": "ca7679d4aec42b19f65ced2ce737d1555fa024da",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/VERIFICATION.json",
+          "gitBlob": "2d714fc0b5fcbe0331eb75ebbe7f044f71d44f98",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt01/execution.json",
+          "gitBlob": "7d6fe51dba04f89c940282598435a1e29bb38b4a",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt01/run-native-check.py",
+          "gitBlob": "33196b46f03f8e649c701f6be80378321ae21e61",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt01/stderr.txt",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt01/stdout.txt",
+          "gitBlob": "9777002fa9421da04b004632ab6faf0ae0c80833",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/execution.json",
+          "gitBlob": "f5d98521949fc287ccecd371a94e0d2243fd864b",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/ios-arkit-module.txt",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/ios-core-module.txt",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/macos-observation-tests.txt",
+          "gitBlob": "9ba255077c9344effafba5650507731f9508df67",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/receipt-status.json",
+          "gitBlob": "10edc05ceb1dd0d9d72d2253c6886cb827d5b466",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/receipt-stderr.txt",
+          "gitBlob": "156c118032d5dbcad7097b0cc1bb24ee84a59d72",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/receipt-stdout.txt",
+          "gitBlob": "7a299037549bf1fb1434a4aea294818399d5a704",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/attempt02/run-native-check.py",
+          "gitBlob": "df7a885f04b0ee87ca700f129411515d361378f2",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/evidence/arkit-20261114/source-review.json",
+          "gitBlob": "20c637d1a06babea38fd2ea286e3f2beceea6873",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/script/Info.plist",
+          "gitBlob": "cd4dc982319bbadb905e3f8588f3e33bfb718f10",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/script/build_and_run.sh",
+          "gitBlob": "bb6479d7c412f683505549cb3694b44b9bd55f71",
+          "mode": "100755"
+        },
+        {
+          "path": "apps/meta-lens-apple/scripts/check-contracts.mjs",
+          "gitBlob": "67e7d65a419ce4d7bd7e94e65509a329d4ee75a1",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/scripts/verify-guide-native.py",
+          "gitBlob": "129973347412a1821c4ac64bbf86ab2a3a1e4852",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/scripts/verify-guide.swift",
+          "gitBlob": "4b9c8eab90fae59cb235931856d0167697e6e051",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/meta-lens-apple/scripts/verify_contract_parity.sh",
+          "gitBlob": "c640ee98546a892a3af2e69dd3f964cdba92bcf2",
+          "mode": "100755"
+        }
+      ],
+      "knownGap": "Core is portable; ARKit/UI/DAT require Apple SDK or device"
+    },
+    {
+      "id": "mission-control",
+      "sourceRoot": "apps/mission-control",
+      "sourceTree": "04d6e1533e6b8ed6e1a29a47d9f8963cbc25f838",
+      "runtimeClass": "portable-node+browser-host",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "normalize fixed 34-pet registry",
+        "downgrade unattested readiness",
+        "filter and project server status"
+      ],
+      "sourceFiles": [
+        {
+          "path": "apps/mission-control/README.md",
+          "gitBlob": "eade2de9f1072bf23f889699a67131afd867cd32",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/app.js",
+          "gitBlob": "c41b5717babc720009a59200a35bebb3ff47479e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/browser-smoke.mjs",
+          "gitBlob": "017f7d238166676968112732f7c5e573e70a1cbb",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/index.html",
+          "gitBlob": "516268768fd1418dba6108f33589d60b1ab14d6b",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/page-embed-smoke.mjs",
+          "gitBlob": "0648f6e7b5d09de5fc8328af1667449d4046e323",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/server-projection.mjs",
+          "gitBlob": "1c619b6d3e2fc6b93ee45a4bebc86ce80ab346ee",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/server-projection.test.mjs",
+          "gitBlob": "8ca92b738e72b8c7071c50d26622743d5a350c4e",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/status-model.mjs",
+          "gitBlob": "4aa84f165b1f226ab0811015c49e80fa2025f129",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/status-model.test.mjs",
+          "gitBlob": "f400a9b7ad62eac342964fe912eed500d350f525",
+          "mode": "100644"
+        },
+        {
+          "path": "apps/mission-control/style.css",
+          "gitBlob": "5c0d5b1af607fd311c58307eebe77787d681ee44",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "pure status/projection portable; DOM smoke excluded"
+    },
+    {
+      "id": "craci-repo-audit",
+      "sourceRoot": "tools/craci-repo-audit",
+      "sourceTree": "61d1cdb880378ce1ba7f04a714b62cea54f344d4",
+      "runtimeClass": "portable-python+provider-host",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "inventory bounded sanitized snapshot",
+        "run isolated bounded analyzers",
+        "admit source-bound cloud result"
+      ],
+      "sourceFiles": [
+        {
+          "path": "tools/craci-repo-audit/.gitignore",
+          "gitBlob": "c83b59c44273cd42f3db560a86214e95448327e4",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/README.md",
+          "gitBlob": "29eccabe9b78accd9122565cf2dfcf598cd9b305",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/bundle.py",
+          "gitBlob": "d383b448f3ca1b94d6f61160560332b7801d9556",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/cloud.py",
+          "gitBlob": "5e904c6317f1c32708e8c507e4e502174e325f67",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/eslint.config.mjs",
+          "gitBlob": "44b08076411d1fa8b8b755e150de61fdcde037b9",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/package-lock.json",
+          "gitBlob": "c91422b5c3d36ae6e62ee65a1063bad82ce83da8",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/package.json",
+          "gitBlob": "e7a2c793c6243121a4c69c6ebfa66d3bad04f629",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/publish.py",
+          "gitBlob": "ec2756d890e3b0e8e62096327b9b3228f6892f5c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/requirements.in",
+          "gitBlob": "467b838b275bfe1e015fc351f8c2cb021ef07aca",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/requirements.txt",
+          "gitBlob": "ddba522287b412e3cc9aaa893b2c770b9714206c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/scan.py",
+          "gitBlob": "8f1c01a8081e971ec2e3cc40225458b98628c4f9",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/test_bundle.py",
+          "gitBlob": "64895ceb16a9f387b9a784eaa5fb5af315c8d312",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/test_cloud.py",
+          "gitBlob": "0462f4db0ea7236cf2e4523ff4d5c84cee77c07b",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/craci-repo-audit/test_scan.py",
+          "gitBlob": "b0d7447b5c5bdf874502dfa200fe099b014ce799",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "synthetic unittest only; publish/cloud/analyzers excluded"
+    },
+    {
+      "id": "earned-trust",
+      "sourceRoot": "tools/earned-trust",
+      "sourceTree": "a9918b487b45620a89942be16356ced6de61dec2",
+      "runtimeClass": "portable-python+macos+dotnet",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "canonicalize evidence packet",
+        "attach source-bound differential",
+        "evaluate frozen trust decision"
+      ],
+      "sourceFiles": [
+        {
+          "path": "tools/earned-trust/.gitignore",
+          "gitBlob": "25364f605427a8741f91482bf159b8f9d04f932b",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/README.md",
+          "gitBlob": "b25bc49ca7978a42553f06a4cdc764c54b4d5427",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/UPSTREAM_LICENSE.txt",
+          "gitBlob": "eebeb87e08d429aa4926bf7105f8a20073b7e7dd",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/contract/PACKET.md",
+          "gitBlob": "ec73688a3a156a410ab69e41dc579694ee035e44",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/CONCEPT.md",
+          "gitBlob": "db816bcb8548fc964c40445e9c1c9815a05e8310",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/DELIVERY.md",
+          "gitBlob": "42da8b84608253976fec6bb334e778f74b6c14f8",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/INTEGRATION.md",
+          "gitBlob": "3c330e6b18bcb8e8102004257dd77a41a30d19ff",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/WALKTHROUGH.md",
+          "gitBlob": "85d9b146c7cb1b53516956e2c4d4a1c82a21b3ea",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/evidence/native/demo-review-2283.json",
+          "gitBlob": "959f1ee6f49b1f907173c8e031b6372fe39e412c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/evidence/native/final-core-verification.json",
+          "gitBlob": "b108e511dc3df5832e138859d8e7072f6542a076",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/evidence/native/native-verification.json",
+          "gitBlob": "e8b63e9598e787ca2150e2184fe790e66cc84c9c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/evidence/native/packet-tests.log",
+          "gitBlob": "6deb1f96a27330f09cdd467c531c9452dfb843c6",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/docs/evidence/native/source-manifest.json",
+          "gitBlob": "a250d57b89a1bfcb950fb48041cd6b282ea87a9c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/.codex/environments/environment.toml",
+          "gitBlob": "b699af506b42053df51fdfbc4c76bc554a1d75dd",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/.gitignore",
+          "gitBlob": "9a57655ef0325e248c8548143193c6db94a81ac4",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Package.swift",
+          "gitBlob": "24e7357ef256cda82cb97343b83f164268896d7d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/README.md",
+          "gitBlob": "29fe2dce7fc0450707fd9ff78f7dc6dfe5a0d286",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/App/EarnedTrustApp.swift",
+          "gitBlob": "0f9ff85d972593fdfe487a35b0463ebb19cef59d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2129/packet.json",
+          "gitBlob": "be0912934647e315f1875fbdc1085dc339171f4a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2234/packet.json",
+          "gitBlob": "1c4aa21a61c75eaad6ebf16b7ce8f4292be0aeb4",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/base/build.log",
+          "gitBlob": "f55352220d1b357c200fd63234831140d83443d4",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/base/observation.json",
+          "gitBlob": "dcd9b33d9b81f18256a4e83415837f4687d7fb20",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/base/probe.log",
+          "gitBlob": "14cdceafaa71efd5ab2293160676fc2d0d277ec9",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/differential.json",
+          "gitBlob": "13fbc8554c5fae702da78135621271ee08830dbe",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/frozen-manifest.json",
+          "gitBlob": "082aa52d8b455c0e6b6fb2413099736029ac4d2d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/head/build.log",
+          "gitBlob": "f1c66b1501a77666c77940323abfdb38d1e43c82",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/head/observation.json",
+          "gitBlob": "a322a9ff34956e268c11b5b0979a8397db4a2429",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/evidence/head/probe.log",
+          "gitBlob": "c36307f9848b9039b0fe139cf21d8004a859c35c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283-control/packet.json",
+          "gitBlob": "05ab46e0f268e2f90093f2534164da911e4355f8",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/base/build.log",
+          "gitBlob": "f55352220d1b357c200fd63234831140d83443d4",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/base/observation.json",
+          "gitBlob": "dcd9b33d9b81f18256a4e83415837f4687d7fb20",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/base/probe.log",
+          "gitBlob": "14cdceafaa71efd5ab2293160676fc2d0d277ec9",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/differential.json",
+          "gitBlob": "13fbc8554c5fae702da78135621271ee08830dbe",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/frozen-manifest.json",
+          "gitBlob": "082aa52d8b455c0e6b6fb2413099736029ac4d2d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/head/build.log",
+          "gitBlob": "f1c66b1501a77666c77940323abfdb38d1e43c82",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/head/observation.json",
+          "gitBlob": "a322a9ff34956e268c11b5b0979a8397db4a2429",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/evidence/head/probe.log",
+          "gitBlob": "c36307f9848b9039b0fe139cf21d8004a859c35c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2283/packet.json",
+          "gitBlob": "427f4bed3eec71159a9ca8ef2c0446fb1431fff4",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Resources/Packets/2297/packet.json",
+          "gitBlob": "84c9c2084e626b32dd53eaf68f393f30b472b769",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Services/ReviewExportDocument.swift",
+          "gitBlob": "93cfdf219cbdd44b658d6560e719c7ea9dcbed85",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Stores/ReviewStore.swift",
+          "gitBlob": "ac03ff897544255115aaf19b9dfc85be09c9abee",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Support/ReviewStyle.swift",
+          "gitBlob": "9154451884e484a2982df67eccc5c42fc329a7c1",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Support/WindowReader.swift",
+          "gitBlob": "7fc87465f299c321df78b10dad31184da0f959d8",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/ContentView.swift",
+          "gitBlob": "02865e33bd9ecda80e61c621dae7db353644649a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/DecisionSheet.swift",
+          "gitBlob": "31f34aad2d4df2c83cbbf821b0295b710577321d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/EvidenceCheckView.swift",
+          "gitBlob": "c8d57fb2355687ba1063ca5e17c4c3f814d5a2b2",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/EvidenceTextView.swift",
+          "gitBlob": "9c15cb320be726cb5e8e588eab1f291e9c5144b6",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/FileChangesView.swift",
+          "gitBlob": "950f4ff0727fed1f77abfb2c94a3aa9829dab52e",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/ProvenanceView.swift",
+          "gitBlob": "f4878433e0db6d559fd65c87c8cef1e14f6b7c43",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/ReviewDetailView.swift",
+          "gitBlob": "a55488c20695e4c40324d62f54af5b3aaff77a1c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/SettingsView.swift",
+          "gitBlob": "b4fa4cf2f4dc11215b00685477032f1716653f3b",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/EarnedTrust/Views/SidebarView.swift",
+          "gitBlob": "d115b3f47792219f9ae8f24f4563e722728a9f4e",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/TrustCore/LedgerEvaluator.swift",
+          "gitBlob": "5bd71b8f24e02ea78cf57c59842a9139f708592a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/TrustCore/PacketLoader.swift",
+          "gitBlob": "17c3379346cbb52ebee14b4c8ea59bb306367284",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/TrustCore/ReviewDecision.swift",
+          "gitBlob": "551befc3f587d850d1701bbf0387763416ef101b",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/TrustCore/ReviewPacket.swift",
+          "gitBlob": "8e7f5fcd4f81c61a659aed0b8cd2cc80646886fc",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Sources/TrustInspect/main.swift",
+          "gitBlob": "2cfd311b8231ff3082803e5965667a0d19231a3b",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/Tests/TrustCoreTests/TrustCoreTests.swift",
+          "gitBlob": "526bbde1545f16c515fa762db238e3db7049438a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/macos/script/build_and_run.sh",
+          "gitBlob": "a6eb1f5fb4a0681ef58c41006ee4001ade381ac6",
+          "mode": "100755"
+        },
+        {
+          "path": "tools/earned-trust/packet/attach_differential.py",
+          "gitBlob": "66ee4135b70c7568cbb83f10dff7ce117f591cd8",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/packet/build_packets.py",
+          "gitBlob": "75f1d7d3b2bec4e9f69f2545f781855f99d9d9ac",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/packet/test_packet_integrity.py",
+          "gitBlob": "2445dfc0aad60606c8425da80c2f7a6d270b3790",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/.gitignore",
+          "gitBlob": "38de7ce423c15c56551911ed6f6786ec81b8f85a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/FrozenCheck.csproj",
+          "gitBlob": "141999e2acc437f3500b12347adbf1a7cd68417d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/Program.cs",
+          "gitBlob": "2d1754014e3c8567806cc873807656f313faebeb",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/README.md",
+          "gitBlob": "4367782eee89c1847f75fef99b6921c5591313a5",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/bootstrap.py",
+          "gitBlob": "c0e773b2ad643078cd06bfb5f1a9c46a49a604ef",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/prior-attempts/run-001/base/build.log",
+          "gitBlob": "58fb384effabca14ef08e0720b4d7e65e0c79267",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/prior-attempts/run-001/differential.json",
+          "gitBlob": "f9224e008e5195ddc19fcc6f81810f2fc0e2c219",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/prior-attempts/run-001/head/build.log",
+          "gitBlob": "e80b0856983c50a26786ec325837ed17250f7506",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/prior-attempts/run-002/base/build.log",
+          "gitBlob": "9794055af3829edcc6cc60195e197eed02e1deee",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/prior-attempts/run-002/differential.json",
+          "gitBlob": "810adc1f1c3b194c2478421384c537dcce958b8c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/build.log",
+          "gitBlob": "f55352220d1b357c200fd63234831140d83443d4",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/harness/FrozenCheck.csproj",
+          "gitBlob": "141999e2acc437f3500b12347adbf1a7cd68417d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/harness/Program.cs",
+          "gitBlob": "2d1754014e3c8567806cc873807656f313faebeb",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/harness/fixtures/Application.cs",
+          "gitBlob": "d97470ceb72e32278631c8a6628d337cb474e86a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/harness/fixtures/Library.cs",
+          "gitBlob": "35c35ebd533911afae9354d77de6ffd07b433478",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/harness/global.json",
+          "gitBlob": "77a54afdff37d287adf04e0b10cd779158fd6ac7",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/harness/run.py",
+          "gitBlob": "ed2c26755aea05667ff0e81d03e5ddfa1df6ca79",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/observation.json",
+          "gitBlob": "dcd9b33d9b81f18256a4e83415837f4687d7fb20",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/base/probe.log",
+          "gitBlob": "14cdceafaa71efd5ab2293160676fc2d0d277ec9",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/differential.json",
+          "gitBlob": "13fbc8554c5fae702da78135621271ee08830dbe",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/frozen-manifest.json",
+          "gitBlob": "082aa52d8b455c0e6b6fb2413099736029ac4d2d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/build.log",
+          "gitBlob": "f1c66b1501a77666c77940323abfdb38d1e43c82",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/harness/FrozenCheck.csproj",
+          "gitBlob": "141999e2acc437f3500b12347adbf1a7cd68417d",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/harness/Program.cs",
+          "gitBlob": "2d1754014e3c8567806cc873807656f313faebeb",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/harness/fixtures/Application.cs",
+          "gitBlob": "d97470ceb72e32278631c8a6628d337cb474e86a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/harness/fixtures/Library.cs",
+          "gitBlob": "35c35ebd533911afae9354d77de6ffd07b433478",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/harness/global.json",
+          "gitBlob": "77a54afdff37d287adf04e0b10cd779158fd6ac7",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/harness/run.py",
+          "gitBlob": "ed2c26755aea05667ff0e81d03e5ddfa1df6ca79",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/observation.json",
+          "gitBlob": "a322a9ff34956e268c11b5b0979a8397db4a2429",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/head/probe.log",
+          "gitBlob": "c36307f9848b9039b0fe139cf21d8004a859c35c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/runtimes.log",
+          "gitBlob": "47fc6ae1ab326aa074664287c91e24d1cdec0522",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/sdk-version.log",
+          "gitBlob": "b97534c638976fc1d2db6a91ce0b0ede3b27523c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/evidence/run-003/toolchain.json",
+          "gitBlob": "9bf8475d58c471e1ddce8b8ee8dab7543bf8aa15",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/fixtures/Application.cs",
+          "gitBlob": "d97470ceb72e32278631c8a6628d337cb474e86a",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/fixtures/Library.cs",
+          "gitBlob": "35c35ebd533911afae9354d77de6ffd07b433478",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/global.json",
+          "gitBlob": "77a54afdff37d287adf04e0b10cd779158fd6ac7",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/earned-trust/verification/run.py",
+          "gitBlob": "ed2c26755aea05667ff0e81d03e5ddfa1df6ca79",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "packet Python portable; SwiftUI and frozen .NET host lanes"
+    },
+    {
+      "id": "rml1-sim",
+      "sourceRoot": "tools/rml1-sim",
+      "sourceTree": "7c802cf4887fceb4129ee166e7ee274647be6c65",
+      "runtimeClass": "portable-rust+python",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "splitmix64 deterministic fault transition",
+        "reconcile campaign evidence",
+        "bind integration campaign"
+      ],
+      "sourceFiles": [
+        {
+          "path": "tools/rml1-sim/Cargo.toml",
+          "gitBlob": "4a017861ba38af55f4812c6e3af3ef9f221edf9c",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/INTEGRATION.md",
+          "gitBlob": "664dd30a9821264a4e23efddeb409ab812c6e876",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/README.md",
+          "gitBlob": "1b7f8363f442bd8c3bc2e88939d193ef8df02cb2",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/benchmark.py",
+          "gitBlob": "42f25b80548a48a5de47e57ec83aa99726656728",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/integration_campaign.py",
+          "gitBlob": "b0c26241858ea92bcd8752b495b8d84ee4a19698",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/reconcile_evidence.py",
+          "gitBlob": "4ef5696305034dbfba67bd28068ccda3ff9b7806",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/src/main.rs",
+          "gitBlob": "ed2058674483835fb5b1f4f10c6c251369932a74",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/test_integration_campaign.py",
+          "gitBlob": "8096f0e61674134c24ce2baf19bf6666ab96ff4f",
+          "mode": "100644"
+        },
+        {
+          "path": "tools/rml1-sim/test_reconcile_evidence.py",
+          "gitBlob": "6f2d21f82a5ca4747b444491ec9073f5bc098dba",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "deterministic simulator portable; Factory invocations intermediate"
+    },
+    {
+      "id": "hf-intents",
+      "sourceRoot": "experiments/hf-intents",
+      "sourceTree": "77473c81a0b1e7fb3c1d72efabcf8d3ca90591db",
+      "runtimeClass": "portable-python+provider-host",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "NFKC casefold whitespace normalization",
+        "group-aware split and deterministic configuration",
+        "admit bounded cloud lifecycle"
+      ],
+      "sourceFiles": [
+        {
+          "path": "experiments/hf-intents/README.md",
+          "gitBlob": "d98ffcc112edb57f6bb12979c0034c74d9644256",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/hf-intents/cloud.py",
+          "gitBlob": "473eb2b8eb025a342ac3fe9777420d44f9f0bebf",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/hf-intents/manifest.json",
+          "gitBlob": "c233646972b9630c14a95e65cc936e6e87d4fbf6",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/hf-intents/requirements.in",
+          "gitBlob": "bae15ac027f23fbe6a922a14bd95269a471fab4b",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/hf-intents/requirements.lock",
+          "gitBlob": "4ca6a5f94636ca1df7c00008a39d09db7a0097d7",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/hf-intents/test_cloud.py",
+          "gitBlob": "586b8d29aed2bf8cb31790035c3cc7707120ba21",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/hf-intents/test_train.py",
+          "gitBlob": "838e091bbb25629bf79eed8a83dc4259c927f9a3",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/hf-intents/train.py",
+          "gitBlob": "0eb56214ecf0cef00fb77080b88f5b3a316c8e8e",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "mocked tests portable; datasets/training/cloud external"
+    },
+    {
+      "id": "rokoko-headtohead",
+      "sourceRoot": "experiments/rokoko-headtohead",
+      "sourceTree": "594c3c97ced08fe111e764620eb2ec667ad7a4b0",
+      "runtimeClass": "portable-python+frozen-host",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "enforce frozen split lockbox",
+        "verify immutable checkouts and weights",
+        "paired world bootstrap"
+      ],
+      "sourceFiles": [
+        {
+          "path": "experiments/rokoko-headtohead/README.md",
+          "gitBlob": "1a94dc3ee6ea7052fdc6a57bc7a0be92f96a8e7f",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/rokoko-headtohead/test_tournament.py",
+          "gitBlob": "8736724a059e93d6c01b3ee7efddd4667cf97547",
+          "mode": "100644"
+        },
+        {
+          "path": "experiments/rokoko-headtohead/tournament.py",
+          "gitBlob": "d36d5fb791d0f110139e1e999b04c40810a55c05",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "unit tests portable; real run needs two frozen checkouts/weights"
+    },
+    {
+      "id": "eve-chibi-agent",
+      "sourceRoot": "templates/eve-chibi-agent",
+      "sourceTree": "c7c9340856f22c25d1cb9378b8cdb85602ae93c6",
+      "runtimeClass": "portable-node24+loopback",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "expose proposal-only capabilities",
+        "allowlist numeric usage telemetry",
+        "accept loopback-only OTLP endpoint"
+      ],
+      "sourceFiles": [
+        {
+          "path": "templates/eve-chibi-agent/.gitignore",
+          "gitBlob": "a47b1e54867917ac1679d1e7da081c81a1a9df89",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/AGENTS.md",
+          "gitBlob": "c7c1d8ec4497046eda49d68bea2237925350a93e",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/LICENSE",
+          "gitBlob": "a1652d324b9f5fdeb8eba1f5edbb119ecde846b0",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/README.md",
+          "gitBlob": "8612bb77afd0a03bcf798469a66ffd25908e87b4",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/THIRD_PARTY_LICENSES.md",
+          "gitBlob": "c8d0ff9f0b7f87321c9316f67b288c80adf9a612",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/agent.ts",
+          "gitBlob": "2e463b9279a3c3bfed146fce641a1fee0c2aa2f8",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/capabilities.ts",
+          "gitBlob": "34cec98879c6cf16433d427d44c6de39853e1dce",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/instructions.md",
+          "gitBlob": "dafdd0f5df121049260eb41bbb2da3125ede572d",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/instrumentation/local-otlp.ts",
+          "gitBlob": "51a98e784e52bbe09ab61aa0ad9208678e894a8d",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/safe-trace-exporter.ts",
+          "gitBlob": "9c51e3cff476c21f6ea1bbba57174a59d59dfe86",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/telemetry-policy.ts",
+          "gitBlob": "9d9b78c3981c19899932374525e313b70ac8468d",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/tools/list_capabilities.ts",
+          "gitBlob": "4b3454647efacee6cd383e4bfd8846cd55b17d73",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/agent/tools/propose_next_step.ts",
+          "gitBlob": "7e788f405ec9c546466840ea6ffc8d25253b493f",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/maker-draft.json",
+          "gitBlob": "bce3f25e3ed0f021f5933026f51865c1dcdf16fe",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/package-lock.json",
+          "gitBlob": "eddcb2d96960aa26cff37ce88a643f992a67e495",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/package.json",
+          "gitBlob": "80e5d55a989e5032301e95855b799a66078dde5c",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/tests/safe-exporter.test.mjs",
+          "gitBlob": "0c89426f57c4b29694f4ccac2b07e4dfe30a819a",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/tests/telemetry.test.mjs",
+          "gitBlob": "e941f06816beba252f33c6bdb79d4ae4f2c1d842",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/tests/template.test.mjs",
+          "gitBlob": "54686777f7e2788280cd1f91692d7ab495605407",
+          "mode": "100644"
+        },
+        {
+          "path": "templates/eve-chibi-agent/tsconfig.json",
+          "gitBlob": "d0367825dc2c499fc860bb4601dc00a9bebb5ed8",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "proposal-only; real Eve/OTLP host excluded"
+    },
+    {
+      "id": "lib-shared",
+      "sourceRoot": "lib",
+      "sourceTree": "4d14f497c4c4c369cf340938e909b2b68a96d185",
+      "runtimeClass": "portable-node-intermediate",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "canonical JSON and SHA-256",
+        "validate registries/links/artifacts",
+        "project collaboration and export state"
+      ],
+      "sourceFiles": [
+        {
+          "path": "lib/artifact.mjs",
+          "gitBlob": "6c80d303fa5f851ec092550948722b9b2713a5ac",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/behavior-eval.mjs",
+          "gitBlob": "53537b1cdee6cb4e1a5584e3d29d8f54ebdecd6b",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/browser-apps.mjs",
+          "gitBlob": "d67a1baf882d2e643231674541229ac0c58e78ea",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/catalog.mjs",
+          "gitBlob": "f48691f5b565b56adbce6db96ee5d5182b88860b",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/company-context.mjs",
+          "gitBlob": "30ff4520133c907a5e5c66de969da4aceae5feab",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/export.mjs",
+          "gitBlob": "0c981b9d3939d71c851c93b06362e2f6e4d72304",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/links.mjs",
+          "gitBlob": "1c179a3adc9b381fb5d4698996f27877e20f0a10",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/pet-collaboration.mjs",
+          "gitBlob": "6658ce786ff173f5d5e970a7cf026be0cce4f9ad",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/solution-team-projection.mjs",
+          "gitBlob": "ce8e480bcc50426e2b903019e0b5701eb6b2f866",
+          "mode": "100644"
+        },
+        {
+          "path": "lib/special-capabilities.mjs",
+          "gitBlob": "824eacac948d28a14c526330672bd1efbe1a8f50",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "shared pure contracts; no standalone root-local suite"
+    },
+    {
+      "id": "pet-collaboration-contract",
+      "sourceRoot": "contracts/pet-collaboration",
+      "sourceTree": "75fe5a7837441221699313716220fd38a09ef43c",
+      "runtimeClass": "portable-node",
+      "contractStatus": "intermediate-new-not-factory-derived",
+      "behaviors": [
+        "validate closed request/receipt shapes",
+        "reserve replay only after injected host grant"
+      ],
+      "sourceFiles": [
+        {
+          "path": "contracts/pet-collaboration/v1/README.md",
+          "gitBlob": "c890cf0e47818de633e02bd194d39e60b19a1be4",
+          "mode": "100644"
+        },
+        {
+          "path": "contracts/pet-collaboration/v1/receipt.schema.json",
+          "gitBlob": "595c1319928104b99584a076b7db462354e769e1",
+          "mode": "100644"
+        },
+        {
+          "path": "contracts/pet-collaboration/v1/request.schema.json",
+          "gitBlob": "fe3ac5fdca305a7d6a1f164c55c8925142bf3d4d",
+          "mode": "100644"
+        },
+        {
+          "path": "contracts/pet-collaboration/v1/schema.test.mjs",
+          "gitBlob": "341d393038faa129f5e4c28304b5f995cf796f0e",
+          "mode": "100644"
+        },
+        {
+          "path": "contracts/pet-collaboration/v1/validate.mjs",
+          "gitBlob": "fa38d54526f81c01d56a725bffd22a8d0df824e5",
+          "mode": "100644"
+        },
+        {
+          "path": "contracts/pet-collaboration/v1/validate.test.mjs",
+          "gitBlob": "71f9701964125d01dc7f50594b28bdbc37dfec3f",
+          "mode": "100644"
+        }
+      ],
+      "knownGap": "shape validation only; host authorization remains authoritative"
+    }
+  ]
+}

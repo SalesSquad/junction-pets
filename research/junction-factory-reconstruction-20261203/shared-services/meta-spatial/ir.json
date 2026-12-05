@@ -1,0 +1,20 @@
+{
+  "irVersion": "junction-intermediate-ir/v1",
+  "unit": "services/meta-spatial",
+  "classification": "intermediate-reconstruction-not-factory-product-ir",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "source": [
+    {"path":"services/meta-spatial/contracts.mjs","blob":"8dda143e36c21bc9f88255dcdf574772e873bd47"},
+    {"path":"services/meta-spatial/agent.mjs","blob":"999e401a43182793169fcf7227a0e700830b6602"},
+    {"path":"services/meta-spatial/agent.test.mjs","note":"source-bound test cases inspected"},
+    {"path":"services/meta-spatial/observation.schema.json","note":"observation schema inspected"}
+  ],
+  "preconditions": ["trusted host supplies all nine REQUIRED ports", "tenant/actor identity and sourceCommit are host supplied", "host authorization is authoritative"],
+  "state": ["active count bounded by maxConcurrent", "FIFO waiting queue bounded by maxQueued", "request context and request are validated and cloned before first await", "aborted in-flight ports may retain a slot until they settle"],
+  "fields": {"context":["tenantId","actorId","sourceCommit"],"request":["schemaVersion=1","requestId","sessionId","mode: inspect|find|verify","query","observationRef+observationSha256 except find","targetId only verify"]},
+  "operations": ["admit", "read-observation", "validate-capture", "validate-registration", "read-memory", "read-procedures", "verify-identity", "publish"],
+  "outputs": ["find yields last-observed/needs-evidence, never current-presence or action authority", "verify yields identity result but no action authority", "inspect returns evidence-cited proposal or needs-evidence", "qualification host-injected-not-device-qualified"],
+  "failures": ["INVALID_INPUT","INVALID_OBSERVATION","INVALID_REGISTRATION","STALE_OBSERVATION","STALE_REGISTRATION","DENIED","BUSY","CANCELLED","INVALID_HOST_RESULT"],
+  "algorithm": "validate+snapshot; queue bounded execution; authorize before and after each host port; verify observation digest, scope, capture and registration freshness; perform mode-specific reads/proof; reauthorize publish. Host owns deduplication, persistence, identity, policy, models, revocation and credentials.",
+  "dependencies": ["Node.js AbortSignal/structuredClone", "host ports", "services/meta-spatial/contracts.mjs"]
+}

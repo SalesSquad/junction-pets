@@ -1,0 +1,18 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { anomalyGate } from './02-inspect-action/reconstruction.v1.mjs';
+import { loadFixture } from '../../../solutions/intel-physical-ai/core.mjs';
+import { safetyStep } from './04-motionbridge/reconstruction.v1.mjs';
+import { loadAudit } from './06-spread-director/reconstruction.v1.mjs';
+import { eurosToCents } from './07-lumo/reconstruction.v1.mjs';
+import { eurosToCents as originalCents } from '../../../solutions/s-pankki-economic-trainer/src/coach.mjs';
+import { selectTrial } from './05-hand-force-lab/reconstruction.v1.mjs';
+import { gate } from './01-green-edge/reconstruction.v1.mjs';
+import { scoreSkills } from './03-proofmatch/reconstruction.v1.mjs';
+test('green edge frozen debounce and stale fail-safe',()=>{const one=gate({at:1,temperature:25,co2:800,ageMs:0}); assert.equal(one.action,'hold'); assert.equal(gate({at:2,temperature:25,co2:800,ageMs:0},one).action,'ventilate'); assert.equal(gate({at:3,temperature:25,co2:800,ageMs:30001},one).reason,'stale'); assert.throws(()=>gate({}),/invalid/)});
+test('proofmatch freezes as-of filtering and weight arithmetic',()=>{const got=scoreSkills([{id:'js',weight:2},{id:'sql',weight:1}],[{observedDate:'2026-01-01',skills:['js']},{observedDate:'2027-01-01',skills:['sql']}],'2026-12-03'); assert.equal(got.score,2/3); assert.deepEqual(got.rows.map(x=>x.matched),[true,false]); assert.throws(()=>scoreSkills([],[],'bad'),/invalid/)});
+test('frozen inspect fixtures retain original conservative classifications',()=>{ for (const [id,phase,candidate] of [['clear-01','gated','good'],['scratch-02','gated','defect'],['ambiguous-03','uncertain',null]]) { const f=loadFixture(id); assert.deepEqual(anomalyGate(f),{phase,candidate}); }});
+test('inspect boundary and negative evidence',()=>{assert.equal(anomalyGate(loadFixture('threshold-touch-06')).phase,'uncertain'); assert.equal(anomalyGate(loadFixture('missing-camera-05')).phase,'stopped'); assert.throws(()=>anomalyGate({}),/invalid/)});
+test('motion reconstruction refuses unsafe dispatch',()=>{const f={at_ms:0,hand:{x:0,y:0,z:0,grip:.5},tracking_quality:.5,deadman:true}; const r=safetyStep(null,f); assert.deepEqual(r.hazards,['LOW_TRACKING_CONFIDENCE']); assert.equal(r.proposal,null)});
+test('spread boundaries and filtering',()=>{assert.equal(loadAudit({mode:'SYNTHETIC_OFFLINE',rows:[{decision:'QUOTE'},{decision:'ABSTAIN'}]},'QUOTE').visible.length,1); assert.throws(()=>loadAudit({mode:'LIVE',rows:[]}),/offline/); assert.throws(()=>loadAudit({mode:'SYNTHETIC_OFFLINE',rows:Array(2001)}),/bounded/)});
+test('lumo cents differential and rejected ambiguity',()=>{for(const v of ['0','1.2','-12,34','999.99']) assert.equal(eurosToCents(v),originalCents(v)); assert.throws(()=>eurosToCents('1.234'),/Invalid/)});
+test('hand lab clamps 20 fps visualization',()=>{assert.deepEqual(selectTrial('grip',100,10),{id:'grip',index:99,media:'grip.mp4',playbackRate:1,authority:'visualization-only'});assert.throws(()=>selectTrial('live',2),/unknown/)});

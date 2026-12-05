@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://chibi.pet/research/junction-factory-agent-ir-candidate-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","contractStatus","unit","sources","behaviorPreconditions","stateAndData","operations","outputs","failures","authorityBoundaries","dependencies","algorithmControlFlow","executableBaseline"],
+  "properties": {
+    "schemaVersion": {"const":"junction.factory.agent-ir-candidate/1.0.0"},
+    "contractStatus": {"const":"intermediate-contract-factory-product-ir-unavailable-in-repository"},
+    "unit": {"type":"object","required":["id","slug","version","sourceCommit"]},
+    "sources": {"type":"array","minItems":6,"items":{"type":"object","required":["path","gitBlobSha"],"properties":{"path":{"type":"string"},"gitBlobSha":{"type":"string","pattern":"^[a-f0-9]{40}$"}},"additionalProperties":false}},
+    "behaviorPreconditions":{"type":"object"}, "stateAndData":{"type":"object"},
+    "operations":{"type":"array","minItems":1}, "outputs":{"type":"object"}, "failures":{"type":"object"},
+    "authorityBoundaries":{"type":"object"}, "dependencies":{"type":"object"},
+    "algorithmControlFlow":{"type":"array","minItems":4}, "executableBaseline":{"type":"object"}
+  }
+}

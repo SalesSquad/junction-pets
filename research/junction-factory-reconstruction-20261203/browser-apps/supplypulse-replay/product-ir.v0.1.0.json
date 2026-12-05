@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractStatus": "intermediate-product-ir-candidate",
+  "unit": "supplypulse-replay",
+  "product": "SupplyPulse Synthetic replay",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "catalogOrdinal": 15,
+  "source": {
+    "entryPoint": "solutions/context-dev-live-web-decision/index.html",
+    "files": [
+      {
+        "path": "solutions/context-dev-live-web-decision/app.mjs",
+        "gitBlobSha": "cb3c40ed88fcaa7912712e289a308a1e89774e3d"
+      },
+      {
+        "path": "solutions/context-dev-live-web-decision/engine.mjs",
+        "gitBlobSha": "400a9a70099ff1ce5ad36b2910a93f9f2f09bd1c"
+      },
+      {
+        "path": "solutions/context-dev-live-web-decision/fixtures.mjs",
+        "gitBlobSha": "21560955799a79530509b1113393759e6c214c7d"
+      }
+    ]
+  },
+  "behavior": {
+    "preconditions": [
+      "Static assets served in a modern browser; inputs satisfy the stated local schema unless testing refusal.",
+      "No provider credentials or production authority are assumed."
+    ],
+    "stateFields": [
+      "scenario",
+      "source snapshots",
+      "decision result",
+      "memo visibility"
+    ],
+    "operations": [
+      "select frozen scenario",
+      "validate bounded evidence",
+      "classify semantic change",
+      "rank eligible candidates",
+      "reveal/download memo"
+    ],
+    "outputs": [
+      "REVIEW/REFUSE decision",
+      "SHA-256 evidence/policy/input hashes",
+      "human-only text memo"
+    ],
+    "failures": [
+      "invalid envelope/source/time/field",
+      "partial or stale evidence",
+      "missing source",
+      "spend overflow"
+    ],
+    "authorityBoundary": "No purchase, monitoring, webhook, network, supplier fact, or outbound authority.",
+    "dependencies": [
+      "Web Crypto SHA-256",
+      "DOM/Blob download"
+    ],
+    "algorithmControlFlow": "Strict shape and allowlist admission; TTL and numeric bounds; constraint projection; stable total/lead/id sort; winner remains human review only."
+  },
+  "executableBaselineReference": "node --test solutions/context-dev-live-web-decision/engine.test.mjs",
+  "reconstruction": {
+    "implementation": "reconstruction.mjs",
+    "test": "reconstruction.test.mjs",
+    "independence": "Clean-room small behavioral kernel derived from observed input/output contract; does not import or wrap original implementation.",
+    "coverageGap": "Browser DOM layout, CSS/pixels, accessibility tree, and optional/real provider integration are not differentially exercised."
+  }
+}

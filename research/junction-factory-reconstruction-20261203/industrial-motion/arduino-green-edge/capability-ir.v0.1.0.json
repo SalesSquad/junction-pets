@@ -1,0 +1,100 @@
+{
+  "irVersion": "0.1.0",
+  "contractStatus": "intermediate-capability-ir-candidate",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "factoryProductIrAvailable": false,
+  "axiomAgentIrAvailable": false,
+  "id": "arduino-green-edge",
+  "kind": "Capability",
+  "sources": [
+    {
+      "path": "solutions/arduino-green-edge/core.mjs",
+      "gitBlobSha": "bf070c26ee285f83d3de55d5cfbb985026146ab0",
+      "role": "policy, ledger, injected bridge"
+    },
+    {
+      "path": "solutions/arduino-green-edge/measurement.mjs",
+      "gitBlobSha": "828041e9efcdc45192bf1603eb919eafccb83911",
+      "role": "meter schema/review"
+    },
+    {
+      "path": "solutions/arduino-green-edge/tests/core.test.mjs",
+      "gitBlobSha": "a98a04906cd42384eda648fafdc3da5d79ab6cbf",
+      "role": "behavior tests"
+    },
+    {
+      "path": "solutions/arduino-green-edge/tests/measurement.test.mjs",
+      "gitBlobSha": "4705aaa4a18af52c7c75f2cbc848f8b6d93fec83",
+      "role": "schema negative tests"
+    }
+  ],
+  "preconditions": [
+    "local caller supplies timestamped bounded sample",
+    "explicit boolean opt-in for simulated action",
+    "two consecutive target-equivalent samples",
+    "injected transport only; no built-in network"
+  ],
+  "stateFields": {
+    "fan": "boolean",
+    "light": "boolean",
+    "pending": "string target",
+    "count": "0..2",
+    "lastAt": "integer|null",
+    "lastDigest": "string|null",
+    "ledger.intervals": "non-overlapping [start,end] pairs"
+  },
+  "dataFields": {
+    "sample": "at, temperature, humidity, occupancy, lux, connected",
+    "control": "now,optIn,override(auto|off)",
+    "meter": "three aligned baseline/scenario/device mWh channels plus self-reported calibration"
+  },
+  "operations": [
+    "evaluate",
+    "account",
+    "synthetic",
+    "readBridge",
+    "reviewMeterDocument",
+    "parseMeterDocument"
+  ],
+  "outputs": [
+    "HOLD/PROPOSE/OVERRIDE/SIMULATE decision",
+    "nullable simulated fan/light action",
+    "next reducer state",
+    "estimated energy ledger",
+    "UNVERIFIED_COMPARISON meter result"
+  ],
+  "failures": [
+    "invalid/stale/future/disconnected/out-of-order samples fail closed",
+    "watchdog gap resets debounce",
+    "invalid or overlapping energy interval throws",
+    "meter schema, alignment, calibration, size or numeric violation throws"
+  ],
+  "authorityBoundaries": [
+    "simulation is not physical actuation",
+    "opt-in gates action object",
+    "transport is caller-injected",
+    "fingerprint is non-cryptographic",
+    "meter evidence is unverified and noncausal"
+  ],
+  "dependencies": [
+    "Node.js standard library only for baseline; reconstruction Python 3 stdlib"
+  ],
+  "algorithm": [
+    "validate clock/sample/control",
+    "reset on gap; derive hysteretic fan/light target",
+    "debounce twice",
+    "fail closed without consent or emit simulated action",
+    "account only explicit non-overlapping intervals",
+    "strictly align and sum three meter channels"
+  ],
+  "executableBaseline": {
+    "commands": [
+      "node --test solutions/arduino-green-edge/tests/core.test.mjs solutions/arduino-green-edge/tests/measurement.test.mjs"
+    ],
+    "reconstruction": "python3 -m unittest -v test_candidate.py"
+  },
+  "coverageGaps": [
+    "reconstruction covers evaluate and account, not meter review, bridge digest, active ML policy, simulation engine or device-proof reducer",
+    "no hardware, firmware, browser, R, physical-meter or provider execution"
+  ]
+}

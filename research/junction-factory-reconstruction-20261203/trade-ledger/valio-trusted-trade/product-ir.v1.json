@@ -1,0 +1,15 @@
+{
+  "irVersion": "product-ir.candidate.v1",
+  "classification": "intermediate-contract-no-factory-ir-located",
+  "unit": "valio-trusted-trade",
+  "source": {"commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da", "path": "solutions/valio-trusted-trade/src/core.mjs", "gitBlobSha": "6dc79d9dc4b27c884ae1c9f22d04661cf0d2ba45"},
+  "preconditions": ["fictional buyer id", "bounded grammar for one positive whole-litre fixture request", "budget integer within buyer ceiling", "current price/version/availability at commit", "human approval above auto-commit limit"],
+  "stateDataFields": {"catalog": ["sku", "family", "lactoseFree", "unitsAvailable", "priceCents", "version"], "quote": ["buyer", "request", "lines", "total", "expiry", "status", "approval"], "order": ["quote", "lines", "total", "status", "simulation-only commitment", "receipt digest"]},
+  "operations": ["parseIntent", "quote", "approve", "commit", "catalog"],
+  "outputs": ["typed buying need", "source-versioned quote", "approval state", "simulated order", "remaining fictional stock"],
+  "failures": ["unsupported/ambiguous intent", "buyer mismatch", "invalid or exceeded budget", "insufficient availability", "approval required/rejected", "expired/stale quote", "invalid decision"],
+  "authorityBoundaries": ["INVENTED FIXTURE / SIMULATED", "no Valio or supplier connection", "no real order, settlement, identity or delivery authority", "prose never changes policy or grants purchasing authority"],
+  "dependencies": ["Node.js crypto only", "independent in-memory fixture state"],
+  "algorithmControlFlow": ["strictly parse bounded request", "filter and price-sort eligible fixture inventory", "allocate until demand met", "enforce budget and approval threshold", "recheck expiry, buyer, approval, stock version, price and availability", "deduct once and emit simulation-only order"],
+  "executableBaselineReference": {"candidate": "candidate.mjs", "test": "candidate.test.mjs", "originalTest": "solutions/valio-trusted-trade/tests/core.test.mjs"}
+}

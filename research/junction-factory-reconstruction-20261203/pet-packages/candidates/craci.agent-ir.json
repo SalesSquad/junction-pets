@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.craci",
+    "slug": "craci",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/craci/pet.json",
+      "gitBlobSha": "083b84e2308ebbb3ce4639f3625ebfebe8773c32"
+    },
+    {
+      "path": "pets/craci/AGENTS.md",
+      "gitBlobSha": "5ddcb0e7486cb35cebd54fb72d5354311d13ef69"
+    },
+    {
+      "path": "pets/craci/evals.json",
+      "gitBlobSha": "75de923fda542fcc414614a2f1bcf0e03ab8fe2e"
+    },
+    {
+      "path": "pets/craci/sbom-review.mjs",
+      "gitBlobSha": "112fbbe4d2d5e3e2b15937c47f7d9536831aa954"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-craci/plugin.json",
+      "gitBlobSha": "802c9a751afc0bd6dda730084cc49b9065cb865b"
+    },
+    {
+      "path": "plugins/junction-craci/assets/source-manifest.json",
+      "gitBlobSha": "1bcd3087b9819f305d2808d6a8a1758bdd7b35fa"
+    },
+    {
+      "path": "plugins/junction-craci/skills/junction-craci-companion/SKILL.md",
+      "gitBlobSha": "6c894c3fb0900b8da3678aa1938eb2d5dd52aa4e"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "reviewSyntheticSbom",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-craci/plugin.json",
+      "plugins/junction-craci/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/craci/sbom-review.mjs",
+    "exports": [
+      "reviewSyntheticSbom"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "112fbbe4d2d5e3e2b15937c47f7d9536831aa954"
+  }
+}

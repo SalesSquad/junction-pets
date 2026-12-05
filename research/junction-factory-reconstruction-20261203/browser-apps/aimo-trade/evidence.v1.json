@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "observedAt": "2026-12-03T00:00:00Z",
+  "environment": "local Linux, Node runtime",
+  "originalBaseline": {
+    "command": "node solutions/valio-trusted-trade/browser/verify.mjs",
+    "exitCode": 0,
+    "tests": null,
+    "failures": 0,
+    "skipped": 0,
+    "note": "verify.mjs emits no TAP/test count"
+  },
+  "reconstructionSuite": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/{supplypulse-replay,stoa-atlas,chronicle-witness,sama,earned-trust,aimo-trade,valio-portfolio}/reconstruction.test.mjs",
+    "exitCode": 0,
+    "aggregateTests": 7,
+    "unitTests": 1,
+    "failures": 0,
+    "negativeCaseRetained": true
+  },
+  "coverageGaps": [
+    "No pixel/DOM/accessibility differential browser capture.",
+    "No real provider calls, credentials, company data, deployment, or model promotion."
+  ]
+}

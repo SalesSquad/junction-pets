@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "workId": "junction.factory-reconstruction-20261203.pet-packages",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sourceCommitVerified": true,
+  "headAtAdmission": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "units": 34,
+  "candidateContract": "intermediate Agent IR candidate v1.0.0",
+  "factoryProductIrAvailable": false,
+  "axiomAgentIrAvailable": false,
+  "checks": [
+    {
+      "command": "git cat-file -t 4f487d9a242838c0e751f418ee360b3b0d35b8da",
+      "exitCode": 0,
+      "result": "commit"
+    },
+    {
+      "command": "node research/junction-factory-reconstruction-20261203/pet-packages/generate.mjs",
+      "exitCode": 0,
+      "result": "34 candidates"
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/pet-packages/pet-packages.test.mjs",
+      "exitCode": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "result": "clean"
+    }
+  ],
+  "counterexamples": ["unknown-operation", "function-input", "cyclic-input", "oversize-input"],
+  "externalCalls": 0,
+  "coverageGaps": [
+    "Factory PR 203 and Axiom PR 125 objects unavailable in this checkout",
+    "one frozen malformed-input differential probe per unit",
+    "no provider/model/browser/host qualification",
+    "specialized output equivalence not claimed"
+  ]
+}

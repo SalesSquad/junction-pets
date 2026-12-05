@@ -1,0 +1,12 @@
+{
+  "irVersion":"junction-intermediate-ir/v1","unit":"services/demo-host","classification":"intermediate-reconstruction-not-factory-product-ir","sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "source":[{"path":"services/demo-host/aiven_workflow.py","blob":"7f71ec1f1b300eba9a3b95a34f8f1db3d8045960"},{"path":"services/demo-host/workflow.mjs","blob":"bb0e31c6f63f50480931a16cc7a1036df05f8f0d"},{"path":"services/demo-host/workflow.test.mjs","blob":"d54118fb1489bc92d70f3de6fd155a84a284def4"}],
+  "preconditions":["public documentation pinned source results verified", "demo has no Chibi/account authority", "source commit clean and pinned before side-effect stage", "disposable DB only for persistence"],
+  "state":["reservation binds caller, request id, envelope and helper digests", "result immutable and digest checked", "unknown outcome forbids automatic retry"],
+  "fields":{"plan":["sourceCommit","requestId","envelopeDigest","handoffsDigest"],"result":["status","observation", "chibiHostVerified=false","signedReceiptVerified=false"]},
+  "operations":["offline preview", "reserve", "verify current fence", "evidence stage", "verify current fence", "model stage", "persist immutable result"],
+  "outputs":["completed public-synthetic demo", "replayed stored result", "failed with automaticRetryAllowed=false"],
+  "failures":["INVALID_SOURCE_COMMIT","INVALID_REQUEST_ID","RESERVATION_NOT_CURRENT","IN_PROGRESS_OR_OUTCOME_UNKNOWN_NO_AUTOMATIC_RETRY","INVALID_STAGE_RESULT","STAGE_FAILED_OR_OUTCOME_UNKNOWN"],
+  "algorithm":"Validate commit/request ids; canonical hash fixed fixture envelope and helper bytes; reserve idempotently; return digest-verified stored result on replay; before and after each stage verify source and current reservation; catch uncertain stage failure as immutable non-retryable failure; check fence again before save.",
+  "dependencies":["Python stdlib", "Node.js workflow and pinned public sources", "optional psycopg disposable local DB", "Council replay reservation adapter"]
+}

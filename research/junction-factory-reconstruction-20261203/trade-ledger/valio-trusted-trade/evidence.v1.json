@@ -1,0 +1,14 @@
+{
+  "evidenceVersion": 1,
+  "recordedAt": "2026-12-03T00:00:00Z",
+  "sourceCommitVerifiedBy": "git cat-file -t 4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sourceCommitResult": {"exitCode": 0, "stdout": "commit"},
+  "sourceGitBlob": "6dc79d9dc4b27c884ae1c9f22d04661cf0d2ba45",
+  "commands": [
+    {"command": "node --test solutions/valio-trusted-trade/tests/core.test.mjs", "exitCode": 0, "tests": 16, "passed": 16, "failed": 0},
+    {"command": "node --test research/junction-factory-reconstruction-20261203/trade-ledger/valio-trusted-trade/candidate.test.mjs", "exitCode": 0, "tests": 2, "passed": 2, "failed": 0}
+  ],
+  "candidateSha256": "32d87ff980d595cff45fb163dcfd8447abfde874b9dfca9e7bc6ccb001b6c7e0",
+  "retainedCounterexamples": ["decimal and negative quantity are refused", "policy-injection suffix is refused", "high-value commit before approval is refused", "idempotent replay cannot duplicate deduction"],
+  "coverageGaps": ["candidate covers bounded intent, quote allocation, approval, commit and idempotent replay only", "portfolio, settlement, scanning, persistence, trust envelopes, HTTP/MCP and supplier ports remain outside this reconstruction", "no provider, Valio, identity, database, browser or real order call was made"]
+}

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {reconcile} from '../reconstructed.mjs';
+const fixture=JSON.parse(await readFile(new URL('../fixtures/original-cases.v1.json',import.meta.url)));
+test('differential against frozen original cases',()=>{for(const c of fixture.cases)assert.deepEqual(reconcile(c.input),c.expected,c.name)});
+test('full 38-order challenge matches frozen original artifact',async()=>{const input=JSON.parse(await readFile(new URL('../../../../../solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/environment/data/orders.json',import.meta.url)));const expected=JSON.parse(await readFile(new URL('../fixtures/original-challenge-output.v1.json',import.meta.url)));assert.deepEqual(reconcile(input),expected)});
+test('negative: schema mismatch fails closed',()=>assert.throws(()=>reconcile({schemaVersion:2,orders:[],events:[]})));
+test('counterexample: timeout can never authorize retry',()=>{const input={schemaVersion:1,orders:[{orderId:'X',quantity:1,unitPriceCents:1,authorized:true,approvedCapCents:1}],events:[{eventId:'a',orderId:'X',type:'attempt',attemptId:'A',amountCents:1},{eventId:'r',orderId:'X',type:'result',attemptId:'A',outcome:'timeout'}]};assert.equal(reconcile(input).orders[0].nextAction,'VERIFY_EXISTING')});

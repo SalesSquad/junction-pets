@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.rokoko",
+    "slug": "rokoko",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/rokoko/pet.json",
+      "gitBlobSha": "027b3a67ac874b64beb6e912ebd28606d05e3be6"
+    },
+    {
+      "path": "pets/rokoko/AGENTS.md",
+      "gitBlobSha": "d39ca6aca6163becd51552f562bd94dd66066f7e"
+    },
+    {
+      "path": "pets/rokoko/evals.json",
+      "gitBlobSha": "98e6ee2a0f2e0a8f89753924d54d345fbf7f7567"
+    },
+    {
+      "path": "pets/rokoko/retargeting.mjs",
+      "gitBlobSha": "6731207431f88040b210f668318d45d8275aba00"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-rokoko/plugin.json",
+      "gitBlobSha": "e5687c0d7b9fcddcc7a3ba7cca13e8ce11e6ea41"
+    },
+    {
+      "path": "plugins/junction-rokoko/assets/source-manifest.json",
+      "gitBlobSha": "52694dfa7dcb189eac1b668c99d9cedac6c8f9f7"
+    },
+    {
+      "path": "plugins/junction-rokoko/skills/junction-rokoko-companion/SKILL.md",
+      "gitBlobSha": "0a153b7ac0c848685c7f624ee9617607da08a530"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "checkRetargeting",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-rokoko/plugin.json",
+      "plugins/junction-rokoko/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/rokoko/retargeting.mjs",
+    "exports": [
+      "checkRetargeting"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "6731207431f88040b210f668318d45d8275aba00"
+  }
+}

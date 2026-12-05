@@ -1,0 +1,59 @@
+{
+  "schema": "junction.browser-capability-ir.v1",
+  "candidateVersion": "1.0.0",
+  "contractStatus": "intermediate-contract; no verified Factory Product IR or Agent IR was present in the inspected Junction tree",
+  "unit": {
+    "directory": "spread-director",
+    "name": "Spread dispatch director"
+  },
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "entryPath": "solutions/bahn-freight-optimizer/index.html",
+    "gitBlobSha1": "f15eb95b2b1aaf367d8f6f246964b69e5479e654",
+    "verifiedBy": "git rev-parse HEAD and git rev-parse HEAD:<path>"
+  },
+  "behavior": {
+    "preconditions": [
+      "user-selected JSON <=2MB; mode exactly SYNTHETIC_OFFLINE; rows/runs <=2000"
+    ],
+    "stateAndDataFields": [
+      "audit object",
+      "filter all/QUOTE/ABSTAIN",
+      "stats",
+      "download enabled/error"
+    ],
+    "operations": [
+      "load and parse JSON",
+      "render stats/ledger/details",
+      "filter decisions",
+      "download unsigned copy"
+    ],
+    "outputs": [
+      "bounded ledger",
+      "offline counts",
+      "unsigned JSON download"
+    ],
+    "failureBoundaries": [
+      "oversize/parse error/wrong mode/unbounded ledger clears audit and disables download"
+    ],
+    "authorityBoundaries": [
+      "no real dispatch/sponsor connection/signature/final action"
+    ],
+    "dependencies": [
+      "standards browser APIs",
+      "local static assets/fixtures",
+      "no provider calls"
+    ],
+    "algorithmControlFlow": "read file -> parse -> label/bound check -> render escaped text -> filter -> Blob download with signed=false"
+  },
+  "executableBaseline": {
+    "original": "solutions/bahn-freight-optimizer/index.html",
+    "reconstruction": "06-spread-director/reconstruction.v1.mjs",
+    "test": "reconstruction-a.test.mjs"
+  },
+  "coverageGaps": [
+    "no pixel/layout differential",
+    "no real browser automation or accessibility tree capture",
+    "media/device/provider interactions not exercised"
+  ]
+}

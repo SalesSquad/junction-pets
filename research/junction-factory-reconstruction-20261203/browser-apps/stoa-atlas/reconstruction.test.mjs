@@ -1,0 +1,1 @@
+import test from'node:test';import assert from'node:assert/strict';import{answer}from'./reconstruction.mjs';test('ground or abstain',()=>{assert.deepEqual(answer([{id:'d1',type:'DOOR'}],'How many doors?').citations,['d1']);assert.equal(answer([],'design it').status,'ABSTAIN')});

@@ -1,0 +1,7 @@
+{
+  "schema":"junction.reconstruction.evidence/v1","sourceCommit":"4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "checks":[
+    {"command":"cd research/junction-factory-reconstruction-20261203/industrial-motion/bahn-spreadguard-live && python -m unittest -v test_reconstruction.py","exitCode":0,"tests":3,"passed":3,"failed":0},
+    {"command":"cd solutions/bahn-spreadguard-live && python -m unittest -v test_dispatch.py","exitCode":1,"tests":1,"passed":0,"errors":1,"counterexample":"collection/import fails: ModuleNotFoundError: No module named 'spread'"}],
+  "coverageGaps":["No spread-0.1.0 package is installed, so original executable differential testing was blocked","reconstruction covers pure road indexing, rounding, opening-hours and fee-budget rules only","quote selection, SDK action emission, event handling, idempotent rejoin, notes and fee-ramp generation remain unreconstructed","no official worlds, network, provider, ranking or board execution was used"]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "factory-reconstruction.ir/v1",
+  "unit": "provider-pilot",
+  "classification": "intermediate-contract-reconstructed-from-junction-source",
+  "source": {
+    "repository": "SalesSquad/junction-pets",
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "verification": "git-rev-parse-head-and-blob-pins",
+    "files": [
+      {
+        "path": "services/provider-pilot/pilot.py",
+        "gitBlobSha1": "87d4a78f202dbfdee8a303624fb1a1a07cde8cbd"
+      },
+      {
+        "path": "services/provider-pilot/test_pilot.py",
+        "gitBlobSha1": "5a47f82c2e00558df80b9626c1974fac85ce77d2"
+      }
+    ]
+  },
+  "contract": {
+    "state": {
+      "inputs": "JSON-compatible values plus explicitly injected effects",
+      "outputs": "JSON-compatible result or typed validation error",
+      "externalEffects": "none in reconstructed candidate"
+    },
+    "behavior": [
+      "validate provider/model/source tuple",
+      "default dry-run without credentials",
+      "execute only through injected or bounded provider transport",
+      "redact secrets and return unqualified receipt"
+    ],
+    "publicApi": [
+      "validate_options",
+      "make_request",
+      "parse_response",
+      "run"
+    ],
+    "invariants": [
+      "fail closed on malformed input",
+      "do not acquire credentials",
+      "do not perform live provider, deployment, promotion, or remote-write actions"
+    ]
+  },
+  "candidate": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/provider-pilot/candidate.py",
+    "independent": true,
+    "coverage": "executable core algorithm subset; omissions listed in README.md"
+  },
+  "differentialTest": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/provider-pilot/differential_test.py"
+  }
+}

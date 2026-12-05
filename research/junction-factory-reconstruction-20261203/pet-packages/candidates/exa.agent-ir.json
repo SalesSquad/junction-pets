@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.exa",
+    "slug": "exa",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/exa/pet.json",
+      "gitBlobSha": "ac0d9ead4796656d78fdb3fc22b2327c710006f5"
+    },
+    {
+      "path": "pets/exa/AGENTS.md",
+      "gitBlobSha": "e40359a85f2596c8c9538d1fef1db03b338b1a67"
+    },
+    {
+      "path": "pets/exa/evals.json",
+      "gitBlobSha": "a4fe4585d5431f6e2e2e035215d0e648855b6a12"
+    },
+    {
+      "path": "pets/exa/search-ranking.mjs",
+      "gitBlobSha": "8b4d69d66205ebd64d6452a73cc0222d83ca483e"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-exa/plugin.json",
+      "gitBlobSha": "d0818b417e27d84b551370c1c68a9d6a2ad1cadf"
+    },
+    {
+      "path": "plugins/junction-exa/assets/source-manifest.json",
+      "gitBlobSha": "80ad45ba24595f733ea1365d1869f0a5bbf8580a"
+    },
+    {
+      "path": "plugins/junction-exa/skills/junction-exa-companion/SKILL.md",
+      "gitBlobSha": "7379f723ff0772cb4974bed0632f1cba888ebc55"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "rankSuppliedResults",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-exa/plugin.json",
+      "plugins/junction-exa/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/exa/search-ranking.mjs",
+    "exports": [
+      "rankSuppliedResults"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "8b4d69d66205ebd64d6452a73cc0222d83ca483e"
+  }
+}

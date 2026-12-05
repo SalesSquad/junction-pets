@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.stoa",
+    "slug": "stoa",
+    "version": "0.3.0",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/stoa/pet.json",
+      "gitBlobSha": "d7dabca639ebd20ac7ff1006def97b928c40cc9b"
+    },
+    {
+      "path": "pets/stoa/AGENTS.md",
+      "gitBlobSha": "73bca02965f23126041b818b31a4b1a9c73a6d3a"
+    },
+    {
+      "path": "pets/stoa/evals.json",
+      "gitBlobSha": "90f7b6ceae43d237e4470bcf39588ee20d569d81"
+    },
+    {
+      "path": "pets/stoa/handoff-proof.mjs",
+      "gitBlobSha": "559db6a45b3a930396e397f5f6a5ebe32320ada4"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-stoa/plugin.json",
+      "gitBlobSha": "61a7887e5ba5247590d64b3a7ff45273a01e17ad"
+    },
+    {
+      "path": "plugins/junction-stoa/assets/source-manifest.json",
+      "gitBlobSha": "1c4637852046824d820aa89a85fcbc7aa81e3b1a"
+    },
+    {
+      "path": "plugins/junction-stoa/skills/junction-stoa-companion/SKILL.md",
+      "gitBlobSha": "49fa0ef1d9a837fe0f7d05bf070dc054c4e643f5"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "reviewHandoff",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-stoa/plugin.json",
+      "plugins/junction-stoa/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/stoa/handoff-proof.mjs",
+    "exports": [
+      "reviewHandoff"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "559db6a45b3a930396e397f5f6a5ebe32320ada4"
+  }
+}

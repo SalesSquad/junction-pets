@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "cross_product_technique_inventory",
+  "version": "1.0.0",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "factoryCompatibility": "not-applicable; no Factory PR 203 or Axiom PR 125 IR bytes/schema available locally",
+  "techniques": [
+    { "id": "evidence-kit.room-area", "path": "services/evidence-kit/methods/drawing.mjs", "gitBlobSha": "58b2cc99ae3beee5ac8972d340aa89c3bfb282a6", "behavior": "unique room text + unique simple containing outline + unique anchored area label + metric shoelace agreement", "failureBoundary": "ambiguous, curved, self-intersecting, unscaled or >2% mismatch abstains", "authorityBoundary": "declared frame/scale; no physical verification" },
+    { "id": "evidence-kit.dxf-admission", "path": "services/evidence-kit/adapters/dxf.mjs", "gitBlobSha": "3cc80ca675b9f2d96d0bff09f1c7884bd514e2c2", "behavior": "bounded ASCII DXF normalization into evidence-kit records", "failureBoundary": "unsupported/binary/oversized constructs rejected", "authorityBoundary": "parsing does not authenticate source" },
+    { "id": "stoa.grounding", "path": "solutions/stoa-blueprint-studio/src/grounding.mjs", "gitBlobSha": "1a4bc4e721dfda8849a9aa78a0557ef2d0bc3957", "behavior": "ray containment, shoelace area, exact labels, closed-unit counting, cited fail-closed answers", "failureBoundary": "unknown units, ambiguity, unsupported intent or injection abstains", "authorityBoundary": "deterministic local evidence only" },
+    { "id": "stoa.quantities", "path": "solutions/stoa-blueprint-studio/src/quantities.mjs", "gitBlobSha": "9a8f7c6d8e6f85b858cca3563574fe8f34fc62bf", "behavior": "layer-convention door/window/fixture and smallest-enclosing-room quantities", "failureBoundary": "unknown/unclassified convention abstains", "authorityBoundary": "development-drawing conventions are not universal semantics" },
+    { "id": "stoa.region-iou", "path": "solutions/stoa-blueprint-studio/benchmark/regions.mjs", "gitBlobSha": "8b0f8e5a89359f7005b6ca72afec3bf20b53f8d7", "behavior": "box intersection-over-union region scoring", "failureBoundary": "invalid/missing boxes cannot establish a match", "authorityBoundary": "overlap is not object identity" },
+    { "id": "meta.temporal-bbox-observation", "path": "services/meta-spatial/observation-contract.mjs", "gitBlobSha": "cdf59edcb3e22cc754cd26cafc7739ae41181a32", "behavior": "normalized bounding box and temporal observation contract", "failureBoundary": "schema/freshness violations rejected", "authorityBoundary": "observation is not verified identity or calibrated world geometry" },
+    { "id": "nemotron.frame-crop-binding", "path": "services/nemotron-vl/task-observation.mjs", "gitBlobSha": "34821c85dcab12fea2cc211adf9932b9a9b2825b", "behavior": "bind frame/crop dimensions, hashes and freshness", "failureBoundary": "stale or mismatched bytes/dimensions rejected", "authorityBoundary": "hash binding proves consistency, not claim truth" },
+    { "id": "nim.ocr-polygons", "path": "services/meta-spatial/retrieval-r5/nim_models.py", "gitBlobSha": "7da374a95ef597f965991838d722a11335dd5a32", "behavior": "normalize OCR polygons while preserving missing confidence", "failureBoundary": "missing confidence remains unknown rather than invented", "authorityBoundary": "OCR text/region is model observation, not verified geometry" }
+  ],
+  "sharedControls": ["exact source/entity binding", "bounded work and inputs", "explicit coordinate/scale declarations", "freshness and byte hashes", "deterministic abstention on ambiguity", "separation of observed, derived and independently verified claims"],
+  "executableBaselines": [
+    { "command": "npm test --prefix services/evidence-kit", "observed": { "exitCode": 0, "tests": 51, "pass": 51, "fail": 0, "skip": 0 } },
+    { "command": "npm run benchmark:check --prefix services/evidence-kit", "observed": { "exitCode": 0, "cases": 18, "correct": 18, "supported": 5, "abstained": 13, "externalRequests": 0 } }
+  ],
+  "coverageGaps": ["synthetic mechanics do not qualify representative documents", "browser smoke filename is outside package test glob", "no source authenticity/signature or authenticated reviewer", "no independently verified frames/alignment/calibration", "Evidence Kit excludes PDF/IFC/DWG/PLY", "curved room evidence abstains"]
+}

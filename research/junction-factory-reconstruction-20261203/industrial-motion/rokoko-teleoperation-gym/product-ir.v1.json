@@ -1,0 +1,21 @@
+{
+  "schema":"junction.reconstruction.intermediate-product-ir.v1","version":"1.0.0","id":"rokoko-teleoperation-gym",
+  "classification":"INTERMEDIATE_CONTRACT_NO_FACTORY_PRODUCT_IR_LOCATED",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","files":[
+    {"path":"solutions/rokoko-teleoperation-gym/src/engine.mjs","git_blob_sha":"154fa16683a36d72ed11ac3f1a582c6a85100900"},
+    {"path":"solutions/rokoko-teleoperation-gym/src/retarget.mjs","git_blob_sha":"ce9237e150a2eb82a2b3ff6c223bdf3c022555c1"},
+    {"path":"solutions/rokoko-teleoperation-gym/src/csv.mjs","git_blob_sha":"6a779368ee21f0530a208b1f53da9bc300bbabfa"},
+    {"path":"solutions/rokoko-teleoperation-gym/fixtures/episodes.json","git_blob_sha":"dfbe757a64c3f3976ab5e0709b78e77db6e7e77a"},
+    {"path":"solutions/rokoko-teleoperation-gym/fixtures/retarget-map.json","git_blob_sha":"276cf73b2690219b155ce8c6b04c95d59bb0d8e8"},
+    {"path":"solutions/rokoko-teleoperation-gym/fixtures/synthetic-retarget.csv","git_blob_sha":"3c2c9482ce2373793f64ec7f0f6ced715da3bd61"}]},
+  "preconditions":["episode schema motionbridge.episode.v1","synthetic or unverified-replay label","tabletop-v1 metres calibration with finite ordered bounds","3..2000 strictly increasing frames","declared goal and positive baseline"],
+  "state_data_fields":{"episode":["id","source_label","calibration","goal","baseline_ms","steps"],"frame":["at_ms","hand x/y/z/grip","tracking_quality","deadman","optional reset_ack"],"machine":["held","consecutiveHealthy","previous frame","accepted count","path and maximum speed"]},
+  "operations":["strict episode validation","RFC4180 CSV parsing and positional mapping","proper-rotation retarget with unit/time conversion","evaluate proposal safety state machine","compare unique episode cohort"],
+  "outputs":["non-actuating target proposals","trace","safety/rearm events","receipt metrics","input/config SHA-256 provenance"],
+  "failure_boundaries":["schema/calibration/nonfinite/timestamp/mapping/transform errors throw REFUSED","hazards hold rather than throw","rearm requires two consecutive healthy samples and explicit ack","candidate reconstructs engine only, not CSV/retarget parser"],
+  "authority_boundaries":["offline proposal only","actuation_authorized false","hardware_connected false","command_dispatch_enabled false","calibration acceptance is an input assumption, not a robot grant","unverified replay never becomes synthetic training candidate"],
+  "dependencies":["Node.js standard library","browser UI is separate","optional Python/MuJoCo/R learning experiments are outside engine runtime"],
+  "algorithm_control_flow":["validate envelope and frames","per frame compute dt, distance, path and speed","collect stale/rate/quality/deadman/workspace hazards","enter latched hold","count healthy frames","rearm only on second healthy frame with ack","emit proposal only while unheld","derive goal and baseline metrics"],
+  "executable_baseline":{"original":"node --test solutions/rokoko-teleoperation-gym/test/engine.test.mjs solutions/rokoko-teleoperation-gym/test/retarget.test.mjs","differential":"node --test research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-teleoperation-gym/test_candidate.mjs"},
+  "coverage_gaps":["candidate does not reconstruct CSV lexer or retarget transform","differential covers two frozen fixtures and five mutations, not all numeric boundary combinations","no Rokoko SDK, hardware, simulator, browser, provider, or learned-policy execution"]
+}

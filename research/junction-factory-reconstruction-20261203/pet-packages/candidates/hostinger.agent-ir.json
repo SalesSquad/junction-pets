@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.hostinger",
+    "slug": "hostinger",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/hostinger/pet.json",
+      "gitBlobSha": "934d5ed1b1202c6457837b68c556445742caa400"
+    },
+    {
+      "path": "pets/hostinger/AGENTS.md",
+      "gitBlobSha": "8deac7d55fbe43bc05780ccefc6b7b4315af608b"
+    },
+    {
+      "path": "pets/hostinger/evals.json",
+      "gitBlobSha": "d97feb29976511d2412ac832f5a2fd719072d030"
+    },
+    {
+      "path": "pets/hostinger/dns-review.mjs",
+      "gitBlobSha": "e1d32da9dd38c03bb5796f90ed95818bbf257d40"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-hostinger/plugin.json",
+      "gitBlobSha": "889f729e844ca24522af5084441f54cbe95f3816"
+    },
+    {
+      "path": "plugins/junction-hostinger/assets/source-manifest.json",
+      "gitBlobSha": "ac3ac0447fc2e0da8f71b7053cfb063665faffe1"
+    },
+    {
+      "path": "plugins/junction-hostinger/skills/junction-hostinger-companion/SKILL.md",
+      "gitBlobSha": "2ced9e8b38f9e9915c9385b8bdbcb94b93c8d90b"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "reviewDnsSnapshot",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-hostinger/plugin.json",
+      "plugins/junction-hostinger/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/hostinger/dns-review.mjs",
+    "exports": [
+      "reviewDnsSnapshot"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "e1d32da9dd38c03bb5796f90ed95818bbf257d40"
+  }
+}

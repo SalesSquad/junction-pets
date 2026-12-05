@@ -1,0 +1,62 @@
+{
+  "schema": "junction.browser-capability-ir/v1",
+  "irVersion": "1.0.0",
+  "status": "candidate",
+  "unit": "traffic-forensics",
+  "irKind": "ProductIR",
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "solutions/hostinger-manipulation-radar/public/traffic/core.mjs",
+    "gitBlobSha": "dd1462803e14b7b2684650a7c990a40a4183e754",
+    "entryPoint": "solutions/hostinger-manipulation-radar/public/traffic/index.html"
+  },
+  "behavior": {
+    "preconditions": [
+      "Uint8Array combined-log input within byte and line bounds"
+    ],
+    "states": [
+      "unloaded",
+      "analyzed",
+      "exportable"
+    ],
+    "dataFields": [
+      "provenance",
+      "counts",
+      "range",
+      "events",
+      "clusters",
+      "rolling",
+      "limitations"
+    ],
+    "operations": [
+      "analyzeLog",
+      "exportReport",
+      "demoLog"
+    ],
+    "outputs": [
+      "redacted normalized events",
+      "fixed-window candidates",
+      "rolling episodes",
+      "JSON report"
+    ],
+    "failures": [
+      "maximum 1 MiB",
+      "invalid UTF-8",
+      "malformed/unsupported",
+      "maximum 5000 lines",
+      "range exceeds seven days"
+    ],
+    "authorityBoundary": "Offline triage only; aliases are per import; no actor/intent verdict or automated ban.",
+    "dependencies": [],
+    "algorithmControlFlow": "strict decode/parse -> normalize IP and route -> alias -> fixed five-minute aggregation -> rolling threshold replay"
+  },
+  "executableBaseline": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/traffic-forensics/reconstruction.test.mjs",
+    "referenceImportsOriginal": true,
+    "network": false
+  },
+  "coverageGaps": [
+    "No real provider, device, payment, deployment, or company data call.",
+    "DOM pixel/layout and full browser accessibility parity not exercised."
+  ]
+}

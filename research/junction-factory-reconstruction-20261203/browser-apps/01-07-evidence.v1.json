@@ -1,0 +1,19 @@
+{
+  "schema": "junction.reconstruction-evidence.v1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "verifiedHead": true,
+  "executor": "local container; Node test runner",
+  "commands": [
+    {"command": "git rev-parse HEAD", "exitCode": 0, "stdout": "4f487d9a242838c0e751f418ee360b3b0d35b8da"},
+    {"command": "git rev-parse HEAD:<source-path> (seven paths recorded in each IR)", "exitCode": 0, "count": 7},
+    {"command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/reconstruction-a.test.mjs", "exitCode": 0, "tests": 8, "passed": 8, "failed": 0, "skipped": 0}
+  ],
+  "differentialCoverage": ["Inspect / Action built-in fixture classifications", "Lumo exact euro-to-cent parsing"],
+  "frozenAndNegativeCoverage": ["Green Edge debounce/stale/invalid", "ProofMatch as-of weighting/invalid", "Inspect threshold/missing camera/invalid", "MotionBridge low confidence/no proposal", "Hand Force Lab unknown trial/sample clamp", "Spread wrong mode/oversize ledger/filter", "Lumo ambiguous decimal"],
+  "retainedCounterexamples": [
+    {"unit": "inspect-action", "input": "threshold-touch-06", "expected": "uncertain (interval touches 0.5)"},
+    {"unit": "spread-director", "input": {"mode": "LIVE", "rows": []}, "expectedFailure": "Only labeled offline audit files accepted"},
+    {"unit": "lumo", "input": "1.234", "expectedFailure": "Invalid euro amount"}
+  ],
+  "coverageGaps": ["No Playwright/browser binary used", "No screenshot or pixel/layout comparison", "No audio/video autoplay matrix", "No real hardware, provider, network, account, dispatch, hiring, or banking calls", "Green Edge and ProofMatch reconstructions have frozen contract tests but no direct original-output differential because original input schemas are materially richer", "MotionBridge full episode aggregation not reconstructed; frame safety boundary covered"]
+}

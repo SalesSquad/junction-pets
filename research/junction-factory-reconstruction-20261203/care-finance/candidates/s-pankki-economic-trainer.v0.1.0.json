@@ -1,0 +1,73 @@
+{
+  "irVersion": "factory-reconstruction-ir/0.1.0",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "lane": "care-finance",
+  "status": "INTERMEDIATE_CONTRACT",
+  "factoryPr203Available": false,
+  "axiomPr125Available": false,
+  "id": "s-pankki-economic-trainer",
+  "kind": "ProductIRCandidate",
+  "sources": [
+    {
+      "path": "solutions/s-pankki-economic-trainer/src/coach.mjs",
+      "gitBlobSha": "78fd45a931d3f3c17571220d40d1dd3441a0be87"
+    },
+    {
+      "path": "solutions/s-pankki-economic-trainer/src/import-sponsor.mjs",
+      "gitBlobSha": "744a3b8854c12c92a2ba7d97f0fe27f5f8477762"
+    },
+    {
+      "path": "solutions/s-pankki-economic-trainer/tests/coach.test.mjs",
+      "gitBlobSha": "1d72d86e6b6a4eae916b8550d24df8044155495e"
+    }
+  ],
+  "preconditions": [
+    "nonempty single-customer rows with eight required columns",
+    "valid dates/timestamps",
+    "safe decimal cents",
+    "unique source rows"
+  ],
+  "stateData": [
+    "normalized transaction and source line",
+    "basket/group",
+    "signed change/spend/balance cents"
+  ],
+  "operations": [
+    "readTransactions",
+    "spendingSummary",
+    "budgetCapacity",
+    "planSpendingWindow",
+    "answerQuestion",
+    "selectEvidenceRows"
+  ],
+  "outputs": [
+    "refusal|budget|category|basket|summary with source citations",
+    "illustrative capacity/plan and caveats"
+  ],
+  "failures": [
+    "malformed/mixed/duplicate/unsafe input",
+    "ambiguous latest balance",
+    "invalid assumptions/window",
+    "bank action, guarantee or third-party request refuses before calculation"
+  ],
+  "authority": [
+    "local historical synthetic arithmetic only",
+    "no bank/model/network/payment/login/live balance or forecast authority"
+  ],
+  "dependencies": [
+    "Node built-ins and Intl"
+  ],
+  "algorithm": [
+    "integer cents and BigInt totals",
+    "classify allowlisted categories; retain unknown",
+    "zero non-consumption movements",
+    "latest timestamp balance per account",
+    "subtract explicit reserves",
+    "intent refusal precedes read-only question routing"
+  ],
+  "baseline": [
+    "node --test solutions/s-pankki-economic-trainer/tests/*.test.mjs",
+    "node --test solutions/s-pankki-economic-trainer/qualification/qualification.test.mjs"
+  ],
+  "reconstruction": "reconstructed/economic-trainer.mjs"
+}

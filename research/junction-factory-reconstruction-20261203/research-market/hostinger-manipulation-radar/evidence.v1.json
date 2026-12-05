@@ -1,0 +1,59 @@
+{
+  "evidence_version": "1.0.0",
+  "observed_at_utc": "2026-12-03T00:00:00Z",
+  "executor": "local container; Node.js v22.22.2",
+  "source_commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "source_commit_verified": {
+    "command": "git rev-parse HEAD",
+    "exit_code": 0,
+    "stdout": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "factory_pr_203": "unavailable; no actual Factory IR found in supplied repository snapshot",
+  "axiom_pr_125": "unavailable; no actual Axiom IR found in supplied repository snapshot",
+  "selector_verification_claimed": false,
+  "source_blobs": {
+    "solutions/hostinger-manipulation-radar/public/detector.mjs": "ac0f5d4ed72e9e51f42437c0e20b264f7b3d983e",
+    "solutions/hostinger-manipulation-radar/public/scenarios.mjs": "c8c5364fc039633df9bf6e532f1e83b5ebaa9ebd",
+    "solutions/hostinger-manipulation-radar/public/generator.mjs": "a7cbe48ff3a6d00bb97135956c5ab853b4487bfd",
+    "solutions/hostinger-manipulation-radar/tests/radar.test.mjs": "e6673192534bf0d67466fb59ee96d190461d262d"
+  },
+  "checks": [
+    {
+      "command": "node research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/baseline-reference.mjs",
+      "exit_code": 0,
+      "result": "regenerated frozen baseline"
+    },
+    {
+      "command": "node --test solutions/hostinger-manipulation-radar/tests/radar.test.mjs",
+      "exit_code": 0,
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/differential.test.mjs research/junction-factory-reconstruction-20261203/research-market/mariadb-wikipedia-time/differential.test.mjs",
+      "exit_code": 0,
+      "aggregate_tests": 20,
+      "aggregate_passed": 20,
+      "aggregate_failed": 0
+    }
+  ],
+  "candidate_sha256": "869534f565f646c1d99b4efe42b6aaaa011be8473eb3905df570a2b47c6cfea3",
+  "frozen_vectors_sha256": "8e66e9236c7a3ab18d003ecd24b97397f1474dac24bc16b63c5021d8666d7801",
+  "counterexamples": [
+    {
+      "id": "burst",
+      "observation": "seven accounts inside timing window without shared payload are not reviewed"
+    },
+    {
+      "id": "wire",
+      "observation": "declared syndication subtracts 35 points; supplied attribution remains unverified"
+    }
+  ],
+  "coverage_gaps": [
+    "No HTTP/UI/traffic/graph/coordination/service/deployment differential",
+    "No real provider, labelled-data, browser, Hostinger coupon, or public deployment test",
+    "No complexity profiling at 400 maximally linked events"
+  ]
+}

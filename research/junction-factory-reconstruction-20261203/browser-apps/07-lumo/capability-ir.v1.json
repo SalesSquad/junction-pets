@@ -1,0 +1,60 @@
+{
+  "schema": "junction.browser-capability-ir.v1",
+  "candidateVersion": "1.0.0",
+  "contractStatus": "intermediate-contract; no verified Factory Product IR or Agent IR was present in the inspected Junction tree",
+  "unit": {
+    "directory": "lumo",
+    "name": "Lumo"
+  },
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "entryPath": "solutions/s-pankki-economic-trainer/src/coach.mjs",
+    "gitBlobSha1": "78fd45a931d3f3c17571220d40d1dd3441a0be87",
+    "verifiedBy": "git rev-parse HEAD and git rev-parse HEAD:<path>"
+  },
+  "behavior": {
+    "preconditions": [
+      "single-customer validated transaction rows; exact cents/timestamps/categories; assumptions explicit"
+    ],
+    "stateAndDataFields": [
+      "transactions",
+      "selected evidence rows",
+      "month/baskets",
+      "latest balances",
+      "buffers",
+      "plan steps"
+    ],
+    "operations": [
+      "parse exact euros/timestamps",
+      "read transactions",
+      "summarize spending",
+      "calculate budget capacity/window",
+      "answer bounded questions"
+    ],
+    "outputs": [
+      "explainable cent-exact summary/capacity/plan with cited rows"
+    ],
+    "failureBoundaries": [
+      "ambiguous/unsafe amount, mixed customers, timestamps, categories or totals refused"
+    ],
+    "authorityBoundaries": [
+      "education only; no account connectivity, transfer, advice, provider/model authority"
+    ],
+    "dependencies": [
+      "standards browser APIs",
+      "local static assets/fixtures",
+      "no provider calls"
+    ],
+    "algorithmControlFlow": "normalize -> exact-cent parse -> validate rows and tenant -> select bounded evidence -> arithmetic oracle -> explanatory response"
+  },
+  "executableBaseline": {
+    "original": "solutions/s-pankki-economic-trainer/src/coach.mjs",
+    "reconstruction": "07-lumo/reconstruction.v1.mjs",
+    "test": "reconstruction-a.test.mjs"
+  },
+  "coverageGaps": [
+    "no pixel/layout differential",
+    "no real browser automation or accessibility tree capture",
+    "media/device/provider interactions not exercised"
+  ]
+}

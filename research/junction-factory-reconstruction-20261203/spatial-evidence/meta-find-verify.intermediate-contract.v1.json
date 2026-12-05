@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "intermediate_contract",
+  "factoryCompatibility": "unverified-no-local-factory-pr-203-or-axiom-pr-125-schema",
+  "id": "meta-find-verify.spatial-find-verify",
+  "version": "1.0.0-reconstruction.1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "originalAvailability": { "solution": "scaffold-only", "referencedPr60Commit": "fb90ab5a6206aac12f96862dbdd486d593656843", "referencedPr60ObjectAvailable": false, "executableBaseline": "apps/meta-resume-web/scenario.mjs", "baselineRelationship": "local synthetic successor, not the missing original" },
+  "sources": [
+    { "path": "solutions/meta-find-verify/solution.json", "gitBlobSha": "f07d00663907c2927ca1049d7d4c4def47f9c636", "role": "declared objective and stage" },
+    { "path": "solutions/meta-find-verify/ARCHITECTURE.md", "gitBlobSha": "40265711ae3f6e843f030d7a17ea8884d2c0f865", "role": "explicit planned state" },
+    { "path": "apps/meta-resume-web/state.mjs", "gitBlobSha": "fb4214ce25c535c0258e853e65e33ed9f15517e9", "role": "executable successor reducer baseline" },
+    { "path": "apps/meta-resume-web/scenario.mjs", "gitBlobSha": "73ad7f6520b4858975aa33afc16972fce7cc39b5", "role": "executable successor behavior fixture" }
+  ],
+  "candidate": { "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/src/meta-find-verify.mjs", "implementation": "independent provider-free deterministic implementation" },
+  "preconditions": ["bounded sightings array (<=10000)", "exact normalized label of at least two characters", "finite observation clock and metric 3D coordinates", "explicit consent and source/frame binding", "positive age and distance policies"],
+  "stateFields": ["sightings[].label", "sightings[].observedAtMs", "sightings[].positionM", "sightings[].sourceId", "sightings[].frameDigest", "sightings[].consent"],
+  "operations": ["find latest exact-label eligible sighting", "verify a fresh independently bound candidate within metric tolerance"],
+  "outputs": ["found", "verified", "abstained", "evidence source IDs", "deterministic verification receipt SHA-256"],
+  "failures": ["INVALID_SIGHTINGS", "INVALID_QUERY", "INVALID_POLICY", "NO_ELIGIBLE_SIGHTING", "CANDIDATE_UNBOUND", "NON_INDEPENDENT_CANDIDATE", "SPATIAL_MISMATCH"],
+  "authorityBoundaries": ["no camera, microphone, glasses, identity, provider, host, memory, grant or effect authority", "consent is caller-supplied and not authenticated", "distance is computed only in a caller-declared shared frame", "SHA-256 receipt is integrity metadata, not authenticity"],
+  "dependencies": ["Node.js crypto only", "caller-provided consented observations in one calibrated metric frame"],
+  "algorithm": ["validate bounded inputs", "normalize exact label", "filter consent/future/age/source/coordinate failures", "select newest then source-ID tie break", "require independent candidate source and frame", "compute Euclidean distance", "fail closed outside tolerance", "hash canonical receipt fields"],
+  "executableBaseline": { "command": "node apps/meta-resume-web/scenario.mjs", "expectedScope": "synthetic successor only" },
+  "coverageGaps": ["missing referenced PR60 object prevents original differential freeze", "no physical-device/calibration/identity verification", "candidate does not reconstruct successor command journal/UI authority reducer", "Factory/Axiom schema compatibility unavailable"]
+}

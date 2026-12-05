@@ -1,0 +1,16 @@
+{
+  "ir_version":"junction.factory-intermediate/v1",
+  "kind":"intermediate_reconstruction",
+  "unit":"aiven-platform-untrusted-content-framing",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","path":"services/aiven-platform/untrusted.mjs","git_blob_sha":"ea6825a7d85c858f043ce64e546dba67e3096354"},
+  "preconditions":["attachments is an array of objects with content and source coercible to string", "request string assumed by composeTurn"],
+  "state":{"persistent":false,"fields":[]},
+  "operations":["frameUntrusted(attachments)","composeTurn(userRequest, attachments)"],
+  "outputs":{"frameUntrusted":"consecutive untrusted XML-like blocks, with one-based ids, escaped text and escaped attribute line breaks", "composeTurn":"original userRequest unchanged when no attachments; otherwise appended framing instruction plus blocks"},
+  "failure_authority_boundaries":["This is prompt framing, not an authorization or injection-proof boundary.","The host must classify data and enforce policy; pattern scanning is heuristic.","Malformed entries may throw native property/coercion errors."],
+  "dependencies":["JavaScript String conversion and replace regexes"],
+  "algorithm":"Escape &, <, >, double and single quotes in content; in source attribute additionally encode CR/LF/TAB; number blocks from one; append warning wrapper only when attachments nonempty.",
+  "executable_baseline":"untrusted-framing-reconstruction.mjs",
+  "tests":"differential.test.mjs",
+  "classification":"Intermediate IR candidate; services/aiven-platform is a capability re-export, not a Factory-native product manifest."
+}

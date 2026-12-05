@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "intermediate_contract",
+  "factoryCompatibility": "unverified-no-local-factory-pr-203-or-axiom-pr-125-schema",
+  "id": "stoa-blueprint-studio.grounded-spatial-evidence",
+  "version": "1.0.0-reconstruction.1",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sources": [
+    { "path": "solutions/stoa-blueprint-studio/src/grounding.mjs", "gitBlobSha": "1a4bc4e721dfda8849a9aa78a0557ef2d0bc3957", "role": "original oracle implementation" },
+    { "path": "solutions/stoa-blueprint-studio/src/dxf.mjs", "gitBlobSha": "4fda7d451509f3e5355139ab810b6a8dbb36f774", "role": "bounded parser" },
+    { "path": "solutions/stoa-blueprint-studio/src/demo.mjs", "gitBlobSha": "4c55d4deb87e791e3a735e364e9847e58cda9056", "role": "synthetic frozen fixture" },
+    { "path": "solutions/stoa-blueprint-studio/tests/grounding.test.mjs", "gitBlobSha": "09b78aaf4b834d9d19071903f6ad86ef5a99daf9", "role": "original behavior tests" }
+  ],
+  "candidate": { "path": "research/junction-factory-reconstruction-20261203/spatial-evidence/src/stoa-grounding.mjs", "implementation": "clean-room subset; imports no original behavior module" },
+  "preconditions": ["drawing has <=12000 entities", "supported straight closed ROOM_OUTLINE/UNIT_OUTLINE geometry", "area uses unique exact room number and unique containing polygon", "unique m2 annotation", "DXF INSUNITS maps to inches/feet/mm/cm/metres", "annotation and shoelace area agree within 2%"],
+  "stateFields": ["drawing filename/sha256/format/units/unitsLabel", "entity id/type/layer/points/closed/unsupportedGeometry/text/x/y"],
+  "operations": ["polygon area", "point-in-polygon", "exact room-label count", "closed unit-outline count", "cross-checked room area", "deterministic abstention"],
+  "outputs": ["supported or abstained status", "answer/explanation/metric", "entity-bound evidence", "source metadata", "evidence level and deterministic inference declaration"],
+  "failures": ["invalid or oversized payload throws", "short/long/instruction-like question abstains", "ambiguous label/room/boundary/annotation abstains", "unknown units abstain", "open/unsupported geometry abstains", "area disagreement beyond 2% abstains", "unsupported intent abstains"],
+  "authorityBoundaries": ["no external inference or automatic effects", "source coordinates are evidence links, not source authenticity", "declared units/frame are not physically calibrated", "subset excludes IFC/raster/review/revision and advanced quantity conventions"],
+  "dependencies": ["Node.js standard runtime", "caller-provided parsed drawing entities"],
+  "algorithm": ["validate payload/question", "classify area/count intent", "select exact source entities", "prove closed positive geometry", "ray-cast containment", "shoelace area and metric conversion", "2% cross-check", "emit citations or empty-evidence abstention"],
+  "executableBaseline": { "command": "npm test --prefix solutions/stoa-blueprint-studio", "observedAtSource": { "total": 54, "pass": 53, "fail": 0, "skip": 1 } },
+  "differentialReference": { "command": "npm test --prefix research/junction-factory-reconstruction-20261203/spatial-evidence", "frozenCases": 7, "negativeCounterexampleGroups": 3 },
+  "coverageGaps": ["optional official sponsor DXF absent", "candidate reconstructs grounding subset only", "no curved geometry, IFC, raster/OCR, review, revision comparison or HTTP reconstruction", "Factory/Axiom schema compatibility unavailable"]
+}

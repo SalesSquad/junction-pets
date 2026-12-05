@@ -1,0 +1,14 @@
+{
+  "evidenceVersion": 1,
+  "recordedAt": "2026-12-03T00:00:00Z",
+  "sourceCommitVerifiedBy": "git cat-file -t 4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sourceCommitResult": {"exitCode": 0, "stdout": "commit"},
+  "sourceGitBlob": "1ea4ac0da1d804a1c456eb9e4803c62a54bb447b",
+  "commands": [
+    {"command": "node --test solutions/tieto-earned-trust/review.test.mjs", "exitCode": 0, "tests": 10, "passed": 10, "failed": 0},
+    {"command": "node --test research/junction-factory-reconstruction-20261203/trade-ledger/tieto-earned-trust/candidate.test.mjs", "exitCode": 0, "tests": 2, "passed": 2, "failed": 0}
+  ],
+  "candidateSha256": "2d3a6461e3b8df026ea284e678c5e84041a11abefa6e50dabbd2cafc4f7bc5d8",
+  "retainedCounterexamples": ["one-byte receipt mutation is refused", "unsupported approve decision is refused", "declaration cannot set authentication or verified evidence"],
+  "coverageGaps": ["candidate compares the eight revision-derived observable rows and UNKNOWN count, not exact prose of all original rows", "browser UI and serialization are not reconstructed", "referenced compiler artifacts and original SDK environment were not executed or authenticated"]
+}

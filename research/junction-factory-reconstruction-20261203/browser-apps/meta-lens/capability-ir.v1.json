@@ -1,0 +1,75 @@
+{
+  "schema": "junction.browser-capability-ir/v1",
+  "irVersion": "1.0.0",
+  "status": "candidate",
+  "unit": "meta-lens",
+  "irKind": "AgentIR",
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "path": "apps/meta-resume-web/state.mjs",
+    "gitBlobSha": "fb4214ce25c535c0258e853e65e33ed9f15517e9",
+    "entryPoint": "apps/meta-resume-web/index.html"
+  },
+  "behavior": {
+    "preconditions": [
+      "synthetic fixture session; exact v1 command envelope and expected revision"
+    ],
+    "states": [
+      "active",
+      "interrupted",
+      "completed"
+    ],
+    "dataFields": [
+      "taskId",
+      "revision",
+      "status",
+      "steps",
+      "evidence",
+      "proposal"
+    ],
+    "operations": [
+      "confirmStep",
+      "correctStep",
+      "interrupt",
+      "observe",
+      "resume",
+      "revokeEvidence",
+      "revokeCapture"
+    ],
+    "outputs": [
+      "state snapshot",
+      "command replay marker",
+      "bounded journal",
+      "events"
+    ],
+    "failures": [
+      "INVALID_COMMAND",
+      "WRONG_TASK",
+      "REVISION_CONFLICT",
+      "COMMAND_COLLISION",
+      "AUTHORITY_REQUIRED",
+      "UNKNOWN_STEP",
+      "STEP_ORDER",
+      "WRONG_STATUS",
+      "UNKNOWN_EVIDENCE",
+      "SUBJECT_MISMATCH",
+      "EVIDENCE_UNAVAILABLE",
+      "NOT_OBSERVED",
+      "JOURNAL_FULL"
+    ],
+    "authorityBoundary": "Only visible UI may mutate, except WebMCP resume; fixture observations are not real capture authority.",
+    "dependencies": [
+      "fixture.mjs"
+    ],
+    "algorithmControlFlow": "validate exact envelope -> task/authority/idempotency/revision gates -> operation transition -> revision/journal/event"
+  },
+  "executableBaseline": {
+    "command": "node --test research/junction-factory-reconstruction-20261203/browser-apps/meta-lens/reconstruction.test.mjs",
+    "referenceImportsOriginal": true,
+    "network": false
+  },
+  "coverageGaps": [
+    "No real provider, device, payment, deployment, or company data call.",
+    "DOM pixel/layout and full browser accessibility parity not exercised."
+  ]
+}

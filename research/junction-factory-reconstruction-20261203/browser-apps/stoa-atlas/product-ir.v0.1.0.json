@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractStatus": "intermediate-product-ir-candidate",
+  "unit": "stoa-atlas",
+  "product": "Stoa Atlas Blueprint Studio",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "catalogOrdinal": 16,
+  "source": {
+    "entryPoint": "solutions/stoa-blueprint-studio/public/index.html",
+    "files": [
+      {
+        "path": "solutions/stoa-blueprint-studio/public/app.js",
+        "gitBlobSha": "c91a47c4b26811ecab92922023fb1cc179727e82"
+      },
+      {
+        "path": "solutions/stoa-blueprint-studio/src/dxf.mjs",
+        "gitBlobSha": "4fda7d451509f3e5355139ab810b6a8dbb36f774"
+      },
+      {
+        "path": "solutions/stoa-blueprint-studio/src/grounding.mjs",
+        "gitBlobSha": "1a4bc4e721dfda8849a9aa78a0557ef2d0bc3957"
+      },
+      {
+        "path": "solutions/stoa-blueprint-studio/src/demo.mjs",
+        "gitBlobSha": "4c55d4deb87e791e3a735e364e9847e58cda9056"
+      }
+    ]
+  },
+  "behavior": {
+    "preconditions": [
+      "Static assets served in a modern browser; inputs satisfy the stated local schema unless testing refusal.",
+      "No provider credentials or production authority are assumed."
+    ],
+    "stateFields": [
+      "drawing",
+      "result",
+      "selected entity",
+      "zoom",
+      "busy",
+      "answerId",
+      "review"
+    ],
+    "operations": [
+      "load demo",
+      "import bounded DXF/IFC",
+      "ask drawing question",
+      "select cited entity",
+      "zoom"
+    ],
+    "outputs": [
+      "grounded answer/abstention",
+      "entity citations",
+      "drawing/evidence views"
+    ],
+    "failures": [
+      "oversize/malformed drawing",
+      "unsupported question",
+      "ambiguous/ungrounded evidence",
+      "HTTP import/ask failure"
+    ],
+    "authorityBoundary": "Read-only analysis; no CAD mutation, construction instruction, or external action.",
+    "dependencies": [
+      "same-origin /api/demo,/api/import-dxf,/api/import-ifc,/api/ask",
+      "SVG DOM"
+    ],
+    "algorithmControlFlow": "Parse bounded group stream into typed entities and bounds; classify supported intent; answer only from source entities; otherwise abstain."
+  },
+  "executableBaselineReference": "node --test solutions/stoa-blueprint-studio/tests/grounding.test.mjs solutions/stoa-blueprint-studio/tests/workspace.test.mjs",
+  "reconstruction": {
+    "implementation": "reconstruction.mjs",
+    "test": "reconstruction.test.mjs",
+    "independence": "Clean-room small behavioral kernel derived from observed input/output contract; does not import or wrap original implementation.",
+    "coverageGap": "Browser DOM layout, CSS/pixels, accessibility tree, and optional/real provider integration are not differentially exercised."
+  }
+}

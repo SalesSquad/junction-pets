@@ -1,0 +1,18 @@
+{
+  "schema":"junction.reconstruction.intermediate-product-ir.v1","version":"1.0.0","id":"rokoko-hand-force-lab",
+  "classification":"INTERMEDIATE_CONTRACT_NO_FACTORY_PRODUCT_IR_LOCATED",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","files":[
+    {"path":"solutions/rokoko-hand-force-lab/glove.py","git_blob_sha":"9c2a50bd858a64ac7b21cd1ef19032b7c54ccaa9"},
+    {"path":"solutions/rokoko-hand-force-lab/lab.py","git_blob_sha":"cca9fcbe6416406815f15d1cec4a39ad96aff431"},
+    {"path":"solutions/rokoko-hand-force-lab/hand.py","git_blob_sha":"e48d4763f2a49bd34e7b0a4ac2f65447c369b55b"}]},
+  "preconditions":["grasp is power or pinch","closure is finite","simulation path additionally requires MuJoCo, SciPy, NumPy and vendored Shadow Hand XML"],
+  "state_data_fields":{"glove":["kind","60Hz sample clock","35ms latency buffer","per-digit current and filtered closure"],"tactile":["100Hz sample clock","per-sensor gain","finger forces N","shear N"],"pose":["finger joint radians","palm-frame points metres"]},
+  "operations":["construct human finger chain","create grasp closure pose","retarget fingertips using bounded least-squares","sample/filter delayed noisy glove stream","sum four-finger tactile grip","apply actuator targets clamped to control ranges"],
+  "outputs":["robot actuator target map","human skeleton millimetres","per-digit retarget error metres","force/scenario result JSON and optional video"],
+  "failure_boundaries":["unknown grasp or invalid reconstruction input refuses","original build_lut writes a cwd-relative cache","missing MuJoCo/model/dependencies prevents physical baseline","optimization and simulation have no hardware guarantee"],
+  "authority_boundaries":["synthetic simulated glove only","no Rokoko SDK/device input","MuJoCo actuator writes remain in-process simulation","not authority to command hardware or promote a learned model"],
+  "dependencies":["Python","original: numpy scipy mujoco imageio and Shadow Hand model","candidate: Python standard library"],
+  "algorithm_control_flow":["interpolate operator closure into finger angles","forward-kinematics produces human tips","scale knuckle-to-tip vectors","bounded solvers fit robot joints","60Hz delayed samples are exponentially smoothed","controls are clamped","MuJoCo steps and contact forces feed tactile/scenario logic"],
+  "executable_baseline":{"original":"cd solutions/rokoko-hand-force-lab && NORENDER=1 python glove.py","candidate":"python -m unittest research/junction-factory-reconstruction-20261203/industrial-motion/rokoko-hand-force-lab/test_candidate.py"},
+  "coverage_gaps":["MuJoCo unavailable in reconstruction executor","thumb nonlinear solve, LUT numerical parity, rendering, contact dynamics and scenario tasks not differentially executed","frozen pure-kinematics vectors cover only two index poses"]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.valio-aimo",
+    "slug": "valio-aimo",
+    "version": "0.2.1",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/valio-aimo/pet.json",
+      "gitBlobSha": "ca8e25d876fbbaa7dbbd508cf265430a1d8898da"
+    },
+    {
+      "path": "pets/valio-aimo/AGENTS.md",
+      "gitBlobSha": "8a9b35d54f1ecfffeeaaac562fe264614f9c8d8e"
+    },
+    {
+      "path": "pets/valio-aimo/evals.json",
+      "gitBlobSha": "44d648216889a55924947ac74604b72406b4e578"
+    },
+    {
+      "path": "pets/valio-aimo/recipe-scale.mjs",
+      "gitBlobSha": "3aec131fa41d06617c03fa758feb51d302fc5b18"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-valio-aimo/plugin.json",
+      "gitBlobSha": "f8d6f7abf25076b2be231d7c99d83c3b224d0cce"
+    },
+    {
+      "path": "plugins/junction-valio-aimo/assets/source-manifest.json",
+      "gitBlobSha": "4a0647744c4527aff1507ab1dd6e3259579e9af4"
+    },
+    {
+      "path": "plugins/junction-valio-aimo/skills/junction-valio-aimo-companion/SKILL.md",
+      "gitBlobSha": "ea18618613c7355b2a3e79e423bbd5c8e4f821a3"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "scaleFictionalRecipe",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-valio-aimo/plugin.json",
+      "plugins/junction-valio-aimo/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/valio-aimo/recipe-scale.mjs",
+    "exports": [
+      "scaleFictionalRecipe"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "3aec131fa41d06617c03fa758feb51d302fc5b18"
+  }
+}

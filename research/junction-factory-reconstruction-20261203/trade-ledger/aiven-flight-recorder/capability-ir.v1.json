@@ -1,0 +1,22 @@
+{
+  "irVersion":"trade-ledger.capability-ir.intermediate.v1",
+  "status":"intermediate-contract-factory-product-ir-unavailable",
+  "unit":"aiven-flight-recorder",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","immutableVerifiedBy":"git rev-parse HEAD","files":[
+    {"path":"solutions/aiven-flight-recorder/core.mjs","gitBlob":"f525ebfd4bee35b9f5527d4149ef5a6e99e27dc1","role":"scenario orchestration and measurement"},
+    {"path":"solutions/aiven-flight-recorder/memory.mjs","gitBlob":"2f53174310d00452b136d9af4d30d3332ded6a25","role":"offline executable adapter"},
+    {"path":"solutions/aiven-flight-recorder/live.mjs","gitBlob":"7a575141a0a3347340a38a9f45a6773d25332bbf","role":"Aiven adapter and persistence schema"},
+    {"path":"solutions/aiven-flight-recorder/tests/core.test.mjs","gitBlob":"069ba733db27d4aef023cec10502666c5affd316","role":"original assertions"}
+  ]},
+  "behavior":{"preconditions":["actions > 0","duplicateEvery > 1","0 < crashAt < actions","adapter implements reset/writeWithOutbox/relay/consume/effects/auditOrderOk"],
+    "stateDataFields":{"action":["seq:int","tenant:string","key:string","effect:string"],"outbox":["id","published","message"],"log":["partition","offset","message"],"consumer":["group","committedOffsetPerPartition","processedKeys"],"effect":["tenant","seq","effect"]},
+    "operations":["plan deterministic tenant-striped actions","baseline queue with blind retry then destructive crash","transactional task-plus-outbox write","two-pass at-least-once relay","idempotent consume with crash after effect commit before offset commit","redelivery consume","dry-run full replay","per-tenant order audit","compare target invariants"],
+    "outputs":["expected","executed","duplicates","lost","logMessages","redeliveredAfterCrash","duplicatesSuppressed","replayMessages","replayNewEffects","auditOrderPerTenant","verdict"],
+    "failures":["RangeError for invalid schedule","adapter/storage/transport failures propagate","target verdict fails if duplicates/loss/replay side effects/order violation"],
+    "authorityBoundaries":["offline candidate performs no network or provider calls","live credentials come only from environment","consumer effects are synthetic rows, not real email sends","adapter owns storage and transport; orchestrator owns schedule and measurements"],
+    "dependencies":{"offline":["Python 3 standard library for reconstruction","Node.js for original baseline"],"liveOriginalOnly":["kafkajs","pg","Aiven Kafka","Aiven PostgreSQL","TLS files and provider configuration"]},
+    "algorithmControlFlow":["validate and plan N actions","baseline duplicates each kth action and truncates at crash delivery","recorder persists all actions with outbox","relay publishes every row and republishes each kth row","consumer inserts processed key and effect atomically","first consume halts before committing crash offset","second consume observes one redelivery and drains log","audit replay sees all messages but would execute none","measure exact-once effects and tenant order"]},
+  "executableBaseline":{"command":"node --test solutions/aiven-flight-recorder/tests/core.test.mjs","fixture":"fixtures/original-baseline.v1.json"},
+  "reconstruction":{"implementation":"reconstructed.py","test":"python3 -m unittest discover -s research/junction-factory-reconstruction-20261203/trade-ledger/aiven-flight-recorder/tests -v","independence":"Python state-machine implementation; imports no original modules and does not wrap or invoke original code"},
+  "coverageGaps":["No Aiven credentials or provider calls authorized; live Kafka/PostgreSQL adapter not differentially executed","No Factory PR 203 Product IR was present in local refs and this checkout has no configured remote","JavaScript numeric edge cases beyond ordinary positive integer scenarios are not qualified"]
+}

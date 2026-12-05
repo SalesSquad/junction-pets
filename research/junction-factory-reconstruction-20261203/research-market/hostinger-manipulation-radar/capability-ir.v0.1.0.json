@@ -1,0 +1,135 @@
+{
+  "ir_version": "0.1.0",
+  "ir_kind": "intermediate_capability_contract",
+  "status": "INTERMEDIATE_CONTRACT_FACTORY_AND_AXIOM_IR_UNAVAILABLE",
+  "source_commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "lane": "research-market",
+  "provider_calls": false,
+  "unit": "hostinger-manipulation-radar",
+  "source_artifacts": [
+    {
+      "path": "solutions/hostinger-manipulation-radar/public/detector.mjs",
+      "git_blob_sha": "ac0f5d4ed72e9e51f42437c0e20b264f7b3d983e",
+      "role": "implementation"
+    },
+    {
+      "path": "solutions/hostinger-manipulation-radar/public/scenarios.mjs",
+      "git_blob_sha": "c8c5364fc039633df9bf6e532f1e83b5ebaa9ebd",
+      "role": "fixture index"
+    },
+    {
+      "path": "solutions/hostinger-manipulation-radar/public/generator.mjs",
+      "git_blob_sha": "a7cbe48ff3a6d00bb97135956c5ab853b4487bfd",
+      "role": "fixture generator"
+    },
+    {
+      "path": "solutions/hostinger-manipulation-radar/tests/radar.test.mjs",
+      "git_blob_sha": "e6673192534bf0d67466fb59ee96d190461d262d",
+      "role": "behavior tests"
+    }
+  ],
+  "behavior_preconditions": [
+    "input is an array with at most 400 JSON-serializable event objects and at most 524288 UTF-8 bytes",
+    "each event has a unique nonempty id, nonempty account, and Date-parseable time",
+    "execution supplies TextEncoder, URL, Unicode property escapes, and deterministic ECMAScript sorting"
+  ],
+  "state_and_data_fields": {
+    "event_input": [
+      "id",
+      "account",
+      "time",
+      "text",
+      "url",
+      "amplifies",
+      "accountAgeDays",
+      "attribution"
+    ],
+    "normalized_event": [
+      "id",
+      "account",
+      "time",
+      "ms",
+      "text",
+      "url",
+      "amplifies",
+      "accountAgeDays",
+      "attribution"
+    ],
+    "finding": [
+      "id",
+      "score",
+      "review",
+      "status",
+      "events",
+      "accountCount",
+      "peak",
+      "signals",
+      "links",
+      "start",
+      "end",
+      "uncertainty"
+    ],
+    "policy": {
+      "threshold": 65,
+      "window_seconds": 60,
+      "link_horizon_hours": 24
+    }
+  },
+  "operations": [
+    {
+      "name": "validate",
+      "output": "chronologically sorted normalized events",
+      "failures": [
+        "Events must be an array.",
+        "Limit: 400 events.",
+        "Limit: 512 KiB of event data.",
+        "Invalid event N.",
+        "Invalid or duplicate event N."
+      ]
+    },
+    {
+      "name": "canonicalURL",
+      "output": "lowercase hostname plus path or empty string"
+    },
+    {
+      "name": "analyze",
+      "output": "offline deterministic report with connected findings and eight scored signals",
+      "options": {
+        "omit": "signal keys whose effective points become zero while originalPoints remains"
+      }
+    }
+  ],
+  "algorithm_control_flow": [
+    "sanitize bounded strings, validate uniqueness and timestamp, sort by time/id",
+    "compare pairs within 24 hours; link on same canonical URL, >=0.72 token Jaccard, or same amplification target",
+    "union linked events into components",
+    "derive peak distinct accounts in 60 seconds and signal points",
+    "clamp aggregate to 0..100; review requires score >=65, timing signal, and at least three positive signals",
+    "sort findings by descending score then id"
+  ],
+  "outputs": {
+    "mode": "SYNTHETIC / OFFLINE_DETERMINISTIC",
+    "side_effects": "none",
+    "determinism": "input-order invariant for admitted events"
+  },
+  "authority_boundaries": [
+    "review aid only; coordination is not deception, intent, automation, identity, belief, or protected-trait inference",
+    "scores are fixed rule points, not probabilities",
+    "supplied ages and attribution are not independently verified",
+    "no enforcement, persistence, telemetry, scraping, provider access, or deployment"
+  ],
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22 Web-compatible URL and TextEncoder"
+    ],
+    "external": []
+  },
+  "executable_baseline_reference": "node research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/baseline-reference.mjs",
+  "candidate": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/reconstruction.mjs",
+  "frozen_vectors": "research/junction-factory-reconstruction-20261203/research-market/hostinger-manipulation-radar/fixtures/original-vectors.json",
+  "coverage_gaps": [
+    "HTTP/UI, graph, coordination, traffic, benchmark, service and deployment behaviors excluded",
+    "held-out label metrics excluded to avoid treating labels as runtime inputs",
+    "resource exhaustion beyond the declared max-size vector not profiled"
+  ]
+}

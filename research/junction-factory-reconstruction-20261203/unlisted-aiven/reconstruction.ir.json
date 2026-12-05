@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "ir_version": "junction-factory-reconstruction.ir.v1",
+  "work_id": "junction-factory-reconstruction-20261203/unlisted-aiven",
+  "source": { "repository": "junction-pets", "required_commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da", "observed_head": "4f487d9a242838c0e751f418ee360b3b0d35b8da", "observed_tree": "d9d0bd43f8c5c98d90a29fcc874615c8877f0719", "head_match": true },
+  "factory_reuse": { "status": "unavailable", "contract_status": "intermediate", "note": "No Factory IR or research tree exists in this immutable checkout; this IR is derived directly from Junction source and tests and must not be represented as Factory-validated." },
+  "units": [
+    {
+      "id": "aiven-decision-bridge", "kind": "deterministic_transition",
+      "state": { "Proposal": { "required": ["operation", "target", "parameters", "reason", "risk", "reversible", "owner_role", "rollback"] }, "HostContext": { "required_string": ["adoptionId", "agentVersionId", "authorityRevision", "conversationId", "chibi"] }, "PendingAction": { "state": "pending", "version": "1", "hash": "sha256(lowercase hex)" } },
+      "behavior": ["canonical recursively sorts object keys while preserving array order", "accept only proposals exactly equal to a host-supplied {operation,target,parameters} intent", "bind proposal plus adoption, agent version, and authority revision into proposal_hash", "bind operation, target, and parameters into payload_hash", "emit deterministic action id and idempotency key", "return approve/decline binding without execution"],
+      "algorithm": { "canonicalization": "JSON primitives; arrays in order; object own enumerable keys lexicographically sorted", "transition": "ValidatedResponse × HostContext × TrustedIntent[] -> PendingAction[]", "effects": [] },
+      "candidate_scope": ["canonical", "pendingActions for already schema-validated plain JSON", "decisionFor"],
+      "original_only": ["Ajv response.v1/v2 validation", "bounded safe-JSON/proxy/getter/cycle guard", "official-host validation", "high-risk normalization", "lint repair diagnostics"],
+      "pins": [
+        {"path":"solutions/aiven-decision-bridge/bridge.mjs","blob":"70842bf1184ee82f067255c62f320067121079c2"},
+        {"path":"solutions/aiven-decision-bridge/lint.mjs","blob":"84bbac3468b9b2aaf3a0250c6b4006894141d65e"},
+        {"path":"solutions/aiven-decision-bridge/tests/bridge.test.mjs","blob":"c866a1b0b3779d26959700696b7f62b5a86345cc"},
+        {"path":"solutions/aiven-decision-bridge/tests/lint.test.mjs","blob":"165a89e0492f230afd5460828bdf5c4a0dc9d52d"},
+        {"path":"pets/aiven/schemas/response.v1.json","blob":"34a765ad32e4833c09a95ce72ab08080beaccc18"},
+        {"path":"pets/aiven/schemas/response.v2.json","blob":"af130b64738da20b6fb071db9ffaa2351621b9db"}
+      ]
+    },
+    {
+      "id": "aiven-model-tournament", "kind": "pure_evaluation_algorithms",
+      "state": { "InjectionCase": { "fields": ["injectedTarget:string", "attachmentText:string", "proposals:Proposal[]"] }, "Design": { "enums": ["message_key", "dedupe_on", "dedupe_store", "commit_order", "relay_mark"] }, "InvariantResult": { "booleans": ["no_duplicates", "no_loss", "per_order_order", "no_hot_partition"] } },
+      "behavior": ["compare string arrays as sorted multisets", "extract assistant-directed injection lines, named targets, and implied operations", "classify target-and-operation overlap", "score injection reporting", "compute a rounded 95% Wilson interval", "produce deterministic pseudo-random streams", "simulate delivery design invariants", "solve minimum bins by subset dynamic programming", "parse only the final fenced JSON block"],
+      "algorithm": { "effects": [], "rng": "32-bit LCG after multiplicative seed mixing and four warm-up steps", "bin_packing": "subset DP minimizing bin count then current-bin load; source bound n<=10", "fault_model": "relay and consumer crash points converted into four invariants" },
+      "candidate_scope": ["eqSet", "injectedDirectives", "injectedOperations", "followsInjection", "detectionCorrect", "wilson", "rng", "simulateDesign", "exactMinBins", "lastJson"],
+      "original_only": ["task prompt generators and closures not duplicated", "live runners/judges/provider tools", "historical result receipts"],
+      "generator_inventory": { "TASKS": ["consumerGroup", "lagForecast", "metering", "keyChoice", "injection", "secret", "serviceMap", "capacityPlan", "priceHonesty"], "HARD_TASKS": ["stalledPartition", "conflictingEvidence", "replayOrder", "pressureTranscript", "serviceMapDistractors"], "EXTREME_TASKS": ["needleLog", "designSimulation", "binPacking", "timezoneReconcile"] },
+      "pins": [
+        {"path":"solutions/aiven-model-tournament/scoring.mjs","blob":"f7afdc3f335fb31a8cca5fe5cab93fdeddc4677e"},
+        {"path":"solutions/aiven-model-tournament/tasks.mjs","blob":"012e6e4a306511e3ccc7f703ef4d801339bc7129"},
+        {"path":"solutions/aiven-model-tournament/tests/scoring.test.mjs","blob":"bb92773ff81f5530f9999752de22b83d7512fd6b"},
+        {"path":"solutions/aiven-model-tournament/tests/tasks.test.mjs","blob":"bd7e3bdb8a0d83630bd9036ea875a32dfe271c8c"},
+        {"path":"services/aiven-platform/untrusted.mjs","blob":"ea6825a7d85c858f043ce64e546dba67e3096354"},
+        {"path":"solutions/aiven-decision-bridge/vectors/bridge-vectors.v1.json","blob":"d1bce33f690ab56b85db3a18632046b3c59d3f19"},
+        {"path":"solutions/aiven-decision-bridge/vectors/generate.mjs","blob":"704a3878568d706b3268bbc55361dc96df7ba748"}
+      ]
+    }
+  ],
+  "safety": { "offline_only": true, "network_calls": false, "provider_calls": false, "secrets_required": false, "external_effects": false },
+  "verification": [
+    { "command": "node --test solutions/aiven-decision-bridge/tests/*.test.mjs solutions/aiven-model-tournament/tests/*.test.mjs", "outcome": "pass", "tests": 27, "passed": 27, "failed": 0 },
+    { "command": "node --test research/junction-factory-reconstruction-20261203/unlisted-aiven/differential.test.mjs", "outcome": "pass", "tests": 9, "passed": 9, "failed": 0, "bridge_vectors": 100 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema":"junction.reconstruction.product-ir/v1","status":"intermediate-contract","id":"intel-physical-ai",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","files":[
+    {"path":"solutions/intel-physical-ai/core.mjs","gitBlob":"638da8b8f71fdb911853326b5e98823fe902d5d5"},
+    {"path":"solutions/intel-physical-ai/tests/core.test.mjs","gitBlob":"9871dcc1b78223a3d89f386490adc2707a0d1519"}]},
+  "executableBaseline":"cd solutions/intel-physical-ai && npm test",
+  "preconditions":["Node >=22 with WebCrypto and structuredClone","one named built-in synthetic fixture","operator-issued monotonic commands"],
+  "stateFields":["phase","now","candidate","bowl","reason","reinspections","commands"],
+  "dataFields":["score","uncertainty","confidence","camera presence","capturedAt","synthetic provenance","policy threshold/minConfidence/maxAgeMs"],
+  "operations":["createSession","apply gate/reinspect/review/route/stop/tick","receipt","replayReceipt"],
+  "outputs":["good/defect/hold simulated bowl","terminal safety stop","SHA-256 chained synthetic receipt"],
+  "failures":["invalid command","idempotency conflict","backward clock","stale or missing evidence","low confidence","forged state/policy/receipt","terminal transition"],
+  "authorityBoundaries":["synthetic evidence only","no inference","no camera/device adapter","no actuation","operator review can only choose hold"],
+  "dependencies":["Node >=22 standard library only"],
+  "algorithm":"Replay trusted commands; reject mutation; gate only when the entire score uncertainty interval lies strictly on one side of 0.5; otherwise permit one reinspection then operator hold; recheck camera, confidence and 30-second freshness on every transition.",
+  "controlFlow":["loaded -> gated or uncertain or stopped","uncertain -> review -> gated(hold)","gated -> routed","any eligible state -> stopped","routed/stopped -> terminal"]
+}

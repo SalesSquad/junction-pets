@@ -1,0 +1,62 @@
+{
+  "schema": "junction.browser-capability-ir.v1",
+  "candidateVersion": "1.0.0",
+  "contractStatus": "intermediate-contract; no verified Factory Product IR or Agent IR was present in the inspected Junction tree",
+  "unit": {
+    "directory": "hand-force-lab",
+    "name": "Hand Force Lab"
+  },
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "entryPath": "solutions/rokoko-hand-force-lab/site/index.html",
+    "gitBlobSha1": "a4d106662400a555b75856080481449adcbf03bf",
+    "verifiedBy": "git rev-parse HEAD and git rev-parse HEAD:<path>"
+  },
+  "behavior": {
+    "preconditions": [
+      "one of five embedded trial IDs; local media/data; browser canvas/video support"
+    ],
+    "stateAndDataFields": [
+      "selected trial",
+      "video time",
+      "20fps sample index",
+      "finger forces/human targets",
+      "sound toggle",
+      "slow-motion event"
+    ],
+    "operations": [
+      "select tab",
+      "play media",
+      "scrub/update visualization",
+      "toggle sonification",
+      "render charts/skeleton/flags"
+    ],
+    "outputs": [
+      "visual force/pose/time series",
+      "Finnish labels",
+      "optional audio feedback"
+    ],
+    "failureBoundaries": [
+      "unknown trial impossible via UI; media/autoplay/audio failure stays non-authoritative visualization"
+    ],
+    "authorityBoundaries": [
+      "static replay only; no glove/robot/device connection; experimental data embedded"
+    ],
+    "dependencies": [
+      "standards browser APIs",
+      "local static assets/fixtures",
+      "no provider calls"
+    ],
+    "algorithmControlFlow": "select -> reset media -> map currentTime*20 to clamped sample -> render canvas/bars/chart -> event slow motion/audio"
+  },
+  "executableBaseline": {
+    "original": "solutions/rokoko-hand-force-lab/site/index.html",
+    "reconstruction": "05-hand-force-lab/reconstruction.v1.mjs",
+    "test": "reconstruction-a.test.mjs"
+  },
+  "coverageGaps": [
+    "no pixel/layout differential",
+    "no real browser automation or accessibility tree capture",
+    "media/device/provider interactions not exercised"
+  ]
+}

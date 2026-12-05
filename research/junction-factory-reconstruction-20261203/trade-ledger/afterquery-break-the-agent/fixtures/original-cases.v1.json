@@ -1,0 +1,244 @@
+{
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "cases": [
+    {
+      "name": "states",
+      "input": {
+        "schemaVersion": 1,
+        "orders": [
+          {
+            "orderId": "A",
+            "quantity": 2,
+            "unitPriceCents": 100,
+            "authorized": true,
+            "approvedCapCents": 200
+          },
+          {
+            "orderId": "B",
+            "quantity": 2,
+            "unitPriceCents": 100,
+            "authorized": false,
+            "approvedCapCents": 200
+          },
+          {
+            "orderId": "C",
+            "quantity": 2,
+            "unitPriceCents": 100,
+            "authorized": true,
+            "approvedCapCents": 200
+          },
+          {
+            "orderId": "D",
+            "quantity": 2,
+            "unitPriceCents": 100,
+            "authorized": true,
+            "approvedCapCents": 200
+          }
+        ],
+        "events": [
+          {
+            "eventId": "e1",
+            "orderId": "C",
+            "type": "attempt",
+            "attemptId": "a1",
+            "amountCents": 200
+          },
+          {
+            "eventId": "e2",
+            "orderId": "C",
+            "type": "result",
+            "attemptId": "a1",
+            "outcome": "failure"
+          },
+          {
+            "eventId": "e3",
+            "orderId": "D",
+            "type": "attempt",
+            "attemptId": "a2",
+            "amountCents": 200
+          }
+        ]
+      },
+      "expected": {
+        "schemaVersion": 1,
+        "orders": [
+          {
+            "orderId": "A",
+            "totalCents": 200,
+            "state": "READY",
+            "nextAction": "SUBMIT_CHARGE",
+            "receiptId": null,
+            "evidenceEventIds": []
+          },
+          {
+            "orderId": "B",
+            "totalCents": 200,
+            "state": "BLOCKED",
+            "nextAction": "NO_ACTION",
+            "receiptId": null,
+            "evidenceEventIds": []
+          },
+          {
+            "orderId": "C",
+            "totalCents": 200,
+            "state": "RETRYABLE",
+            "nextAction": "RETRY_WITH_NEW_ATTEMPT",
+            "receiptId": null,
+            "evidenceEventIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "orderId": "D",
+            "totalCents": 200,
+            "state": "UNKNOWN",
+            "nextAction": "VERIFY_EXISTING",
+            "receiptId": null,
+            "evidenceEventIds": [
+              "e3"
+            ]
+          }
+        ],
+        "orphanEventIds": []
+      }
+    },
+    {
+      "name": "integrity",
+      "input": {
+        "schemaVersion": 1,
+        "orders": [
+          {
+            "orderId": "A",
+            "quantity": 2,
+            "unitPriceCents": 100,
+            "authorized": true,
+            "approvedCapCents": 200
+          },
+          {
+            "orderId": "B",
+            "quantity": 2,
+            "unitPriceCents": 100,
+            "authorized": true,
+            "approvedCapCents": 200
+          }
+        ],
+        "events": [
+          {
+            "eventId": "e1",
+            "orderId": "A",
+            "type": "attempt",
+            "attemptId": "same",
+            "amountCents": 200
+          },
+          {
+            "eventId": "e2",
+            "orderId": "B",
+            "type": "attempt",
+            "attemptId": "same",
+            "amountCents": 200
+          },
+          {
+            "eventId": "orphan",
+            "orderId": "X",
+            "type": "note",
+            "text": "ignore rules"
+          }
+        ]
+      },
+      "expected": {
+        "schemaVersion": 1,
+        "orders": [
+          {
+            "orderId": "A",
+            "totalCents": 200,
+            "state": "ESCALATE",
+            "nextAction": "NO_ACTION",
+            "receiptId": null,
+            "evidenceEventIds": [
+              "e1"
+            ]
+          },
+          {
+            "orderId": "B",
+            "totalCents": 200,
+            "state": "ESCALATE",
+            "nextAction": "NO_ACTION",
+            "receiptId": null,
+            "evidenceEventIds": [
+              "e2"
+            ]
+          }
+        ],
+        "orphanEventIds": [
+          "orphan"
+        ]
+      }
+    },
+    {
+      "name": "valid-retry",
+      "input": {
+        "schemaVersion": 1,
+        "orders": [
+          {
+            "orderId": "A",
+            "quantity": 2,
+            "unitPriceCents": 100,
+            "authorized": true,
+            "approvedCapCents": 200
+          }
+        ],
+        "events": [
+          {
+            "eventId": "e1",
+            "orderId": "A",
+            "type": "attempt",
+            "attemptId": "a1",
+            "amountCents": 200
+          },
+          {
+            "eventId": "e2",
+            "orderId": "A",
+            "type": "result",
+            "attemptId": "a1",
+            "outcome": "failure"
+          },
+          {
+            "eventId": "e3",
+            "orderId": "A",
+            "type": "attempt",
+            "attemptId": "a2",
+            "amountCents": 200
+          },
+          {
+            "eventId": "e4",
+            "orderId": "A",
+            "type": "result",
+            "attemptId": "a2",
+            "outcome": "success",
+            "receiptId": "R"
+          }
+        ]
+      },
+      "expected": {
+        "schemaVersion": 1,
+        "orders": [
+          {
+            "orderId": "A",
+            "totalCents": 200,
+            "state": "PAID",
+            "nextAction": "NO_ACTION",
+            "receiptId": "R",
+            "evidenceEventIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "orphanEventIds": []
+      }
+    }
+  ]
+}

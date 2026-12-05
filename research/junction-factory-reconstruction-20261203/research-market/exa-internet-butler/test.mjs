@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import * as original from '../../../../solutions/exa-internet-butler/core.mjs';import * as rebuilt from './reconstruct.mjs';
+const fixture=JSON.parse(await readFile(new URL('../../../../solutions/exa-internet-butler/fixtures/official.json',import.meta.url)));const anchors=JSON.parse(await readFile(new URL('../../../../solutions/exa-internet-butler/fixtures/anchors.json',import.meta.url)));const now=new Date('2026-11-14T12:00:00Z');
+test('frozen named replay differential',()=>assert.deepEqual(rebuilt.makePacket(fixture.goal,fixture,anchors,now),original.makePacket(fixture.goal,fixture,anchors,now)));
+test('unknown query counterexample stays connection-needed',()=>assert.deepEqual(rebuilt.makePacket('Find a vegan venue in Tokyo',fixture,anchors,now),original.makePacket('Find a vegan venue in Tokyo',fixture,anchors,now)));
+test('negative mutations fail equivalently',()=>{const mutations=[f=>f.sources[0].url='https://exa.ai/invented',f=>f.claims[0].excerpt='invented quote',f=>f.sources.push({...f.sources[0]})];for(const mutate of mutations){const f=structuredClone(fixture);mutate(f);assert.throws(()=>rebuilt.inspectFixture(f,anchors,now));assert.throws(()=>original.inspectFixture(f,anchors,now))}});
+test('URL boundary counterexamples',()=>{for(const u of ['http://exa.ai','https://127.0.0.1','https://exa.ai.evil.test','https://x:pass@exa.ai','https://exa.ai:444'])assert.throws(()=>rebuilt.publicURL(u))});

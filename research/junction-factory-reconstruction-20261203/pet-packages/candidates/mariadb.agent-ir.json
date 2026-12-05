@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.mariadb",
+    "slug": "mariadb",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/mariadb/pet.json",
+      "gitBlobSha": "e7aa1bbad1e5c0d0d75bef3e7b610824876c968b"
+    },
+    {
+      "path": "pets/mariadb/AGENTS.md",
+      "gitBlobSha": "f9e33c0b0440fa67cf994891596b2debb110a4e4"
+    },
+    {
+      "path": "pets/mariadb/evals.json",
+      "gitBlobSha": "5d7ba5ad98b7903ff204130f2db1021affe99472"
+    },
+    {
+      "path": "pets/mariadb/explain-example.mjs",
+      "gitBlobSha": "8beb015f7945a94c9ca7b91e491d83867e805b4f"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-mariadb/plugin.json",
+      "gitBlobSha": "b6793df30bdf1df1d8877de5241231ae2d28fedd"
+    },
+    {
+      "path": "plugins/junction-mariadb/assets/source-manifest.json",
+      "gitBlobSha": "c9abae8e0651d597809a93c96bc91d7a421d7e6f"
+    },
+    {
+      "path": "plugins/junction-mariadb/skills/junction-mariadb-companion/SKILL.md",
+      "gitBlobSha": "dd3c4dfb99afe03283436ef3bb36aef7f944c231"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "inspectEvidence",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    },
+    {
+      "id": "checkClaim",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-mariadb/plugin.json",
+      "plugins/junction-mariadb/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/mariadb/explain-example.mjs",
+    "exports": [
+      "inspectEvidence",
+      "checkClaim"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "8beb015f7945a94c9ca7b91e491d83867e805b4f"
+  }
+}

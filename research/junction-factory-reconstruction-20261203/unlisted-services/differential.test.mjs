@@ -1,0 +1,14 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import * as bridgeO from '../../../services/chibi-bridge/bridge.mjs'; import * as bridgeC from './chibi-bridge/candidate.mjs';
+import {runBatch} from '../../../services/eval-runner/runner.mjs'; import {preview} from './eval-runner/candidate.mjs';
+import {validateRun as validateRunO} from '../../../services/experiment-registry/registry.mjs'; import {validateRun as validateRunC} from './experiment-registry/candidate.mjs';
+import {validateFleet as fleetO} from '../../../services/fleet-control/index.mjs'; import {validateFleet as fleetC} from './fleet-control/candidate.mjs';
+import {rankAivenDocs as rankO} from '../../../services/pet-adapters/aiven/adapter.mjs'; import {rankAivenDocs as rankC} from './pet-adapters/candidate.mjs';
+import * as gateO from '../../../services/submission-gate/gate.mjs'; import * as gateC from './submission-gate/candidate.mjs';
+const rejects=(fn)=>{try{fn();return false}catch{return true}};
+test('chibi canonical receipt digest parity',()=>{for(const x of [{b:2,a:1},{z:[3,{b:false,a:null}]}])assert.equal(bridgeC.receiptSha256(x),bridgeO.receiptSha256(x));});
+test('eval runner rejects stale source in both implementations',async()=>{const m={source:{commit:'1'.repeat(40)},cases:[]};assert.equal(rejects(()=>preview(m,'2'.repeat(40))),true);await assert.rejects(runBatch({manifest:m,sourceCommit:'2'.repeat(40)}));});
+test('experiment registry and candidate reject malformed run',()=>{const bad={id:'x',sourceCommit:'no'};assert.equal(rejects(()=>validateRunO(bad)),true);assert.equal(validateRunC(bad),false);});
+test('fleet validators share source/count fail-closed boundary',()=>{for(const [rows,sha] of [[[],'0'.repeat(40)],[Array(34).fill({}),'bad']])assert.deepEqual([rejects(()=>fleetO(rows,sha)),rejects(()=>fleetC(rows,sha))],[true,true]);});
+test('pet adapter Aiven deterministic ranking parity',()=>{for(const q of ['Kafka consumer groups','PostgreSQL slow queries','grow carrots','x'])assert.deepEqual(rankC(q),rankO(q));});
+test('submission gate helper parity on safe/unsafe paths and hashes',()=>{for(const p of ['services/submission-gate/gate.mjs','../x','a//b','.env','secrets/x']){const a=()=>gateO.isHardDenied(p),b=()=>gateC.isHardDenied(p);assert.equal(rejects(a),rejects(b));if(!rejects(a))assert.equal(a(),b());}assert.equal(gateC.sha256(Buffer.from('abc')),gateO.sha256(Buffer.from('abc')));});

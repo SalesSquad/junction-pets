@@ -1,0 +1,64 @@
+{
+  "schema": "junction.browser-capability-ir.v1",
+  "candidateVersion": "1.0.0",
+  "contractStatus": "intermediate-contract; no verified Factory Product IR or Agent IR was present in the inspected Junction tree",
+  "unit": {
+    "directory": "motionbridge",
+    "name": "MotionBridge Studio"
+  },
+  "source": {
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "entryPath": "solutions/rokoko-teleoperation-gym/src/engine.mjs",
+    "gitBlobSha1": "154fa16683a36d72ed11ac3f1a582c6a85100900",
+    "verifiedBy": "git rev-parse HEAD and git rev-parse HEAD:<path>"
+  },
+  "behavior": {
+    "preconditions": [
+      "episode schema/source label/calibration/bounds valid; 3..2000 monotonic frames"
+    ],
+    "stateAndDataFields": [
+      "goal",
+      "frames",
+      "held",
+      "healthy streak",
+      "events",
+      "trace",
+      "accepted proposal",
+      "path/speed"
+    ],
+    "operations": [
+      "validate episode",
+      "evaluate each frame",
+      "safety hold",
+      "rearm after two healthy frames plus ack",
+      "compare up to 20 unique episodes"
+    ],
+    "outputs": [
+      "proposal-only trace",
+      "offline deterministic receipt",
+      "synthetic training eligibility"
+    ],
+    "failureBoundaries": [
+      "bad schema/source/workspace/frame/gap/speed/quality/deadman causes refusal or hold"
+    ],
+    "authorityBoundaries": [
+      "hardware_connected=false; command_dispatch_enabled=false; requires licensed SDK and calibrated adapter"
+    ],
+    "dependencies": [
+      "standards browser APIs",
+      "local static assets/fixtures",
+      "no provider calls"
+    ],
+    "algorithmControlFlow": "validate all -> per-frame hazards -> latch hold -> guarded rearm -> proposal-only target -> aggregate metrics"
+  },
+  "executableBaseline": {
+    "original": "solutions/rokoko-teleoperation-gym/src/engine.mjs",
+    "reconstruction": "04-motionbridge/reconstruction.v1.mjs",
+    "test": "reconstruction-a.test.mjs"
+  },
+  "coverageGaps": [
+    "no pixel/layout differential",
+    "no real browser automation or accessibility tree capture",
+    "media/device/provider interactions not exercised"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "factory-reconstruction.ir/v1",
+  "unit": "chibi-bridge",
+  "classification": "intermediate-contract-reconstructed-from-junction-source",
+  "source": {
+    "repository": "SalesSquad/junction-pets",
+    "commit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "verification": "git-rev-parse-head-and-blob-pins",
+    "files": [
+      {
+        "path": "services/chibi-bridge/bridge.mjs",
+        "gitBlobSha1": "ef6705f967e44b822e85555b64af49789fe2c5b9"
+      },
+      {
+        "path": "services/chibi-bridge/bridge.test.mjs",
+        "gitBlobSha1": "ae13e6601c2ea1ffd07451d1644c7dc92f711640"
+      }
+    ]
+  },
+  "contract": {
+    "state": {
+      "inputs": "JSON-compatible values plus explicitly injected effects",
+      "outputs": "JSON-compatible result or typed validation error",
+      "externalEffects": "none in reconstructed candidate"
+    },
+    "behavior": [
+      "canonical receipt SHA-256",
+      "fail-closed read-only dispatch state machine"
+    ],
+    "publicApi": [
+      "receiptSha256",
+      "dispatchPetRequest"
+    ],
+    "invariants": [
+      "fail closed on malformed input",
+      "do not acquire credentials",
+      "do not perform live provider, deployment, promotion, or remote-write actions"
+    ]
+  },
+  "candidate": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/chibi-bridge/candidate.mjs",
+    "independent": true,
+    "coverage": "executable core algorithm subset; omissions listed in README.md"
+  },
+  "differentialTest": {
+    "path": "research/junction-factory-reconstruction-20261203/unlisted-services/differential.test.mjs"
+  }
+}

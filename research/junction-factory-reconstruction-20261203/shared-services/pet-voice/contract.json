@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "junction.intermediate-contract.v1",
+  "unit": "pet-voice",
+  "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "sources": [
+    {
+      "path": "services/pet-voice/scene.py",
+      "gitBlobSha": "4729ef3cfa175039c7090d34a3b96e6d530eed62"
+    },
+    {
+      "path": "services/pet-voice/test_scene.py",
+      "gitBlobSha": "3600bf134c67bf38b2f958a90ae4f4c99e91ecc0"
+    },
+    {
+      "path": "services/pet-voice/characters.json",
+      "gitBlobSha": "4331f5e3258d17714601be71f277f7ff9bd888d2"
+    },
+    {
+      "path": "services/pet-voice/scenes.json",
+      "gitBlobSha": "86c5b44e503c24debbd7ae8c4ed183f1c96d85e8"
+    }
+  ],
+  "executableBaselineRef": "scene.check_line",
+  "reconstruction": "reconstructed.py",
+  "contract": "Python offline scene-line critic",
+  "authority": "offline reconstruction only; no provider/production authority",
+  "knownGaps": [
+    "Not equivalent to whole source implementation; subset explicitly scoped."
+  ]
+}

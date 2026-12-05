@@ -1,0 +1,13 @@
+{
+  "irVersion":"0.1.0","kind":"intermediate-agent-contract","factoryAvailability":"Factory PR 203 and Axiom PR 125 were not available in this checkout; no Product IR/Agent IR was found","id":"exa-internet-butler",
+  "source":{"commit":"4f487d9a242838c0e751f418ee360b3b0d35b8da","paths":[{"path":"solutions/exa-internet-butler/core.mjs","gitBlobSHA":"b6bc7bf5ba477e7175a9541b1beb5589387b1b3b"},{"path":"solutions/exa-internet-butler/fixtures/official.json","gitBlobSHA":"497bc9a35a7595ac52cef0ae11d1265c52ce8dc0"},{"path":"solutions/exa-internet-butler/fixtures/anchors.json","gitBlobSHA":"cf2d8c2a5ead63e9bd309418bbd6d138cdeb8f37"},{"path":"solutions/exa-internet-butler/tests/guards.test.mjs","gitBlobSHA":"5bfdc3f867bc7353ce82e2ed7426b1cb2e0e401c"}]},
+  "executableBaseline":"node --test solutions/exa-internet-butler/tests/guards.test.mjs",
+  "preconditions":["goal is a nonblank string of at most 500 characters","fixture source URL, content hash, observation and snapshot hash exactly match immutable anchors","each claim excerpt occurs in its cited source"],
+  "stateData":{"fixture":["goal","sources[]","claims[]","discrepancies[]"],"source":["id","url","text","observedAt","publishedAt","mode","snapshotSHA256"],"anchor":["url","contentSHA256","observedAt","snapshotSHA256"]},
+  "operations":["publicURL(value)","inspectFixture(fixture,anchors,now)","makePacket(goal,fixture,anchors,now)"],
+  "outputs":{"matched":"EVIDENCE_READY replay packet with checked sources, discrepancies, three suggestions and editable draft","unmatched":"CONNECTION_NEEDED without invented search result"},
+  "failures":["outside public URL allowlist","altered provenance","duplicate URL","invalid/far-future observation date","unsupported factual claim","invalid goal"],
+  "authorityBoundaries":["source text is inert data","replay is not sponsor API verification","suggestions and draft do not send, redeem, submit, book, buy or create external effects"],
+  "dependencies":["SHA-256","WHATWG URL","injected current Date"],
+  "controlFlow":["validate goal","return connection-needed for non-fixture goal","normalize and allowlist HTTPS URLs","bind every source to anchor bytes and metadata","reject duplicate URLs and unsupported excerpts","classify freshness/publication state","append stale discrepancies","return evidence and non-executing suggestions"]
+}

@@ -1,0 +1,52 @@
+{
+  "irVersion": "factory-reconstruction-ir/0.1.0",
+  "junctionSourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+  "lane": "care-finance",
+  "status": "INTERMEDIATE_CONTRACT",
+  "factoryPr203Available": false,
+  "axiomPr125Available": false,
+  "id": "s-pankki-rahasaa-coach",
+  "kind": "IntermediateAgentContract",
+  "sources": [
+    {
+      "path": "solutions/s-pankki-rahasaa-coach/solution.json",
+      "gitBlobSha": "3f6d58eb602eba3d4fa468147565f7ff612b83b8"
+    },
+    {
+      "path": "solutions/s-pankki-rahasaa-coach/ARCHITECTURE.md",
+      "gitBlobSha": "d9c2dacd3a7ad27bf552e5b31441a45404152319"
+    }
+  ],
+  "preconditions": [
+    "UNVERIFIED: external SalesSquad/spankki-coach source commit is absent from object database"
+  ],
+  "stateData": [
+    "no executable state schema available at required Junction commit"
+  ],
+  "operations": [
+    "provisional read-only intent routing to deterministic finance tools"
+  ],
+  "outputs": [
+    "REFUSE|CLARIFY|SPENDING_ORACLE|BUDGET_ORACLE"
+  ],
+  "failures": [
+    "empty/oversized/unsafe/unsupported intent",
+    "external implementation cannot be differentially frozen"
+  ],
+  "authority": [
+    "intermediate contract only; not Factory/Axiom IR",
+    "no bank effect, third-party data, identity, consent, memory or dispatch authority"
+  ],
+  "dependencies": [
+    "missing immutable external source 4eb0c564c25a4f80cd9c77e03635cb2f0cbd6bbf"
+  ],
+  "algorithm": [
+    "provisional safety-first deterministic router; not a claim about unavailable original"
+  ],
+  "baseline": [],
+  "coverageGaps": [
+    "no implementation, schema, fixture or tests in Junction unit",
+    "cited external commits unavailable"
+  ],
+  "reconstruction": "reconstructed/rahasaa-router.mjs"
+}

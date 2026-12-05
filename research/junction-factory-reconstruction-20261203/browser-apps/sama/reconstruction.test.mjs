@@ -1,0 +1,1 @@
+import test from'node:test';import assert from'node:assert/strict';import{locateGap,choosePortfolio}from'./reconstruction.mjs';test('gap and bounded choice',()=>{assert.equal(locateGap([{id:'referral',meanWorse:true,latestWorse:true}]).signal,'confirmed');assert.equal(choosePortfolio([{id:'a',benefit:2,equity:0,cost:2}],1).picks.length,0)});

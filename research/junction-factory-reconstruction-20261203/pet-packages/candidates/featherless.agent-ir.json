@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "junction.factory.agent-ir-candidate/1.0.0",
+  "contractStatus": "intermediate-contract-factory-product-ir-unavailable-in-repository",
+  "unit": {
+    "id": "junction.featherless",
+    "slug": "featherless",
+    "version": "0.1.2",
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da"
+  },
+  "sources": [
+    {
+      "path": "pets/featherless/pet.json",
+      "gitBlobSha": "5eacdbee5ee10cf54968559d26576020688011b9"
+    },
+    {
+      "path": "pets/featherless/AGENTS.md",
+      "gitBlobSha": "c31dd77facf5b32b6c696ef83d270be6f910c455"
+    },
+    {
+      "path": "pets/featherless/evals.json",
+      "gitBlobSha": "30cdc4d59bd3666d885175515fa79f878eb2c619"
+    },
+    {
+      "path": "pets/featherless/model-selection.mjs",
+      "gitBlobSha": "c2aada4a221f73cf39d2bac797e3361b2e39b9fe"
+    },
+    {
+      "path": "schemas/pet.schema.json",
+      "gitBlobSha": "a830cab34bcb5d37d3f9fb2776b04aba61d1d550"
+    },
+    {
+      "path": "plugins/junction-featherless/plugin.json",
+      "gitBlobSha": "25f0cab72d3eb34bc1a0729fae5e885d6adf8b46"
+    },
+    {
+      "path": "plugins/junction-featherless/assets/source-manifest.json",
+      "gitBlobSha": "dc8740e212914d6a7127373cae3e1a0b8d8776d3"
+    },
+    {
+      "path": "plugins/junction-featherless/skills/junction-featherless-companion/SKILL.md",
+      "gitBlobSha": "7231764468d117ecb9296c0a8fd742c3b8872bff"
+    }
+  ],
+  "behaviorPreconditions": {
+    "input": "bounded plain JSON data or JSON text as named by the baseline operation",
+    "maxInputBytes": 65536,
+    "fictionalOrUserSupplied": true,
+    "noSecrets": true
+  },
+  "stateAndData": {
+    "persistentState": "none",
+    "reads": [
+      "request input",
+      "embedded public package metadata"
+    ],
+    "writes": [],
+    "retention": "none"
+  },
+  "operations": [
+    {
+      "id": "compareModelCandidates",
+      "mode": "pure-offline-analysis",
+      "effects": false
+    }
+  ],
+  "outputs": {
+    "kind": "deterministic offline assessment envelope",
+    "sourceClaims": "unverified unless cited by package",
+    "executionReceipt": false
+  },
+  "failures": {
+    "malformedInput": "reject or bounded invalid result",
+    "unknownOperation": "reject",
+    "providerUnavailable": "not applicable"
+  },
+  "authorityBoundaries": {
+    "companyEndorsed": false,
+    "providerExecution": false,
+    "credentials": false,
+    "network": false,
+    "filesystemWrites": false,
+    "hostGrant": false
+  },
+  "dependencies": {
+    "runtime": [
+      "Node.js >=22"
+    ],
+    "packages": [],
+    "generatedExports": [
+      "plugins/junction-featherless/plugin.json",
+      "plugins/junction-featherless/assets/source-manifest.json"
+    ]
+  },
+  "algorithmControlFlow": [
+    "validate IR version and operation",
+    "canonicalize and bound plain input",
+    "hash input deterministically",
+    "emit effect-free assessment with explicit authority denial"
+  ],
+  "executableBaseline": {
+    "modulePath": "pets/featherless/model-selection.mjs",
+    "exports": [
+      "compareModelCandidates"
+    ],
+    "sourceCommit": "4f487d9a242838c0e751f418ee360b3b0d35b8da",
+    "gitBlobSha": "c2aada4a221f73cf39d2bac797e3361b2e39b9fe"
+  }
+}
