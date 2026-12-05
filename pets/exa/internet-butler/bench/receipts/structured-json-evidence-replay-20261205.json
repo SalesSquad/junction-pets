@@ -1,0 +1,47 @@
+{
+  "actualReceipts": {
+    "accuracy": 1.0,
+    "counts": {
+      "badCitations": 0,
+      "decisive": 64,
+      "decisiveCorrect": 64,
+      "exact": 128,
+      "knownExpected": 64,
+      "total": 128
+    },
+    "decisiveCoverage": 0.5,
+    "precisionAmongDecisive": 1.0,
+    "sourceFamilies": 4,
+    "sourceReceipts": {
+      "architecture-evidence-20261205.json": "3693ac1a09b4b8b7cfa88e21616fa381a3064e01",
+      "contractnli-span-pair-20261205.json": "3f3b9a085e8603cde6e3c2e93fe5cdea16c1b6a9",
+      "portfolio-revision-transfer-20261205.json": "ab8ea47eb8e44361d114cc77dfaff2ee32253f1d",
+      "root-split-diagnostic-20261205.json": "0d9555bcd841153f34fc416c695875f48396507f"
+    },
+    "sourceRevision": "eebf5a9e4ea666b09193811ae986790bbb6d6a8b"
+  },
+  "limitations": "literal structured fields with owner-provided mapping; four hand-reviewed historical receipts; no natural-language inference or independently sampled corpus",
+  "productionEligible": false,
+  "refusals": {
+    "conflicting_authorized_rows": true,
+    "duplicate_key": true,
+    "incomplete_authorized_scope": true,
+    "trailing_tokens": true,
+    "unsupported_claim": true,
+    "wrong_pin": true
+  },
+  "schema": "butler.structured-json-evidence-replay/v1",
+  "synthetic": {
+    "accuracy": 1.0,
+    "counts": {
+      "badCitations": 0,
+      "decisive": 720,
+      "decisiveCorrect": 720,
+      "exact": 960,
+      "knownExpected": 720,
+      "total": 960
+    },
+    "decisiveCoverage": 0.75,
+    "precisionAmongDecisive": 1.0
+  }
+}
