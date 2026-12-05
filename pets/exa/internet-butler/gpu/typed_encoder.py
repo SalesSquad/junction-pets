@@ -7,7 +7,7 @@ import base64, json, math, re, time
 from pathlib import Path
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
-from scipy.special import softmax
+from scipy.special import logsumexp, softmax
 
 DIM, WIDTH, CHUNKS, HIDDEN = 4096, 32, 4, 48
 UNKNOWN = "Insufficient evidence to decide"
@@ -36,6 +36,9 @@ def pack(rows):
     for i,r in enumerate(rows):
         cs=chunks(r["source"]); sources.extend(cs); mask.append([bool(c) for c in cs])
         if not 2<=len(r["options"])<=32 or not r["gold"]:raise ValueError("invalid option group")
+        gold=r["gold"]
+        if any(type(g) is not int or not 0<=g<len(r["options"]) for g in gold) or len(set(gold))!=len(gold):
+            raise ValueError("invalid gold option indices")
         for o in r["options"]:
             text=r["question"]+"\n"+o
             opts.append(text); lex.append(lexical(r["source"],text));groups.append(i)
@@ -68,8 +71,12 @@ def loss_gradient(scores,b):
     grad=np.zeros_like(scores); total=0.
     for i,row in enumerate(b["rows"]):
         lo,hi=b["offsets"][i:i+2]; z=scores[lo:hi].astype("d"); p=softmax(z)
-        gold=np.asarray(row["gold"],int); mass=max(1e-12,float(p[gold].sum()))
-        total-=math.log(mass); p[gold]-=p[gold]/mass;grad[lo:hi]=p
+        gold=np.asarray(row["gold"],int)
+        # Compute the conditional gold distribution independently: its mass
+        # can underflow in the full softmax even for finite model scores.
+        z-=z.max()
+        total+=float(logsumexp(z)-logsumexp(z[gold]))
+        p[gold]-=softmax(z[gold]);grad[lo:hi]=p
     return total/len(b["rows"]),grad/len(b["rows"])
 def backward(p,b,aux,ds):
     S,Q,G,SG,A,C,F,H=aux
@@ -105,9 +112,9 @@ def score_all(p,data,batch=96):
 def metrics(scores,b,T=1.,threshold=0.):
     hit=[];nll=[];br=[];conf=[];selected=[];unknown=[]
     for i,r in enumerate(b["rows"]):
-        lo,hi=b["offsets"][i:i+2];p=softmax(scores[lo:hi].astype("d")/T);gold=r["gold"]
+        lo,hi=b["offsets"][i:i+2];z=scores[lo:hi].astype("d")/T;z-=z.max();p=softmax(z);gold=r["gold"]
         best=int(np.argmax(p));tops=np.flatnonzero(p==p.max());correct=float(np.isin(tops,gold).mean())
-        hit.append(correct);conf.append(float(p.max()));nll.append(-math.log(max(1e-12,p[gold].sum())))
+        hit.append(correct);conf.append(float(p.max()));nll.append(float(logsumexp(z)-logsumexp(z[gold])))
         y=np.zeros(len(p));y[gold]=1/len(gold);br.append(float(((p-y)**2).sum()/2))
         u=r.get("unknown");unknown.append(u is not None and best==u)
         selected.append(len(tops)==1 and p.max()>=threshold and not unknown[-1])
