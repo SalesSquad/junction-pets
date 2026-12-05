@@ -90,9 +90,19 @@ export class Council {
   }
 
   async setGrant(capability: Capability, mode: GrantMode): Promise<Receipt> {
-    this.grants = { ...this.grants, [capability]: mode };
-    await this.store.saveGrants(this.grants);
-    return this.append({ kind: mode === "deny" ? "revoke" : "grant", capability, subject: `mode=${mode}` });
+    // Persist and receipt grants in invocation order, together with decisions.
+    // A failed persistence operation must not leave this Council more permissive.
+    return this.serialize(async () => {
+      const next = { ...this.grants, [capability]: mode };
+      try {
+        await this.store.saveGrants(next);
+        this.grants = next;
+        return await this.append({ kind: mode === "deny" ? "revoke" : "grant", capability, subject: `mode=${mode}` });
+      } catch (error) {
+        this.grants = { ...this.grants, [capability]: "deny" };
+        throw error;
+      }
+    });
   }
 
   /**
@@ -106,17 +116,20 @@ export class Council {
   ): Promise<{ allowed: boolean; receipt: Receipt }> {
     const body = canonicalJson(payload);
     const fields = payload && typeof payload === "object" ? Object.keys(payload as object).sort() : [];
-    const payloadHash = await sha256Hex(body);
-    const allowed = this.grants[capability] === "allow";
-    const receipt = await this.append({
-      kind: allowed ? "allowed" : "denied",
-      capability,
-      subject: allowed ? subject : `${subject} (grant is ${this.grants[capability]})`,
-      fields,
-      bytes: new TextEncoder().encode(body).length,
-      payloadHash,
+    return this.serialize(async () => {
+      const payloadHash = await sha256Hex(body);
+      const mode = this.grants[capability];
+      const allowed = mode === "allow";
+      const receipt = await this.append({
+        kind: allowed ? "allowed" : "denied",
+        capability,
+        subject: allowed ? subject : `${subject} (grant is ${mode})`,
+        fields,
+        bytes: new TextEncoder().encode(body).length,
+        payloadHash,
+      });
+      return { allowed, receipt };
     });
-    return { allowed, receipt };
   }
 
   /**
@@ -129,20 +142,23 @@ export class Council {
     userApproved: boolean,
     payload?: unknown,
   ): Promise<{ allowed: boolean; receipt: Receipt }> {
-    const mode = this.grants[capability];
-    // The receipt binds the decision to the exact payload, so what was approved is provably what was sent.
-    const payloadHash = payload === undefined ? undefined : await sha256Hex(canonicalJson(payload));
-    if (mode === "deny") {
-      return { allowed: false, receipt: await this.append({ kind: "denied", capability, subject: `${subject} (revoked)`, payloadHash }) };
-    }
-    if (mode === "ask" && !userApproved) {
-      return { allowed: false, receipt: await this.append({ kind: "approval_requested", capability, subject, payloadHash }) };
-    }
-    return { allowed: true, receipt: await this.append({ kind: "approved", capability, subject, payloadHash }) };
+    // Capture the payload at invocation, but read the grant only in the ordered decision.
+    const body = payload === undefined ? undefined : canonicalJson(payload);
+    return this.serialize(async () => {
+      const payloadHash = body === undefined ? undefined : await sha256Hex(body);
+      const mode = this.grants[capability];
+      if (mode !== "allow" && mode !== "ask") {
+        return { allowed: false, receipt: await this.append({ kind: "denied", capability, subject: `${subject} (revoked or invalid)`, payloadHash }) };
+      }
+      if (mode === "ask" && !userApproved) {
+        return { allowed: false, receipt: await this.append({ kind: "approval_requested", capability, subject, payloadHash }) };
+      }
+      return { allowed: true, receipt: await this.append({ kind: "approved", capability, subject, payloadHash }) };
+    });
   }
 
   async recordRejected(capability: Capability, subject: string): Promise<Receipt> {
-    return this.append({ kind: "rejected", capability, subject });
+    return this.serialize(() => this.append({ kind: "rejected", capability, subject }));
   }
 
   /** Recompute every hash; returns the first broken sequence number, or null when intact. */
@@ -157,24 +173,26 @@ export class Council {
     return null;
   }
 
-  private append(entry: Omit<Receipt, "seq" | "at" | "prevHash" | "hash">): Promise<Receipt> {
-    // Serialize appends so concurrent checks cannot fork the chain.
-    const next = this.queue.then(async () => {
-      const last = this.receipts.at(-1);
-      const unsigned = {
-        ...entry,
-        seq: (last?.seq ?? 0) + 1,
-        at: this.now().toISOString(),
-        prevHash: last?.hash ?? GENESIS,
-      };
-      const receipt: Receipt = { ...unsigned, hash: await sha256Hex(canonicalJson(unsigned)) };
-      await this.store.appendReceipt(receipt);
-      this.receipts = [...this.receipts, receipt];
-      this.listeners.forEach((fn) => fn());
-      return receipt;
-    });
+  private serialize<T>(operation: () => Promise<T>): Promise<T> {
+    const next = this.queue.then(operation);
     this.queue = next.catch(() => undefined);
     return next;
+  }
+
+  // Only called inside serialize; never enqueue recursively.
+  private async append(entry: Omit<Receipt, "seq" | "at" | "prevHash" | "hash">): Promise<Receipt> {
+    const last = this.receipts.at(-1);
+    const unsigned = {
+      ...entry,
+      seq: (last?.seq ?? 0) + 1,
+      at: this.now().toISOString(),
+      prevHash: last?.hash ?? GENESIS,
+    };
+    const receipt: Receipt = { ...unsigned, hash: await sha256Hex(canonicalJson(unsigned)) };
+    await this.store.appendReceipt(receipt);
+    this.receipts = [...this.receipts, receipt];
+    this.listeners.forEach((fn) => fn());
+    return receipt;
   }
 }
 
