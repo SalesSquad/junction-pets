@@ -10,6 +10,7 @@ for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
 
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import random
@@ -23,6 +24,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 from compare_contractnli_oracle import base_metrics
+from contractnli_selective import assess_decisive_cutoffs
 from train_contractnli import (
     load, retrieve_data, train_retrievers, annotations, SEED, LABELS, OPTS,
     pack, score_all, load_model, metric, calfit, cluster_ci,
@@ -154,8 +156,9 @@ def main():
     picks=[]
     top=np.asarray([r['scores'][5] for r in rows['train']])
     hard=top>=np.quantile(top[y==2],.70)
-    for penalty,reg in parameters:
-        f=head(x['train'],y,penalty,reg,hard)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        fits=list(pool.map(lambda spec:head(x['train'],y,*spec,hard),parameters))
+    for (penalty,reg),f in zip(parameters,fits):
         local=f(x['dev'])
         for mix in (0.,.25,.5):
             # Dev-only blend of two separately trained models, never fitting on
@@ -190,6 +193,7 @@ def main():
         'selection':'dev NLL and false-decisive tie-break; threshold fit on cal only',
         'selected':{'unknownWeight':penalty,'C':reg,'incumbentLogitMix':mix},
         'devRuns':dev_runs,'models':out,'pairedAccuracy':paired,
+        'perClassCalibration':assess_decisive_cutoffs(models['factorized'],rows),
         'elapsedSeconds':round(time.monotonic()-clock,3),
         'limitations':['historical English-NDA public benchmark, not an untouched holdout',
                        'shared train-only vocabulary; three document-cluster OOF relevance models for decision-training context',

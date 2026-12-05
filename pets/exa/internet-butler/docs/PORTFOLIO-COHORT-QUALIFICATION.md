@@ -216,3 +216,28 @@ matched flat baseline is negligible in raw accuracy; the tradeoff is
 fewer false yes/no calls but slightly lower balanced accuracy against that
 flat baseline. Report both. This run neither qualifies for deployment nor
 verifies the 95% / coverage objective or a public top-10 rank.
+
+### Per-answer-class confidence and coverage
+
+The factorized trainer also compares separate dev-selected thresholds for
+support and contradiction. Temperature and thresholds are chosen on dev;
+the calibration partition is used once per answer class. A conservative
+screen treats any wrong accepted answer in a document family as a family
+failure. It uses two one-sided calibration bounds with a correction across
+the answer classes. These are family-level diagnostics, not per-question
+guarantees or deployment authority.
+
+[Run receipt](../bench/receipts/contractnli-per-class-selective-20261205.json):
+the dev-selected 95% candidate was support-only. It achieved 94.38%
+(151/160) on calibration and 92.56% (510/551) on the historical public test,
+covering 64.49% of answerable questions and giving 28 wrong decisive answers
+on NotMentioned rows. No contradiction threshold qualified on development.
+The looser advisory view achieved 88.56% precision at 72.87% answerable
+coverage. Neither meets the target. Calibration-certified answers: zero.
+
+There were 23 calibration document clusters. Even without any errors, a
+5% upper bound under the two-class single-check policy would require at
+least 72 independent selected clusters per class. Add independently annotated
+contradiction, exception and missing-evidence families. Do not select or relax
+thresholds on the historical test or confuse a review queue with answers
+appropriate for autonomous use.
