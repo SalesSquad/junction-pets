@@ -563,3 +563,29 @@ measure utility under actual time budget, retain independent human-reviewed
 repair outcomes and use group-level uncertainty. Existing Work/Conductor
 admission remains required. No deployed integration, weights replacement,
 paid provider calls, skip authority, or independently admitted training labels.
+
+
+## 5 December 2026 — supervised CONFER conditional-decision diagnostic
+
+[Source](../bench/train_confer_conditional.mjs) and [full receipt](../bench/receipts/confer-conditional-training-20261205.json). Source blob `5e9c367235da080728ff1a31871b124f53518eff`, receipt blob `dc2207ab50e9e05fb7a5ee79c299c8a438f82d26`. Standalone research companion to #418's existing frozen CONFER transfer check; no new runtime, model registry, provider, or authority. Keep #418's ongoing owner changes separate. Training ran in the isolated V8 connector execution environment (56.755 s, eight sequential fits, not Linux worker processes) after Linux sandbox DNS prevented fetching the original public data. All three exact CSV byte sequences were read through the authorized GitHub connector, and independently recomputed Git blob SHA-1 hashes matched the upstream source pins. No external paid inference or data upload beyond the aggregate receipt; no trained estimator exported or activated.
+
+Dataset: Azin, Dumitrescu, Inkpen and Singh (2025), [CONFER](https://github.com/Conditional-NLI/CONFER), CC BY 4.0, exact revision `e466a2f794da51e3cfc624a51196d6051283da1d`. Cite [the paper](https://caiac.pubpub.org/pub/keh8ij01/release/1). Original processed train/validation/test 6,981/2,367/2,348 rows, Git blobs `1e7c7fff4ffa684ea100a8556192457ab597304f` (1,203,830 B), `24bc8c30c7b6876553cc44651aa9ef124a6952e2` (415,797 B), `21771561359ee220926c97edc6e9b9718997ff8d` (403,144 B). Two train rows lack hypotheses (train_type2_again_2951 and train_type2_again_3013); explicitly excluded before fitting, no eval rows missing. Canonical premise groups remove listed surface wrappers and normalize whitespace/case; train 6,979 / dev 1,172 / cal 1,195 / test 2,348, group counts 2,165/362/361/721. Validation groups deterministically split by hash, no exact canonical premise group crossed splits. Shared generated semantic templates remain; this is historical public test replay, not an untouched human-adjudicated release holdout.
+
+Four feature/model configurations, two deterministic seeds (731, 947), eight epochs each, 446,656 row-wise SGD update steps in total. Signed hashed 8,192-dimensional word/character features; explicit antecedent/consequent overlap and negation/conditional marker features for relation variants; no UID, type metadata or gold label as features. Train-only fitting, development NLL chooses each arm's seed/epoch and overall candidate before test scoring; class-specific dev threshold selection, one calibration check per predicted decisive class. Calibration grouping assumes independent canonical premise groups; this assumption is not established by template-generated data. Raw results (correct/2,348, NLL, wrong decisive on 861 neutral rows):
+
+| Arm | Correct | Raw accuracy | NLL | Wrong decisive on neutral |
+|---|---:|---:|---:|---:|
+| Hypothesis-only control | 2,039 | 86.84% | .349196 | 165 |
+| Text pair flat | 2,222 | 94.63% | .204924 | 95 |
+| Relation flat (dev-selected) | 2,244 | 95.57% | .160911 | 88 |
+| Relation factorized presence/polarity | 2,241 | 95.44% | .182658 | 97 |
+
+Selected relation-flat seed 947 epoch 8, dev NLL .09556444. High hypothesis-only baseline warns of dataset artifacts; relation features improve over matched pair baseline by 22/2,348, 0.94 pp, not evidence of frontier/general NLI parity. #418's historical incumbent forced-label result was 915/2,348 (38.97%); not a fair matched training comparison (previous checkpoint had no CONFER supervised fit, different feature/model pipeline). Do not use any of these test outcomes to tune the next model.
+
+Selected development cuts E=.5/C=.65; E calibration screen failed (356/368, 89 selected canonical groups, 3 with errors). C passed nominal grouped binomial calibration screen (372/378, 359 groups, 6 with errors, p=.000872 at 5% family-risk null). Historical test C-only 711/776=91.62% precision; 47.81% known decisive coverage; 65 wrong decisive answers on neutral cases. Even ungated two-class development cuts yield only 1462/1545=94.63% decisive precision and 83 false decisive on unknown. Neither reaches 95% precision at 75% known coverage. No promotion; all result fields activation=false and productionEligible=false. Calibration-screen terminology is diagnostic, not authorization or an independently certified guarantee.
+
+Reproduce in authorized scratch using Node and the exact upstream CSV bytes; the CLI independently checks each Git blob pin before fitting:
+```sh
+node bench/train_confer_conditional.mjs /approved/CONFER/data/processed > NEW_RECEIPT.json
+```
+Original experiment function executed in V8; the Node file wrapper was not independently replayed on the complete corpus in Linux this session. No model weight artifact, full root suite, device run, live provider, or private artifact-store write. Next: move beyond exposed templates with genuinely new held-out semantic trigger/source families and reviewed conditional/exception/negation counterfactuals; fit on separate approved data, compare hypothesis-only and same-input sparse baselines and use the existing V4 grouped qualification/receipt contracts. Preserve source-specific scope checks and unknown/abstain policy. Keep canonical incumbent unchanged.
