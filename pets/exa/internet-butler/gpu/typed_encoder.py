@@ -3,7 +3,7 @@
 The model is deliberately not a legal authority or a production DecisionProvider.
 One evidence representation per group; learned query/option attention and shared head.
 """
-import base64, json, math, re, time
+import base64, json, math, os, re, tempfile, time
 from pathlib import Path
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
@@ -174,16 +174,69 @@ def metrics(scores,b,T=1.,threshold=0.):
     return {"n":len(h),"accuracy":float(h.mean()),"nll":mean_nll,"brierHalfSum":float(np.mean(br)),
             "ece":e,"coverage":float(s.mean()),"answered":int(s.sum()),
             "selectiveAccuracy":float(h[s].mean()) if s.any() else None}
+_MODEL_SHAPES={"E":(DIM,WIDTH),"W":(4*WIDTH+12,HIDDEN),"b":(HIDDEN,),"v":(HIDDEN,)}
+_MODEL_KEYS={"schema","productionEligible","dimensions","arrays"}
+def _unique_object(pairs):
+    obj={}
+    for key,value in pairs:
+        if key in obj: raise ValueError("duplicate checkpoint key")
+        obj[key]=value
+    return obj
+
+def _finite_json_float(token):
+    value=float(token)
+    if not math.isfinite(value): raise ValueError("nonfinite checkpoint metadata")
+    return value
+
+def _checkpoint_json(text):
+    return json.loads(text,object_pairs_hook=_unique_object,
+                      parse_float=_finite_json_float,parse_constant=_finite_json_float)
+
 def save_model(path,p,meta):
-    arrays={k:{"shape":list(v.shape),"f32le":base64.b64encode(v.astype("<f4").tobytes()).decode()} for k,v in p.items()}
-    Path(path).write_text(json.dumps({"schema":SCHEMA,"productionEligible":False,"dimensions":[DIM,WIDTH,CHUNKS,HIDDEN],"arrays":arrays,**meta},separators=(",",":"))+"\n")
+    if (not isinstance(meta,dict) or any(type(k) is not str for k in meta)
+        or _MODEL_KEYS.intersection(meta)):
+        raise ValueError("reserved or invalid checkpoint metadata")
+    # Round-trip metadata alone to reject duplicate coerced keys and nonfinite values.
+    _checkpoint_json(json.dumps(meta,allow_nan=False))
+    if not isinstance(p,dict) or set(p)!=set(_MODEL_SHAPES):
+        raise ValueError("invalid tensor keys")
+    arrays={}
+    for k,v in p.items():
+        raw=np.asarray(v)
+        if raw.shape!=_MODEL_SHAPES[k] or raw.dtype.kind not in "fiu":
+            raise ValueError("invalid tensor shape or dtype")
+        with np.errstate(over="ignore",invalid="ignore"):
+            x=raw.astype("<f4")
+        if not np.isfinite(x).all(): raise ValueError("nonfinite checkpoint tensor")
+        arrays[k]={"shape":list(x.shape),"f32le":base64.b64encode(x.tobytes()).decode()}
+    payload=json.dumps({"schema":SCHEMA,"productionEligible":False,"dimensions":[DIM,WIDTH,CHUNKS,HIDDEN],"arrays":arrays,**meta},separators=(",",":"),allow_nan=False)+"\n"
+    target=Path(path); tmp=None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=target.parent,
+                                         prefix=".encoder-",delete=False) as out:
+            tmp=Path(out.name); out.write(payload); out.flush(); os.fsync(out.fileno())
+        os.replace(tmp,target)
+    finally:
+        if tmp is not None: tmp.unlink(missing_ok=True)
+
 def load_model(path):
-    j=json.loads(Path(path).read_text());shapes={k:v.shape for k,v in init().items()}
-    if j.get("schema")!=SCHEMA or j.get("productionEligible") is not False or j.get("dimensions")!=[DIM,WIDTH,CHUNKS,HIDDEN]:raise ValueError("unqualified model")
+    j=_checkpoint_json(Path(path).read_text(encoding="utf-8"))
+    if (not isinstance(j,dict) or j.get("schema")!=SCHEMA or j.get("productionEligible") is not False
+        or j.get("dimensions")!=[DIM,WIDTH,CHUNKS,HIDDEN]
+        or not all(type(d) is int for d in j["dimensions"])):
+        raise ValueError("unqualified model")
+    arrays=j.get("arrays")
+    if not isinstance(arrays,dict) or set(arrays)!=set(_MODEL_SHAPES):
+        raise ValueError("invalid tensor keys")
     p={}
-    for k,shape in shapes.items():
-        a=j["arrays"][k];x=np.frombuffer(base64.b64decode(a["f32le"],validate=True),dtype="<f4")
-        if tuple(a["shape"])!=shape or x.size!=math.prod(shape) or not np.isfinite(x).all():raise ValueError("invalid tensors")
+    for k,shape in _MODEL_SHAPES.items():
+        a=arrays[k]
+        if (not isinstance(a,dict) or set(a)!={"shape","f32le"}
+            or not isinstance(a["shape"],list) or tuple(a["shape"])!=shape
+            or not all(type(d) is int for d in a["shape"]) or not isinstance(a["f32le"],str)):
+            raise ValueError("invalid tensor shape or encoding")
+        x=np.frombuffer(base64.b64decode(a["f32le"],validate=True),dtype="<f4")
+        if x.size!=math.prod(shape) or not np.isfinite(x).all():raise ValueError("invalid tensors")
         p[k]=x.reshape(shape).copy()
     return p,j
 def prepare_source(p,text):
