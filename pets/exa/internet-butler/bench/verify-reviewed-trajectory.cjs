@@ -1,6 +1,7 @@
 'use strict';
 // Source-bound read-only development fixture. Inputs are captured from the
 // existing authorized GitHub connector, not fetched or authenticated here.
+const crypto=require('node:crypto');
 const REPO='SalesSquad/sites-sync-bridge';
 const REFS=Object.freeze({
   before:'97b8172b4202bc4c490562564591c8a6345bc020',
@@ -20,6 +21,13 @@ function bytes(text){
   let size=0;
   for(const c of text){const n=c.codePointAt(0);size+=n<128?1:n<2048?2:n<65536?3:4;}
   return size;
+}
+function verifyBlob(obj){
+  check(typeof obj?.content==='string','missing blob bytes');
+  const raw=Buffer.from(obj.content,'utf8');
+  check(raw.toString('utf8')===obj.content,'invalid UTF-8 source text');
+  const git=crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
+  check(git===obj.sha,'local Git blob hash mismatch');
 }
 function verify(capture){
   check(capture?.repo===REPO,'source owner mismatch');
@@ -41,6 +49,7 @@ function verify(capture){
     for(const [name,obj] of Object.entries(read)){
       check(obj?.sha===(name==='before'?originalPin:repairPin)&&
             typeof obj.content==='string'&&bytes(obj.content)<=100000,'blob pin or bytes mismatch: '+path);
+      verifyBlob(obj);
     }
     const original=read.before.content,fixed=read.repaired.content;
     const positions=Array.from(original.matchAll(/\\n {8}/g),m=>m.index);
@@ -68,16 +77,13 @@ function verify(capture){
 }
 module.exports={verify};
 if(typeof require!=='undefined'&&require.main===module){
-  const fs=require('node:fs'),crypto=require('node:crypto');
+  const fs=require('node:fs');
   check(process.argv.length===3,'usage: node verify-reviewed-trajectory.cjs PRIVATE_CAPTURE.json');
   const path=process.argv[2];
   check(fs.statSync(path).size<=1048576,'capture budget');
   const input=JSON.parse(fs.readFileSync(path,'utf8'));
   for(const stage of Object.values(input.refs??{}))for(const obj of Object.values(stage.files??{})){
-    check(typeof obj.content==='string','missing blob bytes');
-    const raw=Buffer.from(obj.content,'utf8');
-    const git=crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
-    check(git===obj.sha,'local Git blob hash mismatch');
+    verifyBlob(obj);
   }
   process.stdout.write(JSON.stringify(verify(input),null,2)+'\n');
 }
