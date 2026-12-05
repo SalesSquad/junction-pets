@@ -21,8 +21,11 @@ def minimum_zero_error_clusters(alpha=FDR/len(CLASSES), max_risk=FDR):
 
 
 def _gold(rows):
-    if not rows or any(len(r['gold'])!=1 or type(r['gold'][0]) is not int or
-                       r['gold'][0] not in (0,1,2) or not r.get('cluster') for r in rows):
+    if not isinstance(rows,(list,tuple)) or not rows or any(
+            not isinstance(r,dict) or not isinstance(r.get('gold'),(list,tuple)) or
+            len(r['gold'])!=1 or type(r['gold'][0]) is not int or
+            r['gold'][0] not in (0,1,2) or not isinstance(r.get('cluster'),str) or
+            not r['cluster'].strip() for r in rows):
         raise ValueError('invalid annotated decision rows')
     return np.asarray([r['gold'][0] for r in rows])
 
@@ -30,27 +33,49 @@ def _gold(rows):
 def _check_alignment(matrices, rows):
     groups=[]
     keys=[]
+    normalized={}
     for part in ('dev','cal','test'):
+        if part not in matrices or part not in rows:
+            raise ValueError('missing decision split')
         q=rows[part]
-        x=np.asarray(matrices[part])
         _gold(q)
-        if x.shape != (len(q),3) or not np.isfinite(x).all():
+        x=np.asarray(matrices[part])
+        if x.shape != (len(q),3) or x.dtype.kind not in 'fiu' or not np.isfinite(x).all():
             raise ValueError('invalid decision scores')
-        ids={r['key'] for r in q}
+        normalized[part]=x
+        try:
+            ids={r['key'] for r in q}
+        except (KeyError,TypeError) as exc:
+            raise ValueError('invalid assessed row key') from exc
+        if any(key is None for key in ids):
+            raise ValueError('missing assessed row key')
         if len(ids)!=len(q):
             raise ValueError('duplicate assessed row')
-        keys.append({r['key'] for r in q})
+        keys.append(ids)
         groups.append({r['cluster'] for r in q})
     for i in range(len(groups)):
         for j in range(i):
             if groups[i]&groups[j] or keys[i]&keys[j]:
                 raise ValueError('cross-split overlap')
+    return normalized
+
+
+def _probabilities(x,temp):
+    # Preserve ordinary score arithmetic; fall back before division overflows.
+    with np.errstate(over='ignore',invalid='ignore'):
+        z=x/temp
+        if not np.isfinite(z).all():
+            z=(x-x.max(axis=1,keepdims=True))/temp
+        p=softmax(z,axis=1)
+    if not np.isfinite(p).all():
+        raise ValueError('unrepresentable decision probabilities')
+    return p
 
 
 def _temperature(dev, rows):
     y=_gold(rows)
     def loss(temp):
-        p=softmax(dev/temp,axis=1)
+        p=_probabilities(dev,temp)
         return -float(np.log(np.maximum(1e-12,p[np.arange(len(y)),y])).mean())
     return min((.5,.75,1.,1.5,2.,3.,4.,6.),key=loss)
 
@@ -110,9 +135,9 @@ def _details(probs, rows, cuts):
 
 
 def assess_decisive_cutoffs(scores,rows):
-    _check_alignment(scores,rows)
+    scores=_check_alignment(scores,rows)
     t=_temperature(scores['dev'],rows['dev'])
-    p={k:softmax(scores[k]/t,axis=1) for k in ('dev','cal','test')}
+    p={k:_probabilities(scores[k],t) for k in ('dev','cal','test')}
     candidate=_select(p['dev'],rows['dev'],.95)
     advisory=_select(p['dev'],rows['dev'],.90)
     cal=_details(p['cal'],rows['cal'],candidate)
