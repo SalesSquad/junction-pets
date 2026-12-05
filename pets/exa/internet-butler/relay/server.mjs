@@ -139,6 +139,7 @@ export function createRelay(options = {}) {
     health: { exa: !!EXA_MODE, exaMode: EXA_MODE, typesafe: !!typesafe, writer: !!NEMOTRON_KEY },
     writer: process.env.BUTLER_PUBLIC_RESEARCH_WRITER === "1",
     dualSearch: process.env.BUTLER_PUBLIC_RESEARCH_DUAL === "1",
+    crossSourceReview: process.env.BUTLER_PUBLIC_RESEARCH_CROSS_REVIEW === "1",
     ...options.publicResearch,
   });
   const tasks = createResearchTasks({ research, path: process.env.BUTLER_RESEARCH_TASK_DB, ...options.researchTasks });
@@ -148,7 +149,7 @@ export function createRelay(options = {}) {
     // Method, path, status and latency only: no bodies, no queries, no keys.
     res.once("finish", () => console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`));
     try {
-      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled, dualSearch: research.dualSearch } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
+      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled, dualSearch: research.dualSearch, crossSourceReview: research.crossSourceReview } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
       if (req.method === "GET" && url.pathname === "/api/knowledge") {
         // What has been collected for this agent to retrieve from: stored knowledge with counts, and the live sources.
         let catalog = null;

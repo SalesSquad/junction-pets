@@ -5,6 +5,8 @@ import { createEgress } from "../src/lib/egress.ts";
 import { runErrand } from "../src/lib/butler.ts";
 import { LocalModel } from "../src/lib/localModel.ts";
 import { redact } from "../src/lib/redact.ts";
+import { strictCitationJudgments } from "../src/lib/strictResearch.ts";
+import { reviewCrossSources, validCrossReviewBudget } from "./cross-source-review.mjs";
 const paths=new Map([["/api/exa/search","exa.search"],["/api/typesafe/judge","typesafe.judge"],["/api/write","writer.hosted"]]);
 const loopback=new Set(["127.0.0.1","::1","::ffff:127.0.0.1"]);
 const safeToken=s=>typeof s==="string"&&/^[A-Za-z0-9_.~-]{32,256}$/.test(s);
@@ -19,7 +21,7 @@ export function normalizePublicResearchInput(body){
  if(validatePublicResearchInput(body))throw Error("invalid public research input");
  return {dataScope:"public",question:body.question.trim(),...(body.retrieval==="dual"?{retrieval:"dual"}:{})};
 }
-export function createPublicResearch({token,health,enabledHost=true,writer=false,dualSearch=false,fetchRelay}={}){
+export function createPublicResearch({token,health,enabledHost=true,writer=false,dualSearch=false,crossSourceReview=false,fetchRelay}={}){
  let busy=false;
  const enabled=enabledHost&&safeToken(token);
  function admit(req){
@@ -32,6 +34,14 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
  }
  async function run(req,body){
   const denial=admit(req);if(denial)return denial;
+  // Direct one-shot requests only: durable task validation deliberately retains its original schema.
+  const wantsCross=!!body&&typeof body==="object"&&!Array.isArray(body)&&Object.hasOwn(body,"crossReviewBudget");
+  const crossBudget=wantsCross?body.crossReviewBudget:undefined;
+  if(wantsCross){
+   if(!validCrossReviewBudget(crossBudget))return {status:400,error:"crossReviewBudget must be an integer from 1 to 32"};
+   if(crossSourceReview!==true)return {status:403,error:"cross-source review is not operator-enabled"};
+   const {crossReviewBudget:_,...base}=body;body=base;
+  }
   const invalid=validatePublicResearchInput(body);if(invalid)return invalid;
   if(body.retrieval==="dual"&&!dualSearch)return {status:403,error:"dual retrieval is not operator-enabled"};
   if(!health?.exa||!health?.typesafe)return {status:503,error:"search and typed source reviewer required"};
@@ -53,7 +63,17 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
    const timeline=[];
    const result=await runErrand({council,egress,model:new LocalModel(),health:{...health,writer:writer&&!!health.writer},outcomes:{bonus:()=>0,record:async()=>{}},emit:e=>timeline.push({step:e.step,status:e.status,provenance:e.provenance}),strictEvidence:true,researchRetrieval:body.retrieval},body.question.trim(),"");
    if(await council.verifyChain()!==null)return {status:500,error:"receipt chain integrity failure"};
-   const claims=(result.draft?.claims??[]).filter(c=>c.verdict==="supported"&&c.needsReview===false);
+   const allClaims=result.draft?.claims??[];
+   const initialReviewFailed=!!result.stoppedReason||result.risk?.provenance!=="LIVE"||timeline.some(e=>e.status==="blocked"||e.status==="error")||result.dropped.some(e=>e.reason==="missing or invalid source judgment")||council.getReceipts().some(r=>r.kind!=="allowed");
+   const crossReview=wantsCross?await reviewCrossSources(initialReviewFailed?[]:allClaims,initialReviewFailed?[]:result.evidence,crossBudget,async pair=>{
+     const [checked]=await strictCitationJudgments([pair],async(state,questions)=>{
+       const {data}=await egress("typesafe.judge","/api/typesafe/judge",{state,questions},"Check alternate public source");
+       return data.answers;
+     });
+     return checked;
+   }):undefined;
+   if(wantsCross&&await council.verifyChain()!==null)return {status:500,error:"receipt chain integrity failure"};
+   const claims=crossReview&&crossReview.status!=="no_conflict_detected"?[]:allClaims.filter(c=>c.verdict==="supported"&&c.needsReview===false);
    const sourceDigest=source=>sha256Hex(canonicalJson({url:source.url,title:source.title,highlights:source.highlights,publishedDate:source.publishedDate}));
    const boundClaims=await Promise.all(claims.map(async c=>{
      const source=result.evidence.find(e=>e.id===c.sourceId);
@@ -64,8 +84,7 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
    }));
    const citedIds=new Set(claims.map(c=>c.sourceId));
    const sources=await Promise.all(result.evidence.filter(e=>citedIds.has(e.id)).map(async e=>({id:e.id,title:e.title,url:e.url,highlights:e.highlights.slice(),publishedDate:e.publishedDate,sourceSha256:await sourceDigest(e),judgment:e.judgment,provenance:e.provenance})));
-   const allClaims=result.draft?.claims??[];
-   return {status:200,body:{schema:"butler.public-research/v1",requestSha256:await sha256Hex(canonicalJson(normalizePublicResearchInput(body))),retrieval:result.retrieval,captureMode:fetchRelay?"injected-transport-unattested":"local-relay-provider-path",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
+   return {status:200,body:{schema:"butler.public-research/v1",requestSha256:await sha256Hex(canonicalJson({...normalizePublicResearchInput(body),...(wantsCross?{crossReviewBudget:crossBudget}:{})})),retrieval:result.retrieval,...(crossReview?{crossReview}:{}),captureMode:fetchRelay?"injected-transport-unattested":"local-relay-provider-path",status:result.stoppedReason?"blocked":claims.length&&claims.length===allClaims.length?"research_ready":"review_required",
      handler:result.handler,reason:result.stoppedReason?"research incomplete; review required":undefined,
      claims:boundClaims,sources,omittedClaimCount:allClaims.length-claims.length,droppedSourceCount:result.dropped.length,
      proposal:claims.length?{kind:"human-review-draft",requiresApproval:true,executed:false,body:claims.map(c=>c.text).join("\n"),recipient:null}:null,
@@ -74,5 +93,5 @@ export function createPublicResearch({token,health,enabledHost=true,writer=false
   }catch{return {status:502,error:"public research unavailable; no external action executed"}}
   finally{busy=false}
  }
- return {enabled,dualSearch:enabled&&dualSearch===true,admit,run};
+ return {enabled,dualSearch:enabled&&dualSearch===true,crossSourceReview:enabled&&crossSourceReview===true,admit,run};
 }
