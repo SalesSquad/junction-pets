@@ -45,3 +45,30 @@ sample-size or confidence claim. A source split can still repeat semantic
 templates: the existing 2026-12-05 root split diagnostic found that 15 of 18
 held-out rows shared a training marker pattern. Address this before scaling
 the same generator or interpreting it as independent evidence.
+
+## 2026-12-05 synthetic transfer run
+
+`python3 bench/train_portfolio_revision_transfer.py --initial bench/models/typed-encoder-v2.json --out run`
+
+[Exact run receipt](../bench/receipts/portfolio-revision-transfer-20261205.json).
+Three local CPU arms; choose on dev NLL, choose any confidence threshold on
+calibration, then score the frozen transfer split. Five product domains
+(family, Lens, Factory, energy, legal) and four languages (en, fi, de, es).
+1,440 train, 360 dev, 360 calibration and 480 transfer cases; group IDs and
+exact source text are disjoint between splits. The semantic rules and outcome
+generator are shared, so this is not independent product-quality evidence.
+The model verdict has no qualified citation. The benchmark reports raw
+classification separately from selective operation; it does not call V4
+qualification with unverified citations.
+
+| Transfer metric | Incumbent | Lexical baseline | Candidate |
+|---|---:|---:|---:|
+| Raw accuracy | 32.71% | 33.33% | 41.46% |
+| Raw NLL | 1.24185 | 1.09768 | 1.06456 |
+| Answers after calibration requirement | 0 / 480 | 0 / 480 | 0 / 480 |
+
+The candidate lost one correct answer in energy/fi and one in family/de
+(each 8/24 vs 9/24). No arm is promoted. The locally replay-verified candidate
+checkpoint was issued with a disabled 1.01 acceptance threshold.
+Next use distinct, independently adjudicated evidence with exact cited spans,
+rather than treating larger batches from this generator as proof.
