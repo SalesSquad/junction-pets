@@ -478,3 +478,88 @@ Next: consolidate the final exact owner head of #418 once new Confer/Jev additio
 ## 5 December — Semantic Retrieval V2 hard-negative/full-PR diagnostic (negative)
 
 [Exact source, cohort, results and reproduction](../bench/SEMANTIC-RETRIEVAL-V2-20261205.md). Existing encoder and scoped Hybrid V1 unchanged. Eight new repo families, 78 full PR description passages, 32 bilingual weak-label queries plus 32 target-family-withheld variants. 12 local processes, six warm and six scratch trials, 576 actual optimizer updates; 16/16 focused tests. New full-pool Hit@1: char 11/32, fixed hybrid 8/32, fitted lexical 7/32, prior 4/32, both new models 0/32; all seven methods fail grouped calibration, threshold 1.01. No model promotion, data admission, authority or live route. Retain stronger sparse baseline and prior model; next compare existing authorized pretrained multilingual capabilities on independent fresh complete sources.
+
+### Test-aware mutation triage — 2026-12-05
+
+Research basis: SODA (ASE 2024, https://doi.org/10.1145/3691620.3695491)
+uses mutant/test semantic association; 2026 methodology review
+https://doi.org/10.1007/s10515-026-00626-9 cautions against cross-project
+evaluation pitfalls. This research-only implementation adds exact test
+method context and baseline executed-line traces, without a new runtime,
+scheduler, authority, or automatic skip rule.
+
+Actual isolated MacBook Pro, four worker slots. Exact source commits:
+Butler 2f382079f87883206d80e250b8afe1849376f58d, Agents
+756a81f9a1a750a3845e0668bb7e5f76c1d20bdf, Conductor
+26f1e38efc01b85bd6f5a91768cec7923813931f. Baseline 18/3/7 selected
+original test methods all pass; Conductor methods use mock provider
+adapters. 117/204/125 AST mutants, 2106/612/875 measured mutant-test
+pairs. Killed/survived/error respectively: 293/1774/39, 13/458/141,
+58/723/94. No unresolved whole-mutant runner results. Function-body
+mutations only, bounded selected methods, structural rather than semantic
+deduplication; overlapping historical Butler mutants are allowed in train.
+The matrix contains baseline coverage, not coverage of mutated execution.
+Plan SHA256 e049a979fa6aa2135e82c6db1beff3b352ca958d84205f4f9fa2f3d71e40ce3e;
+matrix Butler 9ad804cc16c4be666c0cb8021d9bfff9d5117827c92074afa038de047366c4b6,
+Agents 165d5da029f38db85949705e3040cea3afa079dfc4ee5e80a05b7654c89a7d1f,
+Conductor c67414c2446cfc1a28f1a5ad0e0fed245b6b1540dba3f9b4198acfe8ba9b5c1e.
+Original runner observations are structured test results, not raw stdout.
+No claim of all source-owned tests or live provider execution.
+
+Exact encoder bccd40a5f53658076e9aecfdad8da89f935fa8f3 and incumbent
+7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4. Eight fits (diff/aware,
+scratch/warm, seeds 6500/6501, six epochs) = 1584 updates; train only
+Butler; model selection by Agents dev NLL; Conductor held out from fit.
+All four neural exports reload with exact scoring parity, threshold 1.01.
+On Conductor: pair accuracy/macro F1/NLL: incumbent diff .1943/.1363/1.2722;
+prior .8263/.3016/.6990; baseline reach .8263/.3016/.5284;
+diff warm .8263/.3016/.6421; aware warm .8263/.3016/.6837;
+structured logistic .8411/.4562/.7413. Neural candidates mostly predict
+the majority class, not a sufficient gain. Structured detects 44/58
+assertion-failure pairs but 0/94 error pairs. With budget 31/125 mutants,
+structured ranking finds 29 clean survivors, baseline reach 27, prior 20;
+whole-mutant statuses are 1 clean killed, 68 clean survived, 56 unresolved
+(error precedence), so survivor AP on only known cases is not informative.
+Uniform tie argmax selects first class, not fractional random accuracy.
+Top-quarter ranking is advisory; no test may be skipped. Pair rows within
+the same mutation/test are dependent, not independent samples.
+
+After seeing Conductor results, a separate development-only structured
+grid (12 C/weight-exponent combinations) selected C=.01, exponent=0 on
+Agents dev macro F1. Conductor is now exposed, not a new held-out test.
+Selected result .8217 accuracy/.4318 F1/.6342 NLL, 28 clean survivors
+in 31, 39/58 assertion kills, 0/94 error-class recall. No promotion.
+Exported numeric model validated by exact reload parity and refusal of
+three malformed model variants; source scripts all py_compile pass.
+Neural receipt fd781573b1751353534e1350a3981f36175d3d57d29d3d4e5e2f72116b9eeb0d;
+structured receipt 66a6ce97daf67547c5db944b3d72029d2eba692676e44dc32790e9a11c8c0afd;
+structured export 9bb8cbb132431b4a9b1cf9dc17ed4f6f6cf0446a59303d3b5774713bffddbd73.
+
+Private existing Model Library package
+`AI/Model Library/packages/butler-test-aware-triage-20261205-fd781573`
+manifest SHA256 98f9bfae5c7cb96d541af72d484422e81186296f50e0ae110606aa729d55dbc4,
+15/15 member integrity verified, complete true, pairing unknown, runnable
+false. Exact matrix/plan/protocol/receipt files separately retained at
+`Agents/receipts/butler-test-aware-triage-20261205-fd781573`,
+8 files, 1045309 bytes, manifest SHA256
+009a9a9e07236c93fc84d2a431c1b4a2512f8903a59c391d8885ed91e33634fa.
+Producer readback only, no remote sync or UpCloud replication verified.
+
+Reproduce in isolated trusted scratch at the three pinned source commits.
+Stage exact Butler bench/mutation_generation.py and gpu encoder/gate plus
+four original test files named in CONFIG; stage Agents bin/pr_chaos_review.py
+and bin/tests/test_pr_mutation_review.py under projects/agents/ and
+projects/agents/tests/ respectively; stage Conductor original
+conductor_runtime/cloud_first.py and tests/test_cloud_first.py under
+projects/conductor/. Use exact Git object bytes and normal Python, not -O.
+```sh
+python3 bench/test_matrix_diagnostic.py --out NEW_MATRIX
+python3 bench/train_test_aware_triage.py --matrix NEW_MATRIX --incumbent PINNED_MODEL.json --out NEW_TRAINED
+python3 bench/train_structured_triage.py --matrix NEW_MATRIX --out NEW_STRUCTURED
+```
+Next: add genuinely new source families and error-rich paired test contexts
+including Rust, TypeScript and Swift; learn error detection separately,
+measure utility under actual time budget, retain independent human-reviewed
+repair outcomes and use group-level uncertainty. Existing Work/Conductor
+admission remains required. No deployed integration, weights replacement,
+paid provider calls, skip authority, or independently admitted training labels.
