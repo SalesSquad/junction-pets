@@ -31,3 +31,50 @@ test("ranker output must contain only unique exact source pointer IDs",()=>{
  const h=searchPortfolio(p,{query:"geometry"},()=>++calls===1?["1"]:[]).hits[0];
  assert.equal(h.matchingSourceCount,0);assert.equal(h.sources[0].path,"src/lib.rs");
 });
+
+import {createPortfolioRuntime} from "../src/memory/portfolio-runtime.mjs";
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,renameSync,symlinkSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join,dirname} from "node:path";
+import {createHash} from "node:crypto";
+import {spawnSync} from "node:child_process";
+function ownerFixture(t){
+ const root=mkdtempSync(join(tmpdir(),"butler-owner-"));t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const files=["system/portfolio/registries/projects.json","system/portfolio/source-projections/github-capability-source-20261204.json","system/portfolio/source-projections/repository-capability-review-20261205.json"];
+ const pointer=join(root,"system/portfolio/source-projections/latest.json");
+ const data=fixture();
+ function publish(revision=sha){
+  const refs=data.map((v,i)=>{const raw=Buffer.from(JSON.stringify(v));const path=join(root,files[i]);mkdirSync(dirname(path),{recursive:true});writeFileSync(path,raw);return {path:files[i],blob_sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex")};});
+  const p={schema:"sales-squad.portfolio-source-projection-pointer/v1",capability_discovery_projection:{schema:"sales-squad.portfolio-capability-discovery-pointer/v1",source_revision:revision,registry:refs[0],catalog:refs[1],reviews:refs[2]}};
+  writeFileSync(pointer+".new",JSON.stringify(p));renameSync(pointer+".new",pointer);
+  return p;
+ }
+ return {root,files,data,pointer,publish};
+}
+test("owner pointer reloads atomically and refuses partial or mismatched generation",t=>{
+ const f=ownerFixture(t);f.publish();const runtime=createPortfolioRuntime(f.root);
+ const a=runtime.query({repo:"SalesSquad/Solver"});assert.equal(a.hits[0].revision,sha);
+ f.data[1].repositories[0].head=other;
+ writeFileSync(join(f.root,f.files[1]),JSON.stringify(f.data[1]));
+ assert.throws(()=>runtime.query({repo:"SalesSquad/Solver"}),/Git blob mismatch/);
+ f.publish(other);const b=runtime.query({repo:"SalesSquad/Solver"});
+ assert.equal(b.hits[0].revision,other);assert.notEqual(b.generationSha256,a.generationSha256);assert.equal(b.sourceRevision,other);assert.equal(b.currentStateVerified,false);
+ const p=f.publish();p.capability_discovery_projection.catalog.path="../outside.json";writeFileSync(f.pointer,JSON.stringify(p));
+ assert.throws(()=>runtime.query({repo:"SalesSquad/Solver"}));
+});
+test("reject symlink escape and caller-controlled path arguments",t=>{
+ const f=ownerFixture(t);f.publish();const runtime=createPortfolioRuntime(f.root);
+ assert.throws(()=>runtime.query({query:"solver",notesRoot:"/tmp"}));
+ const outside=mkdtempSync(join(tmpdir(),"butler-outside-"));t.after(()=>rmSync(outside,{recursive:true,force:true}));
+ const file=join(f.root,f.files[1]);const p=f.publish();writeFileSync(join(outside,"catalog.json"),JSON.stringify(f.data[1]));
+ rmSync(file);symlinkSync(join(outside,"catalog.json"),file);
+ assert.throws(()=>runtime.query({query:"solver"}));assert.equal(p.capability_discovery_projection.catalog.path,f.files[1]);
+});
+test("stdio runtime accepts bounded requests and refuses unexpected fields",t=>{
+ const f=ownerFixture(t);f.publish();
+ const script=new URL("../scripts/portfolio-knowledge.mjs",import.meta.url);
+ const proc=spawnSync(process.execPath,["--experimental-strip-types",script.pathname,"--notes-root",f.root,"--stdio"],{input:JSON.stringify({repo:"SalesSquad/Solver"})+"\n"+JSON.stringify({query:"solver",path:"/private"})+"\n",encoding:"utf8"});
+ assert.equal(proc.status,0,proc.stderr);const lines=proc.stdout.trim().split("\n").map(x=>JSON.parse(x));assert.equal(lines[0].result.hits[0].repo,"SalesSquad/Solver");assert.deepEqual(lines[1],{ok:false,error:"portfolio lookup refused"});
+ const oversized=spawnSync(process.execPath,["--experimental-strip-types",script.pathname,"--notes-root",f.root,"--stdio"],{input:"x".repeat(8193),encoding:"utf8"});
+ assert.notEqual(oversized.status,0);assert.match(oversized.stderr,/request exceeds byte limit/);
+});

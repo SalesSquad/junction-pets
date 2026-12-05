@@ -1,26 +1,46 @@
 #!/usr/bin/env node
-// Local operator input only. No fetching, persistence, provider calls or grants.
-import {openSync,readSync,closeSync} from "node:fs";
-import {createHash} from "node:crypto";
+// Owner-local input only; no network, persistence, provider calls or grants.
 import {parseArgs} from "node:util";
 import {buildPortfolio,searchPortfolio} from "../src/memory/portfolio.mjs";
 import {lexicalRank} from "../src/memory/ranking.ts";
-const MAX=16*1024*1024;
-function readPinned(path,pin){
- if(typeof path!=="string"||!path||typeof pin!=="string"||!/^[0-9a-f]{40}$/.test(pin))throw Error("explicit file and Git blob pin required");
- const fd=openSync(path,"r");
- try{
-  const bytes=Buffer.alloc(MAX+1);let n=0;
-  while(n<bytes.length){const got=readSync(fd,bytes,n,bytes.length-n,null);if(!got)break;n+=got;}
-  if(n>MAX)throw Error("portfolio input exceeds byte limit");
-  const raw=bytes.subarray(0,n);
-  if(createHash("sha1").update("blob "+n+"\0").update(raw).digest("hex")!==pin)throw Error("portfolio Git blob mismatch");
-  return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
- }finally{closeSync(fd);}
+import {createPortfolioRuntime,readPinned} from "../src/memory/portfolio-runtime.mjs";
+const MAX_REQUEST=8192;
+async function stdio(runtime){
+ let pending=Buffer.alloc(0);
+ function reply(line){
+  try{
+   const input=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(line));
+   console.log(JSON.stringify({ok:true,result:runtime.query(input)}));
+  }catch{console.log(JSON.stringify({ok:false,error:"portfolio lookup refused"}));}
+ }
+ for await(const chunk of process.stdin){
+  let offset=0;
+  while(offset<chunk.length){
+   const end=chunk.indexOf(10,offset),stop=end<0?chunk.length:end;
+   const part=chunk.subarray(offset,stop);
+   if(pending.length+part.length>MAX_REQUEST)throw Error("portfolio request exceeds byte limit");
+   pending=Buffer.concat([pending,part]);
+   if(end<0)break;
+   reply(pending);pending=Buffer.alloc(0);offset=end+1;
+  }
+ }
+ if(pending.length)reply(pending);
 }
 try{
- const {values:v}=parseArgs({options:{registry:{type:"string"},"registry-blob":{type:"string"},catalog:{type:"string"},"catalog-blob":{type:"string"},reviews:{type:"string"},"reviews-blob":{type:"string"},query:{type:"string"},repo:{type:"string"},project:{type:"string"},limit:{type:"string"},archived:{type:"boolean"},candidates:{type:"boolean"}}});
- const p=buildPortfolio(readPinned(v.registry,v["registry-blob"]),readPinned(v.catalog,v["catalog-blob"]),readPinned(v.reviews,v["reviews-blob"]));
- const result=searchPortfolio(p,{query:v.query,repo:v.repo,project:v.project,limit:v.limit===undefined?8:Number(v.limit),includeArchived:v.archived,includeCandidates:v.candidates},lexicalRank);
- console.log(JSON.stringify({...result,sourceBlobs:{registry:v["registry-blob"],catalog:v["catalog-blob"],reviews:v["reviews-blob"]}},null,2));
+ const {values:v}=parseArgs({options:{registry:{type:"string"},"registry-blob":{type:"string"},catalog:{type:"string"},"catalog-blob":{type:"string"},reviews:{type:"string"},"reviews-blob":{type:"string"},query:{type:"string"},repo:{type:"string"},project:{type:"string"},limit:{type:"string"},archived:{type:"boolean"},candidates:{type:"boolean"},"notes-root":{type:"string"},stdio:{type:"boolean"}}});
+ const input={query:v.query,repo:v.repo,project:v.project,limit:v.limit===undefined?8:Number(v.limit),includeArchived:v.archived,includeCandidates:v.candidates};
+ const manual=["registry","registry-blob","catalog","catalog-blob","reviews","reviews-blob"];
+ if(v["notes-root"]!==undefined){
+  if(manual.some(k=>v[k]!==undefined))throw Error("choose owner pointer or explicit input pins");
+  const runtime=createPortfolioRuntime(v["notes-root"]);
+  if(v.stdio){
+   if(["query","repo","project","limit","archived","candidates"].some(k=>v[k]!==undefined))throw Error("stdio accepts request options only on stdin");
+   await stdio(runtime);
+  }else console.log(JSON.stringify(runtime.query(input),null,2));
+ }else{
+  if(v.stdio)throw Error("stdio requires --notes-root");
+  const p=buildPortfolio(readPinned(v.registry,v["registry-blob"]),readPinned(v.catalog,v["catalog-blob"]),readPinned(v.reviews,v["reviews-blob"]));
+  const result=searchPortfolio(p,input,lexicalRank);
+  console.log(JSON.stringify({...result,sourceBlobs:{registry:v["registry-blob"],catalog:v["catalog-blob"],reviews:v["reviews-blob"]}},null,2));
+ }
 }catch(error){console.error("Portfolio lookup refused:",error.message);process.exitCode=1;}

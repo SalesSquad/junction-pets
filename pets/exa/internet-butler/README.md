@@ -276,3 +276,8 @@ Evaluations: `bench/eval_*.mjs` and the `bench/*.md` reports.
 - **Contents.** When the user pastes a URL, read it with `/api/exa/contents` (relay endpoint exists) and treat it as a local document.
 - **Agent API and Connect.** For multi-step errands such as flight rebooking (Jinko live fares), hand the task to `POST /agent/runs` and keep the council and citation checks around it.
 - **Chibi Council.** Map `Capability` and receipts onto Chibi grants (Cedar PDP/PEP) once the host is verified in a run.
+
+
+## Owner-local portfolio discovery
+
+Use an already-authorized Knowledge OS checkout. `node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --query "rollback buffer"` loads its current published pinned registry, capability catalog and review observations. For agents, `--notes-root /approved/KnowledgeOS --stdio` accepts bounded JSONL queries on stdin and returns JSONL results on stdout; use `{"repo":"SalesSquad/loom"}` or `{"query":"rollback buffer","limit":8}`. Each request reads the current owner pointer and refuses incomplete or mismatched pins. No external calls, access grants, web endpoint, model promotion or live-current proof. See the [consolidation checkpoint](docs/CHECKPOINT.md) for precise evidence and source-owner refresh contract.
