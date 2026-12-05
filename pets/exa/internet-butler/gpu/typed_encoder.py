@@ -82,16 +82,38 @@ def forward(p,b,cache=False):
     F=np.concatenate([Q,C,Q*C,np.abs(Q-C),b["lex"]],axis=1)
     H=np.tanh(F@p["W"]+p["b"]); scores=H@p["v"]
     return (scores,(S,Q,G,SG,A,C,F,H)) if cache else scores
+def checked_scores(scores,b):
+    z=np.asarray(scores)
+    offsets=np.asarray(b["offsets"])
+    n=len(b["rows"])
+    if (z.ndim!=1 or z.dtype.kind not in "fiu" or not np.isfinite(z).all()
+        or not n or offsets.ndim!=1 or offsets.dtype.kind not in "iu"
+        or len(offsets)!=n+1 or offsets[0]!=0 or offsets[-1]!=len(z)
+        or np.any(offsets[1:]<=offsets[:-1])):
+        raise ValueError("invalid score batch or offsets")
+    return z if z.dtype.kind=="f" else z.astype("d")
+def finite_scalar(x):
+    try:
+        return isinstance(x,(int,float,np.integer,np.floating)) and not isinstance(x,(bool,np.bool_)) and math.isfinite(x)
+    except OverflowError:
+        return False
 def loss_gradient(scores,b):
+    scores=checked_scores(scores,b)
     grad=np.zeros_like(scores); total=0.
     for i,row in enumerate(b["rows"]):
-        lo,hi=b["offsets"][i:i+2]; z=scores[lo:hi].astype("d"); p=softmax(z)
+        lo,hi=b["offsets"][i:i+2]; z=scores[lo:hi].astype("d")
+        if not np.isfinite(z).all(): raise ValueError("unrepresentable score range")
+        with np.errstate(over="ignore",invalid="ignore"):
+            centered=z-z.max()
+        if not np.isfinite(centered).all(): raise ValueError("unrepresentable score range")
+        p=softmax(z)
         gold=gold_indices(row,len(z))
         # Compute the conditional gold distribution independently: its mass
         # can underflow in the full softmax even for finite model scores.
-        z-=z.max()
+        z=centered
         total+=float(logsumexp(z)-logsumexp(z[gold]))
         p[gold]-=softmax(z[gold]);grad[lo:hi]=p
+    if not math.isfinite(total): raise ValueError("unrepresentable aggregate loss")
     return total/len(b["rows"]),grad/len(b["rows"])
 def backward(p,b,aux,ds):
     S,Q,G,SG,A,C,F,H=aux
@@ -125,9 +147,18 @@ def fit(data,dev,epochs=3,seed=20261204,batch=64,initial=None):
 def score_all(p,data,batch=96):
     return np.concatenate([forward(p,select(data,np.arange(i,min(i+batch,len(data["rows"]))))) for i in range(0,len(data["rows"]),batch)])
 def metrics(scores,b,T=1.,threshold=0.):
+    scores=checked_scores(scores,b)
+    if not finite_scalar(T) or T<=0 or not finite_scalar(threshold) or threshold<0:
+        raise ValueError("invalid calibration temperature or threshold")
     hit=[];nll=[];br=[];conf=[];selected=[];unknown=[]
     for i,r in enumerate(b["rows"]):
-        lo,hi=b["offsets"][i:i+2];z=scores[lo:hi].astype("d")/T;z-=z.max();p=softmax(z);gold=gold_indices(r,len(z))
+        lo,hi=b["offsets"][i:i+2];raw=scores[lo:hi].astype("d")
+        with np.errstate(over="ignore",invalid="ignore"):
+            z=raw/T
+            if not np.isfinite(z).all(): z=(raw-raw.max())/T
+            z-=z.max()
+        if not np.isfinite(z).all(): raise ValueError("unrepresentable calibrated score range")
+        p=softmax(z);gold=gold_indices(r,len(z))
         best=int(np.argmax(p));tops=np.flatnonzero(p==p.max());correct=float(np.isin(tops,gold).mean())
         hit.append(correct);conf.append(float(p.max()));nll.append(float(logsumexp(z)-logsumexp(z[gold])))
         y=np.zeros(len(p));y[gold]=1/len(gold);br.append(float(((p-y)**2).sum()/2))
@@ -137,7 +168,10 @@ def metrics(scores,b,T=1.,threshold=0.):
     for j in range(10):
         ids=np.minimum(9,(c*10).astype(int))==j
         if ids.any():e+=float(ids.mean()*abs(c[ids].mean()-h[ids].mean()))
-    return {"n":len(h),"accuracy":float(h.mean()),"nll":float(np.mean(nll)),"brierHalfSum":float(np.mean(br)),
+    with np.errstate(over="ignore",invalid="ignore"):
+        mean_nll=float(np.mean(nll))
+    if not math.isfinite(mean_nll): raise ValueError("unrepresentable aggregate loss")
+    return {"n":len(h),"accuracy":float(h.mean()),"nll":mean_nll,"brierHalfSum":float(np.mean(br)),
             "ece":e,"coverage":float(s.mean()),"answered":int(s.sum()),
             "selectiveAccuracy":float(h[s].mean()) if s.any() else None}
 def save_model(path,p,meta):
