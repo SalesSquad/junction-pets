@@ -72,3 +72,27 @@ The candidate lost one correct answer in energy/fi and one in family/de
 checkpoint was issued with a disabled 1.01 acceptance threshold.
 Next use distinct, independently adjudicated evidence with exact cited spans,
 rather than treating larger batches from this generator as proof.
+
+## Structured evidence rather than another confidence threshold
+
+`gpu/portfolio_json_evidence.py` adapts immutable JSON receipts into the
+existing `EvidenceIndex`. A source/schema owner supplies the exact field path
+and tenant/entity/revision/field/kind/unit binding. The adapter locates and
+hashes the original UTF-8 scalar bytes; it does not accept a caller's
+unverified transcription as the observation. Duplicate JSON keys,
+unapproved files and malformed structures are refused. Conflicting admitted
+values, missing required values, unsupported types and other scopes do not
+produce a decisive verdict. Text comparison is literal; no unit conversion or
+free-text extraction is claimed.
+
+Reproduce with
+`python3 bench/replay_portfolio_json_evidence.py --receipts bench/receipts`.
+[Receipt](../bench/receipts/structured-json-evidence-replay-20261205.json):
+128 queries on four pinned historical Butler receipts, with 64 decisive
+correct answers and 64 correct refusals for wrong scope or revision;
+960 synthetic queries, with 720 decisive correct answers, 240 correct
+scope refusals and zero bad citations in both runs. These are replay checks
+with reviewed mappings, not `n=128` or `n=960` independent evidence sources.
+Only the structured lane is measured. No new weights, network path,
+permissions, live product wiring or production eligibility. The 95% goal for
+unstructured and independently adjudicated material remains unqualified.
