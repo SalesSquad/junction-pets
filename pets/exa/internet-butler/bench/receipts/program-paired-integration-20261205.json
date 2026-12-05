@@ -1,0 +1,40 @@
+{
+  "schema": "butler.program-paired-integration-receipt/v1",
+  "mainSource": "456d595fbb5df20fa1654b23199f603e1f6e4500",
+  "researchParent": "823ba9bbd20c9931a5c2f47051c0d9797b580492",
+  "scope": "offline evaluation and actual loopback protocol smoke; no warrant or release authority",
+  "assembly": {
+    "existingArtifact": "typed-encoder-v2.json",
+    "existingArtifactSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+    "freshHistoricalReplaySha256": "0aa19c88b62a9776ecfaa70b08529b24e4cc127d7aea4d4b2a79701d18b17c02",
+    "matchesExistingHistoricalReceiptByteForByte": true
+  },
+  "verification": {
+    "node": "24.22.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "targetedNodeTestsPassed": 12,
+    "targetedStrictTypeScript": true,
+    "localSmokeSha256": "becf402250e97a16425c561cd279e8809ad288334f50402b4b0a4320a5ef9648",
+    "localSmoke": {
+      "programs": 14,
+      "actualLocalHttpBatches": 28,
+      "scoredPredicates": 70,
+      "publicAuthoritativeAnswers": 0,
+      "advisoryOnlyLocal": {
+        "yes": 0,
+        "no": 0,
+        "review": 28
+      },
+      "hostedCalls": 0,
+      "fixtureControl": true,
+      "accuracyClaim": false
+    }
+  },
+  "trainedNewWeights": false,
+  "liveJevComparison": false,
+  "productionEligible": false,
+  "providerCostUsd": 0,
+  "boundary": "Historical binary corpus and fresh loopback synthetic smoke are separate; neither demonstrates matched live model accuracy, production qualification or top-ten performance."
+}

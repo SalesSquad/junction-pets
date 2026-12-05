@@ -73,6 +73,30 @@ checkpoint was issued with a disabled 1.01 acceptance threshold.
 Next use distinct, independently adjudicated evidence with exact cited spans,
 rather than treating larger batches from this generator as proof.
 
+## Structured evidence rather than another confidence threshold
+
+`gpu/portfolio_json_evidence.py` adapts immutable JSON receipts into the
+existing `EvidenceIndex`. A source/schema owner supplies the exact field path
+and tenant/entity/revision/field/kind/unit binding. The adapter locates and
+hashes the original UTF-8 scalar bytes; it does not accept a caller's
+unverified transcription as the observation. Duplicate JSON keys,
+unapproved files and malformed structures are refused. Conflicting admitted
+values, missing required values, unsupported types and other scopes do not
+produce a decisive verdict. Text comparison is literal; no unit conversion or
+free-text extraction is claimed.
+
+Reproduce with
+`python3 bench/replay_portfolio_json_evidence.py --receipts bench/receipts`.
+[Receipt](../bench/receipts/structured-json-evidence-replay-20261205.json):
+128 queries on four pinned historical Butler receipts, with 64 decisive
+correct answers and 64 correct refusals for wrong scope or revision;
+960 synthetic queries, with 720 decisive correct answers, 240 correct
+scope refusals and zero bad citations in both runs. These are replay checks
+with reviewed mappings, not `n=128` or `n=960` independent evidence sources.
+Only the structured lane is measured. No new weights, network path,
+permissions, live product wiring or production eligibility. The 95% goal for
+unstructured and independently adjudicated material remains unqualified.
+
 ## 2026-12-05 annotated evidence retrieval transfer
 
 [ContractNLI](https://stanfordnlp.github.io/contract-nli/) benchmark protocol
@@ -241,3 +265,51 @@ least 72 independent selected clusters per class. Add independently annotated
 contradiction, exception and missing-evidence families. Do not select or relax
 thresholds on the historical test or confuse a review queue with answers
 appropriate for autonomous use.
+
+## One decision research spine: replay Jev and the owned encoder
+
+Use the existing decision provider, compiled program, typed shadow and
+qualification layers; do not make a new runtime or registry.
+
+| Existing work | Keep and reuse |
+| --- | --- |
+| [Compiled runtime](../bench/results/butler-v2-compiled-runtime-replay.json) | Historical 1,927 matched binary examples and 14 fixed programs. Jev single 84.95%, Jev compiled 90.40%; Luna compiled 93.41%. The retrospective selective cascade was 95.23% on 88.17% of these exposed examples, not current held-out qualification. |
+| [Own Decisions V2](OWN-DECISIONS-V2-20261204.md) | Pinned local model and read-only shadow interface. Real inference, no action/authorization. |
+| [Structured evidence #417](https://github.com/SalesSquad/junction-pets/pull/417) | Exact typed fields should be read from reviewed source mappings; no fuzzy substitute for an available authoritative fact. |
+| [Repair transfer #419](https://github.com/SalesSquad/junction-pets/pull/419) and [hybrid retrieval](../bench/HYBRID-RETRIEVAL-20261205.md) | Preserve the negative result and strongest char baseline (36/48 vs warm encoder 31/48 and fixed hybrid 33/48 on the exposed set). Do not train on the new sealed test. |
+| [ChaosLab quality replay](https://github.com/SalesSquad/chaoslab/pull/20) and [Knowledge OS checkpoint](https://github.com/SalesSquad/Taskupankki-Notes/pull/622) | Exact mutation and compatibility evidence is not semantic ground truth or promotion approval. |
+| [Marketing OS research intake](https://github.com/SalesSquad/marketing-os/pull/24) and [Taimi school excerpt handoff](https://github.com/SalesSquad/Taimi-native/pull/1120) | Consumers keep source custody and their own review. Taimi is an open draft and is not part of this source landing. No private inputs should be moved into a hosted model for this work. |
+
+**New runnable integration.** `src/decide/programReplay.ts` pairs existing
+trusted hosted receipts (e.g. Jev) and one pinned local shadow capture against
+the same exact excerpt, predicates and program. The same AST calculates both
+arms. Refusal remains an unknown interval; unallocated local mass remains
+uncertain even if the scorer proposed a verdict. A model dial cannot turn
+a shadow output into a provider authorized to judge a warrant. The output
+contains bound digests and analytical predictions, not source text or grants.
+Digests are not signatures or authorization. The caller must establish custody.
+
+```sh
+node --test test/program.test.ts test/localShadow.test.mjs test/programReplay.test.mjs
+node bench/replay_program_pairs.mjs OWNED_PACKET.json EXPECTED_SHA256
+```
+
+The packet has `schema: "butler.program-paired-input/v1"`, `pins`
+(`provider`, `hostedModel`, `localModelSha256`), a prespecified `threshold`
+and `records`. Each record holds `program` (task, formula, questions),
+`sample` (excerpt, existing hosted JudgmentReceipts, existing local
+ShadowDecisionResult), and independent `gold` (yes, no, unknown).
+The CLI rejects duplicate program/state pairs and emits only aggregate
+precision, known coverage, per-polarity counts, unsupported decisive answers
+and paired differences. It does not choose thresholds or call any provider.
+Run the existing loopback shadow server with the pinned v2 checkpoint, then
+`node bench/smoke_program_pair_local.mjs` to reproduce its protocol smoke;
+the control side is synthetic and there are no gold labels in that smoke.
+
+**Qualification remains open.** Historic Jev results are binary and already
+exposed; the newer ContractNLI results include unknown, use a different split
+and are not directly comparable. Run a common, unseen, independently reviewed
+set partitioned by source family, with identical approved inputs and pinned
+model revisions; include unknown/contradiction, language and task cohorts.
+Measure per-polarity precision, coverage, cost and p50/p95 before any admission.
+No model weights, provider routing, permissions or production policy changed.

@@ -2,6 +2,15 @@
 
 **Resume from this section.** Canonical owner: `SalesSquad/junction-pets/main/pets/exa/internet-butler`. One implementation, no duplicate product or release lane. This checkpoint consolidates source, research receipts and decisions; it is **not production or 95% qualification**.
 
+### Jev and owned decisions: consolidated research entrypoint
+
+[Paired replay, source map and next qualification](PORTFOLIO-COHORT-QUALIFICATION.md#one-decision-research-spine-replay-jev-and-the-owned-encoder).
+Run the existing typed, compiled and local-shadow path on the same captured
+input and compare without granting authority. Keeps the existing structured
+JSON authority boundary, source-admitted retrieval and separate promotion
+checks. See [the run receipt](../bench/receipts/program-paired-integration-20261205.json)
+for local checks and limits. No live Jev parity, model promotion or deployment.
+
 | Lane | Retained evidence / decision |
 |---|---|
 | Exact metadata and evidence scope | V4 typed scope, byte-span and revision verification; deterministic baseline solves constructed 648-case root benchmark. No semantic parity claim. |
@@ -299,3 +308,71 @@ Caller-controlled local stdin/stdout only; 8 KiB per JSONL request, fixed reques
 Rechecked consolidated encoder and both shadow consumers against exact local Git blobs `bccd40a5f53658076e9aecfdad8da89f935fa8f3`, `4a7bed97cbbeb4de631d9f288b744730439349c9`, `2c7cf681649141bdd77d49ac9a18b688a67c87ec`. Admission and consolidation tests `fde4db57ba5d1ca792350e0a1685b24c3287b615` and `077efe8f57b56d1d137749b44b327b0ab1a2ab2b` reran 8/8 normal and 8/8 optimized Python, logs SHA256 `f0b5e984fb9fee76f8aaa9ebd37e5d32cff8cdf01bf582a1eabd1f61ea55` and `5da43d50b81af54e5f32889bd2778e5936a81e1452f666d79c05fc82cd8f4bee`. Six local research checkpoints verified via pinned current loader, each 137,888 parameters, productionEligible=false and choice threshold 1.01. Readback SHA256 `16987518cadac60dc94514ba9f409d940418da999b5bdc02e2def858d72c3c3c`. Local final handoff ZIP SHA256 `d4e938cbd74ee9e64f92781dc8bcf4055cc0301e4e715fca0caf684dd73ff92c`: 33 checksummed members plus SHA256SUMS, retains the three local waves and adds final status, independent fixture verifier, model readback and logs. Not a complete repository checkout, does not include #416's original model, and no durable external store readback.
 
 At verified source revision both canonical junction-pets and historical internet-butler had zero open PRs. #410 closed as superseded, its changes consolidated on main (not a GitHub PR merge); #415 and #416 merged. Continue with the existing V4 qualification contract and reviewed repair intake, newly adjudicated real semantic span/source-family and hypothesis holdouts, strongest sparse/retrieval comparison, calibrated uncertainty, and independent source/citation checks. Keep incumbent production routing and refusal policy unchanged. No full root npm or live integration qualification in this final verification.
+
+
+## 5 December — real PR repair-span weak-label diagnostic (negative)
+
+Reuse the existing reviewed_repair_rows adapter (#414), current typed encoder and independent qualification boundaries, including separately landed cohort diagnostics #415. No new trainer architecture, provider, authorization or runtime route. Research-only: 16 actual PR author-text sources from 16 SalesSquad repositories, 32 exact source passages, 64 assistant-authored EN/FI questions (one pair of passages and four correlated questions per PR). Connector reread confirmed each exact substring and observed PR head; Chronicle #12 advanced during retrieval and its final observed head is pinned in the manifest. Source text is a historical author statement, not an independently verified fact. Repo-disjoint 8/3/2/3 families, 32/12/8/12 train/dev/cal/test rows. Some PRs were previously inspected; not a fresh independent semantic holdout. Option positions balanced within each family, ties zero strict credit. Labels are weak, not independently human adjudicated; no data admission or production qualification.
+
+Actual Chat Linux CPython 3.13.5, NumPy 2.3.5 / SciPy 1.17.0 / sklearn 1.8.0, four effective CPU quota, 12 actual OS processes, one BLAS thread/process. Exact evaluated source revision `b5a3c04314d3973730e669afd7cce94781e033ec`, encoder blob `bccd40a5f53658076e9aecfdad8da89f935fa8f3` (SHA256 a4825d1299caf74858fd89a501ca8d7c508a672d7308e9674f6f00c4b03a4a1e), adapter blob `1a46684a9b55a519c260152df46badb8e45aa64d`. Twelve fresh initializations seeds 6100–6111, 12 epochs, 288 Adam updates, dev NLL selects seed 6101 before inspecting test. No incumbent trained weights loaded. Paired diagnostic metrics (strict correct / rows):
+
+| Scorer | Dev | Cal | Test |
+| --- | ---: | ---: | ---: |
+| Char TF-IDF | 9/12 | 6/8 | 9/12 |
+| Word TF-IDF | 2/12 | 3/8 | 4/12 |
+| Fitted lexical | 6/12 | 4/8 | 5/12 |
+| Initial encoder | 6/12 | 3/8 | 6/12 |
+| Trained encoder | 9/12 | 4/8 | 5/12 |
+
+Test trained NLL 0.79097 vs initial 0.69880, char TF-IDF 0.64817. No promotion; saved threshold 1.01, trainingAdmitted false, productionEligible false. 12 test questions from 3 repos, no independent generalization or multilingual cohort estimate. Known two-option span ranking only, not full source retrieval, unknown handling or decision accuracy. Stronger simple retrieval wins; preserve it rather than rerunning this exposed test until a gain appears.
+
+Four new regressions (UTF-16 reconstruction, wrong head/span, pinned duplicate JSON, strict ties) and six existing adapter tests passed, 10/10. Reconstructed exact packet with padded local body fixtures at observed offsets (not full live PR bodies), replayed identical 12 seeds and 288 updates; all reported score metrics and saved model bytes identical. Full bodies re-read via authorized connector; no raw PR text, model arrays or private logs added to Git. Exact source blobs: trainer 30370166e4a89313ff316c8edf398f3f9702d04a, reconstruction f62ec0eda8543230eca7d8ea25d136290d7510ac, test 213dd884a39cd0caf9f8a1d49d26ae4b709c290d, pointer manifest ef07977df9bba9435e7cc0f9f9c5c63016a3d778. Packet SHA256 aaf123c8148655cb3e6faba1ab96a5a1fd4a558f34f0782fb9d4b0aeaf378f55; original receipt SHA256 6167c93bc68c6f19b7f2d426eea5219b510d2492328d0f5ec5406c339ce49db9; replay receipt 86c0bd692a16c5d7262c8dc67f63157f382e27dc25e32747b99ded0f7b564405; candidate model SHA256 62d843a842997dc8e2f8a3e62b4d564245c8c19e010cf2eda0ba6dff6e9d153e. Exact model save/load score equality; model and full receipts local transient scratch only, no durable artifact-store verification. No full root test, paid model call or deployment.
+
+Reproduce from Butler bench at the evaluated encoder/adapter blobs and these new files. Obtain the authorized original PR-body snapshots privately as a JSON map owner/repo#PR -> {head, body}, retain original observed head and exact source spans, refuse changed offsets/digest. The manifest contains source pointers and draft labels only; do not treat as admitted data.
+```sh
+python reconstruct_repair_packet.py --pointers repair-span-pointers-20261205.jsonl --bodies PRIVATE_BODIES.json --out PRIVATE_PACKET.json
+python train_repair_span_diagnostic.py --packet PRIVATE_PACKET.json --sha256 aaf123c8148655cb3e6faba1ab96a5a1fd4a558f34f0782fb9d4b0aeaf378f55 --out NEW_DIR --workers 12 --trials 12 --epochs 12
+python -m unittest -v test_repair_span_diagnostic.py test_reviewed_repair_rows.py
+```
+Next: obtain independently adjudicated source spans from genuinely new PR/source families under existing Data Hub/private intake, include hard distractors, unknown/conflicting evidence and actual Finnish/English semantic paraphrases; compare current incumbent, char/word retrieval and qualified reranking using #415's existing paired product/language diagnostics and V4. The present diagnostic is exposed and must not become a qualification holdout.
+
+
+## 5 December 2026 — structured evidence hardening and retrieval transfer checkpoint
+
+[PR #417](https://github.com/SalesSquad/junction-pets/pull/417) merged `4257b27f9ffd52c9ba574c80c6e87fd4c45c3488` from corrected head `cd37fc4a54a8300c67ba9e3e51e30332a489d55f`. Preserve the existing EvidenceIndex, owner-provided field bindings, exact scalar types, UTF-8 byte citations and advisory/refusal policy. Correct two boundary failures: a long escaped claim now returns abstain instead of raising at the inner claim limit, and an oversized raw token marks its mapped scope unresolved without discarding unrelated valid fields. Conflicts and incomplete same-scope bindings still yield unknown. No production model, authority, provider or external action changes.
+
+Independent Chat Linux evaluation against exact main grounding blob `7d92acaa51f51bbe7045e6b6d88c3c9a6199b5b6` and original #417 adapter `6c4d88803977d929871f1e60bae3628679a8a04d`: original 3/5 methods passed with two errors; corrected 5/5. Twelve actual OS processes (PIDs 1403–1414, four CPU quota), seeds 1801–1812, checked 6,000 generated JSON documents against Python's independent JSON decoder/tree traversal and 24,000 verdict/citation checks, zero mismatches. Unicode, escaped strings, malformed JSON, typed scalar, tenant/revision, duplicate, conflict and scope budgets tested. Candidate adapter `39e8421aec536b9ff816eaac6aed9f6aa5b9641b` and regression `01de62d0015f4020ea9c20692c9abc83774d1532` read back from main; red/green log SHA256 `d5c5b51a8031a4262554fa84e11be2e5330a2e725ba84148f752bd9d28556f1b` / `fc15c62b4aa10f87646a84fd351987ca214723711a9b9193c41a75be6f39d841`. Four original historical receipt blobs and all 32 field expectations separately read back and matched via GitHub. #417 author's 128 historical-query and 960 synthetic-query replay retained, not independently rerun. [Independent review evidence](https://github.com/SalesSquad/junction-pets/pull/417#issuecomment-7431895978). Reproduce from gpu: `python test_portfolio_json_evidence.py` (normal Python, assertions enabled). This is constrained structured grounding, not free-text semantic accuracy, release qualification or permission to admit source documents.
+
+[PR #418](https://github.com/SalesSquad/junction-pets/pull/418) original head `17c15408337abe6606a1a8fd7ec4aa2760b2e5e4` reviewed in part: exact extracted ranker functions blob `1667ad4cad0c83d3e4ee4b1161bb13a2fec767cf`, local harness `b4dbcb1e87ad1cc20c1ac34f6f3e4ec82fbda9fe`. Twelve actual Linux processes fit 24 character logistic rankers on synthetic repeated-grammar fixtures; 192 test queries, zero offset mismatches, unchanged rank ordering under changed test labels, deterministic coefficient replay and explicit paired-order refusal. Word-model route substituted by lexical fallback in this fixture; not a replay of original corpus, weights or full trainer. Local smoke receipt SHA256 `85fbfea881ac4228934ab3193d0a2cf203747c9dd016969625dcc89d1d267093`. Original PR receipt `1454e60f2e02b223bde5e24dc789a9e431af5151` reports 17 learned character rankers, 128,383 span examples on 423 training documents; evidence Hit@1 82.98%→87.92% on 811 known historical queries; decisions 1093/1462→1099/1462 (74.76%→75.17%), grouped bootstrap interval crosses zero, no calibrated acceptance. Readback arithmetic checked; original archive not available in this sandbox. During review #418 advanced to `d12b37056c8d0e7cc4f04419432fb17dd5f50309` (new oracle/MiniLM research and receipt paths). Leave this actively evolving draft unmerged; its cohort-document conflict is additive, retain both sections on owner reconciliation. [Review handoff](https://github.com/SalesSquad/junction-pets/pull/418#issuecomment-7431942335). No new head qualification or claim of 95% quality.
+
+Resume from this integrated #417 source and existing V4 qualification: reconcile #418's latest owner head and original pinned archive/model in an approved environment, then independently compare retrieved versus reviewed evidence and uncertainty across genuinely new source families. Maintain exact typed facts separately from semantic predictions, use best measured retrieval reference, and freeze prior exposed test sets. No full root npm suite, real-data model promotion, remote artifact-store write or live integration performed this wave.
+
+## Deterministic generated qualification mutations — 2026-12-05
+
+The existing `bench/mutation_qualification.py` retains its default authored 31-mutant campaign and gains opt-in AST generation. It deduplicates syntax trees against authored mutants, bounds input and generation work, preserves UTF-8 offsets and writes the selected plan before executing tests. Structural deduplication is not semantic equivalence proof. No source gate changes.
+
+```sh
+python3 -m unittest discover -s bench -p test_mutation_generation.py
+python3 -m unittest discover -s gpu -p 'test*qualification*.py'
+python3 bench/mutation_qualification.py --workers 4
+python3 bench/mutation_qualification.py --workers 4 --generated --generated-augmented --plan-out NEW_PLAN.json > NEW_RESULT.json
+```
+
+Actual MacBook Pro isolated native run, four runner slots, product gate blob `6cf8680ffee1ea2c43bfcf021685323e5975f3ce`. Four generator tests and 18 qualification tests passed. Exact default campaign receipt SHA256 `67b7021c3afce1f67ed2614a97363612e2c532b5f2b27c0c60336f4e622bf267` unchanged (10/31 vs 31/31 detected). Generated 115 distinct compilable AST variants excluding authored structural duplicates, no truncation. Clean suite counts explicitly checked: 8/14/18. Killed/survived/error/timeout: 57/40/18/0, 77/18/20/0, 89/2/24/0 respectively. Generated campaign exits 1, not qualified. Initial augmented comparison discarded because the extended suite unexpectedly included augmented tests; clean scratch rerun with explicit expected counts preserves three separate suites. Generated plan SHA256 `f9a3317269bc1a2d45381e1785a8d46f728550046b17950fdf54c061000e21fb`; final result SHA256 `460fc48f769ce57f03694b907c66fda49dc1b106cd882844f536556473738ad4`. Generated mutants are exposed development cases, not independent holdout, real defect prevalence or model training labels. Four new tests cover exact numeric boundaries and missing/malformed inputs. Next: classify 24 execution errors without crediting them as assertion kills; inspect two survivors for semantic equivalence or test gaps, then extend with fresh hidden mutations. Original generated receipt remains in isolated scratch pending approved private archive; no durable archive claim. No deployment, automatic Work dispatch, training or promotion.
+
+### Malformed-input totality follow-up — 2026-12-05
+
+The 24 previous generated-campaign execution errors are reproducible under deliberate removal of type/record guards; two surviving cases omitted finite latency or false-unknown validation. Added a separate three-test malformed-input contract suite. Specific exceptions from a direct contract invocation are explicitly reported as assertion failures; other runner errors stay separate. No production qualification gate change. The prior 18-test suite still reports 89 kills, 2 survivors and 24 errors; the totality-only suite reports 68 kills, 47 survivors, zero errors/timeouts. All 26 prior non-killed variants have an assertion failure in that separate suite. Union of assertion detections 115/115, not a fully green mutation campaign or independent holdout. Existing 31-mutant receipt unchanged. Four generator and 21 qualification regression tests passed (25/25). Source gate blob `6cf8680ffee1ea2c43bfcf021685323e5975f3ce`. Four native MacBook Pro runner slots.
+
+```sh
+python3 -m unittest discover -s bench -p test_mutation_generation.py
+python3 -m unittest discover -s gpu -p 'test*qualification*.py'
+python3 bench/mutation_qualification.py --workers 4 --generated --generated-augmented --generated-totality --plan-out NEW_PLAN.json > NEW_RESULT.json
+```
+
+The optional totality campaign binds suite-specific hashes in the generated plan, preserves all prior outcomes, and emits `combinedAssertionDiagnostic` with qualification false. Campaign exit remains nonzero for unresolved prior-suite errors. Plan SHA256 `e5403bbf8029d6b88c65c4d39978dad488305a23f523ae9d7113af63a33e165c`, combined receipt `e0710d34d0f98cf1e5b2ad1a5a05d661885911ed3852f79c5d8b1f39932ccc64`. Exact prior and new receipt/plan bytes (7 files, 308331 bytes) copied to existing owner-private iCloud Drive `Agents/receipts/butler-totality-20261205-e0710d34`; producer readback verified all bytes, manifest SHA256 `fe2402aec45991347f3b56575ddb6a13d12ba756706e16eacc2070bf39fcfb7f`. Remote sync and UpCloud replication not verified. These exposed generated cases are not independent semantic labels. Next: fresh holdout mutants and authenticated owner/runner admission into existing Conductor/Work route. No training, dispatch, deployment or promotion claimed.
+
+
+## 5 December — scoped hybrid retrieval V1 (research only)
+
+[Exact source, replay and reproduction](../bench/HYBRID-RETRIEVAL-20261205.md). Existing EvidenceIndex and encoder unchanged; opt-in char/word TF-IDF and passage-option encoder with tie-aware weighted reciprocal rank fusion. 16/16 focused tests, 12 actual processes, 6,000 synthetic scope/citation/rank oracle checks with zero differences. Exposed #419 replay: char 36/48, fixed hybrid 33/48, warm encoder 31/48, dev-selected hybrid 30/48. Keep strongest sparse baseline, no new model, admission, live route or promotion. Fresh independent human-adjudicated multilingual full retrieval still required.
