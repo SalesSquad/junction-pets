@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../src/lib/council.ts';
 import { classifyReviewedConflict } from './conflict-dossier.mjs';
+import { validateProvisionReview, bindProvision, summarizeProvisionReview } from './conflict-provision.mjs';
 import { lawOn, validLawDate, pointInTimeDate, pointInTimeUrl, cellarBaseCelex } from '../src/warrant/pointInTime.ts';
 const sha = s => createHash('sha256').update(s).digest('hex');
 const exact = (x, keys) => !!x && typeof x === 'object' && !Array.isArray(x) && Object.keys(x).sort().join(',') === keys;
@@ -44,9 +45,9 @@ function transport(captures) {
     if(!c) throw Error('missing exact captured request');
     used.add(k); return new Response(c.body,{status:200});
   };
-  return {raw,counts:()=>({provided:entries.size,used:used.size,unused:entries.size-used.size})};
+  return {raw,counts:()=>({provided:entries.size,used:used.size,unused:entries.size-used.size}),manifest:()=>[...entries.entries()].map(([k,c])=>({requestSha256:sha(k),bodySha256:c.bodySha256,bodyBytes:Buffer.byteLength(c.body),used:used.has(k)})).sort((a,b)=>a.requestSha256<b.requestSha256?-1:a.requestSha256>b.requestSha256?1:0)};
 }
-export async function replayConflictVersions(dossier, review, bundle) {
+export async function replayConflictVersions(dossier, review, bundle, {provisionReview}={}) {
   // Reuse V2's exact dossier and reviewer binding; no alternate source admission.
   const classification=classifyReviewedConflict(dossier,review);
   if (!exact(bundle,'alternate,capturedOn,captures,dataScope,dossierSha256,eventDate,original,reviewSha256,schema') || bundle.schema!=='butler.official-version-replay/v1' || bundle.dataScope!=='public' ||
@@ -56,6 +57,8 @@ export async function replayConflictVersions(dossier, review, bundle) {
     const r=bundle[side];
     if (!exact(r,'excerptSha256,ref,snapshotDate')||!validRef(r.ref)||r.excerptSha256!==dossier[side].excerptSha256||!validLawDate(r.snapshotDate)||r.snapshotDate>bundle.capturedOn||!versionMatches(r.ref,dossier[side].url,r.snapshotDate)) fail();
   }
+  const bundleSha256=sha(canonicalJson(bundle));
+  const provisionReviewSha256=provisionReview===undefined?null:validateProvisionReview(provisionReview,bundle,classification,bundleSha256);
   const replay=transport(bundle.captures), rows={};
   const view=(v,s)=>({url:v.url,date:v.date,normalizedTextSha256:sha(v.text),excerptPresent:v.text.includes(s.excerpt),quotePresent:v.text.includes(s.quote)});
   for (const side of ['original','alternate']) {
@@ -68,10 +71,20 @@ export async function replayConflictVersions(dossier, review, bundle) {
       if(snap.url!==s.url||snap.date!==r.snapshotDate||!versionMatches(r.ref,snap.url,r.snapshotDate)){row.reason='snapshot_version_mismatch';continue;}
       row.snapshot=view(snap,s);
       if(!row.snapshot.excerptPresent||!row.snapshot.quotePresent){row.reason='snapshot_excerpt_missing';continue;}
+      if(provisionReview){
+        row.reason='snapshot_provision_unresolved';
+        const focus=await bindProvision(snap,r.ref,provisionReview[side].article,provisionReview[side].snapshot,s,replay.raw);
+        row.provision={snapshot:focus,event:null};
+        if(!focus.uniqueQuoteInsideExcerpt)continue;
+      }
       row.reason='event_version_unavailable';
       const event=await lawOn(r.ref,bundle.eventDate,replay.raw);
       if(event.date!==bundle.eventDate||!versionMatches(r.ref,event.url,bundle.eventDate)){row.reason='event_version_unresolved';continue;}
       row.event={...view(event,s),sameSnapshotUrl:event.url===snap.url,sameNormalizedText:sha(event.text)===row.snapshot.normalizedTextSha256};
+      if(provisionReview){
+        row.reason='event_provision_unresolved';
+        row.provision.event=await bindProvision(event,r.ref,provisionReview[side].article,provisionReview[side].event,s,replay.raw);
+      }
       row.status='replayed';row.reason='captured_resolver_output_only';
     } catch { /* Missing/malformed response or existing resolver refusal: retain the held state. */ }
   }
@@ -79,8 +92,11 @@ export async function replayConflictVersions(dossier, review, bundle) {
   const sameRef=canonicalJson(bundle.original.ref)===canonicalJson(bundle.alternate.ref);
   const versionRelation=!complete?'unresolved':!sameRef?'different_document_references':rows.original.snapshot.url===rows.alternate.snapshot.url?'same_snapshot_url':'different_snapshot_urls_same_reference';
   const counts=replay.counts();
-  return {schema:'butler.conflict-version-replay/v1',status:complete&&counts.unused===0?'comparison_ready':'review_required',authority:'review-only',
-    dossierSha256:classification.dossierSha256,reviewSha256:classification.reviewSha256,bundleSha256:sha(canonicalJson(bundle)),eventDate:bundle.eventDate,capturedOn:bundle.capturedOn,
+  const ready=complete&&counts.unused===0;
+  const manifest=provisionReview?replay.manifest():null;
+  return {schema:'butler.conflict-version-replay/v1',status:ready?'comparison_ready':'review_required',authority:'review-only',
+    dossierSha256:classification.dossierSha256,reviewSha256:classification.reviewSha256,bundleSha256,eventDate:bundle.eventDate,capturedOn:bundle.capturedOn,
     classification:classification.classification,scopeRelation:classification.scopeRelation,versionRelation,original:rows.original,alternate:rows.alternate,captureCounts:counts,
+    ...(provisionReview?{provisionReviewSha256,captureManifest:{entries:manifest,sha256:sha(canonicalJson(manifest)),authenticityVerified:false},adjudication:summarizeProvisionReview(rows,bundle,provisionReview,classification,ready)}:{}),
     captureAuthenticityVerified:false,captureCompletenessVerified:false,legalApplicabilityVerified:false,providerCalls:0,externalActionExecuted:false,humanReviewRequired:true,claimPromotionAllowed:false};
 }

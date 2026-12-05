@@ -4,7 +4,7 @@ import {compileInvestigation,normalizeInvestigation,runInvestigation} from '../s
 import {importOpenAISearchCapture,MAX_CAPTURE_BYTES} from '../src/research/openai-discovery.mjs';
 import {compareSearchCaptures} from '../src/research/search-comparison.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(compile|language|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(compile|language|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
  const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
@@ -19,18 +19,18 @@ function readCapture(path){
  } finally { closeSync(fd); }
 }
 if(flags.has('conflict-dossier')){
- if(flags.size!==(flags.has('official-version-capture')?4:3)||!flags.has('reviewed-applicability')||flags.get('data-scope')!=='public')throw Error('conflict classification requires public offline inputs');
+ if(flags.size!==(flags.has('official-version-capture')?4:3)+(flags.has('provision-review')?1:0)||flags.has('provision-review')&&!flags.has('official-version-capture')||!flags.has('reviewed-applicability')||flags.get('data-scope')!=='public')throw Error('conflict classification requires public offline inputs');
  const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
  const dossier=parse(flags.get('conflict-dossier')),review=parse(flags.get('reviewed-applicability'));
  if(flags.has('official-version-capture')){
   const {replayConflictVersions}=await import('../relay/conflict-version-replay.mjs');
-  const result=await replayConflictVersions(dossier,review,parse(flags.get('official-version-capture')));
+  const result=await replayConflictVersions(dossier,review,parse(flags.get('official-version-capture')),{provisionReview:flags.has('provision-review')?parse(flags.get('provision-review')):undefined});
   console.log(JSON.stringify(result,null,2));if(result.status!=='comparison_ready')process.exitCode=2;
  }else{
   const {classifyReviewedConflict}=await import('../relay/conflict-dossier.mjs');
   console.log(JSON.stringify(classifyReviewedConflict(dossier,review),null,2));
  }
-}else if(flags.has('reviewed-applicability')||flags.has('official-version-capture'))throw Error('reviewed applicability or version capture requires conflict dossier');
+}else if(flags.has('reviewed-applicability')||flags.has('official-version-capture')||flags.has('provision-review'))throw Error('reviewed applicability or version capture requires conflict dossier');
 else if(flags.has('search-capture')){
  if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['search-capture','exa-capture','encoder-ranking','data-scope'].includes(k))||flags.has('encoder-ranking')&&!flags.has('exa-capture'))throw Error('search capture requires explicit public scope and is offline only');
  const bytes=readCapture(flags.get('search-capture'));
