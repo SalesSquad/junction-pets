@@ -1,0 +1,360 @@
+{
+  "advisoryOnly": true,
+  "liveWork": false,
+  "modelPromotion": false,
+  "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "negativeControls": 3,
+  "phases": [
+    {
+      "adviceSha256": "94634febcd05970045c1a314ec5a473f61930b06add1806a92a91d0d86029251",
+      "encoder": {
+        "failedInvocations": 0,
+        "inputs": [
+          {
+            "claimedValueSha256": "073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+            "scoreSha256": "9de8444ae6d8302ddef0c3127f9b81683351b73a3df0c370470cd700e7d2a018",
+            "spanCount": 1,
+            "spanSequenceSha256": "33eee6816eef56369271f627808be10a238f0f08ebb4fb0b93c0063f1ecdc941"
+          },
+          {
+            "claimedValueSha256": "1f9e96716b9ed998d20c788b89a34c6c2552888bc4f3c0ca840e65a2d426d211",
+            "scoreSha256": "ebdbd22e5eaed202c519d3cb6304225c67a845298ce984c1a5c548f0f843d9b9",
+            "spanCount": 1,
+            "spanSequenceSha256": "56392b61c6cc655e7cac7d4d6e6590afcd3049d72dee1d3a8991e50ab99c5862"
+          },
+          {
+            "claimedValueSha256": "234b6bd00201d98ef8d6f264d3267b7913217d25c658d683ab666cb87cc8cecb",
+            "scoreSha256": "71d6da6f08f2cd8de8ceab3aaf83e886db78093373e15f2ab132fb858281d2b6",
+            "spanCount": 1,
+            "spanSequenceSha256": "64146de98ab0904598b75158a4b08875b0f2bfcacb64c71e8a31484836d6dfcf"
+          }
+        ],
+        "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+        "productionEligible": false,
+        "questionSha256": "31f8154e2a329d4b0154b79499b05d04a27e5ee135b853b2bc4f2ce37804f19a",
+        "rankerInvocations": 3,
+        "role": "ordering_only",
+        "status": "scored_verified_spans"
+      },
+      "phase": "before",
+      "verdicts": [
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1000,
+              "sourceRef": "https://github.com/salessquad/factory/blob/9dea2026e95630ee56fe09a8ef1a002c265fbc00/knowledge/capsules/application-ui/capability.json",
+              "sourceSha256": "d5fb89c78f9eb61d765fe97bb86072c7e966c7977b59763f319b119640ca1090",
+              "spanSha256": "073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+              "startByte": 992
+            }
+          ],
+          "id": "factory-kind",
+          "reason": "exact_reviewed_observation",
+          "verdict": "supported"
+        },
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1032,
+              "sourceRef": "https://github.com/salessquad/taimi-native/blob/82cb96e93f363353b0a08867eb6f224b84f6d954/agent-plugins/fmkit/plugin.json",
+              "sourceSha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2",
+              "spanSha256": "1f9e96716b9ed998d20c788b89a34c6c2552888bc4f3c0ca840e65a2d426d211",
+              "startByte": 1025
+            }
+          ],
+          "id": "fmkit-name",
+          "reason": "exact_reviewed_observation",
+          "verdict": "supported"
+        },
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1116,
+              "sourceRef": "https://github.com/salessquad/taimi-native/blob/82cb96e93f363353b0a08867eb6f224b84f6d954/agent-plugins/fmkit/plugin.json",
+              "sourceSha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2",
+              "spanSha256": "8e633b4f41f99d4c388915bc852f2143cf4e9f5eaad70c76a81d4f4aa629eec1",
+              "startByte": 1109
+            }
+          ],
+          "id": "fmkit-version-incorrect",
+          "reason": "exact_reviewed_observation",
+          "verdict": "contradicted"
+        },
+        {
+          "citationProvenance": [],
+          "id": "missing-runtime",
+          "reason": "incomplete_bound_scope",
+          "verdict": "unknown"
+        },
+        {
+          "citationProvenance": [],
+          "id": "stale-factory",
+          "reason": "incomplete_bound_scope",
+          "verdict": "unknown"
+        }
+      ]
+    },
+    {
+      "adviceSha256": "29c97086c1f3062ad1748a0561843df16849309d2554d3ce6c0872bb201765c0",
+      "encoder": {
+        "failedInvocations": 0,
+        "inputs": [
+          {
+            "claimedValueSha256": "073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+            "scoreSha256": "2c574d7d29b21ca35dd05043ab5e681e3907f0b2db17e2b34ca558a7f0d7c8df",
+            "spanCount": 1,
+            "spanSequenceSha256": "33eee6816eef56369271f627808be10a238f0f08ebb4fb0b93c0063f1ecdc941"
+          },
+          {
+            "claimedValueSha256": "1f9e96716b9ed998d20c788b89a34c6c2552888bc4f3c0ca840e65a2d426d211",
+            "scoreSha256": "17764816eada1b18082a27087f95766d0fb407a1a9cf01591ab45ea12c364532",
+            "spanCount": 1,
+            "spanSequenceSha256": "56392b61c6cc655e7cac7d4d6e6590afcd3049d72dee1d3a8991e50ab99c5862"
+          },
+          {
+            "claimedValueSha256": "234b6bd00201d98ef8d6f264d3267b7913217d25c658d683ab666cb87cc8cecb",
+            "scoreSha256": "848f237d479ec606ec21596e71833e16fccd0ac6bf3c90e6f3d13f200390ded6",
+            "spanCount": 1,
+            "spanSequenceSha256": "64146de98ab0904598b75158a4b08875b0f2bfcacb64c71e8a31484836d6dfcf"
+          }
+        ],
+        "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+        "productionEligible": false,
+        "questionSha256": "cce84ec74bbf6167333bde1111728661a2fd4577529b28c8b92cfea968fd9fd8",
+        "rankerInvocations": 3,
+        "role": "ordering_only",
+        "status": "scored_verified_spans"
+      },
+      "phase": "during",
+      "verdicts": [
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1000,
+              "sourceRef": "https://github.com/salessquad/factory/blob/9dea2026e95630ee56fe09a8ef1a002c265fbc00/knowledge/capsules/application-ui/capability.json",
+              "sourceSha256": "d5fb89c78f9eb61d765fe97bb86072c7e966c7977b59763f319b119640ca1090",
+              "spanSha256": "073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+              "startByte": 992
+            }
+          ],
+          "id": "factory-kind",
+          "reason": "exact_reviewed_observation",
+          "verdict": "supported"
+        },
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1032,
+              "sourceRef": "https://github.com/salessquad/taimi-native/blob/82cb96e93f363353b0a08867eb6f224b84f6d954/agent-plugins/fmkit/plugin.json",
+              "sourceSha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2",
+              "spanSha256": "1f9e96716b9ed998d20c788b89a34c6c2552888bc4f3c0ca840e65a2d426d211",
+              "startByte": 1025
+            }
+          ],
+          "id": "fmkit-name",
+          "reason": "exact_reviewed_observation",
+          "verdict": "supported"
+        },
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1116,
+              "sourceRef": "https://github.com/salessquad/taimi-native/blob/82cb96e93f363353b0a08867eb6f224b84f6d954/agent-plugins/fmkit/plugin.json",
+              "sourceSha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2",
+              "spanSha256": "8e633b4f41f99d4c388915bc852f2143cf4e9f5eaad70c76a81d4f4aa629eec1",
+              "startByte": 1109
+            }
+          ],
+          "id": "fmkit-version-incorrect",
+          "reason": "exact_reviewed_observation",
+          "verdict": "contradicted"
+        },
+        {
+          "citationProvenance": [],
+          "id": "missing-runtime",
+          "reason": "incomplete_bound_scope",
+          "verdict": "unknown"
+        },
+        {
+          "citationProvenance": [],
+          "id": "stale-factory",
+          "reason": "incomplete_bound_scope",
+          "verdict": "unknown"
+        }
+      ]
+    },
+    {
+      "adviceSha256": "876adfd51c8e01ee0d6fb3c489a50b3cc533129f57c512ae0c60214b34c33be9",
+      "encoder": {
+        "failedInvocations": 0,
+        "inputs": [
+          {
+            "claimedValueSha256": "073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+            "scoreSha256": "01e0ab6e02186aef0d306adf02ca0ca8245835eb42cf66aeff11a9ad61a45ad8",
+            "spanCount": 1,
+            "spanSequenceSha256": "33eee6816eef56369271f627808be10a238f0f08ebb4fb0b93c0063f1ecdc941"
+          },
+          {
+            "claimedValueSha256": "1f9e96716b9ed998d20c788b89a34c6c2552888bc4f3c0ca840e65a2d426d211",
+            "scoreSha256": "7204d1f9121c333a31abca5e5d6d1338143280629fb254a90738217d11e99fca",
+            "spanCount": 1,
+            "spanSequenceSha256": "56392b61c6cc655e7cac7d4d6e6590afcd3049d72dee1d3a8991e50ab99c5862"
+          },
+          {
+            "claimedValueSha256": "234b6bd00201d98ef8d6f264d3267b7913217d25c658d683ab666cb87cc8cecb",
+            "scoreSha256": "f4d419a9a7146e9cfc40c0501dfe8b111d6d91fdc1c351fc9ed0a35a313fedbe",
+            "spanCount": 1,
+            "spanSequenceSha256": "64146de98ab0904598b75158a4b08875b0f2bfcacb64c71e8a31484836d6dfcf"
+          }
+        ],
+        "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+        "productionEligible": false,
+        "questionSha256": "5566d857b10c0a1cdcdc81a5dcf47345bf2df253f0354b2a09f8667feead3241",
+        "rankerInvocations": 3,
+        "role": "ordering_only",
+        "status": "scored_verified_spans"
+      },
+      "phase": "after",
+      "verdicts": [
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1000,
+              "sourceRef": "https://github.com/salessquad/factory/blob/9dea2026e95630ee56fe09a8ef1a002c265fbc00/knowledge/capsules/application-ui/capability.json",
+              "sourceSha256": "d5fb89c78f9eb61d765fe97bb86072c7e966c7977b59763f319b119640ca1090",
+              "spanSha256": "073171f7f5e1438ae632cb252bda87d19e1bfab1a0ba309e91bdd645886f24ea",
+              "startByte": 992
+            }
+          ],
+          "id": "factory-kind",
+          "reason": "exact_reviewed_observation",
+          "verdict": "supported"
+        },
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1032,
+              "sourceRef": "https://github.com/salessquad/taimi-native/blob/82cb96e93f363353b0a08867eb6f224b84f6d954/agent-plugins/fmkit/plugin.json",
+              "sourceSha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2",
+              "spanSha256": "1f9e96716b9ed998d20c788b89a34c6c2552888bc4f3c0ca840e65a2d426d211",
+              "startByte": 1025
+            }
+          ],
+          "id": "fmkit-name",
+          "reason": "exact_reviewed_observation",
+          "verdict": "supported"
+        },
+        {
+          "citationProvenance": [
+            {
+              "endByte": 1116,
+              "sourceRef": "https://github.com/salessquad/taimi-native/blob/82cb96e93f363353b0a08867eb6f224b84f6d954/agent-plugins/fmkit/plugin.json",
+              "sourceSha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2",
+              "spanSha256": "8e633b4f41f99d4c388915bc852f2143cf4e9f5eaad70c76a81d4f4aa629eec1",
+              "startByte": 1109
+            }
+          ],
+          "id": "fmkit-version-incorrect",
+          "reason": "exact_reviewed_observation",
+          "verdict": "contradicted"
+        },
+        {
+          "citationProvenance": [],
+          "id": "missing-runtime",
+          "reason": "incomplete_bound_scope",
+          "verdict": "unknown"
+        },
+        {
+          "citationProvenance": [],
+          "id": "stale-factory",
+          "reason": "incomplete_bound_scope",
+          "verdict": "unknown"
+        }
+      ]
+    }
+  ],
+  "retrieval": {
+    "admittedSources": 2,
+    "bindingGaps": [
+      {
+        "claimId": "stale-factory",
+        "projectId": "factory",
+        "reason": "stale_source_revision",
+        "sourceRevision": "84e4512cfde6bcac87aa2f8d4b6bee7aa2ebd5fe"
+      },
+      {
+        "claimId": "missing-runtime",
+        "reason": "missing_or_non_scalar_bound_field"
+      }
+    ],
+    "coverage": [
+      {
+        "indexedNoMatch": 0,
+        "matches": 2,
+        "notIndexed": 0,
+        "projectId": "factory",
+        "repository": "salessquad/factory",
+        "treeObservations": 2
+      },
+      {
+        "indexedNoMatch": 0,
+        "matches": 2,
+        "notIndexed": 0,
+        "projectId": "taimi-native",
+        "repository": "salessquad/taimi-native",
+        "treeObservations": 2
+      }
+    ],
+    "coverageIsComplete": false,
+    "hqCoverage": {
+      "missingOrPartialListings": 2,
+      "missingProjectListings": [],
+      "missingSearches": 0,
+      "omittedCount": 0,
+      "partialSearches": 0,
+      "staleRecordObservations": 0,
+      "unavailableSearches": 0,
+      "unsupportedRecordObservations": 0
+    },
+    "missingProjectCoverage": [],
+    "navigationRefs": 41,
+    "omittedCount": 14,
+    "queriesMissing": 0,
+    "queriesObserved": 2,
+    "snapshot": {
+      "graph_sha256": "ea096d27acd6f51c236483aafb292fe586aeff0610d8e6f02e32dc1371137648",
+      "index_sha256": "0fa87fa0e39a366e699cd3beba75afdd3cf2d7107f40857bccf579918d0f7d2e"
+    },
+    "sourceVerificationRequired": true,
+    "staleNavigationRefs": 13,
+    "supplementSha256": "4f14951d8b54a4bddc02755b8fb957b7c4fa95a2b4a32a115790193d0b243033"
+  },
+  "schema": "butler.portfolio-rag-source-replay/v1",
+  "sources": [
+    {
+      "blobSha": "1d1014aa2b35dd8bdbeeee711400ab805b80a902",
+      "currentPinMatched": true,
+      "dataScope": "benign_product_metadata",
+      "kind": "explicit_local_git_tree",
+      "projectId": "taimi-native",
+      "repository": "salessquad/taimi-native",
+      "sourceRef": "https://github.com/salessquad/taimi-native/blob/82cb96e93f363353b0a08867eb6f224b84f6d954/agent-plugins/fmkit/plugin.json",
+      "sourceRevision": "82cb96e93f363353b0a08867eb6f224b84f6d954",
+      "sourceSha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2",
+      "truthVerified": false
+    },
+    {
+      "blobSha": "c69dc1a71383d607d54df04d6eeb158ec0f437cb",
+      "currentPinMatched": true,
+      "dataScope": "benign_product_metadata",
+      "kind": "explicit_local_git_tree",
+      "projectId": "factory",
+      "repository": "salessquad/factory",
+      "sourceRef": "https://github.com/salessquad/factory/blob/9dea2026e95630ee56fe09a8ef1a002c265fbc00/knowledge/capsules/application-ui/capability.json",
+      "sourceRevision": "9dea2026e95630ee56fe09a8ef1a002c265fbc00",
+      "sourceSha256": "d5fb89c78f9eb61d765fe97bb86072c7e966c7977b59763f319b119640ca1090",
+      "truthVerified": false
+    }
+  ],
+  "supplementBytesSha256": "db8a8fbd71eb7eaabba49c629b75ebe724dca01c5320d4861d852e7ae83ed85b"
+}

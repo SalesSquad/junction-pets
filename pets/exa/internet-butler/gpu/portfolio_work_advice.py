@@ -7,7 +7,7 @@ from portfolio_json_evidence import StructuredEvidence
 PHASES = {"before", "during", "after"}
 MAX_CLAIMS = 32
 
-def advise(context, evidence, claims):
+def advise(context, evidence, claims, *, ranker=None):
     if not isinstance(context, dict) or set(context) != {"workId", "phase", "tenant", "entity", "revision"}:
         raise ValueError("invalid work context")
     wid, phase, tenant, entity, revision = (context[k] for k in ("workId", "phase", "tenant", "entity", "revision"))
@@ -25,7 +25,7 @@ def advise(context, evidence, claims):
         seen.add(cid)
         if (scope.tenant,scope.entity,scope.revision)!=(tenant,entity,revision):
             raise ValueError("claim outside work scope")
-        result=evidence.evaluate(scope,claim["value"])
+        result=evidence.evaluate(scope,claim["value"],ranker)
         results.append({"id":cid, "field":scope.field, **result})
     gaps=[r["id"] for r in results if r["verdict"]!="supported"]
     return {"schema":"butler.work-advice/v1","workId":wid,"phase":phase,"revision":revision,
