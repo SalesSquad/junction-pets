@@ -1,0 +1,362 @@
+{
+  "schema": "butler.context-value-retrospective/v1",
+  "sourcePins": {
+    "manifest": "78b32d1ca938c8d1b4ae539c9bee80fe9d635c95b2600d6237cc87c84fd2d8c6",
+    "bodies": "97448826a43adf84cdd0c0dfd93499c3242542186e3118284299ab76f6fd37e8",
+    "vectors": "38697f9d1d57439b9f737e256ed95a297f02cbbf25da04dcc975ccc6ec27b2c1"
+  },
+  "queries": 32,
+  "sourceFamilies": 8,
+  "passages": 78,
+  "pairedTopOnePriorAdditiveVsV3Hybrid": {
+    "corrected": 0,
+    "regressed": 2
+  },
+  "mrr": {
+    "E5": 0.6017022569897524,
+    "V3Hybrid": 0.606751325149267,
+    "DenseCharControl": 0.6127042394691168,
+    "PriorAdditive": 0.5777143992398927,
+    "PriorCombined": 0.6045774218846004,
+    "PriorOnly": 0.22913819863179596,
+    "CorpusChar": 0.41756259198705303,
+    "BM25": 0.26743091977466976,
+    "LexicalRRF": 0.4110578424724351
+  },
+  "byCapability": [
+    {
+      "capability": "single-citation",
+      "contextSlotsPerQuery": 1,
+      "queries": 32,
+      "observedBestHits": 17,
+      "arms": {
+        "E5": {
+          "hits": 17,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "V3Hybrid": {
+          "hits": 17,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "DenseCharControl": {
+          "hits": 17,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "PriorAdditive": {
+          "hits": 15,
+          "netVsDenseChar": -2,
+          "regretToObservedBest": 2,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "PriorCombined": {
+          "hits": 16,
+          "netVsDenseChar": -1,
+          "regretToObservedBest": 1,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "PriorOnly": {
+          "hits": 3,
+          "netVsDenseChar": -14,
+          "regretToObservedBest": 14,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "CorpusChar": {
+          "hits": 10,
+          "netVsDenseChar": -7,
+          "regretToObservedBest": 7,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "BM25": {
+          "hits": 6,
+          "netVsDenseChar": -11,
+          "regretToObservedBest": 11,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        },
+        "LexicalRRF": {
+          "hits": 10,
+          "netVsDenseChar": -7,
+          "regretToObservedBest": 7,
+          "addedHitsFromPreviousBudget": null,
+          "additionalSlotsFromPreviousBudget": null
+        }
+      },
+      "priorAdditiveVsDenseCharBounds": {
+        "corrected": [
+          0,
+          15
+        ],
+        "regressed": [
+          2,
+          17
+        ]
+      }
+    },
+    {
+      "capability": "compact-shortlist",
+      "contextSlotsPerQuery": 5,
+      "queries": 32,
+      "observedBestHits": 22,
+      "arms": {
+        "E5": {
+          "hits": 21,
+          "netVsDenseChar": -1,
+          "regretToObservedBest": 1,
+          "addedHitsFromPreviousBudget": 4,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "V3Hybrid": {
+          "hits": 22,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 5,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "DenseCharControl": {
+          "hits": 22,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 5,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "PriorAdditive": {
+          "hits": 22,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 7,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "PriorCombined": {
+          "hits": 22,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 6,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "PriorOnly": {
+          "hits": 12,
+          "netVsDenseChar": -10,
+          "regretToObservedBest": 10,
+          "addedHitsFromPreviousBudget": 9,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "CorpusChar": {
+          "hits": 17,
+          "netVsDenseChar": -5,
+          "regretToObservedBest": 5,
+          "addedHitsFromPreviousBudget": 7,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "BM25": {
+          "hits": 11,
+          "netVsDenseChar": -11,
+          "regretToObservedBest": 11,
+          "addedHitsFromPreviousBudget": 5,
+          "additionalSlotsFromPreviousBudget": 128
+        },
+        "LexicalRRF": {
+          "hits": 16,
+          "netVsDenseChar": -6,
+          "regretToObservedBest": 6,
+          "addedHitsFromPreviousBudget": 6,
+          "additionalSlotsFromPreviousBudget": 128
+        }
+      },
+      "priorAdditiveVsDenseCharBounds": {
+        "corrected": [
+          0,
+          10
+        ],
+        "regressed": [
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "capability": "expanded-shortlist",
+      "contextSlotsPerQuery": 10,
+      "queries": 32,
+      "observedBestHits": 23,
+      "arms": {
+        "E5": {
+          "hits": 22,
+          "netVsDenseChar": -1,
+          "regretToObservedBest": 1,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "V3Hybrid": {
+          "hits": 23,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "DenseCharControl": {
+          "hits": 23,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "PriorAdditive": {
+          "hits": 22,
+          "netVsDenseChar": -1,
+          "regretToObservedBest": 1,
+          "addedHitsFromPreviousBudget": 0,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "PriorCombined": {
+          "hits": 23,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "PriorOnly": {
+          "hits": 14,
+          "netVsDenseChar": -9,
+          "regretToObservedBest": 9,
+          "addedHitsFromPreviousBudget": 2,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "CorpusChar": {
+          "hits": 18,
+          "netVsDenseChar": -5,
+          "regretToObservedBest": 5,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "BM25": {
+          "hits": 11,
+          "netVsDenseChar": -12,
+          "regretToObservedBest": 12,
+          "addedHitsFromPreviousBudget": 0,
+          "additionalSlotsFromPreviousBudget": 160
+        },
+        "LexicalRRF": {
+          "hits": 17,
+          "netVsDenseChar": -6,
+          "regretToObservedBest": 6,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 160
+        }
+      },
+      "priorAdditiveVsDenseCharBounds": {
+        "corrected": [
+          0,
+          9
+        ],
+        "regressed": [
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "capability": "recall-first-shortlist",
+      "contextSlotsPerQuery": 20,
+      "queries": 32,
+      "observedBestHits": 27,
+      "arms": {
+        "E5": {
+          "hits": 25,
+          "netVsDenseChar": 1,
+          "regretToObservedBest": 2,
+          "addedHitsFromPreviousBudget": 3,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "V3Hybrid": {
+          "hits": 24,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 3,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "DenseCharControl": {
+          "hits": 24,
+          "netVsDenseChar": 0,
+          "regretToObservedBest": 3,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "PriorAdditive": {
+          "hits": 27,
+          "netVsDenseChar": 3,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 5,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "PriorCombined": {
+          "hits": 27,
+          "netVsDenseChar": 3,
+          "regretToObservedBest": 0,
+          "addedHitsFromPreviousBudget": 4,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "PriorOnly": {
+          "hits": 16,
+          "netVsDenseChar": -8,
+          "regretToObservedBest": 11,
+          "addedHitsFromPreviousBudget": 2,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "CorpusChar": {
+          "hits": 23,
+          "netVsDenseChar": -1,
+          "regretToObservedBest": 4,
+          "addedHitsFromPreviousBudget": 5,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "BM25": {
+          "hits": 12,
+          "netVsDenseChar": -12,
+          "regretToObservedBest": 15,
+          "addedHitsFromPreviousBudget": 1,
+          "additionalSlotsFromPreviousBudget": 320
+        },
+        "LexicalRRF": {
+          "hits": 22,
+          "netVsDenseChar": -2,
+          "regretToObservedBest": 5,
+          "addedHitsFromPreviousBudget": 5,
+          "additionalSlotsFromPreviousBudget": 320
+        }
+      },
+      "priorAdditiveVsDenseCharBounds": {
+        "corrected": [
+          3,
+          8
+        ],
+        "regressed": [
+          0,
+          5
+        ]
+      }
+    }
+  ],
+  "evidence": "Exposed weak-label aggregate replay; capability denotes context budget, not an independently adjudicated task stratum.",
+  "limitations": [
+    "No paired query results for DenseCharControl; use bounds only.",
+    "Context slots are not measured tokens, latency or cost.",
+    "Shortlist recall is not answer correctness, exact citation or abstention qualification.",
+    "No model selection from exposed observations."
+  ],
+  "productionEligible": false,
+  "trainingAdmitted": false,
+  "decisionPolicyChanged": false
+}
