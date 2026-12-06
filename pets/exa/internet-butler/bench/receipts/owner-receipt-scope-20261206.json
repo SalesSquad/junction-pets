@@ -1,0 +1,473 @@
+{
+  "schema": "butler.owner-receipt-scope-diagnostic-result/v1",
+  "datasetSha256": "be1bfaaf736efb5a99e2c666663b2679950a5495b57fcd77ea65dca7ec7b11fd",
+  "trainerSha256": "58a0a41acad801cc407726d672e32ed6902f44157bb90bb02b2eed7b94467f99",
+  "counts": {
+    "train": 24,
+    "dev": 12,
+    "test": 16
+  },
+  "families": {
+    "train": 4,
+    "dev": 2,
+    "test": 1
+  },
+  "selected": {
+    "mode": "hypothesis",
+    "factorized": false,
+    "seed": 947,
+    "epoch": 8,
+    "dev": {
+      "n": 12,
+      "correct": 9,
+      "accuracy": 0.75,
+      "nll": 0.9779628643980098,
+      "falseDecisiveOnUnknown": 1,
+      "confusion": [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3
+        ]
+      ],
+      "byType": {
+        "taimi": {
+          "n": 6,
+          "correct": 5
+        },
+        "bankmatch": {
+          "n": 6,
+          "correct": 4
+        }
+      }
+    },
+    "test": {
+      "n": 16,
+      "correct": 11,
+      "accuracy": 0.6875,
+      "nll": 0.9247374324164955,
+      "falseDecisiveOnUnknown": 2,
+      "confusion": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "byType": {
+        "factory-source-bank": {
+          "n": 16,
+          "correct": 11
+        }
+      }
+    }
+  },
+  "normal": [
+    {
+      "mode": "hypothesis",
+      "factorized": false,
+      "seed": 947,
+      "epoch": 8,
+      "dev": {
+        "n": 12,
+        "correct": 9,
+        "accuracy": 0.75,
+        "nll": 0.9779628643980098,
+        "falseDecisiveOnUnknown": 1,
+        "confusion": [
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "byType": {
+          "taimi": {
+            "n": 6,
+            "correct": 5
+          },
+          "bankmatch": {
+            "n": 6,
+            "correct": 4
+          }
+        }
+      },
+      "test": {
+        "n": 16,
+        "correct": 11,
+        "accuracy": 0.6875,
+        "nll": 0.9247374324164955,
+        "falseDecisiveOnUnknown": 2,
+        "confusion": [
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ]
+        ],
+        "byType": {
+          "factory-source-bank": {
+            "n": 16,
+            "correct": 11
+          }
+        }
+      }
+    },
+    {
+      "mode": "pair",
+      "factorized": false,
+      "seed": 731,
+      "epoch": 7,
+      "dev": {
+        "n": 12,
+        "correct": 4,
+        "accuracy": 0.3333333333333333,
+        "nll": 1.0960287804181823,
+        "falseDecisiveOnUnknown": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "byType": {
+          "taimi": {
+            "n": 6,
+            "correct": 2
+          },
+          "bankmatch": {
+            "n": 6,
+            "correct": 2
+          }
+        }
+      },
+      "test": {
+        "n": 16,
+        "correct": 4,
+        "accuracy": 0.25,
+        "nll": 1.0984440035984586,
+        "falseDecisiveOnUnknown": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "byType": {
+          "factory-source-bank": {
+            "n": 16,
+            "correct": 4
+          }
+        }
+      }
+    },
+    {
+      "mode": "relation",
+      "factorized": false,
+      "seed": 731,
+      "epoch": 7,
+      "dev": {
+        "n": 12,
+        "correct": 4,
+        "accuracy": 0.3333333333333333,
+        "nll": 1.091695978507495,
+        "falseDecisiveOnUnknown": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "byType": {
+          "taimi": {
+            "n": 6,
+            "correct": 2
+          },
+          "bankmatch": {
+            "n": 6,
+            "correct": 2
+          }
+        }
+      },
+      "test": {
+        "n": 16,
+        "correct": 4,
+        "accuracy": 0.25,
+        "nll": 1.095885500333397,
+        "falseDecisiveOnUnknown": 0,
+        "confusion": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "byType": {
+          "factory-source-bank": {
+            "n": 16,
+            "correct": 4
+          }
+        }
+      }
+    },
+    {
+      "mode": "relation",
+      "factorized": true,
+      "seed": 947,
+      "epoch": 8,
+      "dev": {
+        "n": 12,
+        "correct": 4,
+        "accuracy": 0.3333333333333333,
+        "nll": 1.0936267757216018,
+        "falseDecisiveOnUnknown": 2,
+        "confusion": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ]
+        ],
+        "byType": {
+          "taimi": {
+            "n": 6,
+            "correct": 2
+          },
+          "bankmatch": {
+            "n": 6,
+            "correct": 2
+          }
+        }
+      },
+      "test": {
+        "n": 16,
+        "correct": 10,
+        "accuracy": 0.625,
+        "nll": 1.0928766153741467,
+        "falseDecisiveOnUnknown": 0,
+        "confusion": [
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "byType": {
+          "factory-source-bank": {
+            "n": 16,
+            "correct": 10
+          }
+        }
+      }
+    }
+  ],
+  "negativeControl": {
+    "mode": "pair",
+    "factorized": false,
+    "seed": 731,
+    "epoch": 6,
+    "dev": {
+      "n": 12,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "nll": 1.0976671297675553,
+      "falseDecisiveOnUnknown": 0,
+      "confusion": [
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "byType": {
+        "taimi": {
+          "n": 6,
+          "correct": 2
+        },
+        "bankmatch": {
+          "n": 6,
+          "correct": 2
+        }
+      }
+    },
+    "test": {
+      "n": 16,
+      "correct": 4,
+      "accuracy": 0.25,
+      "nll": 1.1050341753404895,
+      "falseDecisiveOnUnknown": 0,
+      "confusion": [
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "byType": {
+        "factory-source-bank": {
+          "n": 16,
+          "correct": 4
+        }
+      }
+    }
+  },
+  "updates": 1728,
+  "epochs": 8,
+  "seeds": [
+    731,
+    947
+  ],
+  "featureDimensions": 8192,
+  "baselineAllUnknown": {
+    "correct": 4,
+    "n": 16,
+    "decisiveAnswers": 0
+  },
+  "calibration": {
+    "status": "insufficient independent groups",
+    "threshold": 1.01
+  },
+  "activation": false,
+  "productionEligible": false,
+  "trainingAdmitted": false,
+  "externalModelCalls": 0,
+  "limitations": [
+    "Exact owner-reported receipts, not independent human gold or host attestation.",
+    "Only 1 jointly held-out Factory/Native/Conductor dependency family; no independent statistical estimate or chronological out-of-sample claim.",
+    "Questions/negative alternatives are researcher-authored from historical sources; model may learn wording/label cues.",
+    "V8 source-body execution of existing scorer, no native Node CLI/weights or Jev comparison."
+  ],
+  "sourceRefusals": 5,
+  "execution": {
+    "mode": "actual hosted adapted V8",
+    "sourceFreeze": "342a1f609589c48810242516095f3b6875d455ed",
+    "sourceReadback": "eight independently retrieved owner source bodies; seven Git source docs and one exact Conductor comment",
+    "hashAdapter": "UTF-8 SHA-256 shim checked standard empty and abc vectors",
+    "trainerGitBlob": "5e9c367235da080728ff1a31871b124f53518eff",
+    "initialAdapterFailure": "First adapted source wrapper failed with SyntaxError: Identifier 'rows' has already been declared; corrected by excluding the existing CONFER CSV input parser before any fit. No failed run was counted as training.",
+    "replayedNativeNode": false
+  }
+}
