@@ -468,6 +468,55 @@
     "hashAdapter": "UTF-8 SHA-256 shim checked standard empty and abc vectors",
     "trainerGitBlob": "5e9c367235da080728ff1a31871b124f53518eff",
     "initialAdapterFailure": "First adapted source wrapper failed with SyntaxError: Identifier 'rows' has already been declared; corrected by excluding the existing CONFER CSV input parser before any fit. No failed run was counted as training.",
-    "replayedNativeNode": false
+    "replayedNativeNode": true
+  },
+  "nativeQualification": {
+    "testedSource": "0a91b111dce7b77b65bd401550f445396cc1e112",
+    "node": "24.22.3",
+    "python": "3.12.3",
+    "host": "conductor-rust-ci-01",
+    "sourceGitBlobs": [
+      {
+        "path": "pets/exa/internet-butler/bench/train_owner_receipt_scope.mjs",
+        "blob": "d6bac564588c9b8e24d5a3f00c346d1c232944e5"
+      },
+      {
+        "path": "pets/exa/internet-butler/bench/run_owner_receipt_scope.mjs",
+        "blob": "5db937ec4a1dba8fcc32609dd1816743a0acbdc9"
+      },
+      {
+        "path": "pets/exa/internet-butler/bench/train_confer_conditional.mjs",
+        "blob": "5e9c367235da080728ff1a31871b124f53518eff"
+      },
+      {
+        "path": "pets/exa/internet-butler/bench/owner-receipt-scope-pointers-20261206.json",
+        "blob": "ac78131affce79da9c2e0d1f79256c9af123d1e6"
+      },
+      {
+        "path": "pets/exa/internet-butler/bench/receipts/owner-receipt-scope-20261206.json",
+        "blob": "9828577c549153f86c7cfb040ae46d5d17ab706a"
+      }
+    ],
+    "actualBoundedCombinedRun": {
+      "authorization": "owner_shell_grant",
+      "authorized": true,
+      "data": {
+        "exit_code": 0,
+        "host": "conductor-rust-ci-01",
+        "seconds": 0.32,
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "v24.22.3\nPython 3.12.3\n✔ MNEMOSYNE Neural Memory prospective source preflight (4.528409ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 41.416186\nMNEMOSYNE_SOURCE_MATCH 5 0 false\nBUTLER_NATIVE_REPLAY_MATCH 1728 11 2 10 4\nBUTLER_NATIVE_TAMPER_REFUSED\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      },
+      "execution_route": "owner_direct_shell",
+      "executor": "conductor-worker-01",
+      "managed_work_dispatch": false,
+      "observed_at": 1796538086,
+      "source_sha": "6e75b54afc0ce519f6748647069e17148b703aa1"
+    },
+    "cleanup": "MNEMOSYNE_BUTLER_TASK_CLEANED\n",
+    "scope": "actual Node reproducible existing scorer research diagnostic; eight original source bodies independently verified, no model weights or promotion"
   }
 }
