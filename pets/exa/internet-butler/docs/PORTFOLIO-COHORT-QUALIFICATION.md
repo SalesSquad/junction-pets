@@ -96,3 +96,9 @@ with reviewed mappings, not `n=128` or `n=960` independent evidence sources.
 Only the structured lane is measured. No new weights, network path,
 permissions, live product wiring or production eligibility. The 95% goal for
 unstructured and independently adjudicated material remains unqualified.
+
+## Automated refresh (2026-12-06)
+
+The existing Butler training loop invokes `gpu/portfolio_eval_refresh.py` after each changed, independently approved evaluation input tuple. It accepts the same four file/pin pairs as the cohort CLI and `--receipt-dir` for the existing task-owned receipt directory. It computes the original V4 paired diagnostics, publishes a deterministic create-only report, recognizes byte-identical repeats, and refuses incorrect pins or conflicting prior reports. Frozen cohorts are not modified; newly adjudicated cohorts receive new manifests and pins. No inference, automatic labels, release approval, or model activation is granted.
+
+Actual isolated CI04 Python 3.12.3 integration on parent `420780f1c07dd3b6f592fdec0927ded5a85b87ca`: paired original evaluator, idempotent replay, changed checkpoint, incorrect pin and tampered receipt all passed, synthetic fixture only. Tested script blob `285166607be3ab9b933c1362b0f3cd3cb5074e2c`, SHA256 `eec8f86a18adccc75354eb198c289013c959b21a226a2aa2f4ae664bd9d11791`. No actual candidate qualification or hosted auto-run demonstrated by this test.
