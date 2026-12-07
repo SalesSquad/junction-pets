@@ -32,7 +32,7 @@ test("ranker output must contain only unique exact source pointer IDs",()=>{
  assert.equal(h.matchingSourceCount,0);assert.equal(h.sources[0].path,"src/lib.rs");
 });
 
-import {createPortfolioRuntime} from "../src/memory/portfolio-runtime.mjs";
+import {createPortfolioRuntime,portfolioGenerationDiagnostic} from "../src/memory/portfolio-runtime.mjs";
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync,renameSync,symlinkSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join,dirname} from "node:path";
@@ -77,4 +77,36 @@ test("stdio runtime accepts bounded requests and refuses unexpected fields",t=>{
  assert.equal(proc.status,0,proc.stderr);const lines=proc.stdout.trim().split("\n").map(x=>JSON.parse(x));assert.equal(lines[0].result.hits[0].repo,"SalesSquad/Solver");assert.deepEqual(lines[1],{ok:false,error:"portfolio lookup refused"});
  const oversized=spawnSync(process.execPath,["--experimental-strip-types",script.pathname,"--notes-root",f.root,"--stdio"],{input:"x".repeat(8193),encoding:"utf8"});
  assert.notEqual(oversized.status,0);assert.match(oversized.stderr,/request exceeds byte limit/);
+});
+
+test("generation status reports exact pin drift, recovers only after coherent publication",t=>{
+ const f=ownerFixture(t),p=f.publish(),runtime=createPortfolioRuntime(f.root);
+ const ready=runtime.check();assert.equal(ready.state,"ready");assert.equal(ready.coverage.repositories,2);
+ assert.equal(ready.currentStateVerified,false);assert.equal(ready.productionEligible,false);
+ const changed=Buffer.from(JSON.stringify({...f.data[0],testMarker:true}));
+ writeFileSync(join(f.root,f.files[0]),changed);
+ const observed=createHash("sha1").update("blob "+changed.length+"\0").update(changed).digest("hex");
+ for(const invoke of [()=>runtime.check(),()=>runtime.query({repo:"SalesSquad/Solver"})]){
+  assert.throws(invoke,e=>{const d=portfolioGenerationDiagnostic(e);assert.equal(d.code,"blob_mismatch");assert.equal(d.component,"registry");assert.equal(d.expectedBlob,p.capability_discovery_projection.registry.blob_sha);assert.equal(d.observedBlob,observed);assert.equal(d.sourceRevision,sha);assert.equal(d.productionEligible,false);assert.equal(JSON.stringify(d).includes(f.root),false);return true;});
+ }
+ f.publish(other);const recovered=runtime.check();assert.equal(recovered.state,"ready");assert.equal(recovered.sourceRevision,other);
+ assert.equal(runtime.query({repo:"SalesSquad/Solver"}).hits[0].repo,"SalesSquad/Solver");
+});
+test("repinning only registry cannot turn incomplete membership into usable evidence",t=>{
+ const f=ownerFixture(t);f.publish();
+ f.data[0].github_inventory.push({name:"SalesSquad/New",provider_repository_id:"3",project_id:"kernel",archived:false,default_branch:"main"});
+ f.publish(other);const runtime=createPortfolioRuntime(f.root);
+ assert.throws(()=>runtime.check(),e=>{const d=portfolioGenerationDiagnostic(e);assert.equal(d.code,"membership_mismatch");assert.equal(d.registryRepositories,3);assert.equal(d.catalogRepositories,2);assert.equal(d.productionEligible,false);return true;});
+ assert.throws(()=>runtime.query({query:"solver"}));
+});
+test("CLI preflight and stream expose actionable diagnostics without partial results",t=>{
+ const f=ownerFixture(t);f.publish();const script=new URL("../scripts/portfolio-knowledge.mjs",import.meta.url);
+ const args=["--experimental-strip-types",script.pathname,"--notes-root",f.root];
+ const run=(tail,input)=>spawnSync(process.execPath,[...args,...tail],{input,encoding:"utf8"});
+ const okay=run(["--check-generation"]);assert.equal(okay.status,0,okay.stderr);assert.equal(JSON.parse(okay.stdout).state,"ready");
+ writeFileSync(join(f.root,f.files[1]),JSON.stringify({...f.data[1],corrupt:true}));
+ const blocked=run(["--check-generation"]);assert.equal(blocked.status,2,blocked.stderr);const d=JSON.parse(blocked.stdout);assert.equal(d.code,"blob_mismatch");assert.equal(d.component,"catalog");assert.equal(Object.hasOwn(d,"hits"),false);
+ const stream=run(["--stdio"],JSON.stringify({query:"solver"})+"\n"+JSON.stringify({path:"/private"})+"\n");
+ assert.equal(stream.status,0,stream.stderr);const [a,b]=stream.stdout.trim().split("\n").map(JSON.parse);assert.equal(a.ok,false);assert.equal(a.diagnostic.component,"catalog");assert.equal(Object.hasOwn(a,"result"),false);assert.deepEqual(b,{ok:false,error:"portfolio lookup refused"});
+ assert.notEqual(run(["--check-generation","--query","solver"]).status,0);
 });

@@ -28,7 +28,17 @@ test("relay without keys: health reports missing services and endpoints return 5
     // What the agent knows and what it is, for other agents: served without any key.
     const knowledge = await (await fetch(`${base}/api/knowledge`)).json();
     assert.ok(knowledge.collected.some((k) => k.id === "catalog" && k.count > 0) && knowledge.live.length === 2);
-    assert.equal((await (await fetch(`${base}/api/agent/card`)).json()).ask.path, "/api/agent/ask");
+    const card = await (await fetch(`${base}/api/agent/card`)).json();
+    assert.equal(card.ask.path, "/api/agent/ask");
+    assert.deepEqual(card.ask.readiness, {hostedConfigured:false,privateConfigured:false,providerLivenessVerified:false,scope:"configuration-only"});
+    for(const priv of [false,true]){
+      const ask = await post("/api/agent/ask", {question:"What was the Exampleton parking fee on 2026-06-01?",date:"2026-06-01",private:priv,steps:false});
+      assert.equal(ask.status,200);const result=await ask.json();
+      assert.equal(result.covered,false);assert.equal(result.decisionStatus,"provider_unavailable");assert.equal(result.downstreamStatus,503);assert.equal(result.reviewNeeded,true);assert.equal(result.private,priv);assert.equal(Object.hasOwn(result,"answer"),false);assert.equal(Object.hasOwn(result,"evidence"),false);
+      assert.doesNotMatch(result.suggestion,/search the live web|api\/exa\/search/i);
+      if(priv)assert.match(result.suggestion,/keep this request private/i);
+    }
+    const invalid=await post("/api/agent/ask",{question:"Synthetic question only",date:"2026-02-30",steps:false});assert.equal(invalid.status,400);assert.equal((await invalid.json()).decisionStatus,"invalid_request");
     assert.equal((await post("/api/exa/search", { query: "x" })).status, 503);
     assert.equal((await post("/api/typesafe/judge", { state: "x", questions: { a: { type: "noul", instructions: "?" } } })).status, 503);
     assert.equal((await post("/api/decide", { provider: "openai", state: {}, questions: [{ kind: "yesno", name: "a", instructions: "?" }] })).status, 503);

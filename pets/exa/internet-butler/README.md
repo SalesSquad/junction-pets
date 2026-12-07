@@ -316,3 +316,15 @@ Evaluations: `bench/eval_*.mjs` and the `bench/*.md` reports.
 ## Owner-local portfolio discovery
 
 Use an already-authorized Knowledge OS checkout. `node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --query "rollback buffer"` loads its current published pinned registry, capability catalog and review observations. For agents, `--notes-root /approved/KnowledgeOS --stdio` accepts bounded JSONL queries on stdin and returns JSONL results on stdout; use `{"repo":"SalesSquad/loom"}` or `{"query":"rollback buffer","limit":8}`. Each request reads the current owner pointer and refuses incomplete or mismatched pins. No external calls, access grants, web endpoint, model promotion or live-current proof. See the [consolidation checkpoint](docs/CHECKPOINT.md) for precise evidence and source-owner refresh contract.
+
+### Operational generation preflight
+
+Before querying a shared portfolio generation, use the existing owner-local reader:
+
+```sh
+node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --check-generation
+```
+
+The command emits `butler.portfolio-generation/v1`; exit 0 means the exact pinned projection is internally coherent, exit 2 means it cannot be used. It remains advisory and does not attest live repository heads. A `blob_mismatch` identifies the affected fixed component and expected/observed Git blob digests; a `membership_mismatch` reports registry and catalog identity counts. Do not edit the consumer or bypass pins. Publish a coherent producer generation, then retry. The normal JSONL query error now includes the optional typed diagnostic while retaining the old `ok:false,error` contract; no partial hits are returned.
+
+The existing dated agent route `POST /api/agent/ask` preserves its compatibility response `covered:false` for unavailable dependencies but adds `decisionStatus`, `downstreamStatus` and explicit `reviewNeeded`. Missing local private-mode providers never suggest hosted search as a fallback. `GET /api/agent/card` reports configuration readiness, not verified provider liveness. The browser's relay status distinguishes unreachable relay from missing configured providers and the built-in synthetic demo always runs offline. See [operational readiness](docs/OPERATIONAL-READINESS-20261207.md).

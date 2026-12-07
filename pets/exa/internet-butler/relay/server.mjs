@@ -89,7 +89,7 @@ const SPEND_LEDGER = new URL("../bench/results/exa-spend.jsonl", import.meta.url
 const AGENT_CARD = {
   name: "Internet Butler — Then · Now · Next",
   description: "Answers what a person was owed on the day it happened, from the official text as of that date; shows today's rule, what changed it and what is announced; finds where to send the claim and the time limit on the live web; prepares a claim the person approves.",
-  ask: { method: "POST", path: "/api/agent/ask", input: { question: "plain words, any language", date: "YYYY-MM-DD (optional: read from the question, else today)", private: "true keeps the question on this machine (on-device judge and catalog only)", steps: "false skips the Exa next-step search" }, output: "covered, answer, then, now, changed, evidence {url, quote, asOf}, agreed, reviewNeeded, asked[], nextSteps[], needsHuman[]" },
+  ask: { method: "POST", path: "/api/agent/ask", input: { question: "plain words, any language", date: "YYYY-MM-DD (optional: read from the question, else today)", private: "true keeps the question on this machine (on-device judge and catalog only)", steps: "false skips the Exa next-step search" }, output: "covered, decisionStatus (covered | provider_unavailable | invalid_request | decision_unverified), downstreamStatus on failed dependency, answer, then, now, changed, evidence {url, quote, asOf}, agreed, reviewNeeded, asked[], nextSteps[], needsHuman[]" },
   alsoOffers: [
     { method: "POST", path: "/api/agent/research", for: "opt-in authenticated loopback public research; cited advisory claims only; no actions", enabled: false },
     { method: "POST", path: "/api/agent/tasks", for: "durable public research and bounded evidence-change monitoring; explicit advance or resume only", enabled: false },
@@ -149,7 +149,7 @@ export function createRelay(options = {}) {
     // Method, path, status and latency only: no bodies, no queries, no keys.
     res.once("finish", () => console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`));
     try {
-      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled, dualSearch: research.dualSearch, crossSourceReview: research.crossSourceReview } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
+      if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, ask: { ...AGENT_CARD.ask, readiness: { hostedConfigured: !!(DECIDERS.typesafe || DECIDERS.openai), privateConfigured: !!LOCAL_JUDGE, providerLivenessVerified: false, scope: "configuration-only" } }, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled, dualSearch: research.dualSearch, crossSourceReview: research.crossSourceReview } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
       if (req.method === "GET" && url.pathname === "/api/knowledge") {
         // What has been collected for this agent to retrieve from: stored knowledge with counts, and the live sources.
         let catalog = null;
@@ -274,14 +274,25 @@ export function createRelay(options = {}) {
         // answer with its official source, who was asked for what, and what still needs a human, out.
         const question = str(body.question, 5, 2000);
         const today = new Date().toISOString().slice(0, 10);
-        const date = typeof body.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.date) ? body.date : (spokenDate(question) ?? monthDate(question) ?? relativeDate(question, today) ?? today);
+        if (body.date !== undefined && !validLawDate(body.date)) return send(res, 400, { covered: false, decisionStatus: "invalid_request", reviewNeeded: true, reason: "date must be a real YYYY-MM-DD", suggestion: "Correct the date; no decision was made." });
+        const date = validLawDate(body.date) ? body.date : (spokenDate(question) ?? monthDate(question) ?? relativeDate(question, today) ?? today);
         const self = async (path, payload) => {
           const r = await fetch(`http://127.0.0.1:${req.socket.localPort}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-          return { ok: r.ok, json: await r.json().catch(() => ({})) };
+          return { ok: r.ok, status: r.status, json: await r.json().catch(() => ({})) };
         };
         const priv = body.private === true;
         const tt = await self("/api/timetravel", { question, eventDate: date, ...(priv ? { private: true } : {}) });
-        if (!tt.ok) return send(res, 200, { covered: false, date, reason: String(tt.json.error ?? "not covered").slice(0, 200), suggestion: "Not a dated amount or period the butler can pin to an official text. Search the live web (POST /api/exa/search) or use the app's general butler." });
+        if (!tt.ok) {
+          // A failed dependency is not a measured negative coverage result.
+          // Never recommend hosted search as a fallback for a private request.
+          const decisionStatus = tt.status === 503 ? "provider_unavailable" : tt.status === 400 ? "invalid_request" : "decision_unverified";
+          const suggestion = decisionStatus === "provider_unavailable"
+            ? (priv ? "The local decision provider is unavailable. Keep this request private; restore the admitted on-device judge before retrying." : "Required decision provider is unavailable. Check relay configuration and /api/health before retrying.")
+            : decisionStatus === "invalid_request"
+              ? "Correct the request before retrying; no decision was made."
+              : "No verified dated decision was produced. Check the source and provider status before retrying.";
+          return send(res, 200, { covered: false, date, decisionStatus, downstreamStatus: tt.status, private: priv, reviewNeeded: true, reason: String(tt.json.error ?? "decision unavailable").slice(0, 200), suggestion });
+        }
         const r = tt.json;
         const steps = priv || body.steps === false ? null : await self("/api/next-steps", { question, eventDate: date, right: r.provision.title }).then((x) => (x.ok ? x.json : null)).catch(() => null);
         const NAMES = { "typesafe-jev": "TypeSafe Jev", "openai-decisions": "OpenAI Luna", "nemotron-3.5-super-vl": "NVIDIA Nemotron", "gemma-on-device": "Google Gemma (on device)" };
@@ -295,6 +306,7 @@ export function createRelay(options = {}) {
         ];
         return send(res, 200, {
           covered: true,
+          decisionStatus: "covered",
           date,
           answer: `On ${r.then.date}: ${r.then.amount?.text ?? "see the quoted clause"}${r.changed && r.now.amount ? ` (today: ${r.now.amount.text})` : ""} — ${r.provision.title}`,
           then: { date: r.then.date, amount: r.then.amount?.text ?? null, url: r.then.url },

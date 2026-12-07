@@ -170,3 +170,10 @@ test("extractive drafting skips headings, tables and questions and keeps quotes 
   assert.equal(s, "YES - if you arrive with a delay of 3 hours or more, you may be entitled to financial compensation.");
   assert.ok(hl.includes(s));
 });
+
+ test("unreachable relay is distinguished from a configured relay without search",async()=>{
+ const council=await newCouncil(),calls:string[]=[];
+ const d=deps(council,fakeRelay(calls),{exa:false,typesafe:false,relayStatus:"unavailable"} as ButlerDeps["health"]);
+ const run=await runErrand(d,"Synthetic unknown errand for Exampleton","");
+ assert.equal(run.stoppedReason,"Local relay unavailable.");assert.equal(calls.length,0);assert.ok(!run.draft);
+});
