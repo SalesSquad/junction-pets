@@ -50,3 +50,34 @@ export function reciprocalRankFusion(lanes: readonly (readonly string[])[], k = 
 export function lexicalRank(query: string, docs: Array<{id:string;text:string}>): string[] {
   return [...bm25(query,docs)].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0)).map(([id])=>id);
 }
+
+/** Portfolio lookup remains lexical and advisory: preserve exact candidate IDs,
+ * prioritize explicit repo/capability identity and distinct matched evidence
+ * over coincidental repeated generic terms. No semantic or current-state claim. */
+type PortfolioFields = {repoAliases:string[];projectAliases:string[];declared:string[];metadata:string;evidence:string};
+type PortfolioDoc = {id:string;text:string;portfolioFields?:PortfolioFields};
+export function portfolioEvidenceRank(query:string,docs:PortfolioDoc[]):string[] {
+  const baseline=lexicalRank(query,docs);
+  if (!docs.length || !docs.every(d=>d.portfolioFields)) return baseline;
+  const q=[...new Set(tokens(query))].sort();
+  if (!q.length) return baseline;
+  const literal=(s:string)=>s.trim().toLowerCase().normalize("NFKC");
+  const phrase=(s:string)=>tokens(s).join(" ");
+  const qLiteral=literal(query),qPhrase=phrase(query), stats=docs.map(d=>{
+    const f=d.portfolioFields!;
+    const evidence=new Set(tokens(f.evidence)),combined=new Set([...tokens(f.metadata),...evidence]);
+    const identity=f.repoAliases.some(a=>literal(a)===qLiteral)?3:f.declared.some(a=>phrase(a)===qPhrase)?2:f.projectAliases.some(a=>literal(a)===qLiteral)?1:0;
+    return {id:d.id,identity,evidence,combined};
+  });
+  const weights=new Map(q.map(t=>[t,1+Math.log((docs.length+1)/(1+stats.filter(s=>s.combined.has(t)).length))]));
+  const index=new Map(baseline.map((id,i)=>[id,i]));
+  // Coverage counts distinct query terms once, preventing repeated paths or
+  // identifiers from creating artificial confidence. Baseline decides ties.
+  const rankable=stats.filter(s=>index.has(s.id)).map(s=>({id:s.id,identity:s.identity,
+    coverage:q.reduce((v,t)=>v+(s.combined.has(t)?weights.get(t)!:0),0),
+    sourceCoverage:q.reduce((v,t)=>v+(s.evidence.has(t)?weights.get(t)!:0),0)}));
+  return rankable.sort((a,b)=>b.identity-a.identity||b.coverage-a.coverage||b.sourceCoverage-a.sourceCoverage||index.get(a.id)!-index.get(b.id)!).map(s=>s.id);
+}
+
+// Explicit opt-in preserves the original custom ranking callback input shape.
+Object.defineProperty(portfolioEvidenceRank,"portfolioFields",{value:true});

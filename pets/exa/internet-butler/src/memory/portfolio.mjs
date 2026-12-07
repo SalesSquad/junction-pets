@@ -71,9 +71,15 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
   check(query.trim()||repo||project,"explicit query or scope required");check(!repo||name(repo),"invalid repository scope");
   const pool=portfolio.records.filter(x=>(includeArchived||!x.archived)&&(!repo||x.repo.toLowerCase()===repo.toLowerCase())&&(!project||x.project.id===project));
   const reviewsFor=x=>x.reviews.filter(y=>includeCandidates||y.disposition==="merged");
-  const docs=pool.map(x=>({id:x.repositoryId,text:[x.repo,x.project.id,x.project.name,x.project.summary,...x.sources.flatMap(s=>[s.path,...s.declaredIds]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ")}));
+  const docs=pool.map(x=>{
+    const metadata=[x.repo,x.project.id,x.project.name,x.project.summary].join(" ");
+    const declared=[...x.sources.flatMap(s=>s.declaredIds),...reviewsFor(x).map(y=>y.capabilityId)];
+    const evidence=[...x.sources.flatMap(s=>[s.path,...s.declaredIds]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ");
+    return {id:x.repositoryId,text:[metadata,evidence].join(" "),portfolioFields:{repoAliases:[x.repo,x.repo.split("/")[1]],projectAliases:[x.project.id,x.project.name],declared,metadata,evidence}};
+  });
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
-  const ids=query.trim()?checkedRank(rank,query,docs):pool.map(x=>x.repositoryId);
+  const rankDocs=rank?.portfolioFields===true?docs:docs.map(({id,text})=>({id,text}));
+  const ids=query.trim()?checkedRank(rank,query,rankDocs):pool.map(x=>x.repositoryId);
   return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
     const row=byId.get(id);
     // Show matching source pointers ahead of generic README/AGENTS pointers.

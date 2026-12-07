@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {buildPortfolio,searchPortfolio} from "../src/memory/portfolio.mjs";
-import {lexicalRank} from "../src/memory/ranking.ts";
+import {lexicalRank,portfolioEvidenceRank} from "../src/memory/ranking.ts";
 const sha="a".repeat(40),other="b".repeat(40);
 function fixture(){
  const reg={schema_version:1,projects:[{id:"kernel",name:"Kernel",summary:"Rust solver"},{id:"archive",name:"Archive"}],github_inventory:[{name:"SalesSquad/Solver",provider_repository_id:"1",project_id:"kernel",archived:false,default_branch:"main"},{name:"SalesSquad/Old",provider_repository_id:"2",project_id:"archive",archived:true,default_branch:"main"}]};
@@ -109,4 +109,39 @@ test("CLI preflight and stream expose actionable diagnostics without partial res
  const stream=run(["--stdio"],JSON.stringify({query:"solver"})+"\n"+JSON.stringify({path:"/private"})+"\n");
  assert.equal(stream.status,0,stream.stderr);const [a,b]=stream.stdout.trim().split("\n").map(JSON.parse);assert.equal(a.ok,false);assert.equal(a.diagnostic.component,"catalog");assert.equal(Object.hasOwn(a,"result"),false);assert.deepEqual(b,{ok:false,error:"portfolio lookup refused"});
  assert.notEqual(run(["--check-generation","--query","solver"]).status,0);
+});
+
+test("portfolio field ranking prefers exact owner and actual capability evidence",()=>{
+ const a=fixture();
+ a[0].projects.push({id:"other",name:"Other",summary:"solver exact geometry architecture architecture"});
+ a[0].github_inventory.push({name:"SalesSquad/Noise",provider_repository_id:"3",project_id:"other",archived:false,default_branch:"main"});
+ a[1].repositories.push({repo:"SalesSquad/Noise",id:3,default_branch:"main",archived:false,head:other,tree_sha:other,source_refs:[{path:"README.md",blob_sha:other}]});
+ const p=buildPortfolio(...a);
+ assert.equal(searchPortfolio(p,{query:"Solver"},portfolioEvidenceRank).hits[0].repo,"SalesSquad/Solver");
+ assert.equal(searchPortfolio(p,{query:"exact geometry"},portfolioEvidenceRank).hits[0].repo,"SalesSquad/Solver");
+ assert.equal(searchPortfolio(p,{query:"nonexistentxyz"},portfolioEvidenceRank).hits.length,0);
+ assert.equal(searchPortfolio(p,{query:"quantum"},portfolioEvidenceRank).hits.length,0);
+ assert.equal(searchPortfolio(p,{query:"quantum",includeCandidates:true},portfolioEvidenceRank).hits[0].reviews[0].disposition,"candidate_only");
+ assert.equal(searchPortfolio(p,{repo:"SalesSquad/Noise",query:"solver"},portfolioEvidenceRank).hits[0].matchingSourceCount,0);
+});
+test("portfolio ranker preserves pointer rank behavior and candidate scope",()=>{
+ const docs=[{id:"1",text:"solver geometry"},{id:"2",text:"geometry geometry"}];
+ assert.deepEqual(portfolioEvidenceRank("geometry",docs),lexicalRank("geometry",docs));
+ assert.deepEqual(portfolioEvidenceRank("unseen",docs),[]);
+});
+
+test("repository identity does not collapse punctuation or single-character name parts",()=>{
+ const docs=[
+  {id:"1",text:"a solver repeated solver",portfolioFields:{repoAliases:["A-Solver"],projectAliases:[],declared:[],metadata:"a solver repeated solver",evidence:""}},
+  {id:"2",text:"solver",portfolioFields:{repoAliases:["Solver"],projectAliases:[],declared:[],metadata:"solver",evidence:""}}
+ ];
+ assert.equal(portfolioEvidenceRank("solver",docs)[0],"2");
+ assert.equal(portfolioEvidenceRank("A-Solver",docs)[0],"1");
+});
+
+test("legacy custom portfolio rank receives the exact original id/text shape",()=>{
+ const p=buildPortfolio(...fixture());
+ let calls=0;
+ const rank=(q,docs)=>{calls++;assert.ok(docs.every(d=>Object.keys(d).sort().join(",")==="id,text"));return lexicalRank(q,docs);};
+ assert.equal(searchPortfolio(p,{query:"geometry"},rank).hits[0].repo,"SalesSquad/Solver");assert.equal(calls,2);
 });

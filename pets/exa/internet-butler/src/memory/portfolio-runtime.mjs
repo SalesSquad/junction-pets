@@ -4,7 +4,7 @@ import {openSync,readSync,closeSync,fstatSync,constants,realpathSync} from "node
 import {createHash} from "node:crypto";
 import {join,resolve,relative,isAbsolute} from "node:path";
 import {buildPortfolio,searchPortfolio} from "./portfolio.mjs";
-import {lexicalRank} from "./ranking.ts";
+import {portfolioEvidenceRank} from "./ranking.ts";
 
 const MAX=16*1024*1024, POINTER="system/portfolio/source-projections/latest.json";
 const SHA=/^[0-9a-f]{40}$/;
@@ -108,7 +108,7 @@ export function createPortfolioRuntime(notesRoot){
   query(input){
    validateOptions(input);
    const {portfolio,sourceBlobs,sourceRevision,generationSha256}=loadGeneration();
-   return {...searchPortfolio(portfolio,input,lexicalRank),sourceBlobs,sourceRevision,generationSha256};
+   return {...searchPortfolio(portfolio,input,portfolioEvidenceRank),sourceBlobs,sourceRevision,generationSha256};
   }
  });
 }

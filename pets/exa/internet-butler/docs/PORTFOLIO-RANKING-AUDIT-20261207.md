@@ -1,0 +1,16 @@
+# Portfolio evidence ranking — 7 December 2026
+
+Existing Butler owner-local source reader, not a new catalog, model or runtime. The authoritative generation and scope gates remain unchanged. A generic multi-term portfolio query in the actual repaired 194-repository Notes generation was ranked mostly from short summary text, with only one of eight hits having any matching source pointer. Two exact active audit repository-name queries ranked a different repository first.
+
+The default portfolio-only lexical rank now preserves the original candidate IDs and existing BM25 baseline, then prefers exact repository identity, normalized declared capability phrase, exact project alias, distinct query-term coverage and matched source-pointer/review fields. Repeated generic terms cannot multiply coverage. Existing custom rank injection retains the original id/text object shape; the default ranker explicitly opts in to field metadata. Exact source pointer ranking, archived/candidate controls and unknown abstention remain intact. This is lexical source navigation, not semantic evidence truth, current-state verification or an executable decision.
+
+Actual exact-source comparison on UpCloud index Node 26 using Butler predecessor de509657e932a2773145bd89971dbc1df1ea98f6 and Notes ffd3e280e897a09b75e99f8b5a25f29fe78dba4f, generation 9974a41e10d1d82b4cad33fd3f43a0adb2a5b02ad9cbd3f1254cbdcf2d77c90d. Audit source set was frozen from all 30 distinct repository identities in today's 158 merged-PR observations (work-archive@784cfe294bb8e4296fc8961467ac8cde35886d23, blob 55816f5998f267715ba151908d052001d57e9232).
+
+- Exact repository-name top-1: incumbent 28/30, candidate 30/30; top-8 29/30 versus 30/30. Agents and Design OS were the two corrected first results.
+- Observed generic diagnostic: source-pointer matching hits in top eight 1/8 versus 4/8. Relevance is not independently judged; no generic semantic accuracy or population claim.
+- Unseen nonsense query: 0/0 hits. Candidate-only review and exact scoped query behavior preserved.
+- Actual initial focused Node suite 15/15; full standalone typecheck/build and 316 passed / 3 pre-existing skipped / 0 failed. Initial root validate required the root locked dependencies and root suite required the existing Eve template locked dependencies; final exact root validate and npm test exit 0 (job b077708f3be3147f). No model training or promotion, paid provider, source generation or live service change.
+
+The catalog snapshot is internally coherent but historical; current source must still be independently obtained from the original owner. A named repo identity test is an objective lookup check, not a human semantic training label. The QuAC educational model experiment remains separate.
+
+Final independent review and compatibility controls: literal case-normalized repository identity (no punctuation/one-character collapse), explicit default ranker field opt-in preserving legacy custom callback id/text shape. Final focused 17/17, standalone 318 pass/3 existing skips, root 2573 pass/8 skips and companion 23/23, build/typecheck/validate and final exact job 604eacec5900ff9a exit0. The final actual panel preserved 30/30 exact-owner top1, top8 30/30, unknown 0 and generic source-pointer hits 4/8. No claim of independent semantic or production accuracy.
