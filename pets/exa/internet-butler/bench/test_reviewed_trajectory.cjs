@@ -24,6 +24,10 @@ function run(verify,capture){
     c=>c.refs[landed].files[path].content+=' ',
     c=>c.refs[landed].tree='a'.repeat(40),
     c=>c.refs[landed].parents.reverse(),
+    // Coherent substitutions preserve the repair relation but falsify every blob.
+    c=>{for(const r of Object.values(c.refs))r.files[path].content+=' ';},
+    c=>{for(const r of Object.values(c.refs))r.files[dependency].content+=' ';},
+    c=>{for(const r of Object.values(c.refs))r.files[dependency].content+='\ud800';},
   ];
   for(const corrupt of changes){
     const bad=JSON.parse(JSON.stringify(capture));
