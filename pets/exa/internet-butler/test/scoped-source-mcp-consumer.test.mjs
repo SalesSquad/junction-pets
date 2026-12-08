@@ -2,6 +2,8 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {execFileSync,spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 
 // Independent stdio consumer of exact documented literal spans. No provider.
@@ -106,4 +108,48 @@ test("exact source scopes through stdio preserve literal capture, historical amb
  assert.equal(bad.find(r=>r.id===3).result.isError,true);
  assert.equal(bad.find(r=>r.id===4).result.isError,true);
  console.log("scoped source MCP receipt",audit.auditDigest,replay.replayDigest,JSON.stringify(audit.rows.map(r=>({id:r.id,state:r.answerState}))));
+});
+
+const e5FixtureRoot=process.env.BUTLER_SCOPED_E5_FIXTURE_ROOT;
+test("actual local E5 discovery receipt travels over scoped MCP and exact replay; evidence does not depend on ranks",
+ {skip:!e5FixtureRoot?"Requires the exact actual local E5 execution fixture":false},()=>{
+ function actual(name,pin) {
+  const b=readFileSync(join(e5FixtureRoot,name));assert.equal(sha(b),pin);
+  return JSON.parse(b);
+ }
+ const {input}=actual("actual-request.json","c227d67f033ca8ff86a3b49206abcf07b80b1ae43b6bfad3c2f6486e8169dbd0");
+ const original=actual("actual-e5.json","2c1fdcdbfc8407d972a34895cff2813f17c81d693f1ac2ffab593a0fe8848061");
+ const e5Receipt=original.discoveryReceipt,flags=["--scoped-source-audit"];
+ const args={input,e5Receipt};
+ assert.equal(original.auditDigest,"e4605a25b7525445d4cd478027216c08f5cda60de058d4904727c39fbde021b1");
+ assert.equal(original.discoveryInputSha256,"accf0378cb39942cd40d7bc1c006cf1e4f4f797bc1a4acac6c2b54c0070e8631");
+ const out=rpc(flags,[call(3,"butler_scoped_source_audit",args),call(4,"butler_scoped_source_audit",{input}),call(5,"butler_scoped_source_audit",{input,e5Unavailable:true})]);
+ const audit=toolValue(out,3),lexical=toolValue(out,4),unavailable=toolValue(out,5);
+ const answers=a=>a.rows.map(r=>[r.id,r.answerState,r.choices.map(c=>c.value)]);
+ assert.deepEqual(audit,original);
+ assert.deepEqual(answers(audit),[["analog-hour24","captured",[true]],["digital-zone","captured",["Europe/Helsinki"]],["missing-clock","unknown",[]]]);
+ assert.deepEqual(answers(lexical),answers(audit));assert.deepEqual(answers(unavailable),answers(audit));
+ assert.equal(audit.sourceAuditDigest,lexical.sourceAuditDigest);assert.equal(audit.sourceAuditDigest,unavailable.sourceAuditDigest);
+ for(const row of audit.rows) {
+  assert.equal(row.discovery.e5.status,"receipt");assert.equal(row.discovery.e5.producerIdentityAuthenticated,false);
+  assert.deepEqual(row.discovery.e5.rankedSourceIds,["analog","digital"]);
+ }
+ assert.ok(lexical.rows.every(r=>r.discovery.e5.status==="not-requested"));
+ assert.ok(unavailable.rows.every(r=>r.discovery.e5.status==="unavailable"));
+ const replay=toolValue(rpc(flags,[call(3,"butler_scoped_source_replay",{...args,audit})]),3);
+ assert.equal(replay.auditDigest,audit.auditDigest);
+ assert.ok(replay.results.every(r=>r.status==="replayed"&&r.extractionReplayed));
+ assert.equal(audit.providerCalls,0);assert.equal(replay.providerCalls,0);
+ const wrong=structuredClone(e5Receipt);wrong.inputSha256="0".repeat(64);
+ const refusals=rpc(flags,[
+  call(3,"butler_scoped_source_audit",{input,e5Receipt:wrong}),
+  call(4,"butler_scoped_source_replay",{input,audit,e5Receipt:wrong}),
+  call(5,"butler_scoped_source_replay",{input,audit}),
+  call(6,"butler_scoped_source_audit",{input,e5Receipt,e5Unavailable:true}),
+  call(7,"butler_scoped_source_audit",{input,e5Unavailable:"true"}),
+  call(8,"butler_scoped_source_audit",{input,e5Receipt:null}),
+  call(9,"butler_scoped_source_audit",{input,e5Receipt,modelDir:"/not-used"})
+ ]);
+ for(const id of [3,4,5,6,7,8,9])assert.equal(refusals.find(r=>r.id===id).result.isError,true,String(id));
+ console.log("actual E5 stdio receipt",audit.auditDigest,replay.replayDigest);
 });
