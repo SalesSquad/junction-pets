@@ -1,0 +1,848 @@
+{
+  "schema": "butler.finnish-technical-recast-evidence/v1",
+  "fixtureSha256": "0e8004b4c477800e3df0440bbd79fc1cd8490c74fc4d64ccc4ae022ef7a9f3b0",
+  "baselineSource": "02362a0fbe8088c693b63caa6c48425b4523f261",
+  "candidateFrozenAt": "aaf1f5192aca33281ef9aa538d58c9325c770509",
+  "sourceObservations": [
+    {
+      "id": "pathlib",
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "finalUrl": "https://docs.python.org/3/library/pathlib.html",
+      "rawSha256": "b7d7929f0dd3b540381ea1b0269be8ca8eff24fef4fdf6a4c0332a0470ca7769",
+      "textSha256": "12ad6b9aad59ec14ee5dc323685cedb4215da37996fb5bbe7f9d2081c1568c87",
+      "rawBytes": 271233,
+      "textCharacters": 60139,
+      "fullTextCharacters": 60139,
+      "truncated": false,
+      "literalAnchorOccurrences": 1,
+      "observedUTC": "2026-12-08T13:50:37.468438+00:00"
+    },
+    {
+      "id": "csv",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "finalUrl": "https://docs.python.org/3/library/csv.html",
+      "rawSha256": "cda0aef5245362595b02e8a10e882fb0892c68af7735c02166c1b6ec7f3098df",
+      "textSha256": "290020ea55a196423721274b3d1365a803e0d8a688c8f6afb4ed5474e514fcb8",
+      "rawBytes": 99674,
+      "textCharacters": 22523,
+      "fullTextCharacters": 22523,
+      "truncated": false,
+      "literalAnchorOccurrences": 19,
+      "observedUTC": "2026-12-08T13:50:37.521903+00:00"
+    },
+    {
+      "id": "decimal",
+      "url": "https://docs.python.org/3/library/decimal.html",
+      "finalUrl": "https://docs.python.org/3/library/decimal.html",
+      "rawSha256": "59cbde87750071997c4f2d1954bdfeadea040efd282cd524511a5011c0dd2056",
+      "textSha256": "f4c38fa153bcc28daecaefffddd8f74cd5c8f3077b6841a4326dc5ca9d3b6e20",
+      "rawBytes": 309855,
+      "textCharacters": 72654,
+      "fullTextCharacters": 72654,
+      "truncated": false,
+      "literalAnchorOccurrences": 84,
+      "observedUTC": "2026-12-08T13:50:37.700303+00:00"
+    },
+    {
+      "id": "statistics",
+      "url": "https://docs.python.org/3/library/statistics.html",
+      "finalUrl": "https://docs.python.org/3/library/statistics.html",
+      "rawSha256": "2aa12c888ce5fcbba85abe7f7f00a4a37f798a5769adc982b1cdd7bc9a3bed60",
+      "textSha256": "49f58c08a00bb555c0c44c791184c841c9ef38b0f9ccf964dc063dc599b42a88",
+      "rawBytes": 152462,
+      "textCharacters": 37117,
+      "fullTextCharacters": 37117,
+      "truncated": false,
+      "literalAnchorOccurrences": 48,
+      "observedUTC": "2026-12-08T13:50:37.822676+00:00"
+    },
+    {
+      "id": "datetime",
+      "url": "https://docs.python.org/3/library/datetime.html",
+      "finalUrl": "https://docs.python.org/3/library/datetime.html",
+      "rawSha256": "fbc7a4818853854d84fdd28acba1411efda7f334b9787f82b518fc37501d38a4",
+      "textSha256": "db776141aa75082870c51122cfb021c73a8e567936e60fe25a940cf7e5b50e97",
+      "rawBytes": 430217,
+      "textCharacters": 93285,
+      "fullTextCharacters": 93285,
+      "truncated": false,
+      "literalAnchorOccurrences": 81,
+      "observedUTC": "2026-12-08T13:50:38.028126+00:00"
+    }
+  ],
+  "metrics": {
+    "positive": 12,
+    "unknown": 3,
+    "baselineTop1": 2,
+    "candidateTop1": 12,
+    "baselineTop3": 2,
+    "candidateTop3": 12,
+    "baselineAny": 2,
+    "candidateAny": 12,
+    "supplementedPrimary": 10,
+    "supplementalNonPrimary": 1,
+    "unknownWithSupplementalHints": 0,
+    "unknownDecisionChanged": 0
+  },
+  "byLocale": {
+    "en": {
+      "positive": 2,
+      "unknown": 0,
+      "baselineTop1": 2,
+      "candidateTop1": 2,
+      "baselineTop3": 2,
+      "candidateTop3": 2,
+      "baselineAny": 2,
+      "candidateAny": 2,
+      "supplementedPrimary": 0,
+      "supplementalNonPrimary": 0,
+      "unknownWithSupplementalHints": 0,
+      "unknownDecisionChanged": 0
+    },
+    "fi": {
+      "positive": 10,
+      "unknown": 3,
+      "baselineTop1": 0,
+      "candidateTop1": 10,
+      "baselineTop3": 0,
+      "candidateTop3": 10,
+      "baselineAny": 0,
+      "candidateAny": 10,
+      "supplementedPrimary": 10,
+      "supplementalNonPrimary": 1,
+      "unknownWithSupplementalHints": 0,
+      "unknownDecisionChanged": 0
+    }
+  },
+  "exactIncumbentPrefixPreserved": 15,
+  "discoveryDecisionsPreserved": 15,
+  "providerCalls": 0,
+  "defaultActivated": false,
+  "semanticSupportEstablished": false,
+  "trainingEligible": false,
+  "rows": [
+    {
+      "id": "path-fi1",
+      "locale": "fi",
+      "source": "pathlib",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "pathlib"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "polku",
+          "pääte",
+          "tiedosto"
+        ],
+        "recastTerms": [
+          "path",
+          "suffix",
+          "extension",
+          "file"
+        ],
+        "supplementalIds": [
+          "pathlib"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "path-fi2",
+      "locale": "fi",
+      "source": "pathlib",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "pathlib"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "hakemisto",
+          "polku",
+          "tiedosto"
+        ],
+        "recastTerms": [
+          "directory",
+          "path",
+          "file"
+        ],
+        "supplementalIds": [
+          "pathlib"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "csv-fi1",
+      "locale": "fi",
+      "source": "csv",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "csv"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "erotin",
+          "merkkijono",
+          "rivi"
+        ],
+        "recastTerms": [
+          "delimiter",
+          "separator",
+          "string",
+          "row"
+        ],
+        "supplementalIds": [
+          "csv"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "csv-fi2",
+      "locale": "fi",
+      "source": "csv",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "csv"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "otsikko",
+          "sarake"
+        ],
+        "recastTerms": [
+          "header",
+          "title",
+          "column"
+        ],
+        "supplementalIds": [
+          "csv"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "decimal-fi1",
+      "locale": "fi",
+      "source": "decimal",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "decimal"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "desimaali",
+          "pyöristys",
+          "tarkkuus"
+        ],
+        "recastTerms": [
+          "decimal",
+          "rounding",
+          "precision"
+        ],
+        "supplementalIds": [
+          "decimal"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "decimal-fi2",
+      "locale": "fi",
+      "source": "decimal",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "decimal",
+        "statistics"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "desimaali",
+          "pyöristys"
+        ],
+        "recastTerms": [
+          "decimal",
+          "rounding"
+        ],
+        "supplementalIds": [
+          "decimal",
+          "statistics"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 1
+    },
+    {
+      "id": "stats-fi1",
+      "locale": "fi",
+      "source": "statistics",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "statistics"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "keskiarvo",
+          "mediaani"
+        ],
+        "recastTerms": [
+          "mean",
+          "average",
+          "median"
+        ],
+        "supplementalIds": [
+          "statistics"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "stats-fi2",
+      "locale": "fi",
+      "source": "statistics",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "statistics"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "hajonta",
+          "varianssi"
+        ],
+        "recastTerms": [
+          "deviation",
+          "variance"
+        ],
+        "supplementalIds": [
+          "statistics"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "time-fi1",
+      "locale": "fi",
+      "source": "datetime",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "datetime"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "aikaleima",
+          "aikavyöhyke",
+          "päivämäärä"
+        ],
+        "recastTerms": [
+          "timestamp",
+          "timezone",
+          "date"
+        ],
+        "supplementalIds": [
+          "datetime"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "time-fi2",
+      "locale": "fi",
+      "source": "datetime",
+      "positive": true,
+      "baselineRank": [],
+      "candidateRank": [
+        "datetime"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "supplemental_candidates",
+        "concepts": [
+          "aikavyöhyke",
+          "muoto",
+          "päivämäärä"
+        ],
+        "recastTerms": [
+          "timezone",
+          "format",
+          "shape",
+          "date"
+        ],
+        "supplementalIds": [
+          "datetime"
+        ],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": false,
+      "candidateAt1": true,
+      "baselineAt3": false,
+      "candidateAt3": true,
+      "baselineAtAny": false,
+      "candidateAtAny": true,
+      "supplementalRelevant": true,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "path-en",
+      "locale": "en",
+      "source": "pathlib",
+      "positive": true,
+      "baselineRank": [
+        "pathlib",
+        "statistics",
+        "decimal",
+        "csv",
+        "datetime"
+      ],
+      "candidateRank": [
+        "pathlib",
+        "statistics",
+        "decimal",
+        "csv",
+        "datetime"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "not_applicable",
+        "concepts": [],
+        "recastTerms": [],
+        "supplementalIds": [],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": true,
+      "candidateAt1": true,
+      "baselineAt3": true,
+      "candidateAt3": true,
+      "baselineAtAny": true,
+      "candidateAtAny": true,
+      "supplementalRelevant": false,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "csv-en",
+      "locale": "en",
+      "source": "csv",
+      "positive": true,
+      "baselineRank": [
+        "csv",
+        "decimal",
+        "statistics",
+        "pathlib",
+        "datetime"
+      ],
+      "candidateRank": [
+        "csv",
+        "decimal",
+        "statistics",
+        "pathlib",
+        "datetime"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "not_applicable",
+        "concepts": [],
+        "recastTerms": [],
+        "supplementalIds": [],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": true,
+      "candidateAt1": true,
+      "baselineAt3": true,
+      "candidateAt3": true,
+      "baselineAtAny": true,
+      "candidateAtAny": true,
+      "supplementalRelevant": false,
+      "supplementalNonPrimary": 0
+    },
+    {
+      "id": "unknown-files",
+      "locale": "fi",
+      "source": null,
+      "positive": false,
+      "baselineRank": [
+        "datetime",
+        "pathlib",
+        "csv",
+        "decimal",
+        "statistics"
+      ],
+      "candidateRank": [
+        "datetime",
+        "pathlib",
+        "csv",
+        "decimal",
+        "statistics"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "no_additional_candidate",
+        "concepts": [
+          "hakemisto",
+          "tiedosto"
+        ],
+        "recastTerms": [
+          "directory",
+          "file"
+        ],
+        "supplementalIds": [],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": null,
+      "candidateAt1": null,
+      "baselineAt3": null,
+      "candidateAt3": null,
+      "baselineAtAny": null,
+      "candidateAtAny": null,
+      "supplementalRelevant": null,
+      "supplementalNonPrimary": null
+    },
+    {
+      "id": "unknown-data",
+      "locale": "fi",
+      "source": null,
+      "positive": false,
+      "baselineRank": [
+        "datetime",
+        "pathlib",
+        "csv",
+        "decimal",
+        "statistics"
+      ],
+      "candidateRank": [
+        "datetime",
+        "pathlib",
+        "csv",
+        "decimal",
+        "statistics"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "no_additional_candidate",
+        "concepts": [
+          "keskiarvo",
+          "mediaani"
+        ],
+        "recastTerms": [
+          "mean",
+          "average",
+          "median"
+        ],
+        "supplementalIds": [],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": null,
+      "candidateAt1": null,
+      "baselineAt3": null,
+      "candidateAt3": null,
+      "baselineAtAny": null,
+      "candidateAtAny": null,
+      "supplementalRelevant": null,
+      "supplementalNonPrimary": null
+    },
+    {
+      "id": "unknown-context",
+      "locale": "fi",
+      "source": null,
+      "positive": false,
+      "baselineRank": [
+        "datetime",
+        "pathlib",
+        "csv",
+        "decimal",
+        "statistics"
+      ],
+      "candidateRank": [
+        "datetime",
+        "pathlib",
+        "csv",
+        "decimal",
+        "statistics"
+      ],
+      "baselineDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "candidateDiscovery": {
+        "state": "unknown",
+        "candidateId": null,
+        "reason": "no_complete_literal_or_identifier"
+      },
+      "recast": {
+        "state": "no_additional_candidate",
+        "concepts": [
+          "pyöristys",
+          "tarkkuus"
+        ],
+        "recastTerms": [
+          "rounding",
+          "precision"
+        ],
+        "supplementalIds": [],
+        "requiredConceptCoverage": "all",
+        "defaultActivated": false,
+        "evidenceEstablished": false
+      },
+      "baselineAt1": null,
+      "candidateAt1": null,
+      "baselineAt3": null,
+      "candidateAt3": null,
+      "baselineAtAny": null,
+      "candidateAtAny": null,
+      "supplementalRelevant": null,
+      "supplementalNonPrimary": null
+    }
+  ]
+}
