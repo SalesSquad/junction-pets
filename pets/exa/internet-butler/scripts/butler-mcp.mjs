@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /** Local read-only MCP adapter for the existing Butler owners. No writes or scheduling. */
 import {parseArgs} from "node:util";
-import {isIP} from "node:net";
+import {candidateUrl} from "../src/research/openai-discovery.mjs";
+import {reviewPublicCaptures} from "../src/research/publicCaptureBrief.mjs";
 import {projectResearchReport} from "../src/memory/researchReport.mjs";
 import {projectResearchBundle} from "../src/memory/researchBundle.mjs";
 import {compareResearchReports} from "../src/research/researchComparison.mjs";
@@ -13,7 +14,7 @@ const exact=(v,keys)=>v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.k
 const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
-const urlOK=value=>{try{const u=new URL(value),h=u.hostname.toLowerCase();return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&!u.hash&&!u.search&&h.includes(".")&&!isIP(h)&&!h.endsWith(".local")&&!h.endsWith(".localhost");}catch{return false;}};
+const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
 const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const live=args["public-search"]===true;
@@ -26,6 +27,7 @@ add("butler_report","Verify a retained research collection and explicit literal 
 add("butler_bundle","Produce lossless JSON and safe spreadsheet evidence export from retained research captures.",schema({collection:obj,plan:obj},["collection","plan"]),async a=>{permit(exact(a,"collection,plan"));return projectResearchBundle(a.collection,a.plan);});
 add("butler_compare","Compare two explicit retained reports; distinguish changed, unchanged, changed selection, unknown and conflict. Not real-world change proof.",schema({before:obj,after:obj},["before","after"]),async a=>{permit(exact(a,"before,after"));return compareResearchReports(a.before,a.after);});
 add("butler_history","Replay existing retained observation history with exact snapshot bindings.",schema({history:obj,snapshots:{type:"array",maxItems:30,items:obj}},["history","snapshots"]),async a=>{permit(exact(a,"history,snapshots"));return projectResearchHistory(a.history,a.snapshots);});
+add("butler_public_brief","Local lexical research brief over explicitly supplied retained public search and single-source fetch captures; no API or model call. Exact provider excerpts, coverage and unknown terms.",schema({query:{type:"string",minLength:1,maxLength:512},searchCaptures:{type:"array",minItems:1,maxItems:8,items:obj},fetchCaptures:{type:"array",maxItems:12,items:obj},limit:{type:"integer",minimum:1,maximum:12}},["query","searchCaptures","fetchCaptures","limit"]),reviewPublicCaptures);
 if(runtime){
  add("butler_knowledge_status","Read exact source-bound owner Knowledge OS generation status.",schema({},[]),a=>{permit(exact(a,""));return runtime.check();});
  add("butler_knowledge_lookup","Find source-owned portfolio navigation leads in the configured private Knowledge OS checkout.",schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),a=>{permit(a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>["query","repo","project","limit"].includes(k)));return runtime.query(a);});
@@ -34,7 +36,7 @@ if(live){
  add("butler_search","Explicit public information query through the existing keyless Exa search provider. No credentials, private data or automatic follow-up.",schema({scope:{const:"public"},query:{type:"string",minLength:1,maxLength:512},limit:{type:"integer",minimum:1,maximum:5}},["scope","query","limit"]),async a=>{
   permit(exact(a,"scope,query,limit")&&a.scope==="public"&&typeof a.query==="string"&&a.query.trim()&&a.query.length<=512&&a.query.isWellFormed()&&Number.isInteger(a.limit)&&a.limit>=1&&a.limit<=5);
   const candidates=await publicSearch.exaMcpSearch({query:a.query,objective:"Return relevant authoritative public informational source pages; no personal records or private information.",numResults:a.limit});
-  const sources=candidates.filter(x=>urlOK(x.url)).slice(0,a.limit).map(x=>({url:x.url,title:x.title,highlights:x.highlights}));
+  const sources=candidates.map(x=>({url:candidateUrl(x.url),title:x.title,highlights:x.highlights})).filter(x=>x.url!==null).slice(0,a.limit);
   for(const s of sources){if(seen.size<30)seen.add(s.url);}
   const body={schema:"butler.public-search-capture/v1",provider:"exa-keyless",scope:"public",query:a.query,sources,authority:"discovery-only",trainingEligible:false,publicationEligible:false};
   return {...body,captureDigest:await sha256Hex(canonicalJson(body))};

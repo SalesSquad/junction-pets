@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {spawnSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+import {canonicalJson} from "../src/lib/council.ts";
+import {reviewPublicCaptures} from "../src/research/publicCaptureBrief.mjs";
+const sha=s=>createHash("sha256").update(s).digest("hex");
+const seal=body=>({...body,captureDigest:sha(canonicalJson(body))});
+const search=(query,sources)=>seal({schema:"butler.public-search-capture/v1",provider:"exa-keyless",scope:"public",query,sources,authority:"discovery-only",trainingEligible:false,publicationEligible:false});
+const fetch=(url,excerpt)=>seal({schema:"butler.public-fetch-capture/v1",provider:"exa-keyless",scope:"public",requestedUrls:[url],excerpt,authority:"provider-output-only",trainingEligible:false,publicationEligible:false});
+const a="https://example.org/catalog",b="https://example.org/manual";
+const fixture=()=>{
+ const text="The fictional catalog lists blue ceramic bowls and twelve ceramic cups.";
+ const s1=search("ceramic catalog",[{url:a,title:"Catalog",highlights:[text]},{url:b,title:"Manual",highlights:["The manual explains ceramic care."]}]);
+ const s2=search("ceramic reference",[{url:a,title:"Catalog",highlights:[text]}]);
+ const f=fetch(b,"The fictional manual describes ceramic care and cleaning. The notes mention lavender scent.");
+ return {query:"ceramic care unknownword",searchCaptures:[s1,s2],fetchCaptures:[f],limit:2};
+};
+test("offline public brief retains exact literal provider spans, deduplicates and reports misses",async()=>{
+ const input=fixture(),r=await reviewPublicCaptures(input);
+ assert.equal(r.coverage.sources,2);assert.equal(r.coverage.selectedSources,2);
+ assert.deepEqual(r.coverage.matchedQueryTerms,["care","ceramic"]);assert.deepEqual(r.coverage.unmatchedQueryTerms,["unknownword"]);
+ assert.equal(r.publisherBytesAuthenticated,false);assert.equal(r.semanticSupportEstablished,false);assert.equal(r.modelCalls,0);assert.equal(r.providerCalls,0);
+ for(const row of r.rows)for(const pin of row.pins){
+  let capture=[...input.searchCaptures,...input.fetchCaptures].find(x=>x.captureDigest===pin.captureDigest);assert.ok(capture);
+  const original=pin.sourceType==="provider-search-highlight"?capture.sources[pin.sourceIndex].highlights[pin.highlightIndex]:capture.excerpt;
+  const literal=original.slice(pin.start,pin.end);assert.equal(literal,row.exactProviderExcerpt);assert.equal(sha(literal),pin.excerptSha256);
+ }
+ assert.equal(r.rows.find(x=>x.url===a).pins.length,2);
+ const {briefDigest,...body}=r;assert.equal(briefDigest,sha(canonicalJson(body)));
+ assert.deepEqual(await reviewPublicCaptures({...input,searchCaptures:[...input.searchCaptures].reverse()}),r);
+ const empty=await reviewPublicCaptures({...input,query:"unfindableword"});
+ assert.deepEqual(empty.rows,[]);assert.deepEqual(empty.coverage.unmatchedQueryTerms,["unfindableword"]);
+});
+test("malformed or unrelated captures refuse; offline MCP produces identical result",async()=>{
+ const input=fixture();
+ const wrong=structuredClone(input);wrong.searchCaptures[0].sources[0].title="changed";await assert.rejects(reviewPublicCaptures(wrong));
+ await assert.rejects(reviewPublicCaptures({...input,fetchCaptures:[fetch("https://example.org/unobserved","ceramic")] }));
+ await assert.rejects(reviewPublicCaptures({...input,searchCaptures:[input.searchCaptures[0],input.searchCaptures[0]]}));
+ await assert.rejects(reviewPublicCaptures({...input,searchCaptures:[search("fixture",[{url:null,title:"bad",highlights:["ceramic"]}])],fetchCaptures:[]}));
+ const malformed=structuredClone(input.fetchCaptures[0]);const {captureDigest,...body}=malformed;
+ await assert.rejects(reviewPublicCaptures({...input,fetchCaptures:[seal({...body,requestedUrls:[a,b]})]}));
+ const msgs=[{jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"test",version:"1"}}},
+ {jsonrpc:"2.0",method:"notifications/initialized"},{jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"butler_public_brief",arguments:input}}];
+ const result=spawnSync(process.execPath,[fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url))],{input:msgs.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",env:{PATH:process.env.PATH??""}});
+ assert.equal(result.status,0,result.stderr);const reply=JSON.parse(result.stdout.trim().split("\n")[1]);
+ assert.equal(reply.result.isError,false);assert.deepEqual(JSON.parse(reply.result.content[0].text),await reviewPublicCaptures(input));
+});
