@@ -1,0 +1,26 @@
+# Butler product-design research evidence — 8 December 2026
+Scope: owner-original product UI, design, creative media and source-reference evidence only. This is a directly reusable source-backed research dossier, not encoder training labels, generic tool routing, legal/financial decisions, new authority, or model promotion. No raw images, customer data or third-party copying.
+
+## Current owned model evidence
+- [Original own-decisions V2](OWN-DECISIONS-V2-20261204.md): 13,500 training rows; TimeLaw held-out accuracy49.59% versus lexical50.86%, selective acceptance0; separate ContractNLI transfer75.17%, no admission. Historical source only.
+- [Portfolio research admission](PORTFOLIO-RESEARCH-ADMISSION.md): independent adjudication and rights still missing; recorded 480 synthetic transfer41.46%, calibration disables all. Do not convert merged PR or test result into a general decision gold label.
+- [Current product quality handoff](https://github.com/SalesSquad/agents/blob/a0ba6972b263c19a212cdbf24119e33ccb865a3c/docs/handoffs/PORTFOLIO_AAA_HARNESS_RESEARCH_20261208.md): actual current product tests and negative controls.
+
+## Research question
+Which existing original design-quality capabilities are demonstrably useful and where are the remaining gaps? Evaluate by concrete output and actual observed test, not claimed feature richness.
+
+| Topic | Primary owner and observed facts | Limitation / conclusion |
+|---|---|---|
+| Design extraction | [Factory #288](https://github.com/SalesSquad/factory/pull/288), [Agents #1412](https://github.com/SalesSquad/agents/pull/1412): 64 actual original synthetic component previews, 836 selected token matches, 14→0 overflow after compact synthetic labels; measured CSS unchanged. | 1,212 unsupported property checks, native WebMCP unavailable. Structural evidence is not a complete design system or source-equivalent export. |
+| Native reference apps | [NDL #99](https://github.com/SalesSquad/NativeDesignLab/pull/99): five apps' 128-entry journal capacity recovery corrected, 27 exact tests. | Native visual/assistive technology and product release separate. |
+| Actual web usability | [Newcomp #49](https://github.com/SalesSquad/newcomp/pull/49): cold FAQ keyboard use 0/4→4/4, 93 tests, current Firefox dev/prod. | Scope is specific interaction; full accessibility certification not implied. |
+| Motion craft | [Taika Motion #4](https://github.com/SalesSquad/taika-motion-cloud/pull/4): detached paw accents1419/1950→0/1950 on actual original animation. | Original visual art-direction issues and native/hosted acceptance held. |
+| Typography, tokens, materials | [Aurora UI contract](https://github.com/SalesSquad/AuroraHome/blob/5ac4d12665cdf7c2945dd2427d88fb645696d7c3/modules/ui/contract.md): 42/42 Kide roles, independent CPU material/LOOM evidence in handoff, 341 software GL shader checks. | Software GL not Qt/native Metal or independent visual approval. |
+| Icon recognition | [IconLab #12](https://github.com/SalesSquad/IconLab/pull/12): direct blinded form, 16 actual synthetic browser task interactions, labels hidden. | No actual independent recognition score or artistic judgement. |
+| Editable document recovery | [App Builder #137](https://github.com/SalesSquad/app-builder-workspace/pull/137): valid multilingual project larger after edit now reopens, 31 portable +4 actual browser. | Local output not hosted deployment. |
+| Native-rendered media | [Tempo #148](https://github.com/SalesSquad/taimivideogen/pull/148): actual edit/export/reopen at three widths, independent muted VP9 export decode113 frames 30fps, max grid error0.333ms. | Current Site build unresolved, audible/perceptual/creative acceptance held. |
+| Motion interruption | [Rive Meniscus candidate](https://github.com/SalesSquad/RiveMotionKit/tree/dot/meniscus-gesture-correction-20261208): original Rive CLI gesture10/10, comparison7/8→8/8,444 state samples. | Research candidate kept separate, physical input/review held. |
+| Bilingual source search | [actual source panel](https://github.com/SalesSquad/agents/blob/a0ba6972b263c19a212cdbf24119e33ccb865a3c/docs/handoffs/PORTFOLIO_AAA_HARNESS_RESEARCH_20261208.md#second-product-correction-and-evidence-adoption-wave): 12 independently authored original design metadata queries, FI1/6→2/6, total7/12→8/12; HQ scoped24 reads all empty. | Small exposed diagnostic, not production search, independent human gold or training input. |
+
+## Decision for product design
+Reuse original design/synthetic product tests, improve the demonstrated unsupported states and source freshness. Do not claim visual equivalence from tokens, product quality from source merge or universal multilingual retrieval from small panels. Primary research methodology: [Impeccable critique](https://github.com/pbakaus/impeccable/blob/main/skill/reference/critique.md), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [W3C provenance](https://www.w3.org/TR/prov-dm/). These are reference methods, not copied training content. The ten owner references above are source evidence, not independent labels or a new deployable model. Exposed cases belong in regression/reference; do not use as final independent assessment.
