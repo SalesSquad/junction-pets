@@ -105,6 +105,25 @@ test("authenticated owner-local research review composes collection, typed table
   const original=collection.items.find(x=>x.taskId===c.taskId).dataset.entities.find(x=>x.id===c.reference.id);
   const excerpt=original.data.text.slice(e.start,e.end);assert.equal(Number(excerpt),choice.value);assert.equal(e.excerptSha256,digest(excerpt));
  }
+ const bundleResult=await run(port,{mode:"bundle",items,plan:reportPlan});
+ assert.equal(bundleResult.code,0,bundleResult.err);
+ const bundle=JSON.parse(bundleResult.out),{bundleDigest,...bundleBody}=bundle;
+ assert.equal(bundleDigest,digest(canonicalJson(bundleBody)));
+ assert.equal(bundle.reportDigest,report.reportDigest);
+ assert.equal(bundle.publicationEligible,false);
+ assert.deepEqual(bundle.files.map(f=>f.name),["report.json","evidence.csv"]);
+ for(const f of bundle.files){assert.equal(f.sha256,digest(f.content));assert.equal(f.byteLength,Buffer.byteLength(f.content));}
+ assert.deepEqual(JSON.parse(bundle.files[0].content),report);
+ const csv=bundle.files[1].content;
+ assert.equal(csv.split("\r\n").length,7); // header, two conflicting choices, three other cells, final empty
+ assert.ok(csv.includes('"compared","hour","conflict","9"'));
+ assert.ok(csv.includes('"compared","hour","conflict","10"'));
+ assert.ok(csv.includes('"compared","ticket","unknown",""'));
+ const hostilePlan={...reportPlan,rows:[{...reportPlan.rows[0],key:"=1+1"}]};
+ const hostile=JSON.parse((await run(port,{mode:"bundle",items,plan:hostilePlan})).out);
+ assert.ok(hostile.files[1].content.includes('"\'=1+1"'));
+ const repeat=JSON.parse((await run(port,{mode:"bundle",items:[...items].reverse(),plan:reportPlan})).out);
+ assert.deepEqual(repeat,bundle);
  const omitted=await projectResearchReport(collection,{columns:[{key:"hour",type:"integer"}],rows:[{key:"one",cells:[{column:"hour",selections:[selections[0]]}]}]});
  assert.equal(omitted.coverage.unselectedClaims,1);assert.equal(omitted.coverage.selectedDistinctClaims,1);
  const tampered=structuredClone(collection);tampered.items[0].snapshot.evidenceDigest="0".repeat(64);

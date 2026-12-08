@@ -3,6 +3,7 @@
  * No task creation/advance, provider request, timer, credential output or remote host.
  */
 import { projectResearchTable } from "../relay/research-table.mjs";
+import { projectResearchBundle } from "../src/memory/researchBundle.mjs";
 import { projectResearchReport } from "../src/memory/researchReport.mjs";
 import { projectResearchHistory } from "../src/memory/researchHistory.mjs";
 import { canonicalJson, sha256Hex } from "../src/lib/council.ts";
@@ -36,7 +37,7 @@ async function main(){
   responseBytes+=Buffer.byteLength(raw,"utf8");
   return JSON.parse(raw);
  };
- if(["collection","table","report"].includes(input?.mode)){
+ if(["collection","table","report","bundle"].includes(input?.mode)){
   require(exact(input,input.mode==="collection"?"mode,items":"mode,items,plan")&&Array.isArray(input.items)&&input.items.length>=2&&input.items.length<=6&&
    input.items.every(x=>exact(x,"id,expectedRevision,snapshotDigest")&&uuid(x.id)&&revision(x.expectedRevision)&&digest(x.snapshotDigest))&&
    new Set(input.items.map(x=>x.id)).size===input.items.length);
@@ -55,6 +56,7 @@ async function main(){
    const data=await restoreDataset(item.dataset),source=data.manifest().source;
    require(source.sha256===item.snapshot.resultDigest&&source.adapter.id==="butler.research-task"&&source.adapter.version==="1"&&source.rights.kind==="unknown");
   }
+  if(input.mode==="bundle")return await projectResearchBundle(collection,input.plan);
   if(input.mode==="report")return await projectResearchReport(collection,input.plan);
   return input.mode==="table"?await projectResearchTable(collection,input.plan):collection;
  }
