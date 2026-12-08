@@ -58,6 +58,8 @@ export async function projectResearchTable(collection,plan){
     if(claim.kind!=="advisory_claim"||claim.data.verdict!=="supported"||typeof claim.data.text!=="string"||sel.end>claim.data.text.length||
      !hash(claim.locator.sourceSha256)||!hash(claim.locator.quoteSha256)||!hash(claim.locator.highlightSha256))fail("invalid claim evidence");
     const raw=claim.data.text.slice(sel.start,sel.end);
+    const type=columns.get(cell.column),before=claim.data.text[sel.start-1]??"",after=claim.data.text[sel.end]??"";
+    if(type!=="text"&&/[\p{L}\p{N}_.+,-]/u.test(before+after))fail("excerpt must be an entire typed token");
     const value=parse(raw,columns.get(cell.column)),key=canonicalJson(value);
     if(!values.has(key))values.set(key,{value,evidence:[]});
     const evidence={taskId:sel.taskId,snapshotDigest:member.snapshotDigest,reference:ref,start:sel.start,end:sel.end,excerptSha256:await sha256Hex(raw)};
