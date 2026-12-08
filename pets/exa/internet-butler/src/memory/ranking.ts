@@ -98,3 +98,67 @@ export function finnishNominalRank(query:string,docs:Array<{id:string;text:strin
  }
  return [...matches].sort((a,b)=>a<b?-1:a>b?1:0);
 }
+
+// Bounded technical-document navigation challenger. Exact BM25 ordering is
+// preserved as a prefix; identifier aliases add recall, not evidence authority.
+export type TechnicalDocumentDiscovery = {
+ rankedIds:string[]; lexicalIds:string[]; fallbackIds:string[];
+ method:"none"|"exact-lexical"|"identifier-alias"|"exact-plus-alias"|"finnish-nominal";
+ discovery:{state:"candidate"|"ambiguous"|"unknown";candidateId:string|null;reason:string};
+ semanticSupportEstablished:false;
+};
+const identifierWords=(s:string):string[]=>s
+ .replace(/([A-Z]+)([A-Z][a-z])/g,"$1 $2")
+ .replace(/([a-z0-9])([A-Z])/g,"$1 $2")
+ .split(/[._-]+|\s+/g).filter(Boolean).map(x=>x.toLowerCase());
+const techWord=/^[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)*$/;
+const techParts=(s:string):string[]=>{
+ const p=identifierWords(s);
+ return p.length>=2&&p.length<=6&&p.every(x=>/^[a-z0-9]+$/.test(x))&&p.join("").length>=4?p:[];
+};
+const stable=(a:string,b:string)=>a<b?-1:a>b?1:0;
+export function technicalDocumentRank(query:string,docs:Array<{id:string;text:string}>,locale:"en"|"fi"="en"):TechnicalDocumentDiscovery{
+ if(typeof query!=="string"||query.length>512||!Array.isArray(docs)||docs.length>1000||!["en","fi"].includes(locale))
+  throw Error("invalid bounded technical discovery input");
+ const ids=new Set<string>();let total=0;
+ for(const d of docs){
+  if(!d||typeof d.id!=="string"||!d.id.trim()||d.id.length>128||ids.has(d.id)||typeof d.text!=="string"||d.text.length>131072)
+   throw Error("invalid technical candidate");
+  ids.add(d.id);total+=d.text.length;
+  if(total>4*1024*1024)throw Error("technical discovery text budget exceeded");
+ }
+ const lexicalIds=lexicalRank(query,docs),lexicalSet=new Set(lexicalIds);
+ const raw=query.trim().normalize("NFKC"),queryTerms=tokens(raw);
+ const explicitIdentifier=techWord.test(raw)?techParts(raw):[];
+ const plainParts=raw.split(/\s+/).map(x=>x.toLowerCase());
+ const queryAlias=explicitIdentifier.length?explicitIdentifier:
+  plainParts.length>=2&&plainParts.length<=6&&plainParts.every(x=>/^[a-z0-9]+$/.test(x))&&plainParts.join("").length>=4?plainParts:[];
+ const key=queryAlias.join(" "),exact:string[]=[],alias:string[]=[],literal:string[]=[];
+ for(const d of docs){
+  const text=d.text.normalize("NFKC"),whole=tokens(text);
+  const phrase=(p:string[])=>p.length>0&&(" "+whole.join(" ")+" ").includes(" "+p.join(" ")+" ");
+  const words=text.match(/[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)*/g)??[];
+  if(explicitIdentifier.length&&words.some(w=>w.toLowerCase()===raw.toLowerCase()))exact.push(d.id);
+  if(queryTerms.length&&phrase(queryTerms))literal.push(d.id);
+  if(queryAlias.length&&(
+    (explicitIdentifier.length>0&&phrase(queryAlias))||
+    words.some(w=>{const p=techParts(w);return p.length>0&&p.join(" ")===key;})
+  ))alias.push(d.id);
+ }
+ // Exact identifier witnesses outrank alias ambiguity only for an explicit
+ // identifier query. Search results always retain the unchanged BM25 prefix.
+ let strongest=explicitIdentifier.length&&exact.length?[...new Set(exact)]:[...new Set([...literal,...alias])];
+ let fallbackIds=[...new Set([...exact,...alias])].filter(id=>!lexicalSet.has(id)).sort(stable);
+ let method:TechnicalDocumentDiscovery["method"]=lexicalIds.length?(fallbackIds.length?"exact-plus-alias":"exact-lexical"):
+  fallbackIds.length?"identifier-alias":"none";
+ if(!lexicalIds.length&&!fallbackIds.length&&locale==="fi"){
+  fallbackIds=finnishNominalRank(query,docs,"fi");
+  if(fallbackIds.length){method="finnish-nominal";strongest=fallbackIds.slice();}
+ }
+ strongest.sort(stable);
+ const discovery:TechnicalDocumentDiscovery["discovery"]=strongest.length===1?
+  {state:"candidate",candidateId:strongest[0]!,reason:explicitIdentifier.length&&exact.length?"unique_exact_identifier":method==="finnish-nominal"?"unique_nominal_discovery":"unique_literal_or_identifier_alias"}:
+  strongest.length>1?{state:"ambiguous",candidateId:null,reason:"multiple_literal_or_identifier_candidates"}:
+  {state:"unknown",candidateId:null,reason:"no_complete_literal_or_identifier"};
+ return {rankedIds:[...lexicalIds,...fallbackIds],lexicalIds,fallbackIds,method,discovery,semanticSupportEstablished:false};
+}
