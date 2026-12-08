@@ -1,0 +1,789 @@
+{
+  "excluded": [
+    {
+      "name": "rollup",
+      "reason": "ValueError: repository identity",
+      "version": "4.40.1"
+    },
+    {
+      "name": "prettier",
+      "reason": "ValueError: repository identity",
+      "version": "3.5.3"
+    },
+    {
+      "name": "lodash",
+      "reason": "ValueError: repository identity",
+      "version": "4.17.21"
+    },
+    {
+      "name": "postcss",
+      "reason": "ValueError: repository identity",
+      "version": "8.5.3"
+    },
+    {
+      "name": "remotion",
+      "reason": "ValueError: exact manifest identity/rights",
+      "version": "4.0.300"
+    },
+    {
+      "name": "redux",
+      "reason": "ValueError: repository identity",
+      "version": "5.0.1"
+    },
+    {
+      "name": "nanoid",
+      "reason": "ValueError: repository identity",
+      "version": "5.1.5"
+    },
+    {
+      "name": "markdown-it",
+      "reason": "ValueError: repository identity",
+      "version": "14.1.0"
+    },
+    {
+      "name": "pako",
+      "reason": "ValueError: exact manifest identity/rights",
+      "version": "2.1.0"
+    },
+    {
+      "name": "chalk",
+      "reason": "ValueError: repository identity",
+      "version": "5.4.1"
+    },
+    {
+      "name": "kleur",
+      "reason": "ValueError: repository identity",
+      "version": "4.1.5"
+    },
+    {
+      "name": "clsx",
+      "reason": "ValueError: repository identity",
+      "version": "2.1.1"
+    }
+  ],
+  "records": [
+    {
+      "family": "facebook/react",
+      "fields": {
+        "description": "React is a JavaScript library for building user interfaces.",
+        "homepage": "https://react.dev/",
+        "license": "MIT",
+        "main": "index.js",
+        "version": "19.1.0"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1088,
+        "path": "package/LICENSE",
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      },
+      "manifestBytes": 1248,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "8f3eb41d5562d73fd0b367319a8b7f03b36740f2dbd58214581307e0b5aa7a04",
+      "name": "react",
+      "registryMetadataSha256": "790a9d0e1880471acb334069edbf74ccdc220b14194ddceae40b97e288d6e73f",
+      "tarballBytes": 24066,
+      "tarballIntegrity": "sha512-FS+XFBNvn3GTAWq26joslQgWNoFu08F4kl0J4CgdNKADkdSGXQyTCnKteIAJy96Br6YbpEU1LSzV5dYtjMkMDg==",
+      "tarballSha256": "f15433d7e5b3159b616a74dcdb5248eed16721ec3a199c6009f4464bc6e7ff55",
+      "tarballUrl": "https://registry.npmjs.org/react/-/react-19.1.0.tgz",
+      "version": "19.1.0"
+    },
+    {
+      "family": "vuejs/core",
+      "fields": {
+        "description": "The progressive JavaScript framework for building modern web UI.",
+        "homepage": "https://github.com/vuejs/core/tree/main/packages/vue#readme",
+        "license": "MIT",
+        "main": "index.js",
+        "module": "dist/vue.runtime.esm-bundler.js",
+        "version": "3.5.13"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1091,
+        "path": "package/LICENSE",
+        "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+      },
+      "manifestBytes": 2810,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "300acd46206542d033e593f0a796fbad158717a56d67ca39ebee77f566e3cd19",
+      "name": "vue",
+      "registryMetadataSha256": "e5bc59872952d053a6480275aea7a483e0b866fd632b74ef8792861753e446ae",
+      "tarballBytes": 629738,
+      "tarballIntegrity": "sha512-wmeiSMxkZCSc+PM2w2VRsOYAZC8GdipNFRTsLSfodVqI9mbejKeXEGr8SckuLnrQPGe3oJN5c3K0vpoU9q/wCQ==",
+      "tarballSha256": "d28cf28245139a84ab37fa3aee023be0857d235ad5887af5d856ccbe57a0e1df",
+      "tarballUrl": "https://registry.npmjs.org/vue/-/vue-3.5.13.tgz",
+      "version": "3.5.13"
+    },
+    {
+      "family": "sveltejs/svelte",
+      "fields": {
+        "description": "Cybernetically enhanced web apps",
+        "homepage": "https://svelte.dev",
+        "license": "MIT",
+        "main": "src/index-client.js",
+        "module": "src/index-client.js",
+        "type": "module",
+        "version": "5.28.2"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1126,
+        "path": "package/LICENSE.md",
+        "sha256": "06257f4847b13a49a039efb17b944c141e71b12fd8d231b362d86919067d77a3"
+      },
+      "manifestBytes": 5067,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "fdf6fdb6e6686781ce13b0154c8bd6d3907603252091f6a2257a379f43c08786",
+      "name": "svelte",
+      "registryMetadataSha256": "5ca7655019191b50aeb4748ace5d2fd07466e398a2f258821f763bd9bc86d20f",
+      "tarballBytes": 604261,
+      "tarballIntegrity": "sha512-FbWBxgWOpQfhKvoGJv/TFwzqb4EhJbwCD17dB0tEpQiw1XyUEKZJtgm4nA4xq3LLsMo7hu5UY/BOFmroAxKTMg==",
+      "tarballSha256": "da002068c0c29e1bac35d1f7962af8032ef649da77e11f6faa9942a9d94371f2",
+      "tarballUrl": "https://registry.npmjs.org/svelte/-/svelte-5.28.2.tgz",
+      "version": "5.28.2"
+    },
+    {
+      "family": "vitejs/vite",
+      "fields": {
+        "description": "Native-ESM powered web dev build tool",
+        "homepage": "https://vite.dev",
+        "license": "MIT",
+        "main": "./dist/node/index.js",
+        "type": "module",
+        "version": "6.3.5"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 115630,
+        "path": "package/LICENSE.md",
+        "sha256": "c6bfec08b0e78a198c5ec0c579e699d2843fd1bf81243f648620731d03f43593"
+      },
+      "manifestBytes": 5251,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "d11969c0ffe6277c5fc21d0fc8bbd5fea3c13d957158c93022d5039e9996cf99",
+      "name": "vite",
+      "registryMetadataSha256": "d4fdaa589da422cf1a5bf2fd6aa13c6172a5c6d3c4f37edc2c8e7eb247ecad2b",
+      "tarballBytes": 631363,
+      "tarballIntegrity": "sha512-cZn6NDFE7wdTpINgs++ZJ4N49W2vRp8LCKrn3Ob1kYNtOo21vfDoaV5GzBfLU4MovSAB8uNRm4jgzVQZ+mBzPQ==",
+      "tarballSha256": "083dfbda7d984ea8884c23fc4e9778a0ef647442ecffb599026109d578753c0e",
+      "tarballUrl": "https://registry.npmjs.org/vite/-/vite-6.3.5.tgz",
+      "version": "6.3.5"
+    },
+    {
+      "family": "axios/axios",
+      "fields": {
+        "description": "Promise based HTTP client for the browser and node.js",
+        "homepage": "https://axios-http.com",
+        "license": "MIT",
+        "main": "index.js",
+        "type": "module",
+        "version": "1.9.0"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1084,
+        "path": "package/LICENSE",
+        "sha256": "82761059eaedacb3356803aea8a170d8298609f91b14fc32ee1bfb40d690183c"
+      },
+      "manifestBytes": 7671,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "8e105085a5e8d16b173912b7804ee4a6ece462f055003bea7fa0b7c6a5bdd7a1",
+      "name": "axios",
+      "registryMetadataSha256": "07e448dac31d6463b2f998a792561aaafe38049000f44e3e748fea4c7608c6a8",
+      "tarballBytes": 552654,
+      "tarballIntegrity": "sha512-re4CqKTJaURpzbLHtIi6XpDv20/CnpXOtjRY5/CU32L8gU8ek9UIivcfvSWvmKEngmVbrUtPpdDwWDWL7DNHvg==",
+      "tarballSha256": "6758628f748506b961ff588dcb572473342f33efb10ee9f914d2b68f5a73d745",
+      "tarballUrl": "https://registry.npmjs.org/axios/-/axios-1.9.0.tgz",
+      "version": "1.9.0"
+    },
+    {
+      "family": "colinhacks/zod",
+      "fields": {
+        "description": "TypeScript-first schema declaration and validation library with static type inference",
+        "homepage": "https://zod.dev",
+        "license": "MIT",
+        "main": "./lib/index.js",
+        "module": "./lib/index.mjs",
+        "version": "3.24.4"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1072,
+        "path": "package/LICENSE",
+        "sha256": "0225e7c0a96845a7477cd44d75d3dc9c999f673454efa84b54e218415055eece"
+      },
+      "manifestBytes": 4062,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "876f884591e6fa14c0a0a56353be9246dad31e9a3572a8f2ee73945f329dbbdd",
+      "name": "zod",
+      "registryMetadataSha256": "97a5e66f11b3137875c83d0b90be6af692a9206ea0076601329b2eeb2ece59d7",
+      "tarballBytes": 122342,
+      "tarballIntegrity": "sha512-OdqJE9UDRPwWsrHjLN2F8bPxvwJBK22EHLWtanu0LSYr5YqzsaaW3RMgmjwr8Rypg5k+meEJdSPXJZXE/yqOMg==",
+      "tarballSha256": "b060ad48003e050a18fdd5d5cb8214a099998e16fd0ed43776fb655ac0c4b5ca",
+      "tarballUrl": "https://registry.npmjs.org/zod/-/zod-3.24.4.tgz",
+      "version": "3.24.4"
+    },
+    {
+      "family": "date-fns/date-fns",
+      "fields": {
+        "description": "Modern JavaScript date utility library",
+        "license": "MIT",
+        "main": "index.cjs",
+        "module": "index.js",
+        "type": "module",
+        "version": "4.1.0"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1117,
+        "path": "package/LICENSE.md",
+        "sha256": "8d3951c38967b964b1fe259bfd200c2647cc04c858b55a4414e3122a60f1ef4b"
+      },
+      "manifestBytes": 200594,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "4569c5b08a8bc61281236014c2a43490142579e1f47550cf51297607feba4b9b",
+      "name": "date-fns",
+      "registryMetadataSha256": "49979d02d13c046a8cadeefd0959b9aa248cc5061f8eb061e817821c8b521358",
+      "tarballBytes": 3201392,
+      "tarballIntegrity": "sha512-Ukq0owbQXxa/U3EGtsdVBkR1w7KOQ5gIBqdH2hkvknzZPYvBxb/aa6E8L7tmjFtkwZBu3UXBbjIgPo/Ez4xaNg==",
+      "tarballSha256": "90718290bbf34bf3d0c80bb70456e0069e0cc547caccaf1464fe42f1f602c460",
+      "tarballUrl": "https://registry.npmjs.org/date-fns/-/date-fns-4.1.0.tgz",
+      "version": "4.1.0"
+    },
+    {
+      "family": "iamkun/dayjs",
+      "fields": {
+        "description": "2KB immutable date time library alternative to Moment.js with the same modern API ",
+        "homepage": "https://day.js.org",
+        "license": "MIT",
+        "main": "dayjs.min.js",
+        "version": "1.11.13"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1072,
+        "path": "package/LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      },
+      "manifestBytes": 2526,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "61739707ad1d5c8ecfdff7496ee7bbd60e5acb368eef2a538f12ede367f234ba",
+      "name": "dayjs",
+      "registryMetadataSha256": "5fa5c893a54d152f6cd7e48b488255446196fcf9d217bdd3e814415b3c4a1e5d",
+      "tarballBytes": 145109,
+      "tarballIntegrity": "sha512-oaMBel6gjolK862uaPQOVTA7q3TZhuSvuMQAAglQDOWYO9A91IrAOUJEyKVlqJlHE0vq5p5UXxzdPfMH/x6xNg==",
+      "tarballSha256": "be0396c0f91583421b68f9a034227fb552eb87d93e59add775d533a65f70e47e",
+      "tarballUrl": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz",
+      "version": "1.11.13"
+    },
+    {
+      "family": "leaflet/leaflet",
+      "fields": {
+        "description": "JavaScript library for mobile-friendly interactive maps",
+        "homepage": "https://leafletjs.com/",
+        "license": "BSD-2-Clause",
+        "main": "dist/leaflet-src.js",
+        "version": "1.9.4"
+      },
+      "license": "BSD-2-Clause",
+      "licenseSource": {
+        "bytes": 1395,
+        "path": "package/LICENSE",
+        "sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+      },
+      "manifestBytes": 3779,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "f070235e01c500ce19a3c687112f8d401e12abda49acd9f98a553c6f217368fa",
+      "name": "leaflet",
+      "registryMetadataSha256": "57e2f21631316483a61d6aa54bbe64f65755a5445ca3cc68a23186368bd5f917",
+      "tarballBytes": 869361,
+      "tarballIntegrity": "sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA==",
+      "tarballSha256": "84c65a256e50657896f54c33bd857b6849ebe94c817803be818bf32a3dde0b77",
+      "tarballUrl": "https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz",
+      "version": "1.9.4"
+    },
+    {
+      "family": "tailwindlabs/tailwindcss",
+      "fields": {
+        "description": "A utility-first CSS framework for rapidly building custom user interfaces.",
+        "homepage": "https://tailwindcss.com",
+        "license": "MIT",
+        "version": "4.1.5"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1071,
+        "path": "package/LICENSE",
+        "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+      },
+      "manifestBytes": 2391,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "17083487c387c9961be0e875b79babc74e4b19d2da35104e3f780537fc902fd4",
+      "name": "tailwindcss",
+      "registryMetadataSha256": "31d12e46bffc9139f5b309ffad4d78f5fed821153c66e9eba67f086860025617",
+      "tarballBytes": 149142,
+      "tarballIntegrity": "sha512-nYtSPfWGDiWgCkwQG/m+aX83XCwf62sBgg3bIlNiiOcggnS1x3uVRDAuyelBFL+vJdOPPCGElxv9DjHJjRHiVA==",
+      "tarballSha256": "badcd22c057b44ef890c427fbc85a9bef0accb7b8f0182ba64e5a85ae7e7e59b",
+      "tarballUrl": "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.1.5.tgz",
+      "version": "4.1.5"
+    },
+    {
+      "family": "lit/lit",
+      "fields": {
+        "description": "A library for building fast, lightweight web components",
+        "homepage": "https://lit.dev/",
+        "license": "BSD-3-Clause",
+        "main": "index.js",
+        "module": "index.js",
+        "type": "module",
+        "version": "3.3.0"
+      },
+      "license": "BSD-3-Clause",
+      "licenseSource": {
+        "bytes": 1517,
+        "path": "package/LICENSE",
+        "sha256": "45d31799d0db956cc3eb5469346abbd9b7025babc5ff29fab10d7095da992ef1"
+      },
+      "manifestBytes": 10758,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "c65a47d668160137ace6f50fe577e8c6283cd7c441da6937c3fb1fc6bae50216",
+      "name": "lit",
+      "registryMetadataSha256": "ab2bdcaf18cc78df45bc21edf21afa1d7e8e266def2111bf65024ff49fca2df5",
+      "tarballBytes": 24191,
+      "tarballIntegrity": "sha512-DGVsqsOIHBww2DqnuZzW7QsuCdahp50ojuDaBPC7jUDRpYoH0z7kHBBYZewRzer75FwtrkmkKk7iOAwSaWdBmw==",
+      "tarballSha256": "0b091155f34e424e78faccf51dd42ee4fd7c7fbadd4b2310aaf52b46efd8b480",
+      "tarballUrl": "https://registry.npmjs.org/lit/-/lit-3.3.0.tgz",
+      "version": "3.3.0"
+    },
+    {
+      "family": "reactivex/rxjs",
+      "fields": {
+        "description": "Reactive Extensions for modern JavaScript",
+        "homepage": "https://rxjs.dev",
+        "license": "Apache-2.0",
+        "main": "./dist/cjs/index.js",
+        "module": "./dist/esm5/index.js",
+        "version": "7.8.2"
+      },
+      "license": "Apache-2.0",
+      "licenseSource": {
+        "bytes": 11064,
+        "path": "package/LICENSE.txt",
+        "sha256": "81c407ac717813b0e3795402960e04003c7bba8ba59b621624707028531c9ade"
+      },
+      "manifestBytes": 8116,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "2399f5d968d1d693ecd206e7972fd26cb7e3daa45931ecc12202b3a924be38b7",
+      "name": "rxjs",
+      "registryMetadataSha256": "aee8f15b7696bc0504cac36f922b42a525ae704d328d926a916e0d855d836744",
+      "tarballBytes": 751525,
+      "tarballIntegrity": "sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==",
+      "tarballSha256": "2312f8ffd9726ffd7bd53ea12c5f13663d09a3dc3326f448c70b88f5ef6fac82",
+      "tarballUrl": "https://registry.npmjs.org/rxjs/-/rxjs-7.8.2.tgz",
+      "version": "7.8.2"
+    },
+    {
+      "family": "immerjs/immer",
+      "fields": {
+        "description": "Create your next immutable state by mutating the current one",
+        "homepage": "https://github.com/immerjs/immer#readme",
+        "license": "MIT",
+        "main": "./dist/cjs/index.js",
+        "module": "./dist/immer.legacy-esm.js",
+        "version": "10.1.1"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1074,
+        "path": "package/LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      },
+      "manifestBytes": 2626,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "bad3a972f63dce11885035f1327795bde2f4e613abcc8a81ce027094d633adab",
+      "name": "immer",
+      "registryMetadataSha256": "d37651140315b3482d33d81880b1616859edeca1954c1848e1761a7af5d8ced8",
+      "tarballBytes": 162732,
+      "tarballIntegrity": "sha512-s2MPrmjovJcoMaHtx6K11Ra7oD05NT97w1IC5zpMkT6Atjr7H8LjaDd81iIxUYpMKSRRNMJE703M1Fhr/TctHw==",
+      "tarballSha256": "946cc79684ad1e080b09d4f2da14247b272aa667f3aaa100f35846148689f08f",
+      "tarballUrl": "https://registry.npmjs.org/immer/-/immer-10.1.1.tgz",
+      "version": "10.1.1"
+    },
+    {
+      "family": "pmndrs/zustand",
+      "fields": {
+        "description": "🐻 Bear necessities for state management in React",
+        "homepage": "https://github.com/pmndrs/zustand",
+        "license": "MIT",
+        "main": "./index.js",
+        "type": "commonjs",
+        "version": "5.0.3"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1070,
+        "path": "package/LICENSE",
+        "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+      },
+      "manifestBytes": 1986,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "c1a07b71a8a3f35145cca4180a0cb04e93b242e4f3cdba6576041e5368116ba6",
+      "name": "zustand",
+      "registryMetadataSha256": "a5b0adf41ebf321dbc618db0c630fdf16a461f648f2d764d88d26811e1b53962",
+      "tarballBytes": 21179,
+      "tarballIntegrity": "sha512-14fwWQtU3pH4dE0dOpdMiWjddcH+QzKIgk1cl8epwSE7yag43k/AD/m4L6+K7DytAOr9gGBe3/EXj9g7cdostg==",
+      "tarballSha256": "16da8cc1cd28b4d9ad0216d3e6bf8e9a1eebc9d54bf5467b89311679249a678f",
+      "tarballUrl": "https://registry.npmjs.org/zustand/-/zustand-5.0.3.tgz",
+      "version": "5.0.3"
+    },
+    {
+      "family": "mholt/papaparse",
+      "fields": {
+        "description": "Fast and powerful CSV parser for the browser that supports web workers and streaming large files. Converts CSV to JSON and JSON to CSV.",
+        "homepage": "https://www.papaparse.com/",
+        "license": "MIT",
+        "main": "papaparse.js",
+        "version": "5.5.2"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1079,
+        "path": "package/LICENSE",
+        "sha256": "99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e"
+      },
+      "manifestBytes": 1417,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "6220216319b8c6aca124497c1f22ff0fa427f95e3e36036398f980694a158f15",
+      "name": "papaparse",
+      "registryMetadataSha256": "ea0ee0e5e7e612bf60db051dc08b7ef3ea4712dd06225622eb9f630c664a20e7",
+      "tarballBytes": 46571,
+      "tarballIntegrity": "sha512-PZXg8UuAc4PcVwLosEEDYjPyfWnTEhOrUfdv+3Bx+NuAb+5NhDmXzg5fHWmdCh1mP5p7JAZfFr3IMQfcntNAdA==",
+      "tarballSha256": "cf5e8598ed2e200b649e143b081e0d25ddcc40974f89b6a97fefbaf2d773fb26",
+      "tarballUrl": "https://registry.npmjs.org/papaparse/-/papaparse-5.5.2.tgz",
+      "version": "5.5.2"
+    },
+    {
+      "family": "markedjs/marked",
+      "fields": {
+        "description": "A markdown parser built for speed",
+        "homepage": "https://marked.js.org",
+        "license": "MIT",
+        "main": "./lib/marked.cjs",
+        "module": "./lib/marked.esm.js",
+        "type": "module",
+        "version": "15.0.8"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 2942,
+        "path": "package/LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      },
+      "manifestBytes": 3728,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "63acf800015e13f8a70ab256eb92a2d5f555be522c4f5c38822a2b72dc29ea49",
+      "name": "marked",
+      "registryMetadataSha256": "d4278d2dccebf1ff9b6c7eaf356bfd750aeb1a2497acea02817881e6075ca189",
+      "tarballBytes": 180506,
+      "tarballIntegrity": "sha512-rli4l2LyZqpQuRve5C0rkn6pj3hT8EWPC+zkAxFTAJLxRbENfTAhEQq9itrmf1Y81QtAX5D/MYlGlIomNgj9lA==",
+      "tarballSha256": "854afbe46d875f64502a188dbbed8f939f42946b0cba8a0723af9175932285a3",
+      "tarballUrl": "https://registry.npmjs.org/marked/-/marked-15.0.8.tgz",
+      "version": "15.0.8"
+    },
+    {
+      "family": "101arrowz/fflate",
+      "fields": {
+        "description": "High performance (de)compression in an 8kB package",
+        "homepage": "https://101arrowz.github.io/fflate",
+        "license": "MIT",
+        "main": "./lib/index.cjs",
+        "module": "./esm/browser.js",
+        "version": "0.8.2"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1069,
+        "path": "package/LICENSE",
+        "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+      },
+      "manifestBytes": 3482,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "1f39729fc15f568a3aef326e03b3a2b766ad3b6d43705a11bcb66b2979649c89",
+      "name": "fflate",
+      "registryMetadataSha256": "7af113aabad77516775b6810b56fa3b92a1e23d8d99c3aff89f4d29b4563d12d",
+      "tarballBytes": 168507,
+      "tarballIntegrity": "sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==",
+      "tarballSha256": "61fd5061e2fc8e5e3e3129f7f2fec7bd78a313e1bf4becbf1cc1cc9998d141dc",
+      "tarballUrl": "https://registry.npmjs.org/fflate/-/fflate-0.8.2.tgz",
+      "version": "0.8.2"
+    },
+    {
+      "family": "mikemcl/decimal.js",
+      "fields": {
+        "description": "An arbitrary-precision Decimal type for JavaScript.",
+        "license": "MIT",
+        "main": "decimal",
+        "module": "decimal.mjs",
+        "version": "10.5.0"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1104,
+        "path": "package/LICENCE.md",
+        "sha256": "3108b546bcff5d346923a82f48b2d252ca722f9088076db6d145f6b67757ad6c"
+      },
+      "manifestBytes": 1190,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "780248da2fba35ca6a3aef1f98936d312407307984a0e4ccd5f150ffa74f4914",
+      "name": "decimal.js",
+      "registryMetadataSha256": "ffa05f65162d66fc450766dc4e118b72782b96c082627937ae1879249a31aa09",
+      "tarballBytes": 69529,
+      "tarballIntegrity": "sha512-8vDa8Qxvr/+d94hSh5P3IJwI5t8/c0KsMp+g8bNw9cY2icONa5aPfvKeieW1WlG0WQYwwhJ7mjui2xtiePQSXw==",
+      "tarballSha256": "3b8f8ce61185b7d5598f33a4e302c243c7f6bdd6e17eb720e55ca78cdd26f0c7",
+      "tarballUrl": "https://registry.npmjs.org/decimal.js/-/decimal.js-10.5.0.tgz",
+      "version": "10.5.0"
+    },
+    {
+      "family": "mikemcl/big.js",
+      "fields": {
+        "description": "A small, fast, easy-to-use library for arbitrary-precision decimal arithmetic",
+        "license": "MIT",
+        "main": "big",
+        "module": "big.mjs",
+        "version": "6.2.2"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1147,
+        "path": "package/LICENCE.md",
+        "sha256": "eddf3bcc5aeccb7a1884e75d306fbc604e5337736cc17b5f59a59b1fa9d9ac99"
+      },
+      "manifestBytes": 1165,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "33f3a4d9df05fa6175cea98f0a5dae5ceee3ce1f9b37fc96ddf335024a1b8315",
+      "name": "big.js",
+      "registryMetadataSha256": "9c0961ac75ea7fcbc5f93508d8e52ddd3ea973c10c772b6bfaa600de2c3c91cb",
+      "tarballBytes": 16263,
+      "tarballIntegrity": "sha512-y/ie+Faknx7sZA5MfGA2xKlu0GDv8RWrXGsmlteyJQ2lvoKv9GBK/fpRMc2qlSoBAgNxrixICFCBefIq8WCQpQ==",
+      "tarballSha256": "62e015b705d95f3d6e5b1063e95cd8c130ccc0688962289465fbb4d28ebe4a98",
+      "tarballUrl": "https://registry.npmjs.org/big.js/-/big.js-6.2.2.tgz",
+      "version": "6.2.2"
+    },
+    {
+      "family": "tj/commander.js",
+      "fields": {
+        "description": "the complete solution for node.js command-line programs",
+        "license": "MIT",
+        "main": "./index.js",
+        "type": "commonjs",
+        "version": "13.1.0"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1098,
+        "path": "package/LICENSE",
+        "sha256": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b"
+      },
+      "manifestBytes": 2096,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "7c956844374e86a9686f2c6445e868a22f21c0c5cc836c6b5060bcc77a976c9d",
+      "name": "commander",
+      "registryMetadataSha256": "65a3d8c4b8151559f13a8898f5863c26f6f25aa8c4dca06419097a285928b1f0",
+      "tarballBytes": 51398,
+      "tarballIntegrity": "sha512-/rFeCpNJQbhSZjGVwO9RFV3xPqbnERS8MmIQzCtD/zl6gpJuV/bMLuN92oG3F7d8oDEHHRrujSXNUr8fpjntKw==",
+      "tarballSha256": "d5703ba285336d6d6d86fecf7a9f064e248879497d98ccc98ca849a62e34822a",
+      "tarballUrl": "https://registry.npmjs.org/commander/-/commander-13.1.0.tgz",
+      "version": "13.1.0"
+    },
+    {
+      "family": "yargs/yargs",
+      "fields": {
+        "description": "yargs the modern, pirate-themed, successor to optimist.",
+        "homepage": "https://yargs.js.org/",
+        "license": "MIT",
+        "main": "./index.cjs",
+        "module": "./index.mjs",
+        "type": "module",
+        "version": "17.7.2"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1146,
+        "path": "package/LICENSE",
+        "sha256": "2f1a503bfab84b3ba7393627308b3274501e459e3b5185bbb56bbf16cb1602d4"
+      },
+      "manifestBytes": 3088,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "c8d5a14cda0fccba3959457ebcc9c69107882e21469364338f6c81df3a34c221",
+      "name": "yargs",
+      "registryMetadataSha256": "879e3a00488fa43569f452c7854cb4851f36bbcf4d74be60407edd8074c5d37c",
+      "tarballBytes": 65691,
+      "tarballIntegrity": "sha512-7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w==",
+      "tarballSha256": "48ec935f10b5d760620a2670fcb2e237a7dee58a1bd4a53f1908dd7dcb83aec9",
+      "tarballUrl": "https://registry.npmjs.org/yargs/-/yargs-17.7.2.tgz",
+      "version": "17.7.2"
+    },
+    {
+      "family": "uuidjs/uuid",
+      "fields": {
+        "description": "RFC9562 UUIDs",
+        "license": "MIT",
+        "main": "./dist/cjs/index.js",
+        "module": "./dist/esm/index.js",
+        "type": "module",
+        "version": "11.1.0"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1109,
+        "path": "package/LICENSE.md",
+        "sha256": "beaa6b04fb82e41dd2ad679e19e27953afb5999b1abbb455b6564e78ebfeb332"
+      },
+      "manifestBytes": 4252,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "de14f7be721c673bd318656b3ff7cabfe79065c362e633976953c40665682dea",
+      "name": "uuid",
+      "registryMetadataSha256": "028db58e55e6f9c9853f9cdd579a9f26ad959f265954c516fae80cad877dc7c5",
+      "tarballBytes": 19964,
+      "tarballIntegrity": "sha512-0/A9rDy9P7cJ+8w1c9WD9V//9Wj15Ce2MPz8Ri6032usz+NfePxx5AcN3bN+r6ZL6jEo066/yNYB3tn4pQEx+A==",
+      "tarballSha256": "ec2013a661d5d449a872f259453bd59f1e0f30b60c57048949405b71914a1dc7",
+      "tarballUrl": "https://registry.npmjs.org/uuid/-/uuid-11.1.0.tgz",
+      "version": "11.1.0"
+    },
+    {
+      "family": "simov/slugify",
+      "fields": {
+        "description": "Slugifies a String",
+        "homepage": "https://github.com/simov/slugify",
+        "license": "MIT",
+        "main": "./slugify.js",
+        "version": "1.6.6"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1106,
+        "path": "package/LICENSE",
+        "sha256": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2"
+      },
+      "manifestBytes": 1110,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "54f3403109739a309292c46abd30cd414bca9f1245577f72635c6b23cae9c5f8",
+      "name": "slugify",
+      "registryMetadataSha256": "b7a42b83c8d6426785c46d76a66841ed2fc05368beea820a910d995d8030aa44",
+      "tarballBytes": 8700,
+      "tarballIntegrity": "sha512-h+z7HKHYXj6wJU+AnS/+IH8Uh9fdcX1Lrhg1/VMdf9PwoBQXFcXiAdsy2tSK0P6gKwJLXp02r90ahUCqHk9rrw==",
+      "tarballSha256": "3adbaac6daeae595154217bda3836aa7e4292b5b103cc17955192fa9cd24732f",
+      "tarballUrl": "https://registry.npmjs.org/slugify/-/slugify-1.6.6.tgz",
+      "version": "1.6.6"
+    },
+    {
+      "family": "i18next/i18next",
+      "fields": {
+        "description": "i18next internationalization framework",
+        "homepage": "https://www.i18next.com",
+        "license": "MIT",
+        "main": "./dist/cjs/i18next.js",
+        "module": "./dist/esm/i18next.js",
+        "version": "25.0.1"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1074,
+        "path": "package/LICENSE",
+        "sha256": "def56080ea8d5d30d11771d221d1c9e98f3942afb8c61dd6136be5e806c926d6"
+      },
+      "manifestBytes": 4010,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "6a56daf748b6e625610dde5337e9a073e5ce9b7b09d70186a1b1c0287c763634",
+      "name": "i18next",
+      "registryMetadataSha256": "863ee7e0d0690be02e54d01a9da2f4466fc0d7fd6f0a7f463e0b038ae9f25335",
+      "tarballBytes": 129512,
+      "tarballIntegrity": "sha512-8S8PyZbrymJZn3DaN70/34JYWNhsqrU6yA4MuzcygJBv+41dgNMocEA8h+kV1P7MCc1ll03lOTOIXE7mpNCicw==",
+      "tarballSha256": "cb9b6160bee5b56c8a2373c1b620248d2b54e32b47991657d6e8265070762632",
+      "tarballUrl": "https://registry.npmjs.org/i18next/-/i18next-25.0.1.tgz",
+      "version": "25.0.1"
+    },
+    {
+      "family": "moment/luxon",
+      "fields": {
+        "description": "Immutable date wrapper",
+        "license": "MIT",
+        "main": "build/node/luxon.js",
+        "module": "src/luxon.js",
+        "version": "3.6.1"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1076,
+        "path": "package/LICENSE.md",
+        "sha256": "6cb2f2bf697ee9c6fa9eb8f227c63ee6e7a3cba42d4717f14c745ef9b6cbc006"
+      },
+      "manifestBytes": 2863,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "f346d9d84b53177583a457960b0d88c978b1a6173e3813c59ee08959c799d86d",
+      "name": "luxon",
+      "registryMetadataSha256": "7c8cdca0ad161b28a10eceb50a1934263fb0babec776108f4f8cfc19b2599ad6",
+      "tarballBytes": 987477,
+      "tarballIntegrity": "sha512-tJLxrKJhO2ukZ5z0gyjY1zPh3Rh88Ej9P7jNrZiHMUXHae1yvI2imgOZtL1TO8TW6biMMKfTtAOoEJANgtWBMQ==",
+      "tarballSha256": "21aec6fce0db02f0792957965bf5022fc06664da906eb7a7bae67c834cb9f320",
+      "tarballUrl": "https://registry.npmjs.org/luxon/-/luxon-3.6.1.tgz",
+      "version": "3.6.1"
+    },
+    {
+      "family": "ramda/ramda",
+      "fields": {
+        "description": "A practical functional library for JavaScript programmers.",
+        "homepage": "https://ramdajs.com/",
+        "license": "MIT",
+        "main": "./src/index.js",
+        "module": "./es/index.js",
+        "version": "0.30.1"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1103,
+        "path": "package/LICENSE.txt",
+        "sha256": "62fba31dc0582fb6ee413403e47f2de319a4f14140ebd71be094c1f8c7a839ff"
+      },
+      "manifestBytes": 3914,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "65b1738fa2a061bf15b252df71c390de44733f0f7f68ee64b4c6fff486674254",
+      "name": "ramda",
+      "registryMetadataSha256": "5f2dbf757bae387f57cd8220fd9a124f3fe32791515ad93c538ded28d0ea3076",
+      "tarballBytes": 218571,
+      "tarballIntegrity": "sha512-tEF5I22zJnuclswcZMc8bDIrwRHRzf+NqVEmqg50ShAZMP7MWeR/RGDthfM/p+BlqvF2fXAzpn8i+SJcYD3alw==",
+      "tarballSha256": "76a1e5c64d5e46c58067f90fb556f7e803bcc741228312ce8bb88035a2157d9a",
+      "tarballUrl": "https://registry.npmjs.org/ramda/-/ramda-0.30.1.tgz",
+      "version": "0.30.1"
+    },
+    {
+      "family": "immutable-js/immutable-js",
+      "fields": {
+        "description": "Immutable Data Collections",
+        "homepage": "https://immutable-js.com",
+        "license": "MIT",
+        "main": "dist/immutable.js",
+        "module": "dist/immutable.es.js",
+        "version": "5.1.1"
+      },
+      "license": "MIT",
+      "licenseSource": {
+        "bytes": 1099,
+        "path": "package/LICENSE",
+        "sha256": "784fd7232e106901065a329b285ff9ba9ad98ff08ac1932b45b53a0b954974c5"
+      },
+      "manifestBytes": 773,
+      "manifestPath": "package/package.json",
+      "manifestSha256": "3952eea8fe9b41e14d85d12d23f6e65832e0bccf8f47cddf37dda20fb727049b",
+      "name": "immutable",
+      "registryMetadataSha256": "1c762752e0a67e6af8eb4506abd2fc99f40a3037f329c8a72d8967aaecd492e3",
+      "tarballBytes": 147196,
+      "tarballIntegrity": "sha512-3jatXi9ObIsPGr3N5hGw/vWWcTkq6hUYhpQz4k0wLC+owqWi/LiugIw9x0EdNZ2yGedKN/HzePiBvaJRXa0Ujg==",
+      "tarballSha256": "9c83e20d7dcb30bd612687400bf580cf99c05af5c04b505d30f569df62c49c73",
+      "tarballUrl": "https://registry.npmjs.org/immutable/-/immutable-5.1.1.tgz",
+      "version": "5.1.1"
+    }
+  ],
+  "schema": "butler.public-package-source-manifests/v1"
+}
