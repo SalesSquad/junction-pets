@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { productDesignReport, renderDesignReport } from '../scripts/design-research-report.mjs';
+const source=readFileSync(new URL('../docs/PRODUCT-DESIGN-RESEARCH-EVIDENCE-20261208.md',import.meta.url),'utf8');
+test('full original design report',()=>{
+  const r=productDesignReport(source);
+  assert.equal(r.records.length,10);
+  assert.ok(r.references.length>=10);
+  assert.match(r.sourceSha256,/^[a-f0-9]{64}$/);
+  assert.ok(r.records.every(x=>x.observation&&x.limitation&&x.citations.length));
+  assert.equal(productDesignReport(source).sourceSha256,r.sourceSha256);
+});
+test('explicit topics and limits retain correct original evidence',()=>{
+  for(const [topic,n] of Object.entries({design:6,motion:3,documents:1,discovery:1})){
+    const r=productDesignReport(source,topic);
+    assert.equal(r.records.length,n);
+    assert.match(renderDesignReport(r),/No current web retrieval or new observations/);
+    assert.ok(r.records.every(x=>renderDesignReport(r).includes(x.limitation)));
+  }
+});
+test('missing or duplicate source row and unknown topic rejected',()=>{
+  const row=source.split('\n').find(x=>x.startsWith('| Design extraction |'));
+  assert.throws(()=>productDesignReport(source.replace(row,'')),/Incomplete/);
+  assert.throws(()=>productDesignReport(source+'\n'+row),/Invalid/);
+  assert.throws(()=>productDesignReport(source,'anything'),/Unknown/);
+  assert.throws(()=>productDesignReport('unrelated'),/Expected/);
+});
+test('missing source citation rejected',()=>{
+  assert.throws(()=>productDesignReport(source.replace(/\[[^\]]+\]\(https:\/\/github\.com\/SalesSquad\/factory\/pull\/288\), \[[^\]]+\]\(https:\/\/github\.com\/SalesSquad\/agents\/pull\/1412\)/,'unattributed')),/Missing/);
+});
