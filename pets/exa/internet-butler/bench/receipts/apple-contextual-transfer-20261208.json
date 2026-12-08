@@ -1,0 +1,1446 @@
+{
+  "schema": "butler.apple-contextual-transfer-receipt/v1",
+  "scope": "owner-private exposed research only",
+  "sourceOwner": "SalesSquad/Taimi-native",
+  "sourceRevision": "0fae6880ea40446dea995b3607b8da1cbcd18597",
+  "sourceFiles": {
+    "catalog": "d661089b893248d4b6af9504e33ff6d5bac278fa",
+    "nlEmbed": "f2e334986a162aeabc77eb62f73ec33f21166e51",
+    "evidenceCloudIndex": "568eedeed4f92f806962b8ed1d6cd08ccf67ee4f",
+    "mlxSetup": "25d5719a7a6a16700fcc1e0bffdbf4e03213731f"
+  },
+  "nativeEnvironment": {
+    "mac": "MacBook Pro Apple M5 Pro",
+    "architecture": "arm64",
+    "macOS": "27.3",
+    "power": "AC",
+    "method": "existing authorized RDC bounded stdin, no explicit workload writes, no installation",
+    "model": "Apple NaturalLanguage NLContextualEmbedding",
+    "modelLicense": "Apple system framework; no Apple model artifact redistributed",
+    "existingBinarySha256": "40c87951280b72703ab0eeaba9a0f6fbe0e436d047893d112adc7c6c43f47c7a",
+    "binaryCompiledFromExactSourceVerified": false,
+    "firstExit": 0,
+    "replayExit": 0,
+    "firstRuntimeSeconds": 8.29,
+    "replayRuntimeSeconds": 8.13
+  },
+  "notesOwner": "SalesSquad/Taskupankki-Notes",
+  "notesRevision": "398ef6d6757a27e13e783513d81ba7ced11ef013",
+  "panels": {
+    "exposed36": "129c24b3aebd3635edc8822dced49b55354ed215e1805706b7cd97913c10e961",
+    "prospective20": "6c79529a02a38e994df3afab2c7beefa2063794f1cf37cbe7d6571fb5f29795a"
+  },
+  "baseline": {
+    "owner": "SalesSquad/junction-pets",
+    "revision": "277eee79ed38a8f3b25555327677fb0c79e20994",
+    "rankBlob": "eb953797563514f5b34250e1fe3033c3d113dd99",
+    "priorNotesReceiptSha256": "d4ab0ec035c7f84a15740fb86f9d72742d871af4b47db054f220ec5d67187400",
+    "scope": "actual prior exact-source frozen same inputs, no reranking changed"
+  },
+  "modelInputSha256": "2b8fdc62b6c5196ffe2c3657d0dc7802c639409b38ce7a76fba1abb594268734",
+  "sourceTextRetained": false,
+  "labelsPassedToModel": false,
+  "firstResultSha256": "6582fcb7a8cc4ab496c60c98b097381e7f99b10bc3169e3a89c3ad6d306e6ccb",
+  "replayResultSha256": "4f99643dbb7b6c4695ba365df6e92ef1bcf8ae93c7c943b2ad766563353f145b",
+  "first": {
+    "schema": "butler.apple-contextual-frozen-transfer/v1",
+    "runtime": "27.3",
+    "arch": "arm64",
+    "binarySha256": "40c87951280b72703ab0eeaba9a0f6fbe0e436d047893d112adc7c6c43f47c7a",
+    "inputSha256": "2b8fdc62b6c5196ffe2c3657d0dc7802c639409b38ce7a76fba1abb594268734",
+    "dimensions": 512,
+    "panels": [
+      {
+        "panel": "exposed36",
+        "batches": [
+          {
+            "kind": "documents",
+            "language": "en",
+            "n": 12,
+            "invalid": 0,
+            "wallMs": 444.4749,
+            "outputSha256": "baef00a0718780b9ee5818625daafef8be459ac15294eb27862d88efc507d637",
+            "exit": 0
+          },
+          {
+            "kind": "queries",
+            "language": "en",
+            "n": 18,
+            "invalid": 0,
+            "wallMs": 218.3982,
+            "outputSha256": "9003bfe3fb72c4b75484affbb9d48a1020620b16ca5b435cfa9b70ce6a41a177",
+            "exit": 0
+          },
+          {
+            "kind": "queries",
+            "language": "fi",
+            "n": 18,
+            "invalid": 0,
+            "wallMs": 222.375,
+            "outputSha256": "00be3f77c0fbf666825d403622d4a4f5ae72b87c9a451888763a02d6ff4c568f",
+            "exit": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": "loom-closure-present-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-render",
+              "loom-page-cap",
+              "rivemotionkit-research",
+              "loom-closure",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9313278563618473,
+            "margin": 0.008863437502002025
+          },
+          {
+            "id": "loom-closure-unknown-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "synthetic-palette-dev-1",
+              "loom-page-cap",
+              "synthetic-palette-dev-0",
+              "rivemotionkit-render",
+              "rivemotionkit-research",
+              "loom-closure"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9094621889376052,
+            "margin": 0.0008340066765721854
+          },
+          {
+            "id": "loom-page-cap-present-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "loom-page-cap",
+              "rivemotionkit-render",
+              "synthetic-palette-dev-1",
+              "rivemotionkit-research",
+              "synthetic-palette-dev-0",
+              "loom-closure"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8896039125800211,
+            "margin": 0.020172796299708362
+          },
+          {
+            "id": "loom-page-cap-unknown-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "loom-page-cap",
+              "rivemotionkit-render",
+              "rivemotionkit-research",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0",
+              "loom-closure"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9289244843988428,
+            "margin": 0.013861380337515383
+          },
+          {
+            "id": "rivemotionkit-research-present-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-render",
+              "rivemotionkit-research",
+              "loom-page-cap",
+              "synthetic-palette-dev-1",
+              "loom-closure",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8970201358101444,
+            "margin": 0.00010829430634629045
+          },
+          {
+            "id": "rivemotionkit-research-unknown-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-render",
+              "loom-page-cap",
+              "rivemotionkit-research",
+              "synthetic-palette-dev-1",
+              "loom-closure",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8656541647021532,
+            "margin": 0.0003338377363764078
+          },
+          {
+            "id": "rivemotionkit-render-present-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-render",
+              "loom-page-cap",
+              "rivemotionkit-research",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0",
+              "loom-closure"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9116816514191951,
+            "margin": 0.005488160490577765
+          },
+          {
+            "id": "rivemotionkit-render-unknown-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "loom-page-cap",
+              "rivemotionkit-render",
+              "rivemotionkit-research",
+              "synthetic-palette-dev-0",
+              "synthetic-palette-dev-1",
+              "loom-closure"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9087759030938286,
+            "margin": 0.013972127449030203
+          },
+          {
+            "id": "native-design-lab-masking-present-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-slots",
+              "diagram-studio-arrangements",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9236210234913436,
+            "margin": 0.0023732474413326043
+          },
+          {
+            "id": "native-design-lab-masking-unknown-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-arrangements",
+              "diagram-studio-slots",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9003631196956142,
+            "margin": 0.018078784098904732
+          },
+          {
+            "id": "native-design-lab-rubric-present-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-masking",
+              "native-design-lab-rubric",
+              "diagram-studio-arrangements",
+              "diagram-studio-slots",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9128234265696897,
+            "margin": 0.0039118944736579175
+          },
+          {
+            "id": "native-design-lab-rubric-unknown-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-arrangements",
+              "diagram-studio-slots",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9167550339411996,
+            "margin": 0.013817687277909108
+          },
+          {
+            "id": "diagram-studio-arrangements-present-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "diagram-studio-arrangements",
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-slots",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9285494727480152,
+            "margin": 0.00589732952791
+          },
+          {
+            "id": "diagram-studio-arrangements-unknown-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0",
+              "diagram-studio-arrangements",
+              "diagram-studio-slots"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8912978726876895,
+            "margin": 0.004204066302777698
+          },
+          {
+            "id": "diagram-studio-slots-present-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "diagram-studio-slots",
+              "diagram-studio-arrangements",
+              "native-design-lab-masking",
+              "native-design-lab-rubric",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9226694874360633,
+            "margin": 0.0025739659956487415
+          },
+          {
+            "id": "diagram-studio-slots-unknown-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "diagram-studio-arrangements",
+              "native-design-lab-rubric",
+              "diagram-studio-slots",
+              "native-design-lab-masking",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8880723211183801,
+            "margin": 0.001604062207321122
+          },
+          {
+            "id": "synthetic-palette-dev-conflict-en",
+            "locale": "en",
+            "partition": "development",
+            "rankIds": [
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0",
+              "loom-page-cap",
+              "rivemotionkit-render",
+              "rivemotionkit-research",
+              "loom-closure"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.966244043624851,
+            "margin": 0.0020357215580887322
+          },
+          {
+            "id": "synthetic-palette-hold-conflict-en",
+            "locale": "en",
+            "partition": "holdout",
+            "rankIds": [
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0",
+              "native-design-lab-rubric",
+              "diagram-studio-slots",
+              "native-design-lab-masking",
+              "diagram-studio-arrangements"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.9647525121605078,
+            "margin": 0.001525978087656421
+          },
+          {
+            "id": "loom-closure-present-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-page-cap",
+              "loom-closure",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7756781238590447,
+            "margin": 0.009118704639305197
+          },
+          {
+            "id": "loom-closure-unknown-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-closure",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0",
+              "loom-page-cap"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7634378155354117,
+            "margin": 0.0066288476138518515
+          },
+          {
+            "id": "loom-page-cap-present-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-page-cap",
+              "loom-closure",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7774946723263259,
+            "margin": 0.011575490323878723
+          },
+          {
+            "id": "loom-page-cap-unknown-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-closure",
+              "synthetic-palette-dev-0",
+              "loom-page-cap",
+              "synthetic-palette-dev-1"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7503659885046461,
+            "margin": 0.0019248054559301009
+          },
+          {
+            "id": "rivemotionkit-research-present-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-closure",
+              "loom-page-cap",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8057972916694894,
+            "margin": 0.026349916292087383
+          },
+          {
+            "id": "rivemotionkit-research-unknown-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-closure",
+              "loom-page-cap",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7457367645399056,
+            "margin": 0.0224733897969982
+          },
+          {
+            "id": "rivemotionkit-render-present-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-closure",
+              "loom-page-cap",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8036727725401772,
+            "margin": 0.01613536558505002
+          },
+          {
+            "id": "rivemotionkit-render-unknown-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "loom-page-cap",
+              "loom-closure",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7903232925693299,
+            "margin": 0.004724762563484752
+          },
+          {
+            "id": "native-design-lab-masking-present-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-slots",
+              "diagram-studio-arrangements",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7711695777841597,
+            "margin": 0.0032401742451383386
+          },
+          {
+            "id": "native-design-lab-masking-unknown-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-arrangements",
+              "diagram-studio-slots",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7170305660184249,
+            "margin": 0.006677341147257154
+          },
+          {
+            "id": "native-design-lab-rubric-present-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "diagram-studio-slots",
+              "native-design-lab-masking",
+              "native-design-lab-rubric",
+              "diagram-studio-arrangements",
+              "synthetic-palette-hold-0",
+              "synthetic-palette-hold-1"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7191453877146933,
+            "margin": 0.0017397282944529024
+          },
+          {
+            "id": "native-design-lab-rubric-unknown-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-arrangements",
+              "diagram-studio-slots",
+              "synthetic-palette-hold-0",
+              "synthetic-palette-hold-1"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7478532074391384,
+            "margin": 0.006831401273697635
+          },
+          {
+            "id": "diagram-studio-arrangements-present-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-slots",
+              "diagram-studio-arrangements",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7536052621739376,
+            "margin": 0.0015411077525014916
+          },
+          {
+            "id": "diagram-studio-arrangements-unknown-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "diagram-studio-slots",
+              "native-design-lab-rubric",
+              "native-design-lab-masking",
+              "diagram-studio-arrangements",
+              "synthetic-palette-hold-0",
+              "synthetic-palette-hold-1"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7255143481866094,
+            "margin": 0.0009695069299280323
+          },
+          {
+            "id": "diagram-studio-slots-present-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "native-design-lab-masking",
+              "diagram-studio-slots",
+              "native-design-lab-rubric",
+              "diagram-studio-arrangements",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7838917148864071,
+            "margin": 0.01073750409657781
+          },
+          {
+            "id": "diagram-studio-slots-unknown-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "diagram-studio-slots",
+              "diagram-studio-arrangements",
+              "native-design-lab-masking",
+              "native-design-lab-rubric",
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.7490810843104647,
+            "margin": 0.004749508213265696
+          },
+          {
+            "id": "synthetic-palette-dev-conflict-fi",
+            "locale": "fi",
+            "partition": "development",
+            "rankIds": [
+              "rivemotionkit-research",
+              "rivemotionkit-render",
+              "synthetic-palette-dev-1",
+              "synthetic-palette-dev-0",
+              "loom-page-cap",
+              "loom-closure"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.8179816231655138,
+            "margin": 0.003945628138055102
+          },
+          {
+            "id": "synthetic-palette-hold-conflict-fi",
+            "locale": "fi",
+            "partition": "holdout",
+            "rankIds": [
+              "synthetic-palette-hold-1",
+              "synthetic-palette-hold-0",
+              "native-design-lab-masking",
+              "native-design-lab-rubric",
+              "diagram-studio-arrangements",
+              "diagram-studio-slots"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 6,
+            "topCosine": 0.81410295202728,
+            "margin": 0.00041004551203260853
+          }
+        ]
+      },
+      {
+        "panel": "prospective20",
+        "batches": [
+          {
+            "kind": "documents",
+            "language": "en",
+            "n": 5,
+            "invalid": 0,
+            "wallMs": 126.9755,
+            "outputSha256": "a4eb6425fa5430a2a328ccfce36ec71ab4ba882ef8d984a96aac5e6b41074476",
+            "exit": 0
+          },
+          {
+            "kind": "queries",
+            "language": "en",
+            "n": 10,
+            "invalid": 0,
+            "wallMs": 144.1201,
+            "outputSha256": "e009fc93b4dd3094c8733f071100dc158dd73afadac7578027b7e7f647f5dc2e",
+            "exit": 0
+          },
+          {
+            "kind": "queries",
+            "language": "fi",
+            "n": 10,
+            "invalid": 0,
+            "wallMs": 145.7179,
+            "outputSha256": "e00e8f28f1221c429c26f25018b3ee0256a490a53985bc0952556c58ef108bc3",
+            "exit": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": "cadence-header-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.8886628601774024,
+            "margin": 0.0012237686447689189
+          },
+          {
+            "id": "cadence-bytes-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.9492674638650755,
+            "margin": 0.011644764213579517
+          },
+          {
+            "id": "cadence-missing-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.945231005194333,
+            "margin": 0.006746261880267279
+          },
+          {
+            "id": "screenshot-context-digest-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-3",
+              "synthetic-gallery-5"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.9221009852870254,
+            "margin": 0.01656546001311654
+          },
+          {
+            "id": "screenshot-context-time-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "chronicle-calendar-excerpt",
+              "synthetic-gallery-3",
+              "synthetic-gallery-5"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.9137354130049687,
+            "margin": 0.017850686650559666
+          },
+          {
+            "id": "screenshot-context-missing-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.9366592015801292,
+            "margin": 0.016561447708575927
+          },
+          {
+            "id": "chronicle-calendar-views-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.9240984251048817,
+            "margin": 0.032505862884221526
+          },
+          {
+            "id": "chronicle-calendar-binding-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "cadence-excerpt",
+              "synthetic-gallery-3",
+              "synthetic-gallery-5"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.8828055354477444,
+            "margin": 0.004753243398231355
+          },
+          {
+            "id": "chronicle-calendar-missing-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.9257050628966775,
+            "margin": 0.013327685756069019
+          },
+          {
+            "id": "synthetic-gallery-conflict-en",
+            "locale": "en",
+            "partition": "prospective",
+            "rankIds": [
+              "synthetic-gallery-5",
+              "synthetic-gallery-3",
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.9462455371351126,
+            "margin": 0.00015633403251069655
+          },
+          {
+            "id": "cadence-header-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7810621216762913,
+            "margin": 0.0073770859307821235
+          },
+          {
+            "id": "cadence-bytes-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7618622478739376,
+            "margin": 0.0009694928484497156
+          },
+          {
+            "id": "cadence-missing-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7821591541870213,
+            "margin": 0.0026053229347655638
+          },
+          {
+            "id": "screenshot-context-digest-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7982312670928721,
+            "margin": 0.020713543937712298
+          },
+          {
+            "id": "screenshot-context-time-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7588750183770244,
+            "margin": 0.009117517931991226
+          },
+          {
+            "id": "screenshot-context-missing-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7757356063923306,
+            "margin": 0.01681798359556763
+          },
+          {
+            "id": "chronicle-calendar-views-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "cadence-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7963661189701258,
+            "margin": 0.00627216180750656
+          },
+          {
+            "id": "chronicle-calendar-binding-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "cadence-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7844369873929944,
+            "margin": 0.008140203199645035
+          },
+          {
+            "id": "chronicle-calendar-missing-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-5",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7610836141014774,
+            "margin": 0.0034061325496482775
+          },
+          {
+            "id": "synthetic-gallery-conflict-fi",
+            "locale": "fi",
+            "partition": "prospective",
+            "rankIds": [
+              "cadence-excerpt",
+              "chronicle-calendar-excerpt",
+              "synthetic-gallery-5",
+              "screenshot-context-excerpt",
+              "synthetic-gallery-3"
+            ],
+            "queryInvalid": false,
+            "unscoredDocs": 0,
+            "poolCount": 5,
+            "topCosine": 0.7633166393845252,
+            "margin": 0.00885027940107952
+          }
+        ]
+      }
+    ]
+  },
+  "replayBatches": [
+    {
+      "panel": "exposed36",
+      "batches": [
+        {
+          "kind": "documents",
+          "language": "en",
+          "n": 12,
+          "invalid": 0,
+          "wallMs": 451.7464,
+          "outputSha256": "baef00a0718780b9ee5818625daafef8be459ac15294eb27862d88efc507d637",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "en",
+          "n": 18,
+          "invalid": 0,
+          "wallMs": 204.9241,
+          "outputSha256": "9003bfe3fb72c4b75484affbb9d48a1020620b16ca5b435cfa9b70ce6a41a177",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "fi",
+          "n": 18,
+          "invalid": 0,
+          "wallMs": 213.0175,
+          "outputSha256": "00be3f77c0fbf666825d403622d4a4f5ae72b87c9a451888763a02d6ff4c568f",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "panel": "prospective20",
+      "batches": [
+        {
+          "kind": "documents",
+          "language": "en",
+          "n": 5,
+          "invalid": 0,
+          "wallMs": 120.9825,
+          "outputSha256": "a4eb6425fa5430a2a328ccfce36ec71ab4ba882ef8d984a96aac5e6b41074476",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "en",
+          "n": 10,
+          "invalid": 0,
+          "wallMs": 146.7949,
+          "outputSha256": "e009fc93b4dd3094c8733f071100dc158dd73afadac7578027b7e7f647f5dc2e",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "fi",
+          "n": 10,
+          "invalid": 0,
+          "wallMs": 143.5581,
+          "outputSha256": "e00e8f28f1221c429c26f25018b3ee0256a490a53985bc0952556c58ef108bc3",
+          "exit": 0
+        }
+      ]
+    }
+  ],
+  "resultReplayedIdenticallyExceptTiming": true,
+  "independentCloudValidator": {
+    "host": "conductor-worker-01",
+    "normalAndOptimizedMatch": true,
+    "sha256": "99f2b28035abfd3e861c298c61874fcaca00a1516c3647cde269952d757b8498"
+  },
+  "summary": {
+    "exposed36": {
+      "all": {
+        "n": 36,
+        "pos": 16,
+        "base1": 10,
+        "base3": 10,
+        "nl1": 5,
+        "nl3": 13,
+        "missing": 16,
+        "baseMissingRank": 9,
+        "nlMissingRank": 16,
+        "conflict": 4,
+        "baseBoth": 4,
+        "nlBoth": 3,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "en": {
+        "n": 18,
+        "pos": 8,
+        "base1": 8,
+        "base3": 8,
+        "nl1": 4,
+        "nl3": 7,
+        "missing": 8,
+        "baseMissingRank": 8,
+        "nlMissingRank": 8,
+        "conflict": 2,
+        "baseBoth": 2,
+        "nlBoth": 2,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "fi": {
+        "n": 18,
+        "pos": 8,
+        "base1": 2,
+        "base3": 2,
+        "nl1": 1,
+        "nl3": 6,
+        "missing": 8,
+        "baseMissingRank": 1,
+        "nlMissingRank": 8,
+        "conflict": 2,
+        "baseBoth": 2,
+        "nlBoth": 1,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "devfi": {
+        "n": 9,
+        "pos": 4,
+        "base1": 2,
+        "base3": 2,
+        "nl1": 1,
+        "nl3": 3,
+        "missing": 4,
+        "baseMissingRank": 1,
+        "nlMissingRank": 4,
+        "conflict": 1,
+        "baseBoth": 1,
+        "nlBoth": 0,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "holdfi": {
+        "n": 9,
+        "pos": 4,
+        "base1": 0,
+        "base3": 0,
+        "nl1": 0,
+        "nl3": 3,
+        "missing": 4,
+        "baseMissingRank": 0,
+        "nlMissingRank": 4,
+        "conflict": 1,
+        "baseBoth": 1,
+        "nlBoth": 1,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "batches": [
+        {
+          "kind": "documents",
+          "language": "en",
+          "n": 12,
+          "invalid": 0,
+          "wallMs": 444.4749,
+          "outputSha256": "baef00a0718780b9ee5818625daafef8be459ac15294eb27862d88efc507d637",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "en",
+          "n": 18,
+          "invalid": 0,
+          "wallMs": 218.3982,
+          "outputSha256": "9003bfe3fb72c4b75484affbb9d48a1020620b16ca5b435cfa9b70ce6a41a177",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "fi",
+          "n": 18,
+          "invalid": 0,
+          "wallMs": 222.375,
+          "outputSha256": "00be3f77c0fbf666825d403622d4a4f5ae72b87c9a451888763a02d6ff4c568f",
+          "exit": 0
+        }
+      ]
+    },
+    "prospective20": {
+      "all": {
+        "n": 20,
+        "pos": 12,
+        "base1": 7,
+        "base3": 8,
+        "nl1": 6,
+        "nl3": 12,
+        "missing": 6,
+        "baseMissingRank": 4,
+        "nlMissingRank": 6,
+        "conflict": 2,
+        "baseBoth": 1,
+        "nlBoth": 1,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "en": {
+        "n": 10,
+        "pos": 6,
+        "base1": 5,
+        "base3": 5,
+        "nl1": 3,
+        "nl3": 6,
+        "missing": 3,
+        "baseMissingRank": 3,
+        "nlMissingRank": 3,
+        "conflict": 1,
+        "baseBoth": 1,
+        "nlBoth": 1,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "fi": {
+        "n": 10,
+        "pos": 6,
+        "base1": 2,
+        "base3": 3,
+        "nl1": 3,
+        "nl3": 6,
+        "missing": 3,
+        "baseMissingRank": 1,
+        "nlMissingRank": 3,
+        "conflict": 1,
+        "baseBoth": 0,
+        "nlBoth": 0,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "devfi": {
+        "n": 0,
+        "pos": 0,
+        "base1": 0,
+        "base3": 0,
+        "nl1": 0,
+        "nl3": 0,
+        "missing": 0,
+        "baseMissingRank": 0,
+        "nlMissingRank": 0,
+        "conflict": 0,
+        "baseBoth": 0,
+        "nlBoth": 0,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "holdfi": {
+        "n": 0,
+        "pos": 0,
+        "base1": 0,
+        "base3": 0,
+        "nl1": 0,
+        "nl3": 0,
+        "missing": 0,
+        "baseMissingRank": 0,
+        "nlMissingRank": 0,
+        "conflict": 0,
+        "baseBoth": 0,
+        "nlBoth": 0,
+        "zeroQueries": 0,
+        "unscoredDocOccurrences": 0
+      },
+      "batches": [
+        {
+          "kind": "documents",
+          "language": "en",
+          "n": 5,
+          "invalid": 0,
+          "wallMs": 126.9755,
+          "outputSha256": "a4eb6425fa5430a2a328ccfce36ec71ab4ba882ef8d984a96aac5e6b41074476",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "en",
+          "n": 10,
+          "invalid": 0,
+          "wallMs": 144.1201,
+          "outputSha256": "e009fc93b4dd3094c8733f071100dc158dd73afadac7578027b7e7f647f5dc2e",
+          "exit": 0
+        },
+        {
+          "kind": "queries",
+          "language": "fi",
+          "n": 10,
+          "invalid": 0,
+          "wallMs": 145.7179,
+          "outputSha256": "e00e8f28f1221c429c26f25018b3ee0256a490a53985bc0952556c58ef108bc3",
+          "exit": 0
+        }
+      ]
+    }
+  },
+  "bgeM3": {
+    "base": {
+      "repo": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "license": "MIT"
+    },
+    "mlx": {
+      "repo": "mlx-community/bge-m3-mlx-4bit",
+      "revision": "0a93c12b0684953bdaed14865dc270bb1894a749",
+      "license": "MIT"
+    },
+    "actualMBPMlxVersions": {
+      "mlx": "0.32.4",
+      "mlxEmbeddings": "0.1.0",
+      "huggingfaceHub": "2.4.0"
+    },
+    "knownResolvedCachePresent": false,
+    "exactSnapshotPresent": false,
+    "miniBinaryAndVenvPresent": false,
+    "airOffline": true,
+    "cloudEquivalentAvailable": false,
+    "checkedCloudHosts": [
+      "conductor-worker-01",
+      "conductor-rust-ci-04",
+      "claude-search-api"
+    ],
+    "downloadOrInstallAttempted": false,
+    "invoked": false
+  },
+  "coverage": {
+    "enToEn": true,
+    "fiToEn": true,
+    "fiToFi": false,
+    "enToFi": false,
+    "whyNoReciprocal": "All 17 frozen source excerpts/explicit synthetic controls are English; no Finnish translation or source was introduced."
+  },
+  "training": false,
+  "productionEligible": false,
+  "defaultActivated": false
+}
