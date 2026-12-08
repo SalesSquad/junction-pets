@@ -1,6 +1,6 @@
 {
   "schema": "butler.design-reference-projection/v1",
-  "scope": "dated link-only product design reference; no raw images, fulltext, training or visual certification",
+  "scope": "dated link-only product design reference; no raw images, fulltext, training or visual certification; derived topic tags from existing owner-authored metadata, not independent visual evidence",
   "sources": {
     "designOs": {
       "repo": "SalesSquad/design-os",
@@ -46,7 +46,8 @@
       "urls": [
         "https://developer.apple.com/design/human-interface-guidelines/design-principles"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -66,7 +67,8 @@
       "urls": [
         "https://developer.apple.com/design/human-interface-guidelines/layout"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -86,7 +88,8 @@
       "urls": [
         "https://developer.apple.com/design/human-interface-guidelines/materials"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -106,7 +109,8 @@
       "urls": [
         "https://developer.apple.com/design/human-interface-guidelines/accessibility"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -125,7 +129,8 @@
       "urls": [
         "https://developer.apple.com/design/"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -145,7 +150,8 @@
       "urls": [
         "https://pixlpin.com/articles/free-design-library-real-app-screens"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -165,7 +171,8 @@
       "urls": [
         "https://mobbin.com/"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -183,7 +190,8 @@
       "urls": [
         "https://dev.interactionmining.org/archive/rico"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -200,7 +208,8 @@
       "urls": [
         "https://github.com/google-research-datasets/uicrit"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -217,7 +226,8 @@
       "urls": [
         "https://github.com/google-research-datasets/screen_annotation"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -235,7 +245,8 @@
       "urls": [
         "https://huggingface.co/datasets/PrentisAI/ScreenRef"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -254,7 +265,8 @@
       "urls": [
         "https://github.com/SalesSquad/NativeDesignLab/blob/0c121a240e40ef94acc612b35ccd03e50796ff0f/References/iOS/references.json"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -275,7 +287,8 @@
       "urls": [
         "https://github.com/SalesSquad/NativeDesignLab/blob/0c121a240e40ef94acc612b35ccd03e50796ff0f/References/AppleAppStoreAwards2026/Finalist_Flow_Catalog.json"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "designOs",
@@ -297,7 +310,8 @@
       "urls": [
         "https://github.com/SalesSquad/NativeDesignLab/blob/0c121a240e40ef94acc612b35ccd03e50796ff0f/References/AppleAppStoreAwards2026/FLOW_INDEX.md"
       ],
-      "evidence": "source-catalog-metadata"
+      "evidence": "source-catalog-metadata",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -312,7 +326,10 @@
       "urls": [
         "https://developer.apple.com/design/human-interface-guidelines/layout"
       ],
-      "evidence": "unreviewed"
+      "evidence": "unreviewed",
+      "derivedTags": [
+        "learning"
+      ]
     },
     {
       "source": "ndlIos",
@@ -327,7 +344,10 @@
       "urls": [
         "https://brilliant.org/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "learning"
+      ]
     },
     {
       "source": "ndlIos",
@@ -342,7 +362,12 @@
       "urls": [
         "https://www.duolingo.com/abc"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "layout",
+        "learning",
+        "interaction"
+      ]
     },
     {
       "source": "ndlIos",
@@ -357,7 +382,12 @@
       "urls": [
         "https://www.speak.com/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "learning",
+        "media",
+        "interaction"
+      ]
     },
     {
       "source": "ndlIos",
@@ -372,7 +402,10 @@
       "urls": [
         "https://culturedcode.com/things/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "layout"
+      ]
     },
     {
       "source": "ndlIos",
@@ -387,7 +420,10 @@
       "urls": [
         "https://developer.apple.com/design/human-interface-guidelines/layout"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "layout"
+      ]
     },
     {
       "source": "ndlIos",
@@ -402,7 +438,12 @@
       "urls": [
         "https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "navigation",
+        "interaction",
+        "contrast"
+      ]
     },
     {
       "source": "ndlIos",
@@ -417,7 +458,10 @@
       "urls": [
         "https://developer.apple.com/design/awards/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "interaction"
+      ]
     },
     {
       "source": "ndlIos",
@@ -432,7 +476,11 @@
       "urls": [
         "https://developer.apple.com/design/awards/2025/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "accessibility",
+        "learning"
+      ]
     },
     {
       "source": "ndlIos",
@@ -447,7 +495,8 @@
       "urls": [
         "https://www.pointfree.co/blog/posts/41-composable-architecture-the-library"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -462,7 +511,8 @@
       "urls": [
         "https://engineering.atspotify.com/2023/10/switching-build-systems-seamlessly"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -477,7 +527,10 @@
       "urls": [
         "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "media"
+      ]
     },
     {
       "source": "ndlIos",
@@ -492,7 +545,8 @@
       "urls": [
         "https://rhonabwy.com/2023/10/21/automerge-for-swift/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -507,7 +561,10 @@
       "urls": [
         "https://skriuw.com/docs/architecture/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "motion"
+      ]
     },
     {
       "source": "ndlIos",
@@ -522,7 +579,8 @@
       "urls": [
         "https://developer.apple.com/videos/play/wwdc2026/324/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -537,7 +595,11 @@
       "urls": [
         "https://developer.apple.com/videos/play/wwdc2026/269/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "navigation",
+        "documents"
+      ]
     },
     {
       "source": "ndlIos",
@@ -552,7 +614,10 @@
       "urls": [
         "https://developer.apple.com/videos/play/wwdc2026/272/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "navigation"
+      ]
     },
     {
       "source": "ndlIos",
@@ -567,7 +632,8 @@
       "urls": [
         "https://developer.apple.com/videos/play/wwdc2026/326/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -582,7 +648,8 @@
       "urls": [
         "https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -597,7 +664,8 @@
       "urls": [
         "https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -612,7 +680,11 @@
       "urls": [
         "https://developer.apple.com/design/human-interface-guidelines/design-principles"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "recovery",
+        "interaction"
+      ]
     },
     {
       "source": "ndlIos",
@@ -627,7 +699,8 @@
       "urls": [
         "https://www.pointfree.co/blog/posts/138-building-an-app-in-the-composable-architecture-from-scratch"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -642,7 +715,10 @@
       "urls": [
         "https://developer.apple.com/documentation/cloudkit/deciding-whether-cloudkit-is-right-for-your-app"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "recovery"
+      ]
     },
     {
       "source": "ndlIos",
@@ -657,7 +733,8 @@
       "urls": [
         "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": []
     },
     {
       "source": "ndlIos",
@@ -672,7 +749,11 @@
       "urls": [
         "https://www.apple.com/newsroom/2025/06/apple-unveils-winners-and-finalists-of-the-2025-apple-design-awards/"
       ],
-      "evidence": "research-candidate"
+      "evidence": "research-candidate",
+      "derivedTags": [
+        "accessibility",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -688,7 +769,13 @@
         "https://elevenreader.io/text-reader-app",
         "https://elevenlabs.io/docs/help-center/product/mobile-apps/elevenreader/what-is-elevenreader"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "layout",
+        "recovery",
+        "documents",
+        "media"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -705,7 +792,16 @@
         "https://apps.apple.com/us/app/not-boring-camera/id6737783441",
         "https://appstacks.club/not-boring-software"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "motion",
+        "recovery",
+        "learning",
+        "documents",
+        "media",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -720,7 +816,11 @@
       "urls": [
         "https://apps.apple.com/us/app/raylie-flight-view-guide/id6793443320"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "documents",
+        "media"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -736,7 +836,14 @@
         "https://apps.apple.com/us/app/cosmos-search-discover/id1577975475",
         "https://help.cosmos.so/en/articles/17508467-cosmos-basics"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "motion",
+        "layout",
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -752,7 +859,13 @@
         "https://kiddopia.com/games",
         "https://kiddopia.com/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation",
+        "recovery",
+        "learning",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -769,7 +882,13 @@
         "https://apps.apple.com/us/app/mockup-ui-ux-design/id1527554407",
         "https://apprime.studio/2025/03/31/mockup-brings-a-revamped-ui-supercharged-symbol-picker-canvas-style-options-more/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "layout",
+        "navigation",
+        "recovery",
+        "documents"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -787,7 +906,14 @@
         "https://pasteapp.io/help/organize-with-pinboards",
         "https://pasteapp.io/updates"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "navigation",
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -806,7 +932,12 @@
         "https://culturedcode.com/things/blog/2026/09/things-for-os-27-and-siri-ai/",
         "https://culturedcode.com/things/blog/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -824,7 +955,15 @@
         "https://help.ulysses.app/en_US/general/keyboard-shortcuts-mac-ipad",
         "https://www.ulysses.app/release-notes/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "layout",
+        "navigation",
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -840,7 +979,15 @@
         "https://apps.apple.com/us/vision/story/id6816272027",
         "https://helpx.adobe.com/premiere/mobile/get-started/workspace-overview.html"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "layout",
+        "navigation",
+        "recovery",
+        "documents",
+        "media",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -856,7 +1003,13 @@
         "https://www.mlb.com/apps/mlb-app-on-xr",
         "https://www.mlb.com/press-release/press-release-major-league-baseball-launches-new-mlb-app-on-apple-vision-pro-to-continue-revolutionizing-the-sports-viewing-experience"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "layout",
+        "recovery",
+        "media",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -873,7 +1026,15 @@
         "https://apps.apple.com/us/app/museas/id6496682427",
         "https://apps.apple.com/us/vision/story/id1874099582"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "typography",
+        "learning",
+        "documents",
+        "media",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -890,7 +1051,11 @@
         "https://help.bevel.health/en/articles/10436609",
         "https://help.bevel.health/en/articles/11583937"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "recovery",
+        "documents"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -907,7 +1072,12 @@
         "https://www.flippinghues.com/moonlitt/press-kit",
         "https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "layout",
+        "navigation",
+        "documents"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -923,7 +1093,14 @@
         "https://stresswatch.app/",
         "https://docs.ideation.love/stresswatch/en/guide/how-to-add-widgets-to-your-phones-home-screen.html"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "motion",
+        "learning",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -939,7 +1116,12 @@
         "https://playcasesolved.com/",
         "https://apps.apple.com/us/app/case-solved-the-london-files/id6769660234"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -957,7 +1139,13 @@
         "https://support.letterboxd.com/hc/en-us/articles/14526601548943-How-do-I-watch-on-my-smart-TV",
         "https://support.letterboxd.com/hc/en-us/articles/14535590768783-Which-devices-can-I-use-to-watch-Letterboxd-Video-Store-rentals"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "layout",
+        "recovery",
+        "documents",
+        "media"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -976,7 +1164,13 @@
         "https://github.com/Automattic/pocket-casts-ios/blob/trunk/Pocket%20Casts%20TV%20App/UI/RootView.swift",
         "https://github.com/Automattic/pocket-casts-ios/blob/trunk/Pocket%20Casts%20TV%20App/UI/AppCoordinator.swift"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation",
+        "recovery",
+        "documents",
+        "media"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -993,7 +1187,11 @@
         "https://brilliant.org/faq/",
         "https://brilliant.org/help/courses-and-curriculum/what-subjects-does-brilliant-teach/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "recovery",
+        "learning"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1010,7 +1208,10 @@
         "https://chilli.club/",
         "https://apps.apple.com/gb/app/chilli-take-climate-action/id1645549437"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "documents"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1026,7 +1227,13 @@
         "https://apps.apple.com/us/app/hearing-buddy-speech-to-text/id6747363502",
         "https://hearingbuddyapp.com/features"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1042,7 +1249,10 @@
         "https://ca.karrotmarket.com/wv/faqs/134",
         "https://www.karrotmarket.com/service/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1057,7 +1267,11 @@
       "urls": [
         "https://apps.apple.com/us/app/setlog-friends-camera/id6587576438"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "learning",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1073,7 +1287,14 @@
         "https://unedo.com/",
         "https://apps.apple.com/us/app/unedo-spanish-games-stories/id6503170902"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "recovery",
+        "learning",
+        "documents",
+        "media"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1088,7 +1309,12 @@
       "urls": [
         "https://apps.apple.com/us/app/ball-x-pit/id6738703497"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "motion",
+        "onboarding",
+        "documents"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1104,7 +1330,14 @@
         "https://apps.apple.com/us/app/dave-the-diver/id6759962259",
         "https://store.steampowered.com/app/1868140/DAVE_THE_DIVER/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation",
+        "typography",
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1119,7 +1352,11 @@
       "urls": [
         "https://apps.apple.com/us/app/gambonanza/id6747752407"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "learning",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1135,7 +1372,11 @@
         "https://apps.apple.com/us/app/aniimo/id6759098797",
         "https://www.aniimo.com/newslist/detail/100064"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "motion",
+        "documents"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1150,7 +1391,10 @@
       "urls": [
         "https://apps.apple.com/us/app/arknights-endfield/id6752642477"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "learning"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1165,7 +1409,10 @@
       "urls": [
         "https://apps.apple.com/us/app/where-winds-meet/id6472396866"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1182,7 +1429,14 @@
         "https://bigwalk.game/faq/",
         "https://bigwalk.game/presskit/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "motion",
+        "navigation",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1198,7 +1452,13 @@
         "https://apps.apple.com/us/app/blue-prince/id6752822014",
         "https://www.blueprincegame.com/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "layout",
+        "navigation",
+        "onboarding",
+        "learning"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1215,7 +1475,14 @@
         "https://crimsondesert.pearlabyss.com/en-us/News/Notice/Detail?_boardNo=40",
         "https://support.pearlabyss.com/crimsondesert/en-US/Faq/Home/Detail?_faqNo=610"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "onboarding",
+        "recovery",
+        "documents",
+        "media",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1230,7 +1497,11 @@
       "urls": [
         "https://apps.apple.com/us/app/cueva-de-las-manos/id6777099953"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "typography",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1245,7 +1516,11 @@
       "urls": [
         "https://apps.apple.com/us/app/ping-pong-club-table-tennis/id6739363110"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "motion",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1261,7 +1536,12 @@
         "https://apps.apple.com/us/app/spatial-ops-campaign-edition/id6742558471",
         "https://www.resolutiongames.com/media-kit-spatialops"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1276,7 +1556,14 @@
       "urls": [
         "https://apps.apple.com/us/app/perchang-world/id6477922353"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "accessibility",
+        "recovery",
+        "learning",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1291,7 +1578,12 @@
       "urls": [
         "https://apps.apple.com/us/app/powerwash-simulator/id6477445344"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1307,7 +1599,10 @@
         "https://apps.apple.com/us/app/pusheens-place/id6502513973",
         "https://livelystudio.com/games/pusheens-place/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1322,7 +1617,13 @@
       "urls": [
         "https://apps.apple.com/us/app/and-roger/id6761811652"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "navigation",
+        "recovery",
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1337,7 +1638,8 @@
       "urls": [
         "https://apps.apple.com/us/app/consume-me/id6769877287"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": []
     },
     {
       "source": "ndlFinalist",
@@ -1352,7 +1654,11 @@
       "urls": [
         "https://apps.apple.com/us/app/pancitomerge/id6759935383"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "learning",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1368,7 +1674,11 @@
         "https://apps.apple.com/us/app/sago-mini-jinjas-garden/id6477492925",
         "https://developer.apple.com/news/?id=3t6o5jec"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "documents",
+        "interaction"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1384,7 +1694,11 @@
         "https://apps.apple.com/us/app/spilled/id6752525411",
         "https://store.steampowered.com/app/2240080/Spilled/"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "recovery",
+        "documents"
+      ]
     },
     {
       "source": "ndlFinalist",
@@ -1399,7 +1713,11 @@
       "urls": [
         "https://apps.apple.com/us/app/tiny-bookshop/id6766267906"
       ],
-      "evidence": "public-documentation-research-not-live-app"
+      "evidence": "public-documentation-research-not-live-app",
+      "derivedTags": [
+        "learning",
+        "documents"
+      ]
     }
   ]
 }
