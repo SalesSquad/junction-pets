@@ -42,3 +42,15 @@ test("refuses tampered content, invalid type, duplicate rows and missing member"
  const wrong=structuredClone(c.items);wrong[0].snapshot.resultDigest="0".repeat(64);
  await assert.rejects(projectResearchTable(await seal(wrong),plan),/binding/);
 });
+
+test("owner-local CLI replays the same evidence projection and refuses invalid input",async()=>{
+ const {spawnSync}=await import("node:child_process");
+ const {fileURLToPath}=await import("node:url");
+ const cli=fileURLToPath(new URL("../scripts/research-table.mjs",import.meta.url));
+ const collection=await seal([await item("a","Count 12 true"),await item("b","Count 15 false")]);
+ const expected=await projectResearchTable(collection,plan);
+ const ok=spawnSync(process.execPath,[cli],{input:JSON.stringify({collection,plan}),encoding:"utf8"});
+ assert.equal(ok.status,0,ok.stderr);assert.deepEqual(JSON.parse(ok.stdout),expected);
+ const bad=spawnSync(process.execPath,[cli],{input:"{}",encoding:"utf8"});
+ assert.equal(bad.status,2);assert.equal(bad.stdout,"");
+});
