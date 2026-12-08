@@ -17,7 +17,7 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
@@ -34,6 +34,11 @@ add("butler_public_brief","Local lexical research brief over explicitly supplied
 add("butler_public_delta","Compare exact retained public provider capture pairs for same query, separate observed content and selection differences. No real-world time or change proof.",schema({before:obj,after:obj},["before","after"]),comparePublicCaptureBriefs);
 add("butler_withdraw_evidence","Inspect dependence on selected retained citations or captured tasks without asserting causality.",schema({collection:obj,plan:obj,withdrawal:obj},["collection","plan","withdrawal"]),a=>{permit(exact(a,"collection,plan,withdrawal"));return withdrawResearchEvidence(a.collection,a.plan,a.withdrawal);});
 add("butler_public_fields","Evaluate explicit typed selections from retained public provider capture; preserve conflicting and missing values.",schema({captureInput:obj,fields:{type:"array",minItems:1,maxItems:16,items:obj}},["captureInput","fields"]),reviewPublicFieldProposals);
+if(args["local-source-audit"]===true){
+ const {auditLocalSources,replayLocalSourceAudit}=await import("../src/research/localSourceAudit.mjs");
+ add("butler_local_source_audit","Audit explicitly supplied pinned local document bytes and caller-selected literal spans; return advisory EN/FI source choices, conflict and unknown. No file access, provider calls or inference.",schema({input:obj},["input"]),a=>{permit(exact(a,"input"));return auditLocalSources(a.input);});
+ add("butler_local_source_replay","Replay one existing local source audit from the same caller-supplied bytes, with exact evidence checks. No provider, persistence or human approval.",schema({input:obj,audit:obj},["input","audit"]),a=>{permit(exact(a,"input,audit"));return replayLocalSourceAudit(a.input,a.audit);});
+}
 if(noteMemory){
  add("butler_remember","Explicitly retain reviewed owner-private research note and source hashes in configured existing task DB. No provider body retained.",schema({captureInput:obj,expectedBriefDigest:str,note:{type:"string",maxLength:2000},retention:{const:"reviewed-public-metadata-and-owner-note"}},["captureInput","expectedBriefDigest","note","retention"]),noteMemory.retain);
  add("butler_recall","Recall local owner-reviewed advisory notes; source freshness and truth not established.",schema({query:str,limit:{type:"integer",minimum:1,maximum:20}},["query","limit"]),noteMemory.recall);
