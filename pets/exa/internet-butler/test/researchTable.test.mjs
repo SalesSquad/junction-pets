@@ -32,6 +32,7 @@ test("refuses tampered content, invalid type, duplicate rows and missing member"
  const c=await seal([await item("a","Count 12 true"),await item("b","Count 15 false")]);
  for(const transform of [
   p=>p.rows[0].cells[0].selections[0].start=0,
+  p=>p.rows[0].cells[0].selections[0].end=7,
   p=>p.rows[0].cells[0].selections[0].taskId="missing",
   p=>p.rows.push(structuredClone(p.rows[0])),
   p=>p.rows[0].cells[0].selections[0].end=100
