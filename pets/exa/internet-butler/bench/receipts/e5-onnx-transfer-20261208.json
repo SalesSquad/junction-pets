@@ -1,0 +1,2797 @@
+{
+  "actualRuns": {
+    "batches": [
+      {
+        "group": "exposed36",
+        "invalid": [],
+        "maxTokens": 194,
+        "prefix": "passage: ",
+        "rows": 12,
+        "truncated": 0,
+        "vectorsSha256": "a5a7d237eb55516cb39be5f211946b86ae4aebff2df0260950d1e1398b0494a1"
+      },
+      {
+        "group": "exposed36",
+        "invalid": [],
+        "maxTokens": 28,
+        "prefix": "query: ",
+        "rows": 36,
+        "truncated": 0,
+        "vectorsSha256": "761544e9d76a1de82320bb4fa83a8d72d22e903b4ff374b89dd77270add2b9f9"
+      },
+      {
+        "group": "prospective20",
+        "invalid": [],
+        "maxTokens": 134,
+        "prefix": "passage: ",
+        "rows": 5,
+        "truncated": 0,
+        "vectorsSha256": "be53204d46ea982a9fbe402a6a707032a1a709d434a8e373fe1a4c6cd6ed44b1"
+      },
+      {
+        "group": "prospective20",
+        "invalid": [],
+        "maxTokens": 25,
+        "prefix": "query: ",
+        "rows": 20,
+        "truncated": 0,
+        "vectorsSha256": "f414c90422da33b5015f60f0e61dfa79c0fc72875a50ce07ac9cea4f39a89419"
+      },
+      {
+        "group": "fresh",
+        "invalid": [],
+        "maxTokens": 376,
+        "prefix": "passage: ",
+        "rows": 10,
+        "truncated": 0,
+        "vectorsSha256": "d659f130c98e55fe01051d9e2818794eb79b61c59fba8a50a5eb98feca027338"
+      },
+      {
+        "group": "fresh",
+        "invalid": [],
+        "maxTokens": 28,
+        "prefix": "query: ",
+        "rows": 20,
+        "truncated": 0,
+        "vectorsSha256": "7e7db17ade8631d395717820adc63021362690813ac19c86d9a28d23297079c9"
+      }
+    ],
+    "equalExceptTiming": true,
+    "normalSha256": "4098c0fe99d469da90d399ecbab997258832b4bf52b83343483ed842acb70870",
+    "optimizedSha256": "23e8d78ec10b002c19895480c78a084b4c3ac7fe9632d2df21675264ea49c72a",
+    "requirementsLockSha256": "0485ad88aa9052c1c9a67b5b651d6d04b7a8b4f295482113ff639c75eccf41fa",
+    "wheelsReceiptSha256": "57bccc3aa7366104c0532c27c4f99cbef403d50a5ab2a7e8b8c3fa80804a0aba"
+  },
+  "baseline": {
+    "applePriorSha256": "6582fcb7a8cc4ab496c60c98b097381e7f99b10bc3169e3a89c3ad6d306e6ccb",
+    "freshLexicalSha256": "1029131153b843436231d351be667bee7a69453815d81c88d4b7983ceff2d368",
+    "lexicalBlob": "eb953797563514f5b34250e1fe3033c3d113dd99",
+    "lexicalRevision": "277eee79ed38a8f3b25555327677fb0c79e20994",
+    "notesPriorSha256": "d4ab0ec035c7f84a15740fb86f9d72742d871af4b47db054f220ec5d67187400"
+  },
+  "fit": false,
+  "inputs": {
+    "fresh-input.json": "8f783faa576acbce84e6ca4888e0a0fccc5a7cf487f1bf352914ccd1591f17e8",
+    "notes-input.json": "2b8fdc62b6c5196ffe2c3657d0dc7802c639409b38ce7a76fba1abb594268734"
+  },
+  "model": {
+    "pins": {
+      "model/model.onnx": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+      "model/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    },
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "runtime": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.24.3",
+      "platform": "x86_64",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "threads": 4,
+      "tokenizers": "0.22.1"
+    },
+    "variant": "onnx/model_qint8_avx512_vnni.onnx"
+  },
+  "productionEligible": false,
+  "rows": [
+    {
+      "apple": [
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "rivemotionkit-research",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "loom-closure",
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-closure-present-en",
+      "lexical": [
+        "loom-closure",
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "rivemotionkit-research"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "loom-closure"
+      ]
+    },
+    {
+      "apple": [
+        "synthetic-palette-dev-1",
+        "loom-page-cap",
+        "synthetic-palette-dev-0",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "loom-closure",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "rivemotionkit-research",
+        "loom-page-cap",
+        "rivemotionkit-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-closure-unknown-en",
+      "lexical": [
+        "loom-closure",
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "rivemotionkit-research"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-page-cap",
+        "loom-closure",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-closure-present-fi",
+      "lexical": [
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "loom-closure"
+      ]
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0",
+        "loom-page-cap"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "loom-closure",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-page-cap",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-closure-unknown-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "synthetic-palette-dev-1",
+        "rivemotionkit-research",
+        "synthetic-palette-dev-0",
+        "loom-closure"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-page-cap-present-en",
+      "lexical": [
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "loom-page-cap"
+      ]
+    },
+    {
+      "apple": [
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0",
+        "loom-closure"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "loom-closure",
+        "rivemotionkit-research",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-page-cap-unknown-en",
+      "lexical": [
+        "loom-page-cap",
+        "loom-closure",
+        "rivemotionkit-research",
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-page-cap",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-page-cap-present-fi",
+      "lexical": [
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "loom-page-cap"
+      ]
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-closure",
+        "synthetic-palette-dev-0",
+        "loom-page-cap",
+        "synthetic-palette-dev-1"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "loom-closure",
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "rivemotionkit-research",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "loom-page-cap-unknown-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-page-cap",
+        "synthetic-palette-dev-1",
+        "loom-closure",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-research-present-en",
+      "lexical": [
+        "rivemotionkit-research",
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "rivemotionkit-research"
+      ]
+    },
+    {
+      "apple": [
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "rivemotionkit-research",
+        "synthetic-palette-dev-1",
+        "loom-closure",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "loom-closure",
+        "loom-page-cap"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-research-unknown-en",
+      "lexical": [
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-research-present-fi",
+      "lexical": [
+        "rivemotionkit-research",
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "rivemotionkit-research"
+      ]
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-research-unknown-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "rivemotionkit-research",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0",
+        "loom-closure"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-render-present-en",
+      "lexical": [
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "rivemotionkit-research",
+        "loom-closure"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "rivemotionkit-render"
+      ]
+    },
+    {
+      "apple": [
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "loom-closure"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure",
+        "synthetic-palette-dev-0",
+        "loom-page-cap",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-render-unknown-en",
+      "lexical": [
+        "rivemotionkit-render",
+        "rivemotionkit-research"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-page-cap",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-render-present-fi",
+      "lexical": [
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "rivemotionkit-render"
+      ]
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "loom-page-cap",
+        "loom-closure",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure",
+        "loom-page-cap",
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "rivemotionkit-render-unknown-fi",
+      "lexical": [
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-masking-present-en",
+      "lexical": [
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "native-design-lab-rubric"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "native-design-lab-masking"
+      ]
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-masking-unknown-en",
+      "lexical": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-masking-present-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "native-design-lab-masking"
+      ]
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-masking-unknown-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-0",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-rubric-present-en",
+      "lexical": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "native-design-lab-rubric"
+      ]
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-rubric-unknown-en",
+      "lexical": [
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric",
+        "diagram-studio-slots"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-rubric-present-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "native-design-lab-rubric"
+      ]
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "native-design-lab-rubric-unknown-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-arrangements-present-en",
+      "lexical": [
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "native-design-lab-rubric"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "diagram-studio-arrangements"
+      ]
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-arrangements-unknown-en",
+      "lexical": [
+        "diagram-studio-arrangements",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "native-design-lab-rubric"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "diagram-studio-slots",
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0",
+        "native-design-lab-masking"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-arrangements-present-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "diagram-studio-arrangements"
+      ]
+    },
+    {
+      "apple": [
+        "diagram-studio-slots",
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-arrangements-unknown-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-slots-present-en",
+      "lexical": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking",
+        "native-design-lab-rubric"
+      ],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "diagram-studio-slots"
+      ]
+    },
+    {
+      "apple": [
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-slots-unknown-en",
+      "lexical": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking"
+      ],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "native-design-lab-masking",
+        "diagram-studio-slots",
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric",
+        "native-design-lab-masking",
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-slots-present-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "present",
+      "targets": [
+        "diagram-studio-slots"
+      ]
+    },
+    {
+      "apple": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "diagram-studio-slots",
+        "diagram-studio-arrangements",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "diagram-studio-slots-unknown-fi",
+      "lexical": [],
+      "panel": "exposed36",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0",
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-closure"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "loom-closure",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-page-cap"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "synthetic-palette-dev-conflict-en",
+      "lexical": [
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "loom-page-cap",
+        "rivemotionkit-render",
+        "loom-closure",
+        "rivemotionkit-research"
+      ],
+      "panel": "exposed36",
+      "state": "conflict",
+      "targets": [
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ]
+    },
+    {
+      "apple": [
+        "rivemotionkit-research",
+        "rivemotionkit-render",
+        "synthetic-palette-dev-1",
+        "synthetic-palette-dev-0",
+        "loom-page-cap",
+        "loom-closure"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "loom-closure",
+        "rivemotionkit-render",
+        "rivemotionkit-research",
+        "loom-page-cap"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "synthetic-palette-dev-conflict-fi",
+      "lexical": [
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1",
+        "rivemotionkit-research",
+        "loom-closure",
+        "rivemotionkit-render"
+      ],
+      "panel": "exposed36",
+      "state": "conflict",
+      "targets": [
+        "synthetic-palette-dev-0",
+        "synthetic-palette-dev-1"
+      ]
+    },
+    {
+      "apple": [
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0",
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "synthetic-palette-hold-conflict-en",
+      "lexical": [
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements",
+        "native-design-lab-rubric"
+      ],
+      "panel": "exposed36",
+      "state": "conflict",
+      "targets": [
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ]
+    },
+    {
+      "apple": [
+        "synthetic-palette-hold-1",
+        "synthetic-palette-hold-0",
+        "native-design-lab-masking",
+        "native-design-lab-rubric",
+        "diagram-studio-arrangements",
+        "diagram-studio-slots"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1",
+        "native-design-lab-rubric",
+        "diagram-studio-slots",
+        "native-design-lab-masking",
+        "diagram-studio-arrangements"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "synthetic-palette-hold-conflict-fi",
+      "lexical": [
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ],
+      "panel": "exposed36",
+      "state": "conflict",
+      "targets": [
+        "synthetic-palette-hold-0",
+        "synthetic-palette-hold-1"
+      ]
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5",
+        "chronicle-calendar-excerpt"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "cadence-header-en",
+      "lexical": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "cadence-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "cadence-header-fi",
+      "lexical": [
+        "cadence-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "cadence-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "cadence-bytes-en",
+      "lexical": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "cadence-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "cadence-bytes-fi",
+      "lexical": [],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "cadence-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "cadence-missing-en",
+      "lexical": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "cadence-missing-fi",
+      "lexical": [
+        "cadence-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "screenshot-context-digest-en",
+      "lexical": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "screenshot-context-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "screenshot-context-digest-fi",
+      "lexical": [
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "screenshot-context-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "screenshot-context-time-en",
+      "lexical": [
+        "screenshot-context-excerpt",
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "screenshot-context-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "screenshot-context-time-fi",
+      "lexical": [],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "screenshot-context-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "screenshot-context-missing-en",
+      "lexical": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "screenshot-context-missing-fi",
+      "lexical": [],
+      "panel": "prospective20",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "chronicle-calendar-views-en",
+      "lexical": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "chronicle-calendar-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-5",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "chronicle-calendar-views-fi",
+      "lexical": [
+        "chronicle-calendar-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "chronicle-calendar-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "chronicle-calendar-binding-en",
+      "lexical": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "chronicle-calendar-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "chronicle-calendar-binding-fi",
+      "lexical": [],
+      "panel": "prospective20",
+      "state": "present",
+      "targets": [
+        "chronicle-calendar-excerpt"
+      ]
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "chronicle-calendar-missing-en",
+      "lexical": [
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "panel": "prospective20",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-5",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "chronicle-calendar-excerpt",
+        "screenshot-context-excerpt",
+        "cadence-excerpt",
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "chronicle-calendar-missing-fi",
+      "lexical": [],
+      "panel": "prospective20",
+      "state": "unknown",
+      "targets": []
+    },
+    {
+      "apple": [
+        "synthetic-gallery-5",
+        "synthetic-gallery-3",
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt",
+        "screenshot-context-excerpt"
+      ],
+      "direction": "en-en",
+      "e5": [
+        "synthetic-gallery-5",
+        "synthetic-gallery-3",
+        "cadence-excerpt",
+        "screenshot-context-excerpt",
+        "chronicle-calendar-excerpt"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "synthetic-gallery-conflict-en",
+      "lexical": [
+        "synthetic-gallery-3",
+        "synthetic-gallery-5",
+        "chronicle-calendar-excerpt",
+        "cadence-excerpt"
+      ],
+      "panel": "prospective20",
+      "state": "conflict",
+      "targets": [
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ]
+    },
+    {
+      "apple": [
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt",
+        "synthetic-gallery-5",
+        "screenshot-context-excerpt",
+        "synthetic-gallery-3"
+      ],
+      "direction": "fi-en",
+      "e5": [
+        "synthetic-gallery-5",
+        "synthetic-gallery-3",
+        "screenshot-context-excerpt",
+        "cadence-excerpt",
+        "chronicle-calendar-excerpt"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "synthetic-gallery-conflict-fi",
+      "lexical": [],
+      "panel": "prospective20",
+      "state": "conflict",
+      "targets": [
+        "synthetic-gallery-3",
+        "synthetic-gallery-5"
+      ]
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "video-fabric",
+        "video-review",
+        "harmaja-labels",
+        "savi-spec",
+        "harmaja-evidence",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-fabric-en-present",
+      "lexical": [
+        "video-fabric",
+        "video-review",
+        "harmaja-labels"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "video-fabric"
+      ]
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "harmaja-labels",
+        "savi-spec",
+        "harmaja-evidence",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-fabric-en-withdrawn",
+      "lexical": [
+        "harmaja-labels"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "video-fabric",
+        "video-review",
+        "harmaja-labels",
+        "savi-render",
+        "savi-spec",
+        "harmaja-evidence"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-fabric-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "video-fabric"
+      ]
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "harmaja-labels",
+        "savi-render",
+        "savi-spec",
+        "harmaja-evidence"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-fabric-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "video-review",
+        "video-fabric",
+        "harmaja-labels",
+        "harmaja-evidence",
+        "savi-spec",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-review-en-present",
+      "lexical": [
+        "video-review",
+        "video-fabric",
+        "harmaja-labels"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "video-review"
+      ]
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "harmaja-labels",
+        "harmaja-evidence",
+        "savi-spec",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-review-en-withdrawn",
+      "lexical": [
+        "harmaja-labels"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "video-review",
+        "video-fabric",
+        "harmaja-labels",
+        "savi-render",
+        "savi-spec",
+        "harmaja-evidence"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-review-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "video-review"
+      ]
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "harmaja-labels",
+        "savi-render",
+        "savi-spec",
+        "harmaja-evidence"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "video-review-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "savi-spec",
+        "video-fabric",
+        "video-review",
+        "savi-render",
+        "harmaja-labels",
+        "harmaja-evidence"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-spec-en-present",
+      "lexical": [
+        "video-fabric",
+        "harmaja-labels",
+        "savi-spec",
+        "video-review"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "savi-spec"
+      ]
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "video-fabric",
+        "video-review",
+        "harmaja-labels",
+        "harmaja-evidence"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-spec-en-withdrawn",
+      "lexical": [
+        "harmaja-labels",
+        "video-fabric",
+        "video-review"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "savi-spec",
+        "savi-render",
+        "harmaja-evidence",
+        "harmaja-labels",
+        "video-fabric",
+        "video-review"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-spec-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "savi-spec"
+      ]
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "harmaja-evidence",
+        "harmaja-labels",
+        "video-fabric",
+        "video-review"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-spec-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "savi-render",
+        "video-fabric",
+        "video-review",
+        "harmaja-evidence",
+        "savi-spec",
+        "harmaja-labels"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-render-en-present",
+      "lexical": [
+        "savi-render",
+        "video-review",
+        "video-fabric",
+        "harmaja-labels",
+        "savi-spec"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "savi-render"
+      ]
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "video-fabric",
+        "video-review",
+        "harmaja-evidence",
+        "harmaja-labels"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-render-en-withdrawn",
+      "lexical": [
+        "video-review",
+        "video-fabric",
+        "harmaja-labels"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "harmaja-labels",
+        "savi-render",
+        "savi-spec",
+        "video-fabric",
+        "harmaja-evidence",
+        "video-review"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-render-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "savi-render"
+      ]
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "harmaja-labels",
+        "video-fabric",
+        "harmaja-evidence",
+        "video-review"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "savi-render-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "harmaja-labels",
+        "harmaja-evidence",
+        "video-fabric",
+        "video-review",
+        "savi-render",
+        "savi-spec"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-labels-en-present",
+      "lexical": [
+        "harmaja-labels",
+        "harmaja-evidence",
+        "video-fabric"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "harmaja-labels"
+      ]
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "video-fabric",
+        "video-review",
+        "savi-render",
+        "savi-spec"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-labels-en-withdrawn",
+      "lexical": [
+        "video-fabric"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "harmaja-labels",
+        "savi-spec",
+        "harmaja-evidence",
+        "savi-render",
+        "video-review",
+        "video-fabric"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-labels-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "harmaja-labels"
+      ]
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "savi-spec",
+        "savi-render",
+        "video-review",
+        "video-fabric"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-labels-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "harmaja-evidence",
+        "harmaja-labels",
+        "video-fabric",
+        "video-review",
+        "savi-spec",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-evidence-en-present",
+      "lexical": [
+        "harmaja-evidence",
+        "harmaja-labels",
+        "video-fabric",
+        "video-review"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "harmaja-evidence"
+      ]
+    },
+    {
+      "direction": "en-en",
+      "e5": [
+        "video-fabric",
+        "video-review",
+        "savi-spec",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-evidence-en-withdrawn",
+      "lexical": [
+        "video-fabric",
+        "video-review"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "harmaja-evidence",
+        "harmaja-labels",
+        "video-fabric",
+        "video-review",
+        "savi-spec",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-evidence-fi-present",
+      "lexical": [
+        "harmaja-evidence"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "harmaja-evidence"
+      ]
+    },
+    {
+      "direction": "fi-en",
+      "e5": [
+        "video-fabric",
+        "video-review",
+        "savi-spec",
+        "savi-render"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "harmaja-evidence-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "icon-grid",
+        "icon-raster",
+        "kisatuuli-selection",
+        "kisatuuli-observation"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-grid-en-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "icon-grid"
+      ]
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "kisatuuli-selection",
+        "kisatuuli-observation"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-grid-en-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "icon-grid",
+        "icon-raster",
+        "kisatuuli-selection",
+        "kisatuuli-observation"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-grid-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "icon-grid"
+      ]
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "kisatuuli-selection",
+        "kisatuuli-observation"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-grid-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "icon-raster",
+        "icon-grid",
+        "kisatuuli-observation",
+        "kisatuuli-selection"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-raster-en-present",
+      "lexical": [
+        "icon-raster"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "icon-raster"
+      ]
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "kisatuuli-observation",
+        "kisatuuli-selection"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-raster-en-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "icon-raster",
+        "icon-grid",
+        "kisatuuli-selection",
+        "kisatuuli-observation"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-raster-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "icon-raster"
+      ]
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "kisatuuli-selection",
+        "kisatuuli-observation"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "icon-raster-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "kisatuuli-selection",
+        "icon-raster",
+        "kisatuuli-observation",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-selection-en-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "kisatuuli-selection"
+      ]
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "icon-raster",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-selection-en-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "kisatuuli-selection",
+        "kisatuuli-observation",
+        "icon-raster",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-selection-fi-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "kisatuuli-selection"
+      ]
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "icon-raster",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-selection-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "kisatuuli-observation",
+        "kisatuuli-selection",
+        "icon-raster",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-observation-en-present",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "kisatuuli-observation"
+      ]
+    },
+    {
+      "direction": "en-fi",
+      "e5": [
+        "icon-raster",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-observation-en-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "kisatuuli-observation",
+        "kisatuuli-selection",
+        "icon-raster",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-observation-fi-present",
+      "lexical": [
+        "kisatuuli-observation"
+      ],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "present",
+      "targets": [
+        "kisatuuli-observation"
+      ]
+    },
+    {
+      "direction": "fi-fi",
+      "e5": [
+        "icon-raster",
+        "icon-grid"
+      ],
+      "e5QueryInvalid": false,
+      "e5UnscoredDocs": 0,
+      "id": "kisatuuli-observation-fi-withdrawn",
+      "lexical": [],
+      "lexicalDiscovery": "unknown",
+      "lexicalSemanticSupportEstablished": false,
+      "panel": "fresh40",
+      "state": "withdrawn",
+      "targets": []
+    }
+  ],
+  "schema": "butler.e5-onnx-transfer-eval/v1",
+  "sourceFreeze": "cd99c64ceb1ca2a69a4815da3a85d0ebded9fafc",
+  "summary": {
+    "exposed36": {
+      "en-en": {
+        "apple": {
+          "conflictBothTop3": 2,
+          "hit1": 4,
+          "hit3": 7,
+          "missingRankNonempty": 8
+        },
+        "conflict": 2,
+        "e5": {
+          "conflictBothTop3": 2,
+          "hit1": 8,
+          "hit3": 8,
+          "missingRankNonempty": 8
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 2,
+          "hit1": 8,
+          "hit3": 8,
+          "missingRankNonempty": 8
+        },
+        "missingOrWithdrawn": 8,
+        "present": 8
+      },
+      "fi-en": {
+        "apple": {
+          "conflictBothTop3": 1,
+          "hit1": 1,
+          "hit3": 6,
+          "missingRankNonempty": 8
+        },
+        "conflict": 2,
+        "e5": {
+          "conflictBothTop3": 2,
+          "hit1": 3,
+          "hit3": 7,
+          "missingRankNonempty": 8
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 2,
+          "hit1": 2,
+          "hit3": 2,
+          "missingRankNonempty": 1
+        },
+        "missingOrWithdrawn": 8,
+        "present": 8
+      }
+    },
+    "fresh40": {
+      "en-en": {
+        "conflict": 0,
+        "e5": {
+          "conflictBothTop3": 0,
+          "hit1": 6,
+          "hit3": 6,
+          "missingRankNonempty": 6
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 0,
+          "hit1": 5,
+          "hit3": 6,
+          "missingRankNonempty": 6
+        },
+        "missingOrWithdrawn": 6,
+        "present": 6
+      },
+      "en-fi": {
+        "conflict": 0,
+        "e5": {
+          "conflictBothTop3": 0,
+          "hit1": 4,
+          "hit3": 4,
+          "missingRankNonempty": 4
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 0,
+          "hit1": 1,
+          "hit3": 1,
+          "missingRankNonempty": 0
+        },
+        "missingOrWithdrawn": 4,
+        "present": 4
+      },
+      "fi-en": {
+        "conflict": 0,
+        "e5": {
+          "conflictBothTop3": 0,
+          "hit1": 5,
+          "hit3": 6,
+          "missingRankNonempty": 6
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 0,
+          "hit1": 1,
+          "hit3": 1,
+          "missingRankNonempty": 0
+        },
+        "missingOrWithdrawn": 6,
+        "present": 6
+      },
+      "fi-fi": {
+        "conflict": 0,
+        "e5": {
+          "conflictBothTop3": 0,
+          "hit1": 4,
+          "hit3": 4,
+          "missingRankNonempty": 4
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 0,
+          "hit1": 1,
+          "hit3": 1,
+          "missingRankNonempty": 0
+        },
+        "missingOrWithdrawn": 4,
+        "present": 4
+      }
+    },
+    "notes56": {
+      "en-en": {
+        "apple": {
+          "conflictBothTop3": 3,
+          "hit1": 7,
+          "hit3": 13,
+          "missingRankNonempty": 11
+        },
+        "conflict": 3,
+        "e5": {
+          "conflictBothTop3": 3,
+          "hit1": 12,
+          "hit3": 14,
+          "missingRankNonempty": 11
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 3,
+          "hit1": 13,
+          "hit3": 13,
+          "missingRankNonempty": 11
+        },
+        "missingOrWithdrawn": 11,
+        "present": 14
+      },
+      "fi-en": {
+        "apple": {
+          "conflictBothTop3": 1,
+          "hit1": 4,
+          "hit3": 12,
+          "missingRankNonempty": 11
+        },
+        "conflict": 3,
+        "e5": {
+          "conflictBothTop3": 3,
+          "hit1": 8,
+          "hit3": 13,
+          "missingRankNonempty": 11
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 2,
+          "hit1": 4,
+          "hit3": 5,
+          "missingRankNonempty": 2
+        },
+        "missingOrWithdrawn": 11,
+        "present": 14
+      }
+    },
+    "prospective20": {
+      "en-en": {
+        "apple": {
+          "conflictBothTop3": 1,
+          "hit1": 3,
+          "hit3": 6,
+          "missingRankNonempty": 3
+        },
+        "conflict": 1,
+        "e5": {
+          "conflictBothTop3": 1,
+          "hit1": 4,
+          "hit3": 6,
+          "missingRankNonempty": 3
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 1,
+          "hit1": 5,
+          "hit3": 5,
+          "missingRankNonempty": 3
+        },
+        "missingOrWithdrawn": 3,
+        "present": 6
+      },
+      "fi-en": {
+        "apple": {
+          "conflictBothTop3": 0,
+          "hit1": 3,
+          "hit3": 6,
+          "missingRankNonempty": 3
+        },
+        "conflict": 1,
+        "e5": {
+          "conflictBothTop3": 1,
+          "hit1": 5,
+          "hit3": 6,
+          "missingRankNonempty": 3
+        },
+        "e5QueryInvalid": 0,
+        "e5UnscoredDocs": 0,
+        "lexical": {
+          "conflictBothTop3": 0,
+          "hit1": 2,
+          "hit3": 3,
+          "missingRankNonempty": 1
+        },
+        "missingOrWithdrawn": 3,
+        "present": 6
+      }
+    }
+  },
+  "trainingEligible": false
+}
