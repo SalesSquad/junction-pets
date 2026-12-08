@@ -57,11 +57,58 @@ export function renderDesignReport(report) {
   lines.push('## Scope and uncertainty','', ...report.limitations.map(x=>'- '+x),'');
   return lines.join('\n');
 }
+
+const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[c]);
+function sourceText(value) {
+  // Only exact existing owner source links from the dated dossier become anchors.
+  let out='', at=0;
+  const re=/\[([^\]]+)\]\((https:\/\/github\.com\/SalesSquad\/[A-Za-z0-9._/#-]+)\)/g;
+  for (const m of value.matchAll(re)) {
+    out+=escapeHtml(value.slice(at,m.index))+'<a href="'+escapeHtml(m[2])+'">'+escapeHtml(m[1])+'</a>';
+    at=m.index+m[0].length;
+  }
+  return out+escapeHtml(value.slice(at));
+}
+export function renderDesignResearchHtml(report) {
+  const grouped=Object.entries(TOPICS).filter(([k])=>k!=='all')
+    .map(([key,subjects])=>[key,report.records.filter(r=>subjects.includes(r.subject))])
+    .filter(([,rows])=>rows.length);
+  // Motion and design overlap intentionally. Render each record only once.
+  const emitted=new Set();
+  const sections=grouped.map(([key,rows])=>{
+    const cards=rows.filter(r=>!emitted.has(r.subject)).map(r=>{
+      emitted.add(r.subject);
+      return '<article><h3>'+escapeHtml(r.subject)+'</h3><p><strong>Observed</strong> '+sourceText(r.observation)+
+        '</p><p class="boundary"><strong>Remaining evidence</strong> '+sourceText(r.limitation)+'</p></article>';
+    });
+    return cards.length?'<section id="'+key+'"><h2>'+escapeHtml(key[0].toUpperCase()+key.slice(1))+'</h2>'+cards.join('')+'</section>':'';
+  }).filter(Boolean);
+  const nav=grouped.filter(([key])=>sections.some(s=>s.includes('id="'+key+'"')))
+    .map(([key])=>'<a href="#'+key+'">'+escapeHtml(key)+'</a>').join('');
+  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'+
+    '<title>Butler · Design research</title><style>'+
+    '*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:#202722;font:17px/1.6 system-ui,sans-serif}'+
+    'main{max-width:880px;padding:clamp(20px,5vw,64px);margin:auto}header{border-bottom:1px solid #b5b9aa;padding-bottom:1.5rem}'+
+    'h1{font:600 clamp(2rem,6vw,3.7rem)/1.04 Georgia,serif;letter-spacing:-.035em;margin:.4em 0}'+
+    'h2{font:600 1.65rem/1.2 Georgia,serif;margin:2rem 0 1rem}h3{font-size:1.1rem;margin:0 0 .75rem}'+
+    'nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}nav a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .8rem;border:1px solid #728374;border-radius:6px}'+
+    'a{color:#185741;text-underline-offset:3px}a:focus-visible{outline:3px solid #914c15;outline-offset:3px}article{background:#fffdf8;border:1px solid #cbd1c4;padding:1.2rem;margin-bottom:1rem;border-radius:10px}'+
+    '.boundary{border-left:3px solid #977545;padding-left:1rem;color:#494132;margin-bottom:0}strong{color:#202722}.meta{overflow-wrap:anywhere;color:#47544a;font-size:.9rem}'+
+    '</style><main><header><div class="meta">BUTLER / ORIGINAL DESIGN EVIDENCE</div><h1>Research, with its limits visible.</h1>'+
+    '<p>'+report.records.length+' research topics · '+report.references.length+' source references · '+escapeHtml(report.sourceDate)+'</p>'+
+    '<p class="meta">Offline source snapshot, SHA-256 '+escapeHtml(report.sourceSha256)+'</p></header>'+
+    '<nav aria-label="Research sections">'+nav+'</nav>'+sections.join('')+
+    '<section><h2>Scope and uncertainty</h2><ul>'+report.limitations.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></section></main></html>';
+}
+
 function main(args) {
-  if (args.length > 2) throw new Error('Usage: design-research-report.mjs [all|design|motion|documents|discovery] [markdown|json]');
+  if (args.length > 2) throw new Error('Usage: design-research-report.mjs [all|design|motion|documents|discovery] [markdown|json|html]');
   const [topic='all', format='markdown']=args;
-  if (!['markdown','json'].includes(format)) throw new Error('Unknown report format');
+  if (!['markdown','json','html'].includes(format)) throw new Error('Unknown report format');
   const result=productDesignReport(readFileSync(SOURCE,'utf8'),topic);
-  process.stdout.write(format==='json' ? JSON.stringify(result,null,2)+'\n' : renderDesignReport(result));
+  process.stdout.write(format==='json' ? JSON.stringify(result,null,2)+'\n' : format==='html' ? renderDesignResearchHtml(result) : renderDesignReport(result));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));
