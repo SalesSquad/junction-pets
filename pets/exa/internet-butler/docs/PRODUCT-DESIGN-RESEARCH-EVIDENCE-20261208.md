@@ -39,3 +39,15 @@ The same reader now exports a detached human-readable HTML research view: `node 
 
 ## Dated public research reference catalog
 The [eight approved public bibliographic references](product-design-public-reference-catalog.json) cover WCAG 2.2, Apple native accessibility and reduced motion, DTCG format/color/resolver and Playwright accessibility. Actual public search metadata observed 8 Dec; original author summaries, no full-text or current live retrieval claim. Local exact fixed-topic bilingual metadata matching: `node scripts/design-research-references.mjs "vähennetty liike"`; unmatched topics return no_catalog_match. Actual UpCloud CI01 job ddef9527f1faee72 at 5c2b88f40fa0fafc3525b1f4c793cd8d673c4d8d exit0: 9/9 combined report/reference tests, eight authored matching cases, two no-hit controls and malformed/duplicate reference refusals. Actual command returned two relevant Apple metadata hits and unrelated query empty. Neither these exposed fixtures nor the dated eight-record catalog represents search parity, language model training or live source coverage.
+
+## Working public metadata acquisition and combined research view
+Use selected fixed user-initiated design subjects accessibility, design-tokens, motion only; [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) and [Finna API](https://www.kiwi.fi/spaces/Finna/pages/53839221/Finna%2BAPI%2Bin%2BEnglish) public bibliographic metadata, [Finna terms](https://www.kiwi.fi/spaces/Finna/pages/53839699/Finna%2BAPI%2BTerms%2Bof%2BUse). No API key, paid call, personal data, external action, article text, assets or recurring crawler. Two reads only, maximum eight records each; unknown dates and unavailable source statuses retained. Metadata rights do not confer full-text/image rights.
+
+```sh
+node scripts/design-scholarly-bibliography.mjs accessibility
+node scripts/design-research-workstation.mjs motion html > report.html
+node scripts/design-research-workstation.mjs design-tokens json
+node --test bench/design-research-{report,references,workstation}.test.mjs bench/design-scholarly-bibliography.test.mjs
+```
+
+Actual UpCloud CI01 efa813bd51af40a3 at d617fd5e57d44e3e148bb2995f1fb80cf89770cf, exit0, 12/12 tests, real accessibility topic Crossref 8 and Finna 8 metadata records returned from official providers. Crossref returned several similarly titled standards with distinct DOI and unknown dates; retain as separate records, no relevance or semantic claim. Combined source 4cd9ecca1fcc2d991c89db792f42495f59970c44, CI01 a3744a18769eb1f8 exit0, 13/13 tests, actual live motion topic both providers returned metadata, generated 19 cards (three original research +16 public metadata), 6,697 bytes, SHA-256 e12a20c5e9f9ebed3b8c73d56534723951115f30000c81be28b2a6c9cac506e0. HTML output is a detached reading view, not an actual browser-automation service or browser-render acceptance. No live article full text, source support, 95% parity, ML training, full monorepo or Plugin Creator publication proven.
