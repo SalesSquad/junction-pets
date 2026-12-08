@@ -1,0 +1,1405 @@
+{
+  "schema": "butler.design-reference-projection/v1",
+  "scope": "dated link-only product design reference; no raw images, fulltext, training or visual certification",
+  "sources": {
+    "designOs": {
+      "repo": "SalesSquad/design-os",
+      "revision": "9b6afe8eacc213c611a1af33b09df5edceaa7ec6",
+      "path": "research/reference-sources.json",
+      "blob": "04a2a4b4654f16a08d39eec5f8493283dfe6dc66"
+    },
+    "ndlIos": {
+      "repo": "SalesSquad/NativeDesignLab",
+      "revision": "0c121a240e40ef94acc612b35ccd03e50796ff0f",
+      "path": "References/iOS/references.json",
+      "blob": "97197b7528c3767e51a8cda9bdc10e43454b61d4"
+    },
+    "ndlFinalist": {
+      "repo": "SalesSquad/NativeDesignLab",
+      "revision": "0c121a240e40ef94acc612b35ccd03e50796ff0f",
+      "path": "References/AppleAppStoreAwards2026/Finalist_Flow_Catalog.json",
+      "blob": "d836417285bab40baaf7901fe52adfe3322fba79"
+    }
+  },
+  "counts": {
+    "designOs": 14,
+    "ndlIos": 25,
+    "ndlFinalist": 45,
+    "records": 84,
+    "distinctLinks": 133
+  },
+  "rows": [
+    {
+      "source": "designOs",
+      "id": "apple-principles",
+      "title": "Apple HIG design principles",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "macos",
+        "ipad",
+        "accessibility",
+        "navigation",
+        "onboarding"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/design-principles"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "apple-layout",
+      "title": "Apple HIG layout",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "macos",
+        "ipad",
+        "responsive",
+        "layout",
+        "dashboard",
+        "accessibility"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/layout"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "apple-materials",
+      "title": "Apple HIG materials",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "macos",
+        "ipad",
+        "motion",
+        "contrast",
+        "navigation",
+        "materials"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/materials"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "apple-accessibility",
+      "title": "Apple HIG accessibility",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "macos",
+        "ipad",
+        "accessibility",
+        "review",
+        "contrast",
+        "interaction"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "apple-design",
+      "title": "Apple design resources",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "macos",
+        "ipad",
+        "components",
+        "typography",
+        "design"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://developer.apple.com/design/"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "pixlpin",
+      "title": "Pixlpin free browsing information",
+      "category": "gallery",
+      "tags": [
+        "ios",
+        "android",
+        "web",
+        "onboarding",
+        "checkout",
+        "navigation",
+        "flows"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://pixlpin.com/articles/free-design-library-real-app-screens"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "mobbin",
+      "title": "Mobbin official reference library",
+      "category": "gallery",
+      "tags": [
+        "ios",
+        "android",
+        "web",
+        "onboarding",
+        "checkout",
+        "navigation",
+        "flows"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://mobbin.com/"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "rico",
+      "title": "RICO research collection",
+      "category": "dataset",
+      "tags": [
+        "android",
+        "ui",
+        "hierarchy",
+        "flows",
+        "research"
+      ],
+      "policy": "hold",
+      "urls": [
+        "https://dev.interactionmining.org/archive/rico"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "uicrit",
+      "title": "UICrit human critiques",
+      "category": "dataset",
+      "tags": [
+        "android",
+        "accessibility",
+        "critique",
+        "research"
+      ],
+      "policy": "hold",
+      "urls": [
+        "https://github.com/google-research-datasets/uicrit"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "screen-annotation",
+      "title": "Screen Annotation research",
+      "category": "dataset",
+      "tags": [
+        "android",
+        "semantic",
+        "annotation",
+        "research"
+      ],
+      "policy": "hold",
+      "urls": [
+        "https://github.com/google-research-datasets/screen_annotation"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "screenref",
+      "title": "ScreenRef GUI grounding",
+      "category": "dataset",
+      "tags": [
+        "desktop",
+        "android",
+        "web",
+        "grounding",
+        "research"
+      ],
+      "policy": "hold",
+      "urls": [
+        "https://huggingface.co/datasets/PrentisAI/ScreenRef"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "ndl-ios-research",
+      "title": "NativeDesignLab iOS research index",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "layout",
+        "navigation",
+        "learning",
+        "productivity",
+        "accessibility"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://github.com/SalesSquad/NativeDesignLab/blob/0c121a240e40ef94acc612b35ccd03e50796ff0f/References/iOS/references.json"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "ndl-finalist-flows",
+      "title": "NativeDesignLab App Store finalist flow catalog",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "macos",
+        "ipad",
+        "flows",
+        "onboarding",
+        "review",
+        "motion",
+        "learning"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://github.com/SalesSquad/NativeDesignLab/blob/0c121a240e40ef94acc612b35ccd03e50796ff0f/References/AppleAppStoreAwards2026/Finalist_Flow_Catalog.json"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "designOs",
+      "id": "ndl-flow-recipes",
+      "title": "NativeDesignLab reusable flow recipes",
+      "category": "guidance",
+      "tags": [
+        "ios",
+        "macos",
+        "ipad",
+        "flows",
+        "capture",
+        "review",
+        "learning",
+        "recovery",
+        "navigation"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://github.com/SalesSquad/NativeDesignLab/blob/0c121a240e40ef94acc612b35ccd03e50796ff0f/References/AppleAppStoreAwards2026/FLOW_INDEX.md"
+      ],
+      "evidence": "source-catalog-metadata"
+    },
+    {
+      "source": "ndlIos",
+      "id": "original-learning-canvas",
+      "title": "Independent fraction-learning workspace",
+      "category": "learning",
+      "tags": [
+        "iOS",
+        "learning"
+      ],
+      "policy": "original-link-only",
+      "urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/layout"
+      ],
+      "evidence": "unreviewed"
+    },
+    {
+      "source": "ndlIos",
+      "id": "brilliant-visual-reasoning",
+      "title": "Brilliant interactive problem practice",
+      "category": "learning",
+      "tags": [
+        "iOS",
+        "learning"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://brilliant.org/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "duolingo-abc-literacy",
+      "title": "Duolingo ABC literacy practice",
+      "category": "learning",
+      "tags": [
+        "iOS",
+        "learning"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://www.duolingo.com/abc"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "speak-voice-practice",
+      "title": "Speak contextual voice practice",
+      "category": "learning",
+      "tags": [
+        "iOS",
+        "learning"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://www.speak.com/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "things-structured-planning",
+      "title": "Things task management",
+      "category": "productivity",
+      "tags": [
+        "iOS",
+        "productivity"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://culturedcode.com/things/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-hig-layout",
+      "title": "Apple HIG: adaptive layout",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/layout"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-liquid-glass",
+      "title": "Apple: Adopting Liquid Glass",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-awards-2026",
+      "title": "Apple Design Awards 2026",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/design/awards/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-awards-2025",
+      "title": "Apple Design Awards 2025",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/design/awards/2025/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-tca",
+      "title": "Point-Free: Composable Architecture",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://www.pointfree.co/blog/posts/41-composable-architecture-the-library"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-spotify",
+      "title": "Spotify Engineering: Switching Build Systems, Seamlessly",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://engineering.atspotify.com/2023/10/switching-build-systems-seamlessly"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-cloudkit",
+      "title": "Apple: Understanding CloudKit synchronization",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-automerge",
+      "title": "Automerge for Swift case study",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://rhonabwy.com/2023/10/21/automerge-for-swift/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-uniffi",
+      "title": "Skriuw public architecture notes",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://skriuw.com/docs/architecture/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-core-ai",
+      "title": "Apple: Meet Core AI",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/videos/play/wwdc2026/324/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-swiftui",
+      "title": "Apple: What's new in SwiftUI",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/videos/play/wwdc2026/269/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-swiftui-uikit",
+      "title": "Apple: Use SwiftUI with AppKit and UIKit",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/videos/play/wwdc2026/272/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-ai-integration",
+      "title": "Apple: Integrate on-device AI models into your app using Core AI",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/videos/play/wwdc2026/326/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-xcode27",
+      "title": "Apple: Xcode 27 release notes",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-ios27",
+      "title": "Apple: iOS & iPadOS 27 release notes",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-hig-principles",
+      "title": "Apple HIG: design principles",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/design-principles"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-tca-navigation",
+      "title": "Point-Free: Building an app in TCA",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://www.pointfree.co/blog/posts/138-building-an-app-in-the-composable-architecture-from-scratch"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-cloudkit-choice",
+      "title": "Apple: Deciding whether CloudKit is right for your app",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://developer.apple.com/documentation/cloudkit/deciding-whether-cloudkit-is-right-for-your-app"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-ada2026-news",
+      "title": "Apple newsroom: 2026 Design Awards",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlIos",
+      "id": "dec26-ada2025-news",
+      "title": "Apple newsroom: 2025 Design Awards",
+      "category": "architecture-design",
+      "tags": [
+        "iOS",
+        "architecture-design"
+      ],
+      "policy": "metadata-only",
+      "urls": [
+        "https://www.apple.com/newsroom/2025/06/apple-unveils-winners-and-finalists-of-the-2025-apple-design-awards/"
+      ],
+      "evidence": "research-candidate"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-1",
+      "title": "ElevenReader: Read Books Aloud",
+      "category": "iPhone App of the Year",
+      "tags": [
+        "app",
+        "iPhone App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://elevenreader.io/text-reader-app",
+        "https://elevenlabs.io/docs/help-center/product/mobile-apps/elevenreader/what-is-elevenreader"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-2",
+      "title": "(Not Boring) Camera",
+      "category": "iPhone App of the Year",
+      "tags": [
+        "app",
+        "iPhone App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://notbor.ing/product/camera",
+        "https://apps.apple.com/us/app/not-boring-camera/id6737783441",
+        "https://appstacks.club/not-boring-software"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-3",
+      "title": "Raylie: Flight View Guide",
+      "category": "iPhone App of the Year",
+      "tags": [
+        "app",
+        "iPhone App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/raylie-flight-view-guide/id6793443320"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-4",
+      "title": "Cosmos: Search & Discover",
+      "category": "iPad App of the Year",
+      "tags": [
+        "app",
+        "iPad App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/cosmos-search-discover/id1577975475",
+        "https://help.cosmos.so/en/articles/17508467-cosmos-basics"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-5",
+      "title": "Kiddopia: Kids Learning Games",
+      "category": "iPad App of the Year",
+      "tags": [
+        "app",
+        "iPad App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://kiddopia.com/games",
+        "https://kiddopia.com/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-6",
+      "title": "Mockup — UI/UX Design",
+      "category": "iPad App of the Year",
+      "tags": [
+        "app",
+        "iPad App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://getmockup.app/",
+        "https://apps.apple.com/us/app/mockup-ui-ux-design/id1527554407",
+        "https://apprime.studio/2025/03/31/mockup-brings-a-revamped-ui-supercharged-symbol-picker-canvas-style-options-more/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-7",
+      "title": "Paste",
+      "category": "Mac App of the Year",
+      "tags": [
+        "app",
+        "Mac App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://pasteapp.io/help/paste-on-mac",
+        "https://pasteapp.io/help/search-and-filters",
+        "https://pasteapp.io/help/organize-with-pinboards",
+        "https://pasteapp.io/updates"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-8",
+      "title": "Things 3",
+      "category": "Mac App of the Year",
+      "tags": [
+        "app",
+        "Mac App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://culturedcode.com/things/features/",
+        "https://culturedcode.com/things/support/articles/2249437/",
+        "https://culturedcode.com/things/support/articles/9596775/",
+        "https://culturedcode.com/things/blog/2026/09/things-for-os-27-and-siri-ai/",
+        "https://culturedcode.com/things/blog/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-9",
+      "title": "Ulysses",
+      "category": "Mac App of the Year",
+      "tags": [
+        "app",
+        "Mac App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://help.ulysses.app/en_US/getting-started/first-steps-library-editor",
+        "https://help.ulysses.app/en_US/the-dashboard/dashboard",
+        "https://help.ulysses.app/en_US/general/keyboard-shortcuts-mac-ipad",
+        "https://www.ulysses.app/release-notes/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-10",
+      "title": "Adobe Premiere AI Video Editor",
+      "category": "Apple Vision Pro App of the Year",
+      "tags": [
+        "app",
+        "Apple Vision Pro App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/vision/story/id6816272027",
+        "https://helpx.adobe.com/premiere/mobile/get-started/workspace-overview.html"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-11",
+      "title": "MLB",
+      "category": "Apple Vision Pro App of the Year",
+      "tags": [
+        "app",
+        "Apple Vision Pro App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://www.mlb.com/apps/mlb-app-on-xr",
+        "https://www.mlb.com/press-release/press-release-major-league-baseball-launches-new-mlb-app-on-apple-vision-pro-to-continue-revolutionizing-the-sports-viewing-experience"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-12",
+      "title": "Museas",
+      "category": "Apple Vision Pro App of the Year",
+      "tags": [
+        "app",
+        "Apple Vision Pro App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://museas.com/",
+        "https://apps.apple.com/us/app/museas/id6496682427",
+        "https://apps.apple.com/us/vision/story/id1874099582"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-13",
+      "title": "Bevel: AI Health Coach",
+      "category": "Apple Watch App of the Year",
+      "tags": [
+        "app",
+        "Apple Watch App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://www.bevel.health/",
+        "https://help.bevel.health/en/articles/10436609",
+        "https://help.bevel.health/en/articles/11583937"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-14",
+      "title": "Moonlitt: Moon Phase Tracker",
+      "category": "Apple Watch App of the Year",
+      "tags": [
+        "app",
+        "Apple Watch App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://www.flippinghues.com/moonlitt",
+        "https://www.flippinghues.com/moonlitt/press-kit",
+        "https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-15",
+      "title": "StressWatch: AI Stress Monitor",
+      "category": "Apple Watch App of the Year",
+      "tags": [
+        "app",
+        "Apple Watch App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://stresswatch.app/",
+        "https://docs.ideation.love/stresswatch/en/guide/how-to-add-widgets-to-your-phones-home-screen.html"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-16",
+      "title": "Case Solved: The London Files",
+      "category": "Apple TV App of the Year",
+      "tags": [
+        "app",
+        "Apple TV App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://playcasesolved.com/",
+        "https://apps.apple.com/us/app/case-solved-the-london-files/id6769660234"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-17",
+      "title": "Letterboxd",
+      "category": "Apple TV App of the Year",
+      "tags": [
+        "app",
+        "Apple TV App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://letterboxd.com/journal/apple-tv/",
+        "https://letterboxd.com/faq/",
+        "https://support.letterboxd.com/hc/en-us/articles/14526601548943-How-do-I-watch-on-my-smart-TV",
+        "https://support.letterboxd.com/hc/en-us/articles/14535590768783-Which-devices-can-I-use-to-watch-Letterboxd-Video-Store-rentals"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-18",
+      "title": "Pocket Casts",
+      "category": "Apple TV App of the Year",
+      "tags": [
+        "app",
+        "Apple TV App of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://support.pocketcasts.com/knowledge-base/pocket-casts-for-apple-tv/",
+        "https://github.com/Automattic/pocket-casts-ios/blob/trunk/Pocket%20Casts%20TV%20App/UI/MainTabView.swift",
+        "https://github.com/Automattic/pocket-casts-ios/blob/trunk/Pocket%20Casts%20TV%20App/UI/Home/HomeView.swift",
+        "https://github.com/Automattic/pocket-casts-ios/blob/trunk/Pocket%20Casts%20TV%20App/UI/RootView.swift",
+        "https://github.com/Automattic/pocket-casts-ios/blob/trunk/Pocket%20Casts%20TV%20App/UI/AppCoordinator.swift"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-19",
+      "title": "Brilliant: Learn Math & Coding",
+      "category": "Cultural Impact — Apps",
+      "tags": [
+        "app",
+        "Cultural Impact — Apps"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://brilliant.org/help/using-brilliant/how-do-i-get-started-on-brilliant/",
+        "https://brilliant.org/faq/",
+        "https://brilliant.org/help/courses-and-curriculum/what-subjects-does-brilliant-teach/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-20",
+      "title": "chilli — take climate action",
+      "category": "Cultural Impact — Apps",
+      "tags": [
+        "app",
+        "Cultural Impact — Apps"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://creators.chilli.club/resources/how-chilli-works",
+        "https://chilli.club/",
+        "https://apps.apple.com/gb/app/chilli-take-climate-action/id1645549437"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-21",
+      "title": "Hearing Buddy — Speech To Text",
+      "category": "Cultural Impact — Apps",
+      "tags": [
+        "app",
+        "Cultural Impact — Apps"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/hearing-buddy-speech-to-text/id6747363502",
+        "https://hearingbuddyapp.com/features"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-22",
+      "title": "Karrot — Buy & sell locally",
+      "category": "Cultural Impact — Apps",
+      "tags": [
+        "app",
+        "Cultural Impact — Apps"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://ca.karrotmarket.com/wv/faqs/134",
+        "https://www.karrotmarket.com/service/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-23",
+      "title": "setlog — friends camera",
+      "category": "Cultural Impact — Apps",
+      "tags": [
+        "app",
+        "Cultural Impact — Apps"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/setlog-friends-camera/id6587576438"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "app-24",
+      "title": "Unedo: Spanish Games + Stories",
+      "category": "Cultural Impact — Apps",
+      "tags": [
+        "app",
+        "Cultural Impact — Apps"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://unedo.com/",
+        "https://apps.apple.com/us/app/unedo-spanish-games-stories/id6503170902"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-ball",
+      "title": "BALL x PIT",
+      "category": "iPhone Game of the Year",
+      "tags": [
+        "game",
+        "iPhone Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/ball-x-pit/id6738703497"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-dave",
+      "title": "DAVE THE DIVER",
+      "category": "iPhone Game of the Year",
+      "tags": [
+        "game",
+        "iPhone Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/dave-the-diver/id6759962259",
+        "https://store.steampowered.com/app/1868140/DAVE_THE_DIVER/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-gambonanza",
+      "title": "Gambonanza",
+      "category": "iPhone Game of the Year",
+      "tags": [
+        "game",
+        "iPhone Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/gambonanza/id6747752407"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-aniimo",
+      "title": "Aniimo",
+      "category": "iPad Game of the Year",
+      "tags": [
+        "game",
+        "iPad Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/aniimo/id6759098797",
+        "https://www.aniimo.com/newslist/detail/100064"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-endfield",
+      "title": "Arknights: Endfield",
+      "category": "iPad Game of the Year",
+      "tags": [
+        "game",
+        "iPad Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/arknights-endfield/id6752642477"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-winds",
+      "title": "Where Winds Meet",
+      "category": "iPad Game of the Year",
+      "tags": [
+        "game",
+        "iPad Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/where-winds-meet/id6472396866"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-bigwalk",
+      "title": "Big Walk",
+      "category": "Mac Game of the Year",
+      "tags": [
+        "game",
+        "Mac Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/big-walk/id6773484032",
+        "https://bigwalk.game/faq/",
+        "https://bigwalk.game/presskit/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-blueprince",
+      "title": "Blue Prince",
+      "category": "Mac Game of the Year",
+      "tags": [
+        "game",
+        "Mac Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/blue-prince/id6752822014",
+        "https://www.blueprincegame.com/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-crimson",
+      "title": "Crimson Desert Enhanced",
+      "category": "Mac Game of the Year",
+      "tags": [
+        "game",
+        "Mac Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/crimson-desert-enhanced/id6747100856",
+        "https://crimsondesert.pearlabyss.com/en-us/News/Notice/Detail?_boardNo=40",
+        "https://support.pearlabyss.com/crimsondesert/en-US/Faq/Home/Detail?_faqNo=610"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-cueva",
+      "title": "Cueva de las Manos",
+      "category": "Apple Vision Pro Game of the Year",
+      "tags": [
+        "game",
+        "Apple Vision Pro Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/cueva-de-las-manos/id6777099953"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-pingpong",
+      "title": "Ping Pong Club • Table Tennis",
+      "category": "Apple Vision Pro Game of the Year",
+      "tags": [
+        "game",
+        "Apple Vision Pro Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/ping-pong-club-table-tennis/id6739363110"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-spatialops",
+      "title": "Spatial Ops: Campaign Edition",
+      "category": "Apple Vision Pro Game of the Year",
+      "tags": [
+        "game",
+        "Apple Vision Pro Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/spatial-ops-campaign-edition/id6742558471",
+        "https://www.resolutiongames.com/media-kit-spatialops"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-perchang",
+      "title": "Perchang World",
+      "category": "Apple Arcade Game of the Year",
+      "tags": [
+        "game",
+        "Apple Arcade Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/perchang-world/id6477922353"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-powerwash",
+      "title": "PowerWash Simulator",
+      "category": "Apple Arcade Game of the Year",
+      "tags": [
+        "game",
+        "Apple Arcade Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/powerwash-simulator/id6477445344"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-pusheen",
+      "title": "Pusheen’s Place",
+      "category": "Apple Arcade Game of the Year",
+      "tags": [
+        "game",
+        "Apple Arcade Game of the Year"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/pusheens-place/id6502513973",
+        "https://livelystudio.com/games/pusheens-place/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-roger",
+      "title": "and Roger",
+      "category": "Cultural Impact: Games",
+      "tags": [
+        "game",
+        "Cultural Impact: Games"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/and-roger/id6761811652"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-consume",
+      "title": "Consume Me",
+      "category": "Cultural Impact: Games",
+      "tags": [
+        "game",
+        "Cultural Impact: Games"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/consume-me/id6769877287"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-pancito",
+      "title": "PancitoMerge",
+      "category": "Cultural Impact: Games",
+      "tags": [
+        "game",
+        "Cultural Impact: Games"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/pancitomerge/id6759935383"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-jinja",
+      "title": "Sago Mini Jinja’s Garden",
+      "category": "Cultural Impact: Games",
+      "tags": [
+        "game",
+        "Cultural Impact: Games"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/sago-mini-jinjas-garden/id6477492925",
+        "https://developer.apple.com/news/?id=3t6o5jec"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-spilled",
+      "title": "Spilled!",
+      "category": "Cultural Impact: Games",
+      "tags": [
+        "game",
+        "Cultural Impact: Games"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/spilled/id6752525411",
+        "https://store.steampowered.com/app/2240080/Spilled/"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    },
+    {
+      "source": "ndlFinalist",
+      "id": "game-bookshop",
+      "title": "Tiny Bookshop",
+      "category": "Cultural Impact: Games",
+      "tags": [
+        "game",
+        "Cultural Impact: Games"
+      ],
+      "policy": "link-only",
+      "urls": [
+        "https://apps.apple.com/us/app/tiny-bookshop/id6766267906"
+      ],
+      "evidence": "public-documentation-research-not-live-app"
+    }
+  ]
+}
