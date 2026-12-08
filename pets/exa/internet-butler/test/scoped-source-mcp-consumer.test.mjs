@@ -153,3 +153,41 @@ test("actual local E5 discovery receipt travels over scoped MCP and exact replay
  for(const id of [3,4,5,6,7,8,9])assert.equal(refusals.find(r=>r.id===id).result.isError,true,String(id));
  console.log("actual E5 stdio receipt",audit.auditDigest,replay.replayDigest);
 });
+
+const chunkedFixtureRoot=process.env.BUTLER_SCOPED_CHUNKED_FIXTURE_ROOT;
+test("actual independent official-document chunked E5 v2 receipt passes stdio, replay and source-bound negative controls",
+ {skip:!chunkedFixtureRoot?"Requires the exact actual chunked E5 execution fixture":false},()=>{
+ const actual=(name,pin)=>{const b=readFileSync(join(chunkedFixtureRoot,name));assert.equal(sha(b),pin);return JSON.parse(b);};
+ const {input}=actual("request.json","6a37c12af76602cecd7ada81dbb3ad24cf73cbce7663f8a5a6066e950ad15a62");
+ const original=actual("chunked.json","59599f45666fec2a18e8c39c3f10e98dcda4323904078a561711c568ab30a744");
+ const e5Receipt=original.discoveryReceipt,flags=["--scoped-source-audit"];
+ assert.equal(e5Receipt.schema,"butler.scoped-e5-discovery/v2");
+ const audit=toolValue(rpc(flags,[call(3,"butler_scoped_source_audit",{input,e5Receipt})]),3);
+ assert.deepEqual(audit,original);
+ assert.equal(audit.auditDigest,"14dc59dffcc4cfaf5cef3336e6164c286789e5998480d13d04e36a7a9791551b");
+ assert.deepEqual(audit.coverage,{captured:10,unknown:2,conflict:0});
+ assert.equal(e5Receipt.documents.reduce((n,d)=>n+d.windows.length,0),39);
+ for(const r of audit.rows) {
+  assert.equal(r.discovery.e5.rankedSourceIds.length,6);
+  assert.equal(r.discovery.e5.unavailableSourceIds.length,0);
+  assert.equal(r.discovery.e5.producerIdentityAuthenticated,false);
+ }
+ const replay=toolValue(rpc(flags,[call(3,"butler_scoped_source_replay",{input,audit,e5Receipt})]),3);
+ assert.equal(replay.replayDigest,"83b8e8272c7ddb3a2029b611cd97272eb944f957a3e753b36246571b2ef55014");
+ assert.equal(replay.results.length,12);
+ assert.ok(replay.results.every(r=>r.status==="replayed"&&r.extractionReplayed));
+ assert.deepEqual([audit.providerCalls,replay.providerCalls,audit.semanticSupportEstablished],[0,0,false]);
+ const badHash=structuredClone(e5Receipt);badHash.documents[0].windows[0].sha256="0".repeat(64);
+ const badOffset=structuredClone(e5Receipt);badOffset.documents[0].windows[0].start+=1;
+ const badSource=structuredClone(input);badSource.sources[0].text+=" ";
+ const badWinner=structuredClone(e5Receipt);badWinner.rows[0].winningWindows[0].windowIndex=32;
+ const refusals=rpc(flags,[
+  call(3,"butler_scoped_source_audit",{input,e5Receipt:badHash}),
+  call(4,"butler_scoped_source_replay",{input,audit,e5Receipt:badOffset}),
+  call(5,"butler_scoped_source_audit",{input:badSource,e5Receipt}),
+  call(6,"butler_scoped_source_audit",{input,e5Receipt:badWinner}),
+  call(7,"butler_scoped_source_replay",{input,audit})
+ ]);
+ for(const id of [3,4,5,6,7])assert.equal(refusals.find(r=>r.id===id).result.isError,true,String(id));
+ console.log("actual chunked E5 v2 stdio receipt",audit.auditDigest,replay.replayDigest);
+});
