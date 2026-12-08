@@ -10,7 +10,7 @@ export function validateProjection(d){
  const ids=new Set(),counts={};
  for(const row of d.rows){
   if(!Object.hasOwn(EXPECTED,row.source)||typeof row.id!=='string'||!row.id||typeof row.title!=='string'||!row.title||
-    !Array.isArray(row.urls)||row.urls.some(u=>typeof u!=='string'||!u.startsWith('https://'))||!Array.isArray(row.tags)||
+    !Array.isArray(row.urls)||row.urls.some(u=>typeof u!=='string'||!u.startsWith('https://'))||!Array.isArray(row.tags)||!Array.isArray(row.derivedTags)||
     !['link-only','hold','metadata-only','original-link-only'].includes(row.policy))throw Error('Invalid metadata row');
   const key=row.source+':'+row.id;if(ids.has(key))throw Error('Duplicate owner record');ids.add(key);
   counts[row.source]=(counts[row.source]||0)+1;
@@ -26,8 +26,8 @@ export function findOwnerReferences(d,query){
  const ranked=[];
  for(const row of d.rows){
   const title=normalize(row.title),fields=normalize([row.category,...row.tags].join(' '));
-  const tags=new Set(fields.split(' ')),words=new Set(title.split(' '));
-  const score=tokens.reduce((sum,t)=>sum+(words.has(t)?3:0)+(tags.has(t)?2:0),0);
+  const tags=new Set(fields.split(' ')),words=new Set(title.split(' ')),derived=new Set(row.derivedTags.map(normalize));
+  const score=tokens.reduce((sum,t)=>sum+(words.has(t)?3:0)+(tags.has(t)?2:0)+(derived.has(t)?1:0),0);
   if(score>0)ranked.push({...row,score,ownerSource:d.sources[row.source],assetUseApproved:false});
  }
  ranked.sort((a,b)=>b.score-a.score||a.source.localeCompare(b.source)||a.id.localeCompare(b.id));
