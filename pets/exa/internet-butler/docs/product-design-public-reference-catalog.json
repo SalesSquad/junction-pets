@@ -1,0 +1,166 @@
+{
+  "schema": "butler.product-design-reference-catalog/v1",
+  "scope": "design-accessibility-only",
+  "rows": [
+    {
+      "id": "wcag22",
+      "title": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "kind": "technical_standard",
+      "topics": [
+        "keyboard",
+        "focus",
+        "contrast",
+        "target size",
+        "reflow",
+        "saavutettavuus",
+        "näppäimistö",
+        "kohdistus",
+        "kontrasti",
+        "kosketuskohde",
+        "rivinvaihto"
+      ],
+      "note": "Web accessibility requirements are criteria-specific; determine applicable conformance level and test actual user paths.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    },
+    {
+      "id": "wcag-focus",
+      "title": "Understanding Focus Appearance",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance",
+      "kind": "standard_guidance",
+      "topics": [
+        "focus",
+        "focus indicator",
+        "keyboard",
+        "kohdistus",
+        "näppäimistö",
+        "fokus"
+      ],
+      "note": "Evaluate the visual change of the focus indicator using the criterion's size and contrast guidance.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    },
+    {
+      "id": "apple-accessibility",
+      "title": "Apple app accessibility testing",
+      "url": "https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app",
+      "kind": "platform_guidance",
+      "topics": [
+        "native",
+        "voiceover",
+        "dynamic type",
+        "reduce motion",
+        "accessibility",
+        "saavutettavuus",
+        "ruudunlukija",
+        "tekstin skaalaus",
+        "liike",
+        "natiivi"
+      ],
+      "note": "Exercise supported device types and actual accessibility settings, including coupled layout changes and assistive technologies.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    },
+    {
+      "id": "apple-reduced-motion",
+      "title": "Apple Reduced Motion evaluation",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/reduced-motion-evaluation-criteria",
+      "kind": "platform_guidance",
+      "topics": [
+        "motion",
+        "reduce motion",
+        "animation",
+        "animaatio",
+        "liike",
+        "vähennetty liike"
+      ],
+      "note": "Review the product's behaviour under the system Reduce Motion preference, rather than inferring support from an option label.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    },
+    {
+      "id": "dtcg-format",
+      "title": "Design Tokens Format Module 2025.10",
+      "url": "https://www.designtokens.org/tr/2025.10/format/",
+      "kind": "community_group_spec",
+      "topics": [
+        "token",
+        "tokens",
+        "alias",
+        "design system",
+        "designjärjestelmä",
+        "tokenit",
+        "viittaus"
+      ],
+      "note": "A common typed representation and aliases support portable source-owned design-token data.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    },
+    {
+      "id": "dtcg-color",
+      "title": "Design Tokens Color Module 2025.10",
+      "url": "https://www.designtokens.org/tr/2025.10/color/",
+      "kind": "community_group_spec",
+      "topics": [
+        "color",
+        "colour",
+        "color token",
+        "väri",
+        "värit",
+        "värien",
+        "alpha",
+        "opacity",
+        "läpinäkyvyys"
+      ],
+      "note": "Distinguish the colour value and alpha component; preserve the declared colour-space representation.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    },
+    {
+      "id": "dtcg-resolver",
+      "title": "Design Tokens Resolver Module 2025.10",
+      "url": "https://www.designtokens.org/tr/2025.10/resolver/",
+      "kind": "community_group_spec",
+      "topics": [
+        "theme",
+        "dark mode",
+        "light mode",
+        "design tokens",
+        "teema",
+        "tumma tila",
+        "vaalea tila",
+        "tokenit"
+      ],
+      "note": "Context-specific resolution describes a design's variants without treating one mode as the entire system.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    },
+    {
+      "id": "playwright-accessibility",
+      "title": "Playwright accessibility testing",
+      "url": "https://playwright.dev/docs/accessibility-testing",
+      "kind": "tool_documentation",
+      "topics": [
+        "browser",
+        "accessibility",
+        "axe",
+        "test",
+        "saavutettavuus",
+        "selain",
+        "testaus"
+      ],
+      "note": "Automated browser checks detect selected rule failures; they do not replace manual evaluation.",
+      "observedAt": "2026-12-08",
+      "scope": "public_source_search_result_metadata",
+      "fullTextVerified": false
+    }
+  ]
+}
