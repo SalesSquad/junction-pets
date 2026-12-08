@@ -17,14 +17,15 @@ const gramSet=text=>{
  }
  return grams;
 };
-export function characterRank(question,docs){
+export function characterScores(question,docs){
  const query=gramSet(question);
  return docs.map(d=>{
   const terms=gramSet(d.text);let common=0;
   for(const term of query)if(terms.has(term))common++;
   return [d.id,query.size&&terms.size?common/Math.sqrt(query.size*terms.size):0];
- }).filter(([,score])=>score>0).sort(([a,x],[b,y])=>y-x||(a<b?-1:a>b?1:0)).map(([id])=>id);
+ }).filter(([,score])=>score>0).sort(([a,x],[b,y])=>y-x||(a<b?-1:a>b?1:0));
 }
+export function characterRank(question,docs){return characterScores(question,docs).map(([id])=>id);}
 export function evaluateArm(arm,question,docs){
  let ranked,accepted;
  if(arm==="lexical"){
