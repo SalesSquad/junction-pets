@@ -73,3 +73,41 @@ export async function reviewPublicCaptures(input){
   coverage:{sources:known.size,uniqueCandidateExcerpts:candidates.length,rankedExcerpts:ordered.length,selectedSources:rows.length,matchedQueryTerms:[...matched].sort(cmp),unmatchedQueryTerms:queryTerms.filter(x=>!matched.has(x))},rows};
  return {...body,briefDigest:await sha256Hex(canonicalJson(body))};
 }
+
+/** Explicit pair of retained public captures. No chronological claim or scheduler. */
+export async function comparePublicCaptureBriefs(input){
+ need(exact(input,"before,after"));
+ const [a,b]=await Promise.all([reviewPublicCaptures(input.before),reviewPublicCaptures(input.after)]);
+ const queries=x=>[...new Set(x.searchCaptures.map(c=>c.query))].sort(cmp);
+ need(a.query===b.query&&input.before.limit===input.after.limit&&canonicalJson(queries(input.before))===canonicalJson(queries(input.after)));
+ async function summarize(raw,brief){
+  const by=new Map();
+  const make=url=>{if(!by.has(url))by.set(url,{highlights:new Set(),fetches:new Set(),captureDigests:new Set(),selected:null});return by.get(url);};
+  for(const capture of raw.searchCaptures)for(const row of capture.sources){
+   const s=make(row.url);s.captureDigests.add(capture.captureDigest);
+   for(const h of row.highlights)s.highlights.add(await sha256Hex(h));
+  }
+  for(const capture of raw.fetchCaptures){
+   const s=make(capture.requestedUrls[0]);s.captureDigests.add(capture.captureDigest);s.fetches.add(await sha256Hex(capture.excerpt));
+  }
+  for(const row of brief.rows)make(row.url).selected=row.excerptSha256;
+  return by;
+ }
+ const [before,after]=await Promise.all([summarize(input.before,a),summarize(input.after,b)]);
+ const status=(x,y)=>!x.size||!y.size?"not_observed":canonicalJson([...x].sort(cmp))===canonicalJson([...y].sort(cmp))?"same":"changed";
+ const sources=[];
+ for(const url of [...new Set([...before.keys(),...after.keys()])].sort(cmp)){
+  const x=before.get(url),y=after.get(url);
+  const encode=v=>v?{highlightDigests:[...v.highlights].sort(cmp),fetchDigests:[...v.fetches].sort(cmp),captureDigests:[...v.captureDigests].sort(cmp),selectedExcerptDigest:v.selected}:null;
+  sources.push({url,presence:!x?"only_after_capture":!y?"only_before_capture":"both_captures",
+   highlightComparison:x&&y?status(x.highlights,y.highlights):"not_observed",
+   fetchComparison:x&&y?status(x.fetches,y.fetches):"not_observed",
+   selectionComparison:x?.selected&&y?.selected?(x.selected===y.selected?"same":"changed_selection"):"not_observed",
+   before:encode(x),after:encode(y)});
+ }
+ const body={schema:"butler.public-capture-delta/v1",authority:"discovery-only",scope:"explicit_paired_provider_captures",
+  pairing:"caller_supplied_order_not_verified_time",query:a.query,beforeBriefDigest:a.briefDigest,afterBriefDigest:b.briefDigest,
+  realWorldChangeEstablished:false,publisherBytesAuthenticated:false,semanticSupportEstablished:false,trainingEligible:false,publicationEligible:false,
+  externalActionExecuted:false,providerCalls:0,modelCalls:0,sources};
+ return {...body,deltaDigest:await sha256Hex(canonicalJson(body))};
+}

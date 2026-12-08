@@ -2,7 +2,7 @@
 /** Local read-only MCP adapter for the existing Butler owners. No writes or scheduling. */
 import {parseArgs} from "node:util";
 import {candidateUrl} from "../src/research/openai-discovery.mjs";
-import {reviewPublicCaptures} from "../src/research/publicCaptureBrief.mjs";
+import {reviewPublicCaptures,comparePublicCaptureBriefs} from "../src/research/publicCaptureBrief.mjs";
 import {projectResearchReport} from "../src/memory/researchReport.mjs";
 import {projectResearchBundle} from "../src/memory/researchBundle.mjs";
 import {compareResearchReports} from "../src/research/researchComparison.mjs";
@@ -28,6 +28,7 @@ add("butler_bundle","Produce lossless JSON and safe spreadsheet evidence export 
 add("butler_compare","Compare two explicit retained reports; distinguish changed, unchanged, changed selection, unknown and conflict. Not real-world change proof.",schema({before:obj,after:obj},["before","after"]),async a=>{permit(exact(a,"before,after"));return compareResearchReports(a.before,a.after);});
 add("butler_history","Replay existing retained observation history with exact snapshot bindings.",schema({history:obj,snapshots:{type:"array",maxItems:30,items:obj}},["history","snapshots"]),async a=>{permit(exact(a,"history,snapshots"));return projectResearchHistory(a.history,a.snapshots);});
 add("butler_public_brief","Local lexical research brief over explicitly supplied retained public search and single-source fetch captures; no API or model call. Exact provider excerpts, coverage and unknown terms.",schema({query:{type:"string",minLength:1,maxLength:512},searchCaptures:{type:"array",minItems:1,maxItems:8,items:obj},fetchCaptures:{type:"array",maxItems:12,items:obj},limit:{type:"integer",minimum:1,maximum:12}},["query","searchCaptures","fetchCaptures","limit"]),reviewPublicCaptures);
+add("butler_public_delta","Compare exact retained public provider capture pairs for same query, separate observed content and selection differences. No real-world time or change proof.",schema({before:obj,after:obj},["before","after"]),comparePublicCaptureBriefs);
 if(runtime){
  add("butler_knowledge_status","Read exact source-bound owner Knowledge OS generation status.",schema({},[]),a=>{permit(exact(a,""));return runtime.check();});
  add("butler_knowledge_lookup","Find source-owned portfolio navigation leads in the configured private Knowledge OS checkout.",schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),a=>{permit(a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>["query","repo","project","limit"].includes(k)));return runtime.query(a);});

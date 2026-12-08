@@ -159,7 +159,7 @@ test("authenticated owner-local research review composes collection, typed table
  assert.equal(child.status,0,child.stderr);
  const replies=new Map(child.stdout.trim().split("\n").map(s=>{const j=JSON.parse(s);return [j.id,j];}));
  assert.equal(replies.get(1).result.protocolVersion,"2025-03-26");
- assert.deepEqual(replies.get(2).result.tools.map(t=>t.name),["butler_report","butler_bundle","butler_compare","butler_history","butler_public_brief"]);
+ assert.deepEqual(replies.get(2).result.tools.map(t=>t.name),["butler_report","butler_bundle","butler_compare","butler_history","butler_public_brief","butler_public_delta"]);
  const value=id=>JSON.parse(replies.get(id).result.content[0].text);
  assert.deepEqual(value(3),report);assert.deepEqual(value(4),bundle);
  const delta=value(5);assert.deepEqual(delta.counts,{unchanged:1,changed:1,selection_changed:0,unknown:3,conflict:1});

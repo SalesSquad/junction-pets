@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {canonicalJson} from "../src/lib/council.ts";
-import {reviewPublicCaptures} from "../src/research/publicCaptureBrief.mjs";
+import {reviewPublicCaptures,comparePublicCaptureBriefs} from "../src/research/publicCaptureBrief.mjs";
 const sha=s=>createHash("sha256").update(s).digest("hex");
 const seal=body=>({...body,captureDigest:sha(canonicalJson(body))});
 const search=(query,sources)=>seal({schema:"butler.public-search-capture/v1",provider:"exa-keyless",scope:"public",query,sources,authority:"discovery-only",trainingEligible:false,publicationEligible:false});
@@ -46,4 +46,24 @@ test("malformed or unrelated captures refuse; offline MCP produces identical res
  const result=spawnSync(process.execPath,[fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url))],{input:msgs.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",env:{PATH:process.env.PATH??""}});
  assert.equal(result.status,0,result.stderr);const reply=JSON.parse(result.stdout.trim().split("\n")[1]);
  assert.equal(reply.result.isError,false);assert.deepEqual(JSON.parse(reply.result.content[0].text),await reviewPublicCaptures(input));
+});
+
+test("offline capture delta distinguishes provider content, missing observations and selection without time claims",async()=>{
+ const before=fixture(),after=structuredClone(before);
+ after.fetchCaptures=[fetch(b,"The fictional manual describes different ceramic cleaning steps.")];
+ const changed=await comparePublicCaptureBriefs({before,after});
+ assert.equal(changed.sources.find(s=>s.url===b).fetchComparison,"changed");
+ assert.equal(changed.sources.find(s=>s.url===a).highlightComparison,"same");
+ assert.equal(changed.realWorldChangeEstablished,false);assert.equal(changed.providerCalls,0);
+ const {deltaDigest,...body}=changed;assert.equal(deltaDigest,sha(canonicalJson(body)));
+ const missing=structuredClone(before);missing.fetchCaptures=[];
+ assert.equal((await comparePublicCaptureBriefs({before,after:missing})).sources.find(s=>s.url===b).fetchComparison,"not_observed");
+ const same=await comparePublicCaptureBriefs({before,after:{...before,searchCaptures:[...before.searchCaptures].reverse()}});
+ assert.ok(same.sources.every(s=>s.highlightComparison==="same"&&s.selectionComparison==="same"));
+ await assert.rejects(comparePublicCaptureBriefs({before,after:{...after,query:"other query"}}));
+ const req=(id,method,params)=>({jsonrpc:"2.0",id,method,params});
+ const msgs=[req(1,"initialize",{protocolVersion:"2025-03-26",clientInfo:{name:"test",version:"1"},capabilities:{}}),{jsonrpc:"2.0",method:"notifications/initialized"},
+ req(2,"tools/call",{name:"butler_public_delta",arguments:{before,after}})];
+ const p=spawnSync(process.execPath,[fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url))],{input:msgs.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",env:{PATH:process.env.PATH??""}});
+ assert.equal(p.status,0,p.stderr);const reply=JSON.parse(p.stdout.trim().split("\n")[1]);assert.equal(reply.result.isError,false);assert.deepEqual(JSON.parse(reply.result.content[0].text),changed);
 });
