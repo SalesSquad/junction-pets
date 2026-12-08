@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { canonicalJson } from "../src/lib/council.ts";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { projectResearchTable } from "../relay/research-table.mjs";
+import { projectResearchReport } from "../src/memory/researchReport.mjs";
 import { projectResearchHistory } from "../src/memory/researchHistory.mjs";
 
 Object.assign(process.env,{EXA_API_KEY:"",EXA_MCP_FALLBACK:"0",TYPESAFE_API_KEY:"",TYPESAFE_ENV_FILE:"/nonexistent/typesafe.env",OPENAI_API_KEY:"",OPENAI_ENV_FILE:"/nonexistent/openai.env",VERDA_INFERENCE_KEY:"",LOCAL_JUDGE_URL:"",CATALOG_URL:"",BUTLER_PUBLIC_RESEARCH_TOKEN:""});
@@ -72,6 +75,42 @@ test("authenticated owner-local research review composes collection, typed table
  })};
  const table=await run(port,{mode:"table",items,plan});
  assert.equal(table.code,0,table.err);assert.deepEqual(JSON.parse(table.out),await projectResearchTable(collection,plan));
+ const selections=plan.rows.flatMap(r=>r.cells[0].selections);
+ const reportPlan={columns:[{key:"hour",type:"integer"},{key:"ticket",type:"integer"}],rows:[
+  {key:"compared",cells:[{column:"hour",selections}]},
+  {key:"single",cells:[{column:"hour",selections:[selections[0]]}]}
+ ]};
+ const reportResult=await run(port,{mode:"report",items,plan:reportPlan});
+ assert.equal(reportResult.code,0,reportResult.err);
+ const report=JSON.parse(reportResult.out);
+ // Independent fixture oracle from original producer rows, not from the report projector.
+ assert.deepEqual(report.coverage,{totalCells:4,captured:1,unknown:2,conflict:1,availableClaims:2,selectedDistinctClaims:2,unselectedClaims:0,
+  columns:[{key:"hour",captured:1,unknown:0,conflict:1},{key:"ticket",captured:0,unknown:2,conflict:0}]});
+ assert.deepEqual(report.rows[0].cells[0].choices.map(x=>x.value).sort((a,b)=>a-b),[9,10]);
+ assert.deepEqual(report.unresolved,[
+  {rowKey:"compared",column:"hour",status:"conflict"},{rowKey:"compared",column:"ticket",status:"unknown"},{rowKey:"single",column:"ticket",status:"unknown"}]);
+ assert.equal(report.realWorldCompletenessEstablished,false);assert.equal(report.publicationEligible,false);
+ const digest=x=>createHash("sha256").update(x).digest("hex");
+ const {reportDigest,...body}=report;assert.equal(reportDigest,digest(canonicalJson(body)));
+ assert.equal(report.citations.length,2);
+ for(const c of report.citations){
+  const source=collection.items.find(x=>x.taskId===c.taskId),claim=source.dataset.entities.find(x=>x.id===c.reference.id);
+  assert.equal(c.url,claim.locator.url);assert.equal(c.sourceSha256,claim.locator.sourceSha256);assert.equal(c.quoteSha256,claim.locator.quoteSha256);
+  assert.equal(c.snapshotDigest,source.snapshot.snapshotDigest);assert.equal(c.reference.sourceSha256,source.dataset.manifest.source.sha256);
+  const {citationDigest,...rest}=c;assert.equal(citationDigest,digest(canonicalJson(rest)));
+ }
+ for(const row of report.rows)for(const cell of row.cells)for(const choice of cell.choices)for(const e of choice.evidence){
+  const c=report.citations.find(x=>x.citationDigest===e.citationDigest);assert.ok(c);
+  const original=collection.items.find(x=>x.taskId===c.taskId).dataset.entities.find(x=>x.id===c.reference.id);
+  const excerpt=original.data.text.slice(e.start,e.end);assert.equal(Number(excerpt),choice.value);assert.equal(e.excerptSha256,digest(excerpt));
+ }
+ const omitted=await projectResearchReport(collection,{columns:[{key:"hour",type:"integer"}],rows:[{key:"one",cells:[{column:"hour",selections:[selections[0]]}]}]});
+ assert.equal(omitted.coverage.unselectedClaims,1);assert.equal(omitted.coverage.selectedDistinctClaims,1);
+ const tampered=structuredClone(collection);tampered.items[0].snapshot.evidenceDigest="0".repeat(64);
+ const {collectionDigest:discard,...tamperedBody}=tampered;tampered.collectionDigest=digest(canonicalJson(tamperedBody));
+ await assert.rejects(projectResearchReport(tampered,reportPlan));
+ const again=await run(port,{mode:"report",items:[...items].reverse(),plan:reportPlan});
+ assert.equal(again.code,0);assert.deepEqual(JSON.parse(again.out),report);
  const h=await run(port,{mode:"history",...historyRef});
  assert.equal(h.code,0,h.err);assert.deepEqual(JSON.parse(h.out),await projectResearchHistory(history,snapshots));
  assert.equal(JSON.parse(h.out).points[1].status,"captured_citation_change");

@@ -17,3 +17,9 @@ Provide exactly one mode, with explicit task revisions and retained snapshot ide
 The client checks the exact returned task/revision/snapshot bindings, collection digest and original Evidence Kit dataset restoration before output. Input is limited to 1 MiB, individual responses to 8 MiB, cumulative responses to 16 MiB; 15s per request, 120s overall. Invalid, stale, unauthorized or unavailable captures fail without partial output. All output stays on stdout; no persistence or publication is implied. The source's rights remain unknown, with no model-training admission.
 
 This is an owner-local terminal recipient, not an authenticated browser UI or a production deployment. It does not prove source factual truth, independent provider liveness, or rights to redistribute the resulting data.
+
+## Evidence report mode
+
+`"mode":"report"` uses the same input as table mode. The existing typed projection remains the authority for captured/unknown/conflict cell states. The report adds counts by column, unresolved-cell references, available vs selected distinct claim counts, capture metadata, and a deduplicated source index. Each cited field refers to the original Evidence Kit source record, public HTTPS URL, source/quote/highlight digests and literal excerpt offsets. The report independently reconstructs every selected collection member, checks its captured citation-binding digest and rechecks each excerpt before returning a report digest. A changed outer collection digest does not excuse an inconsistent evidence digest.
+
+Coverage describes the explicit plan and captured claims only; it does not estimate completeness of public source discovery, declare cross-source factual conflicts, or infer real-world claims. A caller-supplied row key is not verified entity identity. The report is owner-local/advisory; rights remain unknown. No SAMPO or Knowledge OS ingestion/publication, live provider qualification or browser authentication is inferred.
