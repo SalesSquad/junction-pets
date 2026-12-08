@@ -8,8 +8,8 @@ import {fileURLToPath} from "node:url";
 const sourceRoot=process.env.BUTLER_TECHNICAL_SOURCE_ROOT;
 const revision="ed50ee77bb9f4a97b9cc0879d9aa69ca5a18a48b";
 const pins=[
- ["contract","packages/avatar-runtime/interop/CONTRACT.md","24eac9e6c1bba01f5f9c7ac01ef8b7d6eb33ba19","f313e25c2d44abae8993d4bb515e8753a1937925e54becdb920643e3a4ae4c11"],
- ["guide","packages/avatar-runtime/interop/README.md","cf57b8153cda53958427e2628979d129fc2dc55f","ebf7d633f2113845766b14c18c38da4bfc4c74f16613136d1737ece670641733"]
+ ["earlier","docs/design/noto-kr-ui-coverage-478.json","0415cb8242794e1d172bcceee51fb675d93fd673","f831dccebe320a8d4d8d0a01eff6e31e03a45574aef49ed40e3cf98ac237ce80"],
+ ["later","docs/design/noto-kr-ui-coverage-512.json","c0452c41906ae17df57379c28fe21702b45a8700","e16864b02bb00d9f6031c3c2cd786d5808b506e571cdfc5e212ae6697bcd6356"]
 ];
 const sha=value=>createHash("sha256").update(value).digest("hex");
 const script=fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url));
@@ -32,39 +32,20 @@ function fixture(){
   assert.equal(sha(bytes),expected);
   assert.equal(createHash("sha1").update(Buffer.concat([Buffer.from("blob "+bytes.length+"\0"),bytes])).digest("hex"),blobSha);
   assert.equal(execFileSync("git",["-C",sourceRoot,"rev-parse",revision+":"+path],{encoding:"utf8"}).trim(),blobSha);
-  return {id,repository:"SalesSquad/chibi",revision,path,blobSha,sha256:expected,text:new TextDecoder("utf-8",{fatal:true}).decode(bytes)};
+  return {id,repository:"SalesSquad/chibi",revision,path,blobSha,sha256:expected,text:new TextDecoder("utf-8",{fatal:true}).decode(bytes),discoverySpan:{start:0,end:bytes.length,sha256:expected}};
  });
- function select(id,context,literal){
-  const bytes=Buffer.from(sources.find(s=>s.id===id).text),c=Buffer.from(context),l=Buffer.from(literal);
-  const contextStart=bytes.indexOf(c),offset=c.indexOf(l);
-  assert.ok(contextStart>=0&&offset>=0);
-  assert.equal(bytes.indexOf(c,contextStart+1),-1,"Exact context must be unique");
-  assert.equal(c.indexOf(l,offset+1),-1,"Exact literal must be unique within selected context");
-  const start=contextStart+offset;
-  return {sourceId:id,start,end:start+l.length,sha256:sha(l),contextStart,contextEnd:contextStart+c.length,contextSha256:sha(c)};
- }
- const field=(id,question,language,query,type,selections)=>({id,question,language,query,type,selections});
+ const field=(id,question,query,language,type,fieldPath,sourceIds)=>({id,question,query,language,type,
+  selector:{kind:"json-object-field",entity:"chibi.final-korean-cmap-inventory/v1",entityKey:"schema",fieldPath},
+  scopes:sourceIds.map(sourceId=>({sourceId,objectPath:[]}))});
+ const both=["earlier","later"];
  const fields=[
-  field("duration","What maximum duration in seconds does v1 document?","en","portable performance duration seconds","integer",[
-   select("contract","maximum180seconds and16,000,000 mono frames","180"),
-   select("guide","180 seconds and 16 million mono frames","180")]),
-  field("sample-rate","Mikä on näytteenottotaajuuden dokumentoitu yläraja hertseinä?","fi","näytteenottotaajuuden yläraja","integer",[
-   select("contract","finite sampleRate8000…192000","192000")]),
-  field("pcm-format","What exact decoded PCM identifier does the contract require?","en","PCM identity pcmFormat","text",[
-   select("contract","pcmFormat=mono-float32-le","mono-float32-le")]),
-  field("cue-limit","Montako ajoitusvihjettä sopimus sallii enintään?","fi","ajoitusvihjeiden enimmäismäärä","integer",[
-   select("contract","Cues at most100000","100000")]),
-  field("streaming","What streaming claim does the implementation guide make?","en","transport streaming","text",[
-   select("guide","it does not claim streaming.","does not claim streaming.")]),
-  // These are two differently scoped literal limits, not a publisher contradiction.
-  field("ambiguous-limit","What is the maximum (with neither duration nor asset count specified)?","en","maximum limit","integer",[
-   select("contract","maximum180seconds and16,000,000 mono frames","180"),
-   select("contract","at most64 descriptors with the same four","64")]),
-  field("device-latency","Mikä on mitattu fyysisen laitteen toistoviive millisekunteina?","fi","mitattu laitteen toistoviive millisekunteina","integer",[])
+  field("documented-version","What exact fonttools version is reported by both source snapshots?","fonttools version","en","text",["fonttools_version"],both),
+  field("later-keys","Montako viestiavainta myöhemmässä 512-sukupolven lähderaportissa on?","viestiavainten määrä","fi","integer",["messages","keys"],["later"]),
+  field("ambiguous-count","How many Korean code points are required, without selecting a generation?","required Korean codepoints","en","integer",["required_korean_codepoints"],both),
+  field("runtime-latency","Mikä on todellinen selaimen renderöintiviive?","selaimen renderöintiviive","fi","integer",["browser_render_latency_ms"],both)
  ];
- return {sources,fields,challenger:"none"};
+ return {sources,fields};
 }
-
 test("existing MCP default and local-source audit manifests remain unchanged",()=>{
  const normal=rpc([], [call(3,"butler_scoped_source_audit",{input:{}})]);
  const previous=rpc(["--local-source-audit"],[call(3,"butler_scoped_source_audit",{input:{}})]);
@@ -73,4 +54,17 @@ test("existing MCP default and local-source audit manifests remain unchanged",()
  assert.deepEqual(tools(normal).map(x=>x.name),["butler_report","butler_bundle","butler_compare","butler_history","butler_public_brief","butler_public_delta","butler_withdraw_evidence","butler_public_fields"]);
  assert.deepEqual(tools(previous).slice(0,8),tools(normal));
  assert.deepEqual(tools(previous).slice(8).map(x=>x.name),["butler_local_source_audit","butler_local_source_replay"]);
+});
+
+test("scoped local source opt-in is additive and exposes only two read-only non-open-world tools",()=>{
+ const normal=tools(rpc([]));
+ const local=tools(rpc(["--local-source-audit"]));
+ const scoped=tools(rpc(["--scoped-source-audit"]));
+ const combined=tools(rpc(["--local-source-audit","--scoped-source-audit"]));
+ assert.deepEqual(scoped.slice(0,8),normal);
+ assert.deepEqual(combined.slice(0,10),local);
+ assert.deepEqual(combined.slice(10),scoped.slice(8));
+ assert.deepEqual(scoped.slice(8).map(t=>[t.name,t.annotations.readOnlyHint,t.annotations.destructiveHint,t.annotations.openWorldHint,t.inputSchema.additionalProperties]),
+ [["butler_scoped_source_audit",true,false,false,false],["butler_scoped_source_replay",true,false,false,false]]);
+ assert.equal(scoped.length,10);assert.equal(combined.length,12);
 });
