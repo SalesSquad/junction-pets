@@ -24,3 +24,13 @@ Which existing original design-quality capabilities are demonstrably useful and 
 
 ## Decision for product design
 Reuse original design/synthetic product tests, improve the demonstrated unsupported states and source freshness. Do not claim visual equivalence from tokens, product quality from source merge or universal multilingual retrieval from small panels. Primary research methodology: [Impeccable critique](https://github.com/pbakaus/impeccable/blob/main/skill/reference/critique.md), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [W3C provenance](https://www.w3.org/TR/prov-dm/). These are reference methods, not copied training content. The ten owner references above are source evidence, not independent labels or a new deployable model. Exposed cases belong in regression/reference; do not use as final independent assessment.
+
+## Working offline report reader
+The scoped reader `scripts/design-research-report.mjs` renders the original ten owner topics as a readable Markdown dossier or structured JSON, with snapshot digest, exact references and evidence limitations. It reads only this dated repository-owned evidence file; it has no fetch, browser, model, credentials or action interface. It does not provide live search or a TinyFish parity claim. From the existing internet-butler directory:
+```sh
+node scripts/design-research-report.mjs all markdown
+node scripts/design-research-report.mjs design json
+node scripts/design-research-report.mjs motion markdown
+node --test bench/design-research-report.test.mjs
+```
+Actual UpCloud CI01 job 46da054380950eda exact c1857d3de589615937c8f08f711fac0d7d5ad9f5, Node18.19.1, terminal exit0: 4/4 focused tests, actual JSON output10 topics/11 citations, source digest7f9caf48104ca5ea1de1dd9343cc3c1ea174a296c5648a082d73c696d7b24a1b before this usage note; missing/duplicate rows and missing citations rejected. No full monorepo gate, native plugin publication, new encoder weights or live provider parity. Keep the implementation branch until the repository's applicable owner gates.
