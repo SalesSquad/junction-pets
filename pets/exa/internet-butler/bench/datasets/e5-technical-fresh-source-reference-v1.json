@@ -1,0 +1,655 @@
+{
+  "schema": "butler.e5-technical-fresh-source-reference/v1",
+  "scope": "source-group holdout before scoring, agent-authored literal source labels, not blind or human gold",
+  "fit": false,
+  "trainingEligible": false,
+  "productionEligible": false,
+  "sourceGroupDisclosure": "Wind family conservatively groups Harmaja/Kisatuuli; five repos, four families distinct from Notes56; some repos historically observed in other owner metadata tasks, no global contamination claim",
+  "modelInputSha256": "8f783faa576acbce84e6ca4888e0a0fccc5a7cf487f1bf352914ccd1591f17e8",
+  "documents": [
+    {
+      "id": "video-fabric",
+      "family": "video",
+      "locale": "en",
+      "repository": "SalesSquad/TaimiVideoGen",
+      "revision": "ceb6d8fe7c7ec97dfb5d4b0f549b537f29407a2c",
+      "path": "README.md",
+      "gitBlob": "904265d9122d02be78afb0690f33a7a9180dcefc",
+      "sourceSha256": "851e6536c6bf68e75131f9da1065905c3024eaa385a80d2c00561703d01f0a2c",
+      "sourceBytes": 14215,
+      "excerptStart": 668,
+      "excerptEnd": 1431,
+      "excerptSha256": "dc6e4bc63cec8ecf1b9c9cd3cbc8abda7a55b8f1f22882e0a249caac45fb2d30",
+      "answerStart": 175,
+      "answerEnd": 204,
+      "answerSha256": "59f95d61a957c66b7a56632bbd2331e2e27f789162c903e8ab02d314d147c74e",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "video-review",
+      "family": "video",
+      "locale": "en",
+      "repository": "SalesSquad/TaimiVideoGen",
+      "revision": "ceb6d8fe7c7ec97dfb5d4b0f549b537f29407a2c",
+      "path": "README.md",
+      "gitBlob": "904265d9122d02be78afb0690f33a7a9180dcefc",
+      "sourceSha256": "851e6536c6bf68e75131f9da1065905c3024eaa385a80d2c00561703d01f0a2c",
+      "sourceBytes": 14215,
+      "excerptStart": 1462,
+      "excerptEnd": 2038,
+      "excerptSha256": "8dfa5e939e8d8d17c04db70d84da6d1aa1f0d96dc07acf41c7abec4573e512dd",
+      "answerStart": 438,
+      "answerEnd": 455,
+      "answerSha256": "e062f1755eca98422e49f66e071c07209398854d55e3efab89665f8503faf570",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "savi-spec",
+      "family": "clay",
+      "locale": "en",
+      "repository": "SalesSquad/SAVI",
+      "revision": "b71aff86f19fdd58bf750c5c3e0ccb93e3175652",
+      "path": "README.md",
+      "gitBlob": "a242d714debb75a0ec9bd851b2da3667b8b531b9",
+      "sourceSha256": "2adb3a055838af0821e9e9920b7829d866a9e87a87722ff9dd92d50db4da02ec",
+      "sourceBytes": 14426,
+      "excerptStart": 955,
+      "excerptEnd": 1120,
+      "excerptSha256": "40c5d8071b4bd3f037f0984527d4a8ab3dc972e50ef12b9f4fbbfe89edb8fe2d",
+      "answerStart": 44,
+      "answerEnd": 61,
+      "answerSha256": "ce97602a8be6171e93e07568d7ea83d0cf9bd30b43af0699d6ca1be29a2822ca",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "savi-render",
+      "family": "clay",
+      "locale": "en",
+      "repository": "SalesSquad/SAVI",
+      "revision": "b71aff86f19fdd58bf750c5c3e0ccb93e3175652",
+      "path": "README.md",
+      "gitBlob": "a242d714debb75a0ec9bd851b2da3667b8b531b9",
+      "sourceSha256": "2adb3a055838af0821e9e9920b7829d866a9e87a87722ff9dd92d50db4da02ec",
+      "sourceBytes": 14426,
+      "excerptStart": 1563,
+      "excerptEnd": 1723,
+      "excerptSha256": "e119f4baec91167aa43b1db79599f0927fb68775a08b31d33861e314e64077d9",
+      "answerStart": 113,
+      "answerEnd": 157,
+      "answerSha256": "d8d3bb7e6630b30ee1d0ed8444dfb7603cf964c985ea37aa06f640bbdff59a46",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "harmaja-labels",
+      "family": "wind",
+      "locale": "en",
+      "repository": "SalesSquad/harmaja-wind-lab",
+      "revision": "fa6934ca6bf495d0193a810d721bc8050274569f",
+      "path": "README.md",
+      "gitBlob": "665e5eba1917d04cf1a3c1e45ea12fdeddcbe77c",
+      "sourceSha256": "f30026d2897f144b55daff8409f60f58586ac6b843a793fbc35105706c628212",
+      "sourceBytes": 26073,
+      "excerptStart": 802,
+      "excerptEnd": 1929,
+      "excerptSha256": "e015e6ad22597a2bf250960827005a18ef5c8adb4b41a631bacea486602a70c3",
+      "answerStart": 437,
+      "answerEnd": 479,
+      "answerSha256": "a11464d3d1ffae86b6a7de1f9853001eb6e8dda2d2268aee8b671e4a03cc9cfd",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "harmaja-evidence",
+      "family": "wind",
+      "locale": "en",
+      "repository": "SalesSquad/harmaja-wind-lab",
+      "revision": "fa6934ca6bf495d0193a810d721bc8050274569f",
+      "path": "README.md",
+      "gitBlob": "665e5eba1917d04cf1a3c1e45ea12fdeddcbe77c",
+      "sourceSha256": "f30026d2897f144b55daff8409f60f58586ac6b843a793fbc35105706c628212",
+      "sourceBytes": 26073,
+      "excerptStart": 2275,
+      "excerptEnd": 2490,
+      "excerptSha256": "89fdb6e617b54af1d3677bc678e7b13da96ade668b1a61d563ecccfbd91b3abe",
+      "answerStart": 56,
+      "answerEnd": 80,
+      "answerSha256": "d80ecf46163c798f6483bf8df7823a623a69ab360bada472a1013a9bfec995b1",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "icon-grid",
+      "family": "icons",
+      "locale": "fi",
+      "repository": "SalesSquad/aarrekit-icon-lab",
+      "revision": "db2e25fdfb64f784c46cf5fb0af34426672ea5a5",
+      "path": "docs/AUTHORING.md",
+      "gitBlob": "f01a68eddf15cc81338aa7c7dc299d7c1ae6711c",
+      "sourceSha256": "f609abbea42382d39ede748228245c8870057dd4fbf031671d26f61872b6483d",
+      "sourceBytes": 8467,
+      "excerptStart": 252,
+      "excerptEnd": 384,
+      "excerptSha256": "70a30643cb277d2c096bd3a4ecdd567b7c76f7569e088fffba45311bb0ba8b90",
+      "answerStart": 109,
+      "answerEnd": 129,
+      "answerSha256": "ac0ddb93cd7f271e737301afd2ecd7d999dc82e864f71fee3f806072634816ad",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "icon-raster",
+      "family": "icons",
+      "locale": "fi",
+      "repository": "SalesSquad/aarrekit-icon-lab",
+      "revision": "db2e25fdfb64f784c46cf5fb0af34426672ea5a5",
+      "path": "docs/AUTHORING.md",
+      "gitBlob": "f01a68eddf15cc81338aa7c7dc299d7c1ae6711c",
+      "sourceSha256": "f609abbea42382d39ede748228245c8870057dd4fbf031671d26f61872b6483d",
+      "sourceBytes": 8467,
+      "excerptStart": 2683,
+      "excerptEnd": 3650,
+      "excerptSha256": "0f45e99559b51ce1a5404da01ce77982a4ac99381162f5cc6691ec718e0a33e0",
+      "answerStart": 411,
+      "answerEnd": 436,
+      "answerSha256": "eac5805e8745176ed084563633c6b8d9887cd3233752a50436b227c7c7e8c414",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "kisatuuli-selection",
+      "family": "wind",
+      "locale": "fi",
+      "repository": "SalesSquad/Kisatuuli",
+      "revision": "01c11bbee871149c53a198e0ab76e791cf42f9d8",
+      "path": "README.md",
+      "gitBlob": "5b5e79c74d940201beaca38a61b989166af1ebc0",
+      "sourceSha256": "dc6d637ea8df1b8f3d9317b123462d677201cf455d5c1a10a569554aff42d0f1",
+      "sourceBytes": 13049,
+      "excerptStart": 13,
+      "excerptEnd": 336,
+      "excerptSha256": "85dc08f03a0f260ffd2a15290c2b4ef697cb279650db4a570ba6e9887aaf3f23",
+      "answerStart": 285,
+      "answerEnd": 320,
+      "answerSha256": "0eafabc3cbd8884d5367b134479bcc50a532dc0688154166cef1834fb4216447",
+      "rights": "owner-private-evaluation-only"
+    },
+    {
+      "id": "kisatuuli-observation",
+      "family": "wind",
+      "locale": "fi",
+      "repository": "SalesSquad/Kisatuuli",
+      "revision": "01c11bbee871149c53a198e0ab76e791cf42f9d8",
+      "path": "README.md",
+      "gitBlob": "5b5e79c74d940201beaca38a61b989166af1ebc0",
+      "sourceSha256": "dc6d637ea8df1b8f3d9317b123462d677201cf455d5c1a10a569554aff42d0f1",
+      "sourceBytes": 13049,
+      "excerptStart": 699,
+      "excerptEnd": 893,
+      "excerptSha256": "f21d72741feb123c42f10c80210424cff6861ad2a6a7fafd735e0bcf9804e227",
+      "answerStart": 35,
+      "answerEnd": 60,
+      "answerSha256": "71f9820be081abe593d5e87a8b540c9c50cde486a234a91553f54473206cdc61",
+      "rights": "owner-private-evaluation-only"
+    }
+  ],
+  "queries": [
+    {
+      "id": "video-fabric-en",
+      "locale": "en",
+      "question": "How many searchable metadata views does the video knowledge fabric expose?"
+    },
+    {
+      "id": "video-fabric-fi",
+      "locale": "fi",
+      "question": "Kuinka monta hakukelpoista metatietonäkymää videon tietokudos tarjoaa?"
+    },
+    {
+      "id": "video-review-en",
+      "locale": "en",
+      "question": "How many focused checks qualify the local video production review?"
+    },
+    {
+      "id": "video-review-fi",
+      "locale": "fi",
+      "question": "Kuinka monta kohdennettua testiä paikallisen videotuotannon katselmus kattaa?"
+    },
+    {
+      "id": "savi-spec-en",
+      "locale": "en",
+      "question": "What is the byte ceiling for the clay character specification?"
+    },
+    {
+      "id": "savi-spec-fi",
+      "locale": "fi",
+      "question": "Mikä on savihahmon määrityksen suurin tavumäärä?"
+    },
+    {
+      "id": "savi-render-en",
+      "locale": "en",
+      "question": "Which image and three-dimensional formats can the headless renderer export?"
+    },
+    {
+      "id": "savi-render-fi",
+      "locale": "fi",
+      "question": "Mitä kuva- ja kolmiulotteisia vientimuotoja päätteetön renderöijä tukee?"
+    },
+    {
+      "id": "harmaja-labels-en",
+      "locale": "en",
+      "question": "Which time horizons are used for exact-match wind shift labels?"
+    },
+    {
+      "id": "harmaja-labels-fi",
+      "locale": "fi",
+      "question": "Mitä aikavälejä käytetään tuulensuunnan muutoksen täsmäytysmerkinnöissä?"
+    },
+    {
+      "id": "harmaja-evidence-en",
+      "locale": "en",
+      "question": "What kind of evidence does the bounded HARMONIE campaign retain?"
+    },
+    {
+      "id": "harmaja-evidence-fi",
+      "locale": "fi",
+      "question": "Minkälaista todistusaineistoa rajattu HARMONIE-kampanja säilyttää?"
+    },
+    {
+      "id": "icon-grid-en",
+      "locale": "en",
+      "question": "What grid size is used to draw the icon primitives?"
+    },
+    {
+      "id": "icon-grid-fi",
+      "locale": "fi",
+      "question": "Minkäkokoiselle ruudukolle ikonien primitiivit piirretään?"
+    },
+    {
+      "id": "icon-raster-en",
+      "locale": "en",
+      "question": "What raster resolution measures icon coverage, weight and center?"
+    },
+    {
+      "id": "icon-raster-fi",
+      "locale": "fi",
+      "question": "Minkä kokoisella rasterilla mitataan kuvakkeen kattavuutta, painoa ja keskipistettä?"
+    },
+    {
+      "id": "kisatuuli-selection-en",
+      "locale": "en",
+      "question": "How does the wind dashboard persist the selected measurement station?"
+    },
+    {
+      "id": "kisatuuli-selection-fi",
+      "locale": "fi",
+      "question": "Miten tuulinäkymä säilyttää valitun mittausaseman?"
+    },
+    {
+      "id": "kisatuuli-observation-en",
+      "locale": "en",
+      "question": "How frequently are observations sourced from the Swedish weather service?"
+    },
+    {
+      "id": "kisatuuli-observation-fi",
+      "locale": "fi",
+      "question": "Kuinka usein Ruotsin sääpalvelun havainnot päivittyvät?"
+    }
+  ],
+  "rows": [
+    {
+      "id": "video-fabric-en-present",
+      "queryId": "video-fabric-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "video-fabric",
+      "sourceFamily": "video",
+      "expectedState": "present"
+    },
+    {
+      "id": "video-fabric-en-withdrawn",
+      "queryId": "video-fabric-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "video-fabric",
+      "sourceFamily": "video",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "video-fabric-fi-present",
+      "queryId": "video-fabric-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "video-fabric",
+      "sourceFamily": "video",
+      "expectedState": "present"
+    },
+    {
+      "id": "video-fabric-fi-withdrawn",
+      "queryId": "video-fabric-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "video-fabric",
+      "sourceFamily": "video",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "video-review-en-present",
+      "queryId": "video-review-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "video-review",
+      "sourceFamily": "video",
+      "expectedState": "present"
+    },
+    {
+      "id": "video-review-en-withdrawn",
+      "queryId": "video-review-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "video-review",
+      "sourceFamily": "video",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "video-review-fi-present",
+      "queryId": "video-review-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "video-review",
+      "sourceFamily": "video",
+      "expectedState": "present"
+    },
+    {
+      "id": "video-review-fi-withdrawn",
+      "queryId": "video-review-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "video-review",
+      "sourceFamily": "video",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "savi-spec-en-present",
+      "queryId": "savi-spec-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "savi-spec",
+      "sourceFamily": "clay",
+      "expectedState": "present"
+    },
+    {
+      "id": "savi-spec-en-withdrawn",
+      "queryId": "savi-spec-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "savi-spec",
+      "sourceFamily": "clay",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "savi-spec-fi-present",
+      "queryId": "savi-spec-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "savi-spec",
+      "sourceFamily": "clay",
+      "expectedState": "present"
+    },
+    {
+      "id": "savi-spec-fi-withdrawn",
+      "queryId": "savi-spec-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "savi-spec",
+      "sourceFamily": "clay",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "savi-render-en-present",
+      "queryId": "savi-render-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "savi-render",
+      "sourceFamily": "clay",
+      "expectedState": "present"
+    },
+    {
+      "id": "savi-render-en-withdrawn",
+      "queryId": "savi-render-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "savi-render",
+      "sourceFamily": "clay",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "savi-render-fi-present",
+      "queryId": "savi-render-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "savi-render",
+      "sourceFamily": "clay",
+      "expectedState": "present"
+    },
+    {
+      "id": "savi-render-fi-withdrawn",
+      "queryId": "savi-render-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "savi-render",
+      "sourceFamily": "clay",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "harmaja-labels-en-present",
+      "queryId": "harmaja-labels-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "harmaja-labels",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "harmaja-labels-en-withdrawn",
+      "queryId": "harmaja-labels-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "harmaja-labels",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "harmaja-labels-fi-present",
+      "queryId": "harmaja-labels-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "harmaja-labels",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "harmaja-labels-fi-withdrawn",
+      "queryId": "harmaja-labels-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "harmaja-labels",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "harmaja-evidence-en-present",
+      "queryId": "harmaja-evidence-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "harmaja-evidence",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "harmaja-evidence-en-withdrawn",
+      "queryId": "harmaja-evidence-en",
+      "queryLocale": "en",
+      "documentLocale": "en",
+      "targetId": "harmaja-evidence",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "harmaja-evidence-fi-present",
+      "queryId": "harmaja-evidence-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "harmaja-evidence",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "harmaja-evidence-fi-withdrawn",
+      "queryId": "harmaja-evidence-fi",
+      "queryLocale": "fi",
+      "documentLocale": "en",
+      "targetId": "harmaja-evidence",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "icon-grid-en-present",
+      "queryId": "icon-grid-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "icon-grid",
+      "sourceFamily": "icons",
+      "expectedState": "present"
+    },
+    {
+      "id": "icon-grid-en-withdrawn",
+      "queryId": "icon-grid-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "icon-grid",
+      "sourceFamily": "icons",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "icon-grid-fi-present",
+      "queryId": "icon-grid-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "icon-grid",
+      "sourceFamily": "icons",
+      "expectedState": "present"
+    },
+    {
+      "id": "icon-grid-fi-withdrawn",
+      "queryId": "icon-grid-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "icon-grid",
+      "sourceFamily": "icons",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "icon-raster-en-present",
+      "queryId": "icon-raster-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "icon-raster",
+      "sourceFamily": "icons",
+      "expectedState": "present"
+    },
+    {
+      "id": "icon-raster-en-withdrawn",
+      "queryId": "icon-raster-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "icon-raster",
+      "sourceFamily": "icons",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "icon-raster-fi-present",
+      "queryId": "icon-raster-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "icon-raster",
+      "sourceFamily": "icons",
+      "expectedState": "present"
+    },
+    {
+      "id": "icon-raster-fi-withdrawn",
+      "queryId": "icon-raster-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "icon-raster",
+      "sourceFamily": "icons",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "kisatuuli-selection-en-present",
+      "queryId": "kisatuuli-selection-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-selection",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "kisatuuli-selection-en-withdrawn",
+      "queryId": "kisatuuli-selection-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-selection",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "kisatuuli-selection-fi-present",
+      "queryId": "kisatuuli-selection-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-selection",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "kisatuuli-selection-fi-withdrawn",
+      "queryId": "kisatuuli-selection-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-selection",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "kisatuuli-observation-en-present",
+      "queryId": "kisatuuli-observation-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-observation",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "kisatuuli-observation-en-withdrawn",
+      "queryId": "kisatuuli-observation-en",
+      "queryLocale": "en",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-observation",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    },
+    {
+      "id": "kisatuuli-observation-fi-present",
+      "queryId": "kisatuuli-observation-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-observation",
+      "sourceFamily": "wind",
+      "expectedState": "present"
+    },
+    {
+      "id": "kisatuuli-observation-fi-withdrawn",
+      "queryId": "kisatuuli-observation-fi",
+      "queryLocale": "fi",
+      "documentLocale": "fi",
+      "targetId": "kisatuuli-observation",
+      "sourceFamily": "wind",
+      "expectedState": "withdrawn"
+    }
+  ]
+}
