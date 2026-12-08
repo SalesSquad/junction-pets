@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "butler-design-research",
+  "version": "0.1.0",
+  "description": "Source-linked research on owner-original product design, accessibility and creative-media evidence.",
+  "author": {
+    "name": "SalesSquad"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Butler Design Research",
+        "shortDescription": "Design research and evidence",
+        "longDescription": "Read dated product evidence and public design references, with exact source links and explicit uncertainty. No live browsing or automatic actions.",
+        "developerName": "SalesSquad",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": "Find the source-backed design evidence for my product question."
+      }
+    }
+  }
+}
