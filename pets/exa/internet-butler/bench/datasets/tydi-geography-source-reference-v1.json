@@ -1,0 +1,1217 @@
+{
+  "schema": "butler.tydi-geography-source-reference/v1",
+  "publisher": "google-research-datasets/tydiqa",
+  "sourceRevision": "da78f23f9119363459acbaf46bf89426ff26c259",
+  "datasetUrl": "https://huggingface.co/datasets/google-research-datasets/tydiqa",
+  "sourceArticle": "https://aclanthology.org/2020.tacl-1.30/",
+  "sourceRecipe": "Hugging Face Dataset Viewer secondary_task filter; 186 original matching rows, 103 admitted without truncation, actual per-row answer span validation separately performed by pilot.",
+  "datasetLicenseMetadata": "Apache-2.0",
+  "underlyingContextRights": "Wikipedia 2019 CC-BY-SA; source attribution and license preservation required. No text or derivative checkpoint redistribution in this task.",
+  "filter": "\"id\" LIKE 'finnish-%' AND (\"title\" LIKE '%järvi%' OR \"title\" LIKE '%joki%' OR \"title\" LIKE '%saari%' OR \"title\" LIKE '%kaupunki%' OR \"title\" LIKE '%maakunta%' OR \"title\" LIKE '%kunta%' OR \"title\" LIKE '%vuori%')",
+  "titleAllowlist": [
+    "Emäjoki",
+    "Lapinjärvi",
+    "Zas (vuori)",
+    "Pyhäjärvi (täsmennyssivu)",
+    "Luettelo maailman suurimmista järvistä",
+    "Nerosjärvi",
+    "Ahvenanmaan maakunta",
+    "Uikujärvi (kunta)",
+    "Keltainenjoki",
+    "Nummijärvi (Lohja)",
+    "Juupajoki",
+    "Pyntösjärvi",
+    "Arrajärvi",
+    "Nerkoonjärvi",
+    "Suvisaaristo",
+    "Mississippi (joki)",
+    "Kuivasjärvi (Oulu)",
+    "Jämijärvi",
+    "Rutajärvi (Joutsa)",
+    "Wrangelinsaari",
+    "Vodlajoki",
+    "Parkanonjärvi",
+    "Havanganjärvi",
+    "Suursaari",
+    "Taiwan (saari)",
+    "Köyliönjärvi",
+    "Maracaibojärvi",
+    "Helmijoki",
+    "Tornionjoki",
+    "Liesjärvi (Tammelan Liesjärvi)",
+    "Vantaanjoki",
+    "Varkaus (kaupunki)",
+    "Elefanttisaari",
+    "Saint Lawrence (joki)",
+    "Hausjärvi",
+    "Oulujärvi",
+    "Satakunnan maakunta",
+    "Padasjoki",
+    "Fuji (vuori)",
+    "Vasilinsaari",
+    "Sulkavanjärvi (järvi Kiuruvedellä)",
+    "Terijoki",
+    "Ilmajoki",
+    "Avestan kunta",
+    "Hakoisten linnavuori",
+    "Kyrösjärvi",
+    "Varesjärvi",
+    "Iidesjärvi",
+    "Pyhäjärvi",
+    "Luettelo Suomen kuntanumeroista",
+    "Zürichinjärvi",
+    "Luettelo Suomen syvimmistä järvistä",
+    "Haaparannan kunta",
+    "Kemijoki",
+    "Avon (joki Warwickshiressä)",
+    "Tengeliönjoki",
+    "Kodiakinsaari",
+    "Emajoki",
+    "Näsijärvi",
+    "Muhujärvi",
+    "Pirkanmaan maakunta",
+    "Hudson (joki)",
+    "Victorianjärvi",
+    "Väinäjoki",
+    "Kokemäenjoki",
+    "Pyhäjärvi (Tampere)",
+    "Neva (joki)",
+    "Iso-Britannia (saari)",
+    "Ruovesi (järvi)",
+    "Seinäjoki",
+    "Lehtisaari",
+    "Kauhajoki",
+    "Tanganjikajärvi",
+    "Isère (joki)"
+  ],
+  "rows": [
+    {
+      "split": "publisher-train",
+      "rowIdx": 79,
+      "id": "finnish--144828901626836422-0",
+      "titleSha256": "0e4489caa8d8cb23df5d4fb26f0f3eecead5d3b5ccb4ee83790eb964ed2de0c8",
+      "contextSha256": "44367b2d5098baf4402c1ca6d9e3648cc2be7d273bfbc5836729b2ede050f61a",
+      "questionSha256": "9a115a829758008c137015dad25d38cb6415a66f7633c15c04978f74cb996250"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 115,
+      "id": "finnish--6468036615827029424-0",
+      "titleSha256": "a4550ca744a200ba8aa6edc9e8d03837ea264d860a7e6c8a6b94166214f99675",
+      "contextSha256": "c29885438b966463d601d681b983bb9be5b1770d088b5a7c302caf4987277859",
+      "questionSha256": "4b44fd2dc4de0c7d328252e49a746f411df357d48461b4462b494fc4dfddb1c1"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 178,
+      "id": "finnish-1900963510448872442-2",
+      "titleSha256": "12064eefceb2ed9c231dcb152d43bb77b6fbd37d84233b309e28c9ff407e6df3",
+      "contextSha256": "2ba15a25d797a3000d25f3d08517a5cb61895f3b5809d06aed698a2fbab97513",
+      "questionSha256": "21b93b1bc96d338fb99bb1c4877ae5cee2d77befb9122010d107df9ed672986a"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 274,
+      "id": "finnish-4164708607204104130-0",
+      "titleSha256": "6c7a5d962e61bfdc42c3ecdd26a9874ef4248aed87bc5596e90c986684a19665",
+      "contextSha256": "5aafafa0efe85e37294ec0f3fc8eac748df41210753bf8c3dfe05c215c1ce1dd",
+      "questionSha256": "bbed21f19d0634c2aec28c9a29d694dc9d644fb2eea6cf953677475813298c6d"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 335,
+      "id": "finnish--3207775453643363949-2",
+      "titleSha256": "20e7a2687be86d4afbe11028da633299264bc971c4f64944bcac2e25712e348f",
+      "contextSha256": "2d3308b2b333b8b1091d995148aa8dcd84c08a79d5446038d0dc06a95ef406d6",
+      "questionSha256": "25de37eae25f5b8d09e31c030082003a8cf22bfd22e403843f02142fce8f8476"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 511,
+      "id": "finnish-7925104917091557322-1",
+      "titleSha256": "c6d7893a548f737be39cf1568961cfb39137f3cb954a17bd964c85b8ee65c9c9",
+      "contextSha256": "56aa39582eb5be63bd4a790333259ee77fee8d8dab46390e8eb12ba9f212b1d5",
+      "questionSha256": "7e4af530826ad4cd935ac16b3b9f4ca9b7130f5f09f868a58486b6c14c7a8a3a"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 619,
+      "id": "finnish--8070964594801992857-0",
+      "titleSha256": "de9dff08a2ed8900793328afb6a9df5205fa62c5c73f371e2753d175d3c20540",
+      "contextSha256": "de96e69fb7a18b6c63a022c133d916be810a209c6cd02e4446240b4e38da5fef",
+      "questionSha256": "153f35f77664a4e58c2987feedcd9bfbde9ec4f781613e3723f147a93af6453f"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 637,
+      "id": "finnish-8595975051563560171-0",
+      "titleSha256": "d78ad5d021f12a29d8e6c777260c2f07d38dd908cea29b90810d13db985bd7ac",
+      "contextSha256": "642004b2e9372f6c8b2a5b04d323f3a49b8ae55f032c1dae20835c7956566b94",
+      "questionSha256": "2d5bd8c71bd3335dc1add03e0ace754faa5d192292a5a4510a78f826ac963ad7"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 770,
+      "id": "finnish-2181575193005479528-7",
+      "titleSha256": "de9dff08a2ed8900793328afb6a9df5205fa62c5c73f371e2753d175d3c20540",
+      "contextSha256": "2fa87ca21ce27b9c7e307e9890f68e35a81cefcf5b9240420d6521e401ee6b02",
+      "questionSha256": "606c2ee7a9e848b85817087dffa6ecea39696653ee101f38a9f64bd31e1ff4e1"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 787,
+      "id": "finnish--4982644170228130202-66",
+      "titleSha256": "de9dff08a2ed8900793328afb6a9df5205fa62c5c73f371e2753d175d3c20540",
+      "contextSha256": "99241f6a1e2fff701259cfa61c58398779a0da46b6ee07b29b38883f207a7915",
+      "questionSha256": "44a510eddb32b499a9d62185164a94ab2f10f6c1df3f00e423ef3e7f3904ceef"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 790,
+      "id": "finnish-861953932379638862-0",
+      "titleSha256": "d0fc833180370103612dbad77d080d7ed76ea01381517520197cfd7255132705",
+      "contextSha256": "d67048cc34a373ae310362c994916b1000021b0a2af8dc150450e0b936c089ca",
+      "questionSha256": "5320cfa8cde0ced97ee7bf96a42d9cbb2cfd8ca7f575c679c31b3e491b39ad3b"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 817,
+      "id": "finnish--8311234993386172054-1",
+      "titleSha256": "c5d661f7a48278297f7407f709e5ad4d9f6e51e5fe591d97ccc6c7a9cdc413d3",
+      "contextSha256": "d81b26b25e9ab5cccc3faa04ed504680de89157726037bc1fe2cb2a48ce77528",
+      "questionSha256": "41ce6ef0b3994d3021157a093db1ed7e7c567a1667ec6e40208a5aab6701a53d"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 828,
+      "id": "finnish--1259625653663107348-0",
+      "titleSha256": "e1f2c2ffdc6f2abc035b5c081dd4355e763451ddd61f43ce3138f7c9c12ffe60",
+      "contextSha256": "62d393e7dedba5d096cfa9e56f22b3fb764f0dd7141820b4681ec4d2464e17f9",
+      "questionSha256": "cbe1dd259d09b33418d518135fa3ce3cdaa21b91e66f991a7811b65d2611e5b7"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 861,
+      "id": "finnish--5492269480923540813-0",
+      "titleSha256": "1826edd3c277b357472411dff689664958ca7a1ae6e993f6800b8dfd71d8a1f3",
+      "contextSha256": "459bcbee5997ee91d4870b1c5fc3860a5f40c7bc89f763bae55c76acc5cfb97c",
+      "questionSha256": "bba274bc8aa352929a6142c8b6a4aae630405e62c9546403084fe164d89d28d9"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 978,
+      "id": "finnish-5652068352493583689-6",
+      "titleSha256": "de9dff08a2ed8900793328afb6a9df5205fa62c5c73f371e2753d175d3c20540",
+      "contextSha256": "00aa18ec1be87b44a6819570dd9f3af243786d84b473d2645da4d3cd2f9604c6",
+      "questionSha256": "e82f730f9009ef41d8822b274e089fffef57616c160ae681b92fed16a0e0c3e5"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1007,
+      "id": "finnish--7764727552561887843-1",
+      "titleSha256": "05185a0b1915763c872f714f4019f807c4cc92d030e96f08095168c5fc340351",
+      "contextSha256": "cc70b49279eb4fffce02610b61d6e3a1e688d12dd231bcf555d853b9abe6c970",
+      "questionSha256": "3b88c86ab1bbe888f5c369fbd9b1f14b51226cfa7d8b15c44ef35b8816e2860f"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1557,
+      "id": "finnish-2027358908479077343-1",
+      "titleSha256": "a574579d4e65a9e3b2d71b3d771911fabf9e8b9aaaafecc84c01e9ceb4a3fbfe",
+      "contextSha256": "96470ff829a4275c68feb1a49c0d846d75e1bba9f60964a24e08627009e72574",
+      "questionSha256": "bff1bdc60faf1e6c998698be94f2d05bcf2e49cbbcdab74048f439d1085edf4f"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1582,
+      "id": "finnish--1262936113942707611-0",
+      "titleSha256": "12064eefceb2ed9c231dcb152d43bb77b6fbd37d84233b309e28c9ff407e6df3",
+      "contextSha256": "dc03471056fb53a55ab7cb6f76cba7911bdb9bf9427b84a882ccf025d1c60175",
+      "questionSha256": "42d4db9fa8a430787eee96f90d92b68cfa98e8eca3414c968fe1b78242cfb0a9"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1612,
+      "id": "finnish-6214369376198208222-0",
+      "titleSha256": "745e7f2fc4e8bd095fcab4f206fc97596aad35b5fe4e7b48649f874635b0d576",
+      "contextSha256": "deac46f0ccb94ae3f1b5a06dc1106f601767c8b2c26dfb57c06dccd82b1d6cbb",
+      "questionSha256": "09855b8ccba2b3515badb816cdf8b2ee7fbe6834630d32750168b16c012c4e72"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1697,
+      "id": "finnish--6711248675118403761-0",
+      "titleSha256": "a892dedda0e4f6d05005226babf00e9aa17aadd402e10ae4a9c27d64d5d690f5",
+      "contextSha256": "3aa0c9ca672f7d10feaab3a6153f7838e600f14033f0af672337a49cbdc323a1",
+      "questionSha256": "78412901ef6027b93bafd36d75943061d24266da94cf4b146ac69cdae9b5d330"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1727,
+      "id": "finnish-5300980847155981789-0",
+      "titleSha256": "33ffd5e5e8fd28523a5e724524bccc815ca325215747b57bf86264e8116941e5",
+      "contextSha256": "6051079627ec6bc7892234e0d386261d8be1a4ed6b239398a028830a15333846",
+      "questionSha256": "b3b16dbaab9f58de145bc43df7d7591554be1cedff40c07476a32d19e4f6a0f9"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1769,
+      "id": "finnish-4107584804234285931-1",
+      "titleSha256": "aeebc0d9498c662eadf7d56fd84eefce1dfc9a752a665080f8d9d7bc6a58d9f8",
+      "contextSha256": "fb376a48d26a41c72174030d4963ff189fdfe37464d63178481ffe906ed038e8",
+      "questionSha256": "daa53c90bcd29d32e2e2f97de29c806d6f19156f72d9be8041a85083b5ed1b3a"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1833,
+      "id": "finnish--3291375071019434042-0",
+      "titleSha256": "cbb161dfe7f0df1e6759e963112980b13999ec4ea51f9f9fe94c3755ddb2a920",
+      "contextSha256": "045f11fb0829fbbed2170310cfd2f011fc9df5a032267464ebe2ce9dc4c38775",
+      "questionSha256": "f1c7817fe32bd750360af5dfe7c7644cb7bc92e59ebc5ff3652884ecc3055978"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1894,
+      "id": "finnish-8990892540163943628-0",
+      "titleSha256": "34217543bd8132ba9cb48d859baf26657c0704719667b99daf50f82ec5d5bac7",
+      "contextSha256": "7e5d264d5c89a35092e1b787ddd2d9ea49d7602696fa0ca2f2f148fb31f33bb9",
+      "questionSha256": "b212a3dc0bed41b83ac4eb7722d4848f624b93fdbb8586a32ca3d1846038850b"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1896,
+      "id": "finnish-4667288084600950117-3",
+      "titleSha256": "a4550ca744a200ba8aa6edc9e8d03837ea264d860a7e6c8a6b94166214f99675",
+      "contextSha256": "cf19ff276904a2afa117133aaf474cca58a02eae5b6b24fa5a881787370f4a7e",
+      "questionSha256": "6d58dfa1ab209605056ef728d588e33c3a1a629de9439f4b3344e978c9820eaa"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1920,
+      "id": "finnish--3091453517230062774-0",
+      "titleSha256": "3502b6d2da5d0b05bb16c98319c036f9e498e0d93608fb4deadd9b99d27eba37",
+      "contextSha256": "8560cb233e75c645d1f50fead929017696d35d94a7b096bdc6b82f769faf9cdb",
+      "questionSha256": "b10ac96e672b041c69489b6fe791e69fd9624e7655bf9e432349f4fa3c18a404"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 1985,
+      "id": "finnish--1190257155522221493-1",
+      "titleSha256": "4af69c965660770f35ad68000a78fb254b67057915b60697860e1b05da3d3f06",
+      "contextSha256": "0c1c5865701b94a26724b66a0e5cd1b7324f3b4cc61fddd34487e29c710878bb",
+      "questionSha256": "eb42eff814a276bf53fca6083261521307122f64751e91bb90c859cc33f8238d"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2017,
+      "id": "finnish--3556135042556249442-1",
+      "titleSha256": "e6797c7083e8b1e18254399e54a646117eca0273d1d798c744e3f9b9c84be1ee",
+      "contextSha256": "b83ff76390e52d1b6d47afc5c78bba23b99435427e7aa5abeac7061df3be843c",
+      "questionSha256": "b2f9fbbf6c2cf1d282d70e59e0b8b18690583ce88eaa48012e6dfcb9092fabca"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2099,
+      "id": "finnish--6175100396545152807-2",
+      "titleSha256": "17f639661cc3bfaa1eb09dc9077f14ae5b426b96818c7dbee4643707f6b93a1f",
+      "contextSha256": "7ffce3ba1ca1366a945aff0d1a28ccf00dbb3e035be7ba9ac0e2747cc135f28d",
+      "questionSha256": "fc17f51c1df6b14fa03d3bbc733aa7a47aa357798a2916d7d98615a62a8b5c9d"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2126,
+      "id": "finnish--3377143613665069198-3",
+      "titleSha256": "5288dbf287fdd68a5773b27a147ada8ca3f8f23808eadd7067e15cb16e0e7c12",
+      "contextSha256": "3956175e9c8b2e862d0b328a5ee0b05d2714f411018a9113547da3c47bc5955c",
+      "questionSha256": "0df9961260fd42e06056947c76104adca6ee6b5f6b757c20b73589c2ce928256"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2226,
+      "id": "finnish-776961407657318700-1",
+      "titleSha256": "a4724458e75c94912430ef68bdd42af58c36d03aa3aa7b7392df3577bc9d64ce",
+      "contextSha256": "cff3f3fc5e3f404843f68e752f934cccc6dd34c9c62b33ddfe94e9ea033fac07",
+      "questionSha256": "b0928d45bb916e2eb217a909fbbc1369415951617f59f568e2e85aedd4191f69"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2254,
+      "id": "finnish-8523924044806650563-1",
+      "titleSha256": "c6d7893a548f737be39cf1568961cfb39137f3cb954a17bd964c85b8ee65c9c9",
+      "contextSha256": "56aa39582eb5be63bd4a790333259ee77fee8d8dab46390e8eb12ba9f212b1d5",
+      "questionSha256": "554300e2dc1e38071b30c1cc032ae305dddf1157597deb5277b28cdf21e30cbb"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2305,
+      "id": "finnish-5738740408897421203-1",
+      "titleSha256": "4af69c965660770f35ad68000a78fb254b67057915b60697860e1b05da3d3f06",
+      "contextSha256": "0c1c5865701b94a26724b66a0e5cd1b7324f3b4cc61fddd34487e29c710878bb",
+      "questionSha256": "2099860641c93c78035afd522f737e07fb59a2a23a936738b0108a5c210db4ba"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2362,
+      "id": "finnish--1649403840772680915-0",
+      "titleSha256": "245e5d87934f4a30e97b94e959d016dc23b1b5cda593db8a3cb200c833cbc14c",
+      "contextSha256": "8c0f0ea5fcabbd87abffb3c76408abf822907321006059bb34f61eb6af46c30a",
+      "questionSha256": "a041d816235d60c8fd9078621740eb450b74469d7b0a849cf108a6c875ff8237"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2398,
+      "id": "finnish-8100301811898299299-0",
+      "titleSha256": "8af382340a00993833d9fcc4ca8d5e31ab0bd4edc55b76c0b51855f34548352a",
+      "contextSha256": "8812cbd2a88fd5e8a984a79d3fdbdef764d1df774b4f674ad213b30f6c38471a",
+      "questionSha256": "9eb63f6b029052e5e8290be197dc9bf794a335e8fe78952cc7a48a7bdc8f86b3"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2451,
+      "id": "finnish-7580007358631826247-0",
+      "titleSha256": "3ad45b2cceb1ae1ef101c01c35190c4b9e4f614e8c6bc12a6be29ad70e86c2ac",
+      "contextSha256": "91c2911f335c25856b4d487d8e86cefbe6e397386aa200af5509ca97d021ea71",
+      "questionSha256": "488e110def88c8fb756150995eed5e56bf64ddfb026c5a0067daf591e77af9e1"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2453,
+      "id": "finnish-9010303881251530007-1",
+      "titleSha256": "d8cded88ff5677d9ba1fd4dc4ca3b1853e437cae8df9834306825c3bb0ca35f3",
+      "contextSha256": "66c57c5516bb9c6b611f1a67757c5c83448ace25e5e564cdb8ecdd5b48aec4fe",
+      "questionSha256": "aad95e28cb7c340d6acad3a36b4ecce558897f9a9212c32f4a32d2f4cfa5f5e5"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2535,
+      "id": "finnish--3179394330840353515-0",
+      "titleSha256": "d8cded88ff5677d9ba1fd4dc4ca3b1853e437cae8df9834306825c3bb0ca35f3",
+      "contextSha256": "f8ec1081e78aaf4b1b83e7c4ce64e49d05cc13196c7605373f6e4b43c30fdd8e",
+      "questionSha256": "b4e9099cba4f37641bbf1f594e5a0f4cd59272cfeb5ddceca999870ef458e511"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2553,
+      "id": "finnish--6322198740394428652-4",
+      "titleSha256": "c5b77666dddfeda55dcc56ef34c797c7a0fd524aa93c723a5af112474f0736c5",
+      "contextSha256": "d8f98cf29e528cf26176b03556866da57f1dd0fed7eec3b34709dedca4d14949",
+      "questionSha256": "36efaebf4a61a4acd4f1daa9dd07c411610a6e75f6043821ec189dbd2f977ca7"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2558,
+      "id": "finnish-7836777261216584020-0",
+      "titleSha256": "33ffd5e5e8fd28523a5e724524bccc815ca325215747b57bf86264e8116941e5",
+      "contextSha256": "6051079627ec6bc7892234e0d386261d8be1a4ed6b239398a028830a15333846",
+      "questionSha256": "af52d53ab628ba6a93953cd730acf1cbef0c3282df8eb19db85f49a5746ed5b8"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2625,
+      "id": "finnish-8167871841021907364-1",
+      "titleSha256": "05185a0b1915763c872f714f4019f807c4cc92d030e96f08095168c5fc340351",
+      "contextSha256": "cc70b49279eb4fffce02610b61d6e3a1e688d12dd231bcf555d853b9abe6c970",
+      "questionSha256": "b08533482fdcbf81c43f30b5d14104588c7f383f4bc7668df033d31282d8e4de"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2627,
+      "id": "finnish--6267998467101281514-0",
+      "titleSha256": "6c7a5d962e61bfdc42c3ecdd26a9874ef4248aed87bc5596e90c986684a19665",
+      "contextSha256": "5aafafa0efe85e37294ec0f3fc8eac748df41210753bf8c3dfe05c215c1ce1dd",
+      "questionSha256": "fea64f72feb3172799e12b6d4fad212c1525e3b380ce5852983d9a4cb6e27c09"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2845,
+      "id": "finnish--577399356925018027-1",
+      "titleSha256": "c5d661f7a48278297f7407f709e5ad4d9f6e51e5fe591d97ccc6c7a9cdc413d3",
+      "contextSha256": "d81b26b25e9ab5cccc3faa04ed504680de89157726037bc1fe2cb2a48ce77528",
+      "questionSha256": "35219477165fa278d39e8af20f44ba90139cf15042463a68f14d661ac0251095"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2873,
+      "id": "finnish--3154085724070163100-0",
+      "titleSha256": "95e47e2e70727a9c01c6f8f1a4cb162acd6a921537167dfc24b3f2a69c6987a3",
+      "contextSha256": "d18f6ca7946e248c307b6849a9dfe8d25dac9c23ce5ee072d7925a2fdca9f045",
+      "questionSha256": "dd62465669d23e35095dfdea77f2944f932bdbe71aefc5598ff40e6e1d9f053e"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 2954,
+      "id": "finnish-1726257610219578216-8",
+      "titleSha256": "a892dedda0e4f6d05005226babf00e9aa17aadd402e10ae4a9c27d64d5d690f5",
+      "contextSha256": "b7ea5096c8d1c669db0e7ddd8ee18e4b3d883e1c6ab959a736b201685cdb97fb",
+      "questionSha256": "a39dde18bb9733bf8a09a8dbb8f5b9aa94b73928ad2984f34dfa44cc0ebd4994"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3043,
+      "id": "finnish--7424330249703134553-0",
+      "titleSha256": "72592eced0fb2fbb6ed3875f30e86a1cba5eb6728de5cc8d8f409863060b6e4f",
+      "contextSha256": "be55ad6f446dd363a5ea16d6aa10c492f089104949ea2948c4f09afaeb42b478",
+      "questionSha256": "76ef8daf5d6d96738097fba10427d1a63ff19c1f4dff798b2378fb40a2c5b21e"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3201,
+      "id": "finnish-4591796104533035827-0",
+      "titleSha256": "db62c902cbc29e0ab496cc2a6b128dff9542e6453a56380b2588aaf09e850f0f",
+      "contextSha256": "28c7d4e5400a043f1086eea4797d0e65f4136d31e7c2ea78cc9ebfa762124be6",
+      "questionSha256": "9569ab20b76047abcb0796aa60002fc6516c82710347945b7996dac62d7286dd"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3208,
+      "id": "finnish--6898030665417807083-0",
+      "titleSha256": "3a0020e875a8b3b3f94ac886ea5e45830f87428745158f8779685c4d1da20e9d",
+      "contextSha256": "407fd0ce6bde44be5a3abc5a15c0160fa88990a1a0987e400521626eca6ab55b",
+      "questionSha256": "244f18ca31e199c37760bf630058dce518c1a8090cbf95136068cc9baa875cf6"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3258,
+      "id": "finnish--2776045036369967466-1",
+      "titleSha256": "c6d7893a548f737be39cf1568961cfb39137f3cb954a17bd964c85b8ee65c9c9",
+      "contextSha256": "56aa39582eb5be63bd4a790333259ee77fee8d8dab46390e8eb12ba9f212b1d5",
+      "questionSha256": "d4632e4a1de3ae2519bd001227364453dbfdaaf4d92de5a7b4569687f4b30196"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3292,
+      "id": "finnish-6927717569370432766-6",
+      "titleSha256": "44d19043f1bddc78cb5c131cef6777aea4f14d504bcf05f5e1ba17bdb05cf56b",
+      "contextSha256": "4f269f0af645b57aadf8dc83f2dda6d3de356d7cf8d140166ac83651ff0f5900",
+      "questionSha256": "3e002d31174bcf703b783dc64a3ca9ac165fd527f2c3a722f8b81845a6f18856"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3465,
+      "id": "finnish--1243989058773351862-4",
+      "titleSha256": "7b0899e444f85890dec09f2cb744db3d3c56173773bbefb4e6378c15e54a441e",
+      "contextSha256": "49d3dc7b64442142f96c7e059395e72e3e674c391241332fa502207942f2ff43",
+      "questionSha256": "ab84daa98c5e3ac062f858ecf602930712eefa65c7a4f9ce6e1795c54828f74c"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3468,
+      "id": "finnish-8947335920017312068-1",
+      "titleSha256": "e4e57905230b2f5fe8e890ea5f476969a3d1ad9e6e4d73d975a9e3d538111414",
+      "contextSha256": "cbb090352e8533b2c9a6e1bd032edf457cef94007e5ca0d7caf17502a62d1f35",
+      "questionSha256": "59a2c09f4bb79537cdf2187c83e6000babddcc88fbf268433fd2422fed3ee458"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3502,
+      "id": "finnish-8186365016646175328-0",
+      "titleSha256": "7a9d7b4a3a08a0b84b5d8d8236acf2c8bbfabd32531113f58da5ce374861f29b",
+      "contextSha256": "8918c4ccaa198b95d98eba05a85df1eb4c0af9ee8da9799b6451882fa1c4cd53",
+      "questionSha256": "d06adbf52885ffad6c7fb4cb64b90ee1af37a29d16264368466363815dcef666"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3541,
+      "id": "finnish-887814178394860087-1",
+      "titleSha256": "e6797c7083e8b1e18254399e54a646117eca0273d1d798c744e3f9b9c84be1ee",
+      "contextSha256": "b83ff76390e52d1b6d47afc5c78bba23b99435427e7aa5abeac7061df3be843c",
+      "questionSha256": "8f5bf4477314c7f074db7472227ea711275e7e3be48ff878482e7092703d58ce"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 3899,
+      "id": "finnish-4014957125044773182-0",
+      "titleSha256": "41033358e930e3f7cd684174182d0eb3c159de1a1bf958be662bce97cf29e034",
+      "contextSha256": "2d6983355fa029c52bba208367dbffe5387b72ca74b913da535f398d12850ebb",
+      "questionSha256": "e11c09a8040349858da7419db028719fda655cb7db17a896354a33612927cee3"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4018,
+      "id": "finnish-3014259285270623489-2",
+      "titleSha256": "16e3283b598950aaaa394f4172db404b2ccb21cb5f42c167fb446986b6ffce0b",
+      "contextSha256": "87d92428b12213b3355497e41e0c76e74181c8c50644dbaddf0b2274b263d2e0",
+      "questionSha256": "b6150bc6dd8c510844e88f110f4f13335d6f708767c29ddbe2e5be32107f41b3"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4073,
+      "id": "finnish--3521413297778637894-2",
+      "titleSha256": "16e3283b598950aaaa394f4172db404b2ccb21cb5f42c167fb446986b6ffce0b",
+      "contextSha256": "87d92428b12213b3355497e41e0c76e74181c8c50644dbaddf0b2274b263d2e0",
+      "questionSha256": "a8b194e0b2f0c67604cb69385ce55a0f4271ec276ce2cef99a4505198f3ce194"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4187,
+      "id": "finnish--3542375556315587501-0",
+      "titleSha256": "f7343e1e6504fd4ff62c93b546ba79d782aea7088b19e1d51ad8429a3cf17328",
+      "contextSha256": "449fc6ed013530fe6ce8f96c3da7f5935792a33fd3aaaecb4ae449ce522cdcdc",
+      "questionSha256": "b82a658cd3ec77c24971bcc948dfbc31c323ce6b5256651b49cf997bebeab444"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4360,
+      "id": "finnish-5207802987577621191-0",
+      "titleSha256": "5e59966742362936a282d3dabda4e8144195a1ce07455fe0d89b893ee704f6c0",
+      "contextSha256": "013053560b6210bfd688a9f75f5a7290334f41629abdd081738af8c4b5a49d5a",
+      "questionSha256": "6ef489c2098368374ada9c582c404c218a9fe4ae277482b67e689421fd21cd62"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4375,
+      "id": "finnish-8209534229343668453-0",
+      "titleSha256": "33ffd5e5e8fd28523a5e724524bccc815ca325215747b57bf86264e8116941e5",
+      "contextSha256": "6051079627ec6bc7892234e0d386261d8be1a4ed6b239398a028830a15333846",
+      "questionSha256": "51dbfe86af7dd4572e2d29f59d6832b8c1730855ef587d7cef7956a106a1cb5b"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4439,
+      "id": "finnish--3429498475173158270-1",
+      "titleSha256": "4af69c965660770f35ad68000a78fb254b67057915b60697860e1b05da3d3f06",
+      "contextSha256": "0c1c5865701b94a26724b66a0e5cd1b7324f3b4cc61fddd34487e29c710878bb",
+      "questionSha256": "5a3be321785679a7609bbf06e81f1caacda52b7ba8eb030e5eaef4ae2d5832a9"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4479,
+      "id": "finnish-2846026154925188967-0",
+      "titleSha256": "5bdbb1fdb5af35442b9dcf327f37c2a23331032d53e7b4cde0e24f911777ba22",
+      "contextSha256": "68cd5630a8f8c4042cd047c3f9694fb7a165bde29e670b5e5e2efae8f75efd9a",
+      "questionSha256": "96d5704c65de908dc01a0b4731325af8c4a316df570b18f3a5c34fa8de50bb59"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4511,
+      "id": "finnish-3093077466587327054-2",
+      "titleSha256": "7859e10a9fca9e0ac82a187e6d26374ee32b28ca67f74ce66058be8b6036063e",
+      "contextSha256": "7f87ecf6d77ef3590beba3e07678f84e0a75376ed3779b41bea3dd0d87357c5a",
+      "questionSha256": "2f23c4c0b0f90de3a1fd204e3e74ffeb236471d89a2bbcbb776490ca1a94b9d2"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4520,
+      "id": "finnish--803554138853608962-1",
+      "titleSha256": "a4c87facb71e08c0f89018ff2629a0ddcdad58e2e47251f05506455772dacb5c",
+      "contextSha256": "bc00ab40e8cb510c502aa3d215c818f7e4ee3b82d35f80a6071c5113fefb515d",
+      "questionSha256": "51509bc8771e81affe54efd24191403a0d2bc2bcfd537b21019a05a0eb5ef3da"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4594,
+      "id": "finnish--1781490601619382429-1",
+      "titleSha256": "1e4f331d8111dc67d72466e830b292b88fc5273ea6e4212fd61e681ed031e58f",
+      "contextSha256": "5f392550e7f394c968e1f32e9c416ed382ac3e04a650489419fd92b676c28c9a",
+      "questionSha256": "526b6a4e4e5988e9569611aeac9a4aea6258369305709675e38a05aaede020d1"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4598,
+      "id": "finnish--929356500300637096-0",
+      "titleSha256": "5d26daff6b5488c3f58743b81a15d04e5c191e344b5291e1a226f271a4cdf1eb",
+      "contextSha256": "c1a9056c93204fb68bc21fb75417b4091fe109496720fed01346c9f98cf6bf88",
+      "questionSha256": "cee7e4f69096dfc9fe7ee417f19697620a5f3d2e81c37cc66c0aa494a98b04c6"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4600,
+      "id": "finnish--8921080018403235423-0",
+      "titleSha256": "fa9f853cddcfddbc33d420ac0567a97bb9e1be7b219a1bd353a814351b9f6b51",
+      "contextSha256": "bc67b944bea1f3fc8c30fd249b467780ee647301402bf2d1051eb507d86a94dd",
+      "questionSha256": "3bfc5011b99ef8dd93171caa99e0d440e10417c03f1f635cdb2d9613a1bd26d2"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4656,
+      "id": "finnish-3450198465834713848-1",
+      "titleSha256": "16e3283b598950aaaa394f4172db404b2ccb21cb5f42c167fb446986b6ffce0b",
+      "contextSha256": "e573f1d8b5acb7d51bb449ffca4a43dd8d72c8eaa2db256eb9f10be0d7be517d",
+      "questionSha256": "ddd68f182264b492f0cb82d18bd17a15d5acc61fbc9ca55cad1652ec79dcac81"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4880,
+      "id": "finnish--8392201394328017958-1",
+      "titleSha256": "1e4f331d8111dc67d72466e830b292b88fc5273ea6e4212fd61e681ed031e58f",
+      "contextSha256": "5f392550e7f394c968e1f32e9c416ed382ac3e04a650489419fd92b676c28c9a",
+      "questionSha256": "83cd81c48af2bed28aa7e46355df5ea833b1268443f6d606abf07e313f8ba303"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4887,
+      "id": "finnish--4164242602385361924-1",
+      "titleSha256": "071e2923e8e6c6e7229a14fc3221098ecf37a200ad136a51b65c37a7279d9925",
+      "contextSha256": "fc0928f6bcc48388875f413202146f6abe50535993bfd1116cbc9e0cfdb58c09",
+      "questionSha256": "448b562f4aaca665092914f5c07358623b25ad7744b5374ff683641a566cbf48"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4890,
+      "id": "finnish--4921935166881049179-1",
+      "titleSha256": "8df0467b042913a66d25c54dee1907ed7243cb19242888f2eb19b6a7348300e3",
+      "contextSha256": "c7de1fb97278220e275660522a746763646653d892a2d625e96b24817f242d45",
+      "questionSha256": "4303c21dcf3f61225d9be8851549417a3f5fb7a86160d2adc8c6f7cf4b4132a8"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4901,
+      "id": "finnish--6182289645577080057-1",
+      "titleSha256": "cf5109b7fe49bc0a61b5a3703cf353914ddc9815ae6b7f443ba12098039d9190",
+      "contextSha256": "a7d8f9a9167831b41f7ecf8139232279cb9bdf1dccd8f0c9261a9292c481e00f",
+      "questionSha256": "65c43def38e10cb2c7d5df3cee59a71b4cec7182d754845e7884add70c8b647c"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4907,
+      "id": "finnish-4935383943595506143-0",
+      "titleSha256": "caa5d80cd42bfabdbb2063c6571b4fe77b65cb0c7f507be1fdeb1c4318337819",
+      "contextSha256": "482ccf72746c47c38ffbcc616192d89f05b54e4a39529a4bfa86f2164bfaac75",
+      "questionSha256": "882aa6432f3c50f7b6a075ee1a3c800d9981ee8e99526cc49d4bee292f0e7987"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4918,
+      "id": "finnish--5132014631367645164-0",
+      "titleSha256": "d9a67ac12e54448f33c490c303b21710193ee9c8d0bc5575b85b8b1b80883a95",
+      "contextSha256": "d1b7d6a0dbafff935bfe2b21c180362169b87b23a45c5bf6df8eaf92fb23f7d2",
+      "questionSha256": "4a3e9e286c997484c982ce6aedd84adb7ad5ade2a1f8383f7ca38de746ceba52"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4973,
+      "id": "finnish-273672333683696376-4",
+      "titleSha256": "1826edd3c277b357472411dff689664958ca7a1ae6e993f6800b8dfd71d8a1f3",
+      "contextSha256": "553951d41eddd6e83ef82f3851474c7e11d310211d35301c81a4bf49a683877d",
+      "questionSha256": "0600afe20d03239df4b6fb41f38e29f2334212369d8ca30fb13c9972e11bea67"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4984,
+      "id": "finnish--4630031271007200618-2",
+      "titleSha256": "32eb2e816a78ddf88bbf91c7c4bf4218fa84de5b8bfa6efea4f05e082da55579",
+      "contextSha256": "2f5bc3d72bb738b461570b210c97bb3d6e51726830c530b47a5869596bb679f0",
+      "questionSha256": "5322bd0c990a8730fb6dd8c65485e1e3c451c7a240595d64b467fad32d2d432b"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 4991,
+      "id": "finnish-1319572776214030474-1",
+      "titleSha256": "a574579d4e65a9e3b2d71b3d771911fabf9e8b9aaaafecc84c01e9ceb4a3fbfe",
+      "contextSha256": "96470ff829a4275c68feb1a49c0d846d75e1bba9f60964a24e08627009e72574",
+      "questionSha256": "6aba538e6230279d24f6261ad463efae99b1e55fed349d5b603a10b91fa5c661"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5127,
+      "id": "finnish-6256521263162229497-0",
+      "titleSha256": "3bcda9d78cce22923eb0caace92357988472c23c8815c74cb13229473c813d22",
+      "contextSha256": "d40ce6b4a5816f102dfae4e258eb83e27a038d8676ab542d7a989860b9f08709",
+      "questionSha256": "0428c6e44f9a5ef005e2956f6ca9e6bd657bad0adc3aecc7e2c1548657bb26ea"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5180,
+      "id": "finnish--4863236075032076218-0",
+      "titleSha256": "bf3391334af8228b4639e27113f1830b75706d47ae7881ebd53944a95de4df9d",
+      "contextSha256": "3267f465da8365b5d548d79eced665c5ebc5769bcf1da106dbb12cd204de2393",
+      "questionSha256": "55ddafb08ea18d7153098e766541fc8f97e35e3eb60becccc003ee57447eae71"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5400,
+      "id": "finnish--1870358253427530011-0",
+      "titleSha256": "7a9d7b4a3a08a0b84b5d8d8236acf2c8bbfabd32531113f58da5ce374861f29b",
+      "contextSha256": "8918c4ccaa198b95d98eba05a85df1eb4c0af9ee8da9799b6451882fa1c4cd53",
+      "questionSha256": "0d90aa105c1e9300b54c09196b6f6f1a618fbf0773579e3bec0e009ea818b56f"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5522,
+      "id": "finnish--572808120322436782-24",
+      "titleSha256": "5e59966742362936a282d3dabda4e8144195a1ce07455fe0d89b893ee704f6c0",
+      "contextSha256": "452b026958db74a86ed7fedb3107e1c472fbbb3608c394b22cdfaa8cf9404a23",
+      "questionSha256": "8944aab48d850daab2b6d755be8d468bab6b068b7f184924da1365b56f5428ec"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5581,
+      "id": "finnish--3479447616884952598-0",
+      "titleSha256": "e9ed9d65371bbda9954d52fa089b08d6606f03afe55557d87ce80f89595802f7",
+      "contextSha256": "e8fbb507f2079adef1993650e7bdaf3b323733f017978ec4367c0dc97f3f2590",
+      "questionSha256": "2b3bee33a92ab6b2a0b13c61dff6cd29b22349f2ee25f3b430b0992d3ea71f9f"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5751,
+      "id": "finnish--7221569440123990218-1",
+      "titleSha256": "05185a0b1915763c872f714f4019f807c4cc92d030e96f08095168c5fc340351",
+      "contextSha256": "cc70b49279eb4fffce02610b61d6e3a1e688d12dd231bcf555d853b9abe6c970",
+      "questionSha256": "434974f37d5d1600ee5a6b2663d515dc5491a70403b145b8576f5049c7c0a20c"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5849,
+      "id": "finnish-4750403214458672887-1",
+      "titleSha256": "7264e71c2cf5f54f5de2dfdf80f6091322e336e178a60d157995b95ac4b0ba4b",
+      "contextSha256": "4b70a9d2bd6b6c0e96323d1a97ab9539b3e30bd0a2d69e89dc686420808f67f2",
+      "questionSha256": "833d84181759e80bd2e48271a5310489c3156b8b32bf26d6258eb40dcd8cd98b"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 5910,
+      "id": "finnish--2889167000928193722-4",
+      "titleSha256": "2424088b32d28d905ff4c5a7f823acfd787c56569f0676ac91fab52519ff7e5a",
+      "contextSha256": "ff23a598fb5ade28ba58a1fe1771e5f2a1f8b21e6d054611d681109b29e4fe32",
+      "questionSha256": "18f341457be33aab30c0c5acb266caafa2343e0f01346c203f61905a42fd2c78"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 6240,
+      "id": "finnish--267413823022681052-0",
+      "titleSha256": "7dc9efa20819edad9cf6421395344a0e5a68e2006512780149132d7d612c3023",
+      "contextSha256": "2adaddfd1ff8dee433762000aa6dd306c208d2d01210b0c6cb63443a4a339727",
+      "questionSha256": "3ba9e46468bd57a3191c26634976a8a23fcf43fc4bd5c0e33b9952a858a2b8cd"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 6287,
+      "id": "finnish--4136305655097159676-0",
+      "titleSha256": "ef992e67c8daeb220841e44a80a409d58828c5cf1cb330905c5ca0e5285adca9",
+      "contextSha256": "0534cd65fd1056637a264a52e88e6e24f1aaf72c1d3b954298d67230e3929717",
+      "questionSha256": "6a635a6d41ed1979795ef1916f7342254a4b70bf49845b1be2e913ee15b8571b"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 6433,
+      "id": "finnish-6947772002744700975-1",
+      "titleSha256": "e6797c7083e8b1e18254399e54a646117eca0273d1d798c744e3f9b9c84be1ee",
+      "contextSha256": "b83ff76390e52d1b6d47afc5c78bba23b99435427e7aa5abeac7061df3be843c",
+      "questionSha256": "75345cc90885581e88310741ea5c31d984549060ee5fcaca97469be98edbbe94"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 6529,
+      "id": "finnish-4310856940905677501-1",
+      "titleSha256": "1e4f331d8111dc67d72466e830b292b88fc5273ea6e4212fd61e681ed031e58f",
+      "contextSha256": "5f392550e7f394c968e1f32e9c416ed382ac3e04a650489419fd92b676c28c9a",
+      "questionSha256": "48a83ed5ad9c93b20f7ab9f421e605ff9125bd78d510d555e9a9aa6ed2b031ac"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 6653,
+      "id": "finnish-6918640078306372089-0",
+      "titleSha256": "3ad45b2cceb1ae1ef101c01c35190c4b9e4f614e8c6bc12a6be29ad70e86c2ac",
+      "contextSha256": "91c2911f335c25856b4d487d8e86cefbe6e397386aa200af5509ca97d021ea71",
+      "questionSha256": "40ddd6146bd1f324ee98ea61aa495cec25cb4a4c8b2abdd669a7f493dcaa2513"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 6693,
+      "id": "finnish--6213946136043478680-1",
+      "titleSha256": "1cc053f5848a7160c599332a57fee77951b760b163d363a3744854e8be3b7e16",
+      "contextSha256": "0fa29df55f15b904183aa42de92956a9cd8a323eae5bcd80742986eb034d88ae",
+      "questionSha256": "6586d71a0433e0edcc4970f1112f54ed56315583e8427b64eeef67aa47f6a52c"
+    },
+    {
+      "split": "publisher-train",
+      "rowIdx": 6739,
+      "id": "finnish-6031468774339256740-2",
+      "titleSha256": "1e4f331d8111dc67d72466e830b292b88fc5273ea6e4212fd61e681ed031e58f",
+      "contextSha256": "83d8da5f92d5ce6816fffb955a951b510ea8fad6586965589cd23ca4fb554a5c",
+      "questionSha256": "f83f617799274a9ccb3539293fe08473a5348dbfad25f1960daae45b59862131"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2518,
+      "id": "finnish-8448934369107786651-0",
+      "titleSha256": "83dcb016fe9694b8d64cc03f5dd2fb73a6a57ef71309784ccd5cf6da49be7931",
+      "contextSha256": "8da8b2f796e2582d5160aeda07eee7703b6ae9a28ca88600f0d6aac2fc70194c",
+      "questionSha256": "bdbdaf2d102baaac446c2f79de5c6e8dfb0d67714bb2e0676c65091634c655d3"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2522,
+      "id": "finnish--5210865604271283958-3",
+      "titleSha256": "1194053769ec4a14fa49385ef8e9e7ca403aa229604d0f1567c00eeb458c40ce",
+      "contextSha256": "814cb291a1af6958bbae332a7548c24cdf85cc28662233c262d2ab91615dd2cf",
+      "questionSha256": "0ba5f445e52865d5667f27e4ec2dbf80a1abafdbd7667c8cb7ae995b6fc80883"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2751,
+      "id": "finnish-6173076848515163950-0",
+      "titleSha256": "d8905906d67160c7140dee886fef0405b21b4bc086caeef80d93c7b3388f4845",
+      "contextSha256": "996542c5bfb82aa0b2a015c58c1dfd737e6a2912b38c5eef471fe22080e25091",
+      "questionSha256": "ae20ae33578fdcdaed418c17aad36bc30642a5bfd99c53f80758b4d41503aeee"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2772,
+      "id": "finnish-3165586282901349271-1",
+      "titleSha256": "1f613e75e080d1e1049492448f65cdebd7db793899d85ae3b3a288cfa4cae2b3",
+      "contextSha256": "7b6e916298a6ef134cc169e0ae44a810aa2e195584f21f9eba0d77ffb5e2abb4",
+      "questionSha256": "295d755e815dc7c479d19f1510513ed562af76179b389ea42925238997f4f3b2"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2799,
+      "id": "finnish-1396493825653656026-4",
+      "titleSha256": "aebf13ea7be7a5226c7fafbf7927956b32a59daf2c6c59048c56600162ab3964",
+      "contextSha256": "61dd9320abbf8dd37e9fb01de72050704364d2f1fc8bfcaccc5525d1d15538ae",
+      "questionSha256": "7f28e6559b1c96894ede149b48597bb06318793d330d4814d65ad0afd4c5df1f"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2815,
+      "id": "finnish-583005208940910887-0",
+      "titleSha256": "e55ffd70920066df893486df6ac332acf5324be84ee865bbb65209a4d797e625",
+      "contextSha256": "d539dad8370300f6f5e4d1f87ac02c65e24fcb76454c4f782682c86b7d07452c",
+      "questionSha256": "aefb78a44a7d7993b241faba8f2aa342433360b5fc4a30162a8cce9cf3a875c0"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2919,
+      "id": "finnish-7572778995213738373-3",
+      "titleSha256": "2cc4c858cb9b67cfa6d4782564862eb633a49dca4b3d7b6fe0ca10b17bc1d3f5",
+      "contextSha256": "3a863a6d302378b091d2d434a3cc80379099f6a5abf8ba558b721836d9e132a2",
+      "questionSha256": "25ac9695e21e0ed83dbc2367a4c3cec14dc2b7fb9243a7da8af9db207e4182c5"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 2935,
+      "id": "finnish-5569834644303783652-0",
+      "titleSha256": "7cfa8afa423fc9471eff92951f64191e64d36b652e0ade2a09536d370dc682f3",
+      "contextSha256": "2d80ff0f6d233abb175f2729191bdbd1ec5207609c84f058afb5eee347ff505c",
+      "questionSha256": "1cf369c849c531994aff3293003342564351acc2a8ccc984717575162cda5c9a"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 3114,
+      "id": "finnish--5177844140059836021-16",
+      "titleSha256": "83dcb016fe9694b8d64cc03f5dd2fb73a6a57ef71309784ccd5cf6da49be7931",
+      "contextSha256": "d39572eb45b1d64b176c121af76108c95ad230c260d5ea9d03e8a64e1c9e9d4e",
+      "questionSha256": "65b2bf1e96845afbe7539ced0127f2804f939cf9e6ef3ef66039835840dbadef"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 3129,
+      "id": "finnish--3328253755930368141-1",
+      "titleSha256": "f184910836f5ebce135ceb65100c58e8f3a1f4906e9555a20c9f2956e45c8d95",
+      "contextSha256": "e3f50eca60e67dcd2bb2bb8e7d6a054698c77f078314b3678260f8460e9b9c53",
+      "questionSha256": "cd93c4e22f06586095de6841d154739d22049afc048c5b720ae374058c20c8d3"
+    },
+    {
+      "split": "publisher-validation",
+      "rowIdx": 3268,
+      "id": "finnish-8197021671981786591-0",
+      "titleSha256": "2dc0abdd6e32192d937e71a29f721911dc334b668e37db45f8221b5c126b4ab5",
+      "contextSha256": "490585e082d457007cb58598188c3b91746ec590a3e98163bb271b526c19af6d",
+      "questionSha256": "a2655daebd10566d1c37883c35ade9d0217f705c3eac5c75e1a6ef9bcdd6362d"
+    }
+  ],
+  "sourceRowsSha256": "71c95d4376925c4f34a92e7b10428cc206b112d0c8e76445e6749e8739e4c915",
+  "originalMirrorArchive": "https://storage.googleapis.com/tydiqa/v1.1/tydiqa-goldp-v1.1-train.json (HTTP 403, no bypass)",
+  "transferSerialization": "Original UTF-8 JSON.stringify array in viewer publisher-train then publisher-validation offset order with fields split,rowIdx,id,title,context,question,answers; LF terminator. Verify every retained exact digest before training.",
+  "trainingScope": "internal scientific pilot; no release",
+  "blindHoldout": false,
+  "contextTerms": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+  "articleAttribution": [
+    {
+      "title": "Emäjoki",
+      "url": "https://fi.wikipedia.org/wiki/Em%C3%A4joki"
+    },
+    {
+      "title": "Lapinjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Lapinj%C3%A4rvi"
+    },
+    {
+      "title": "Zas (vuori)",
+      "url": "https://fi.wikipedia.org/wiki/Zas_(vuori)"
+    },
+    {
+      "title": "Pyhäjärvi (täsmennyssivu)",
+      "url": "https://fi.wikipedia.org/wiki/Pyh%C3%A4j%C3%A4rvi_(t%C3%A4smennyssivu)"
+    },
+    {
+      "title": "Luettelo maailman suurimmista järvistä",
+      "url": "https://fi.wikipedia.org/wiki/Luettelo_maailman_suurimmista_j%C3%A4rvist%C3%A4"
+    },
+    {
+      "title": "Nerosjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Nerosj%C3%A4rvi"
+    },
+    {
+      "title": "Ahvenanmaan maakunta",
+      "url": "https://fi.wikipedia.org/wiki/Ahvenanmaan_maakunta"
+    },
+    {
+      "title": "Uikujärvi (kunta)",
+      "url": "https://fi.wikipedia.org/wiki/Uikuj%C3%A4rvi_(kunta)"
+    },
+    {
+      "title": "Keltainenjoki",
+      "url": "https://fi.wikipedia.org/wiki/Keltainenjoki"
+    },
+    {
+      "title": "Nummijärvi (Lohja)",
+      "url": "https://fi.wikipedia.org/wiki/Nummij%C3%A4rvi_(Lohja)"
+    },
+    {
+      "title": "Juupajoki",
+      "url": "https://fi.wikipedia.org/wiki/Juupajoki"
+    },
+    {
+      "title": "Pyntösjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Pynt%C3%B6sj%C3%A4rvi"
+    },
+    {
+      "title": "Arrajärvi",
+      "url": "https://fi.wikipedia.org/wiki/Arraj%C3%A4rvi"
+    },
+    {
+      "title": "Nerkoonjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Nerkoonj%C3%A4rvi"
+    },
+    {
+      "title": "Suvisaaristo",
+      "url": "https://fi.wikipedia.org/wiki/Suvisaaristo"
+    },
+    {
+      "title": "Mississippi (joki)",
+      "url": "https://fi.wikipedia.org/wiki/Mississippi_(joki)"
+    },
+    {
+      "title": "Kuivasjärvi (Oulu)",
+      "url": "https://fi.wikipedia.org/wiki/Kuivasj%C3%A4rvi_(Oulu)"
+    },
+    {
+      "title": "Jämijärvi",
+      "url": "https://fi.wikipedia.org/wiki/J%C3%A4mij%C3%A4rvi"
+    },
+    {
+      "title": "Rutajärvi (Joutsa)",
+      "url": "https://fi.wikipedia.org/wiki/Rutaj%C3%A4rvi_(Joutsa)"
+    },
+    {
+      "title": "Wrangelinsaari",
+      "url": "https://fi.wikipedia.org/wiki/Wrangelinsaari"
+    },
+    {
+      "title": "Vodlajoki",
+      "url": "https://fi.wikipedia.org/wiki/Vodlajoki"
+    },
+    {
+      "title": "Parkanonjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Parkanonj%C3%A4rvi"
+    },
+    {
+      "title": "Havanganjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Havanganj%C3%A4rvi"
+    },
+    {
+      "title": "Suursaari",
+      "url": "https://fi.wikipedia.org/wiki/Suursaari"
+    },
+    {
+      "title": "Taiwan (saari)",
+      "url": "https://fi.wikipedia.org/wiki/Taiwan_(saari)"
+    },
+    {
+      "title": "Köyliönjärvi",
+      "url": "https://fi.wikipedia.org/wiki/K%C3%B6yli%C3%B6nj%C3%A4rvi"
+    },
+    {
+      "title": "Maracaibojärvi",
+      "url": "https://fi.wikipedia.org/wiki/Maracaiboj%C3%A4rvi"
+    },
+    {
+      "title": "Helmijoki",
+      "url": "https://fi.wikipedia.org/wiki/Helmijoki"
+    },
+    {
+      "title": "Tornionjoki",
+      "url": "https://fi.wikipedia.org/wiki/Tornionjoki"
+    },
+    {
+      "title": "Liesjärvi (Tammelan Liesjärvi)",
+      "url": "https://fi.wikipedia.org/wiki/Liesj%C3%A4rvi_(Tammelan_Liesj%C3%A4rvi)"
+    },
+    {
+      "title": "Vantaanjoki",
+      "url": "https://fi.wikipedia.org/wiki/Vantaanjoki"
+    },
+    {
+      "title": "Varkaus (kaupunki)",
+      "url": "https://fi.wikipedia.org/wiki/Varkaus_(kaupunki)"
+    },
+    {
+      "title": "Elefanttisaari",
+      "url": "https://fi.wikipedia.org/wiki/Elefanttisaari"
+    },
+    {
+      "title": "Saint Lawrence (joki)",
+      "url": "https://fi.wikipedia.org/wiki/Saint_Lawrence_(joki)"
+    },
+    {
+      "title": "Hausjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Hausj%C3%A4rvi"
+    },
+    {
+      "title": "Oulujärvi",
+      "url": "https://fi.wikipedia.org/wiki/Ouluj%C3%A4rvi"
+    },
+    {
+      "title": "Satakunnan maakunta",
+      "url": "https://fi.wikipedia.org/wiki/Satakunnan_maakunta"
+    },
+    {
+      "title": "Padasjoki",
+      "url": "https://fi.wikipedia.org/wiki/Padasjoki"
+    },
+    {
+      "title": "Fuji (vuori)",
+      "url": "https://fi.wikipedia.org/wiki/Fuji_(vuori)"
+    },
+    {
+      "title": "Vasilinsaari",
+      "url": "https://fi.wikipedia.org/wiki/Vasilinsaari"
+    },
+    {
+      "title": "Sulkavanjärvi (järvi Kiuruvedellä)",
+      "url": "https://fi.wikipedia.org/wiki/Sulkavanj%C3%A4rvi_(j%C3%A4rvi_Kiuruvedell%C3%A4)"
+    },
+    {
+      "title": "Terijoki",
+      "url": "https://fi.wikipedia.org/wiki/Terijoki"
+    },
+    {
+      "title": "Ilmajoki",
+      "url": "https://fi.wikipedia.org/wiki/Ilmajoki"
+    },
+    {
+      "title": "Avestan kunta",
+      "url": "https://fi.wikipedia.org/wiki/Avestan_kunta"
+    },
+    {
+      "title": "Hakoisten linnavuori",
+      "url": "https://fi.wikipedia.org/wiki/Hakoisten_linnavuori"
+    },
+    {
+      "title": "Kyrösjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Kyr%C3%B6sj%C3%A4rvi"
+    },
+    {
+      "title": "Varesjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Varesj%C3%A4rvi"
+    },
+    {
+      "title": "Iidesjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Iidesj%C3%A4rvi"
+    },
+    {
+      "title": "Pyhäjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Pyh%C3%A4j%C3%A4rvi"
+    },
+    {
+      "title": "Luettelo Suomen kuntanumeroista",
+      "url": "https://fi.wikipedia.org/wiki/Luettelo_Suomen_kuntanumeroista"
+    },
+    {
+      "title": "Zürichinjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Z%C3%BCrichinj%C3%A4rvi"
+    },
+    {
+      "title": "Luettelo Suomen syvimmistä järvistä",
+      "url": "https://fi.wikipedia.org/wiki/Luettelo_Suomen_syvimmist%C3%A4_j%C3%A4rvist%C3%A4"
+    },
+    {
+      "title": "Haaparannan kunta",
+      "url": "https://fi.wikipedia.org/wiki/Haaparannan_kunta"
+    },
+    {
+      "title": "Kemijoki",
+      "url": "https://fi.wikipedia.org/wiki/Kemijoki"
+    },
+    {
+      "title": "Avon (joki Warwickshiressä)",
+      "url": "https://fi.wikipedia.org/wiki/Avon_(joki_Warwickshiress%C3%A4)"
+    },
+    {
+      "title": "Tengeliönjoki",
+      "url": "https://fi.wikipedia.org/wiki/Tengeli%C3%B6njoki"
+    },
+    {
+      "title": "Kodiakinsaari",
+      "url": "https://fi.wikipedia.org/wiki/Kodiakinsaari"
+    },
+    {
+      "title": "Emajoki",
+      "url": "https://fi.wikipedia.org/wiki/Emajoki"
+    },
+    {
+      "title": "Näsijärvi",
+      "url": "https://fi.wikipedia.org/wiki/N%C3%A4sij%C3%A4rvi"
+    },
+    {
+      "title": "Muhujärvi",
+      "url": "https://fi.wikipedia.org/wiki/Muhuj%C3%A4rvi"
+    },
+    {
+      "title": "Pirkanmaan maakunta",
+      "url": "https://fi.wikipedia.org/wiki/Pirkanmaan_maakunta"
+    },
+    {
+      "title": "Hudson (joki)",
+      "url": "https://fi.wikipedia.org/wiki/Hudson_(joki)"
+    },
+    {
+      "title": "Victorianjärvi",
+      "url": "https://fi.wikipedia.org/wiki/Victorianj%C3%A4rvi"
+    },
+    {
+      "title": "Väinäjoki",
+      "url": "https://fi.wikipedia.org/wiki/V%C3%A4in%C3%A4joki"
+    },
+    {
+      "title": "Kokemäenjoki",
+      "url": "https://fi.wikipedia.org/wiki/Kokem%C3%A4enjoki"
+    },
+    {
+      "title": "Pyhäjärvi (Tampere)",
+      "url": "https://fi.wikipedia.org/wiki/Pyh%C3%A4j%C3%A4rvi_(Tampere)"
+    },
+    {
+      "title": "Neva (joki)",
+      "url": "https://fi.wikipedia.org/wiki/Neva_(joki)"
+    },
+    {
+      "title": "Iso-Britannia (saari)",
+      "url": "https://fi.wikipedia.org/wiki/Iso-Britannia_(saari)"
+    },
+    {
+      "title": "Ruovesi (järvi)",
+      "url": "https://fi.wikipedia.org/wiki/Ruovesi_(j%C3%A4rvi)"
+    },
+    {
+      "title": "Seinäjoki",
+      "url": "https://fi.wikipedia.org/wiki/Sein%C3%A4joki"
+    },
+    {
+      "title": "Lehtisaari",
+      "url": "https://fi.wikipedia.org/wiki/Lehtisaari"
+    },
+    {
+      "title": "Kauhajoki",
+      "url": "https://fi.wikipedia.org/wiki/Kauhajoki"
+    },
+    {
+      "title": "Tanganjikajärvi",
+      "url": "https://fi.wikipedia.org/wiki/Tanganjikaj%C3%A4rvi"
+    },
+    {
+      "title": "Isère (joki)",
+      "url": "https://fi.wikipedia.org/wiki/Is%C3%A8re_(joki)"
+    }
+  ]
+}
