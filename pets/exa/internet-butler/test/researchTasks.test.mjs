@@ -162,6 +162,13 @@ test("task endpoint survives an HTTP relay restart; auth is checked before JSON 
   const ex=await a.call(snapshotRequest);assert.equal(ex.status,200);const exported=await ex.json();assert.equal(exported.dataset.manifest.entityCount,1);
   const historyRequest=op("history",done);const historyResponse=await a.call(historyRequest);assert.equal(historyResponse.status,200);const history=await historyResponse.json();assert.equal(history.snapshots.length,1);
   const historicalRequest=op("snapshot",done,{snapshotDigest:history.snapshots[0].snapshotDigest});
+  const otherCreated=await a.call(spec({requestKey:"synthetic-request-http-002",maxRuns:1,intervalMinutes:0}));assert.equal(otherCreated.status,201);
+  f.setText("The museum opens at 11 AM every weekday.");
+  const otherDone=await (await a.call(op("advance",await otherCreated.json()))).json();
+  const otherHistory=await (await a.call(op("history",otherDone))).json();
+  const collectRequest={op:"collect",items:[{id:done.id,expectedRevision:done.rev,snapshotDigest:history.snapshots[0].snapshotDigest},{id:otherDone.id,expectedRevision:otherDone.rev,snapshotDigest:otherHistory.snapshots[0].snapshotDigest}]};
+  const count=f.calls(),collectionRes=await a.call(collectRequest);assert.equal(collectionRes.status,200);const collection=await collectionRes.json();assert.equal(collection.items.length,2);
+  assert.equal(collection.trainingEligible,false);assert.equal(collection.publicationEligible,false);assert.equal(collection.externalActionExecuted,false);
   await a.close();a=null;
   const b=await serve();
   try{
@@ -172,6 +179,12 @@ test("task endpoint survives an HTTP relay restart; auth is checked before JSON 
    assert.deepEqual(historic,exported.dataset);
    const recipient=await restoreDataset(historic);
    assert.deepEqual(recipient.resolve(recipient.ref(historic.entities[0].id)),historic.entities[0]);
+   assert.deepEqual(await (await b.call(collectRequest)).json(),collection);
+   assert.deepEqual(await (await b.call({...collectRequest,items:[...collectRequest.items].reverse()})).json(),collection);
+   for(const item of collection.items){const restored=await restoreDataset(item.dataset);assert.deepEqual(restored.resolve(restored.ref(item.dataset.entities[0].id)),item.dataset.entities[0]);assert.equal(item.dataset.manifest.source.sha256,item.snapshot.resultDigest);}
+   assert.equal((await b.call({...collectRequest,items:[collectRequest.items[0],collectRequest.items[0]]})).status,400);
+   assert.equal((await b.call({...collectRequest,items:[{...collectRequest.items[0],expectedRevision:1},collectRequest.items[1]]})).status,409);
+   assert.equal((await b.call(collectRequest,"bad")).status,401);assert.equal(f.calls(),count);
    assert.equal((await b.call(op("advance",done))).status,409);
   }finally{await b.close();}
  }finally{if(a)await a.close();}
@@ -315,4 +328,23 @@ test("history reader rejects corruption and deleted snapshots instead of claimin
   else{const row=db.prepare("SELECT data FROM research_observations WHERE task_id=?").get(j.id);const data=JSON.parse(row.data);data.observation.body.claims[0].quote="altered";db.prepare("UPDATE research_observations SET data=? WHERE task_id=?").run(JSON.stringify(data),j.id);}
   db.close();assert.equal((await task.run(req,op("history",j))).status,409);
  }
+});
+
+
+test("collection fails closed on missing, corrupted and stale snapshot bindings",async t=>{
+ const {task,path,f}=env(t);
+ const one=await advance(task,await create(task));f.setText("The museum opens at 11 AM every weekday.");
+ const two=await advance(task,await create(task,{requestKey:"synthetic-request-collection-002"}));
+ const items=[];
+ for(const j of [one,two]){const h=(await task.run(req,op("history",j))).body;items.push({id:j.id,expectedRevision:j.rev,snapshotDigest:h.snapshots[0].snapshotDigest});}
+ const calls=f.calls(),q={op:"collect",items};
+ const response=await task.run(req,q);assert.equal(response.status,200);
+ const {collectionDigest,...manifest}=response.body;
+ const {canonicalJson,sha256Hex}=await import("../src/lib/council.ts");
+ assert.equal(collectionDigest,await sha256Hex(canonicalJson(manifest)));
+ assert.equal((await task.run(req,{...q,items:[items[0],{...items[1],snapshotDigest:"0".repeat(64)}]})).status,404);
+ assert.equal((await task.run(req,{...q,items:[]})).status,400);
+ assert.equal((await task.run(req,{...q,items:[items[0],{...items[1],unexpected:true}]})).status,400);
+ const db=new DatabaseSync(path);db.prepare("DELETE FROM research_observations WHERE task_id=?").run(two.id);db.close();
+ const corrupt=await task.run(req,q);assert.equal(corrupt.status,409);assert.equal(corrupt.body,undefined);assert.equal(f.calls(),calls);
 });

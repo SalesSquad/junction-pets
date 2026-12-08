@@ -206,6 +206,31 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    if(!current||canonicalJson(current)!==canonicalJson(j))return error(409,"observation changed during export");
    return okay({schema:"butler.research-dataset/v1",taskId:j.id,revision:j.rev,evidenceDigest:j.observation.evidenceDigest,resultDigest:j.observation.resultDigest,captureMode:body.captureMode,observedAt:j.observation.observedAt,taskState:j.state,lastAttemptOutcome:j.lastAttempt?.outcome??null,observationalStatus:["waiting","completed"].includes(j.state)&&j.lastAttempt?.outcome==="verified_advisory"&&j.expiresAt>clock()?"last_verified":"historical_review_required",authority:"advisory-only",humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,dataset});
   }
+  // Explicit multi-task collection. Each dataset remains independently restorable by
+  // Evidence Kit: no invented aggregate source, cross-task truth or rights inference.
+  if(b.op==="collect"){
+   if(!exact(b,"op,items")||!Array.isArray(b.items)||!number(b.items.length,2,6)||
+      b.items.some(x=>!exact(x,"id,expectedRevision,snapshotDigest")||!validId(x.id)||!number(x.expectedRevision,1,Number.MAX_SAFE_INTEGER)||!hex(x.snapshotDigest))||
+      new Set(b.items.map(x=>x.id)).size!==b.items.length)return error(400,"bounded distinct task snapshot collection required");
+   const bound=[],items=[];
+   for(const ref of [...b.items].sort((a,z)=>a.id<z.id?-1:a.id>z.id?1:0)){
+    const j=load(ref.id);if(!j)return error(404,"collection task not found");
+    if(j.rev!==ref.expectedRevision||j.state==="running"||!await validStored(j))return error(409,"no matching verified collection task");
+    const rows=await readHistory(j);if(!rows)return error(409,"collection history integrity failure");
+    const item=rows.find(x=>x.meta.snapshotDigest===ref.snapshotDigest);
+    if(!item)return error(404,"collection snapshot not retained");
+    bound.push(j);
+    items.push({taskId:j.id,revision:j.rev,taskState:j.state,retention:j.history.legacyGap?"legacy_prefix_unavailable":"retained_since_creation",snapshot:item.meta,dataset:await datasetFor(item.observation)});
+   }
+   // Hash all item manifests, then recheck all source revisions together, without
+   // asynchronous work between final recheck and response construction.
+   const manifest={schema:"butler.research-collection/v1",...historyAuthority,items};
+   const collectionDigest=await hash(manifest);
+   const finalRows=db.prepare("SELECT id,data FROM research_jobs WHERE id IN ("+bound.map(()=>"?").join(",")+")").all(...bound.map(j=>j.id));
+   const final=new Map(finalRows.map(r=>[r.id,JSON.parse(r.data)]));
+   if(bound.some(j=>!final.has(j.id)||canonicalJson(final.get(j.id))!==canonicalJson(j)))return error(409,"task changed during collection");
+   return okay({...manifest,collectionDigest});
+  }
   if(["history","snapshot","diff"].includes(b.op)){
    const fields=b.op==="history"?"op,id,expectedRevision":b.op==="snapshot"?"op,id,expectedRevision,snapshotDigest":"op,id,expectedRevision,fromDigest,toDigest";
    if(!exact(b,fields)||!validId(b.id)||!number(b.expectedRevision,1,Number.MAX_SAFE_INTEGER)||
