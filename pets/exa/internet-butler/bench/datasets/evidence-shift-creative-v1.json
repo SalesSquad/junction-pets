@@ -1,0 +1,5060 @@
+{
+  "families": [
+    {
+      "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+      "id": "creative-taika-field",
+      "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+      "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+      "repo": "SalesSquad/taika-creative-studio",
+      "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59",
+      "split": "dev"
+    },
+    {
+      "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+      "id": "creative-rive-manifest",
+      "path": "apps/consumer-fixture/fixtures/manifest.json",
+      "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+      "repo": "SalesSquad/RiveMotionKit",
+      "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891",
+      "split": "dev"
+    },
+    {
+      "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+      "id": "creative-loom-motion",
+      "path": "docs/evidence/motion-preview-editor/receipt.json",
+      "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+      "repo": "SalesSquad/loom",
+      "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d",
+      "split": "holdout"
+    },
+    {
+      "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+      "id": "creative-design-native",
+      "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+      "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+      "repo": "SalesSquad/design-studio",
+      "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006",
+      "split": "holdout"
+    }
+  ],
+  "rows": [
+    {
+      "after": [
+        14
+      ],
+      "before": [
+        14
+      ],
+      "expected": "same",
+      "field": "manifest_assets",
+      "groupId": "creative-taika-field-manifest_assets",
+      "id": "creative-taika-field-manifest_assets-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/producer_manifest_assets",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 14,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        14
+      ],
+      "before": [
+        14,
+        14
+      ],
+      "expected": "same",
+      "field": "manifest_assets",
+      "groupId": "creative-taika-field-manifest_assets",
+      "id": "creative-taika-field-manifest_assets-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/producer_manifest_assets",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 14,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        15
+      ],
+      "before": [
+        14
+      ],
+      "expected": "changed",
+      "field": "manifest_assets",
+      "groupId": "creative-taika-field-manifest_assets",
+      "id": "creative-taika-field-manifest_assets-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/producer_manifest_assets",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 14,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        14
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "manifest_assets",
+      "groupId": "creative-taika-field-manifest_assets",
+      "id": "creative-taika-field-manifest_assets-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/producer_manifest_assets",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 14,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        14
+      ],
+      "expected": "missing",
+      "field": "manifest_assets",
+      "groupId": "creative-taika-field-manifest_assets",
+      "id": "creative-taika-field-manifest_assets-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/producer_manifest_assets",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 14,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        14
+      ],
+      "before": [
+        14,
+        15
+      ],
+      "expected": "conflict",
+      "field": "manifest_assets",
+      "groupId": "creative-taika-field-manifest_assets",
+      "id": "creative-taika-field-manifest_assets-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/producer_manifest_assets",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 14,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        14,
+        15
+      ],
+      "before": [
+        14
+      ],
+      "expected": "conflict",
+      "field": "manifest_assets",
+      "groupId": "creative-taika-field-manifest_assets",
+      "id": "creative-taika-field-manifest_assets-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/producer_manifest_assets",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 14,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2
+      ],
+      "expected": "same",
+      "field": "rendered_count",
+      "groupId": "creative-taika-field-rendered_count",
+      "id": "creative-taika-field-rendered_count-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "count:/rendered",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2,
+        2
+      ],
+      "expected": "same",
+      "field": "rendered_count",
+      "groupId": "creative-taika-field-rendered_count",
+      "id": "creative-taika-field-rendered_count-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "count:/rendered",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        2
+      ],
+      "expected": "changed",
+      "field": "rendered_count",
+      "groupId": "creative-taika-field-rendered_count",
+      "id": "creative-taika-field-rendered_count-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "count:/rendered",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "rendered_count",
+      "groupId": "creative-taika-field-rendered_count",
+      "id": "creative-taika-field-rendered_count-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "count:/rendered",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        2
+      ],
+      "expected": "missing",
+      "field": "rendered_count",
+      "groupId": "creative-taika-field-rendered_count",
+      "id": "creative-taika-field-rendered_count-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "count:/rendered",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2,
+        3
+      ],
+      "expected": "conflict",
+      "field": "rendered_count",
+      "groupId": "creative-taika-field-rendered_count",
+      "id": "creative-taika-field-rendered_count-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "count:/rendered",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2,
+        3
+      ],
+      "before": [
+        2
+      ],
+      "expected": "conflict",
+      "field": "rendered_count",
+      "groupId": "creative-taika-field-rendered_count",
+      "id": "creative-taika-field-rendered_count-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "count:/rendered",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2
+      ],
+      "expected": "same",
+      "field": "cache_hits",
+      "groupId": "creative-taika-field-cache_hits",
+      "id": "creative-taika-field-cache_hits-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/cache_hits",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2,
+        2
+      ],
+      "expected": "same",
+      "field": "cache_hits",
+      "groupId": "creative-taika-field-cache_hits",
+      "id": "creative-taika-field-cache_hits-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/cache_hits",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        2
+      ],
+      "expected": "changed",
+      "field": "cache_hits",
+      "groupId": "creative-taika-field-cache_hits",
+      "id": "creative-taika-field-cache_hits-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/cache_hits",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "cache_hits",
+      "groupId": "creative-taika-field-cache_hits",
+      "id": "creative-taika-field-cache_hits-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/cache_hits",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        2
+      ],
+      "expected": "missing",
+      "field": "cache_hits",
+      "groupId": "creative-taika-field-cache_hits",
+      "id": "creative-taika-field-cache_hits-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/cache_hits",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2,
+        3
+      ],
+      "expected": "conflict",
+      "field": "cache_hits",
+      "groupId": "creative-taika-field-cache_hits",
+      "id": "creative-taika-field-cache_hits-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/cache_hits",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2,
+        3
+      ],
+      "before": [
+        2
+      ],
+      "expected": "conflict",
+      "field": "cache_hits",
+      "groupId": "creative-taika-field-cache_hits",
+      "id": "creative-taika-field-cache_hits-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/cache_hits",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        3
+      ],
+      "expected": "same",
+      "field": "protected_layers",
+      "groupId": "creative-taika-field-protected_layers",
+      "id": "creative-taika-field-protected_layers-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/protected_layers_unchanged",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        3,
+        3
+      ],
+      "expected": "same",
+      "field": "protected_layers",
+      "groupId": "creative-taika-field-protected_layers",
+      "id": "creative-taika-field-protected_layers-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/protected_layers_unchanged",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        4
+      ],
+      "before": [
+        3
+      ],
+      "expected": "changed",
+      "field": "protected_layers",
+      "groupId": "creative-taika-field-protected_layers",
+      "id": "creative-taika-field-protected_layers-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/protected_layers_unchanged",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "protected_layers",
+      "groupId": "creative-taika-field-protected_layers",
+      "id": "creative-taika-field-protected_layers-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/protected_layers_unchanged",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        3
+      ],
+      "expected": "missing",
+      "field": "protected_layers",
+      "groupId": "creative-taika-field-protected_layers",
+      "id": "creative-taika-field-protected_layers-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/protected_layers_unchanged",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        3,
+        4
+      ],
+      "expected": "conflict",
+      "field": "protected_layers",
+      "groupId": "creative-taika-field-protected_layers",
+      "id": "creative-taika-field-protected_layers-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/protected_layers_unchanged",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3,
+        4
+      ],
+      "before": [
+        3
+      ],
+      "expected": "conflict",
+      "field": "protected_layers",
+      "groupId": "creative-taika-field-protected_layers",
+      "id": "creative-taika-field-protected_layers-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/protected_layers_unchanged",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true
+      ],
+      "expected": "same",
+      "field": "event_chain_verified",
+      "groupId": "creative-taika-field-event_chain_verified",
+      "id": "creative-taika-field-event_chain_verified-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/event_chain_verified",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true,
+        true
+      ],
+      "expected": "same",
+      "field": "event_chain_verified",
+      "groupId": "creative-taika-field-event_chain_verified",
+      "id": "creative-taika-field-event_chain_verified-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/event_chain_verified",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false
+      ],
+      "before": [
+        true
+      ],
+      "expected": "changed",
+      "field": "event_chain_verified",
+      "groupId": "creative-taika-field-event_chain_verified",
+      "id": "creative-taika-field-event_chain_verified-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/event_chain_verified",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "event_chain_verified",
+      "groupId": "creative-taika-field-event_chain_verified",
+      "id": "creative-taika-field-event_chain_verified-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/event_chain_verified",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [],
+      "before": [
+        true
+      ],
+      "expected": "missing",
+      "field": "event_chain_verified",
+      "groupId": "creative-taika-field-event_chain_verified",
+      "id": "creative-taika-field-event_chain_verified-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/event_chain_verified",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true,
+        false
+      ],
+      "expected": "conflict",
+      "field": "event_chain_verified",
+      "groupId": "creative-taika-field-event_chain_verified",
+      "id": "creative-taika-field-event_chain_verified-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/event_chain_verified",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true,
+        false
+      ],
+      "before": [
+        true
+      ],
+      "expected": "conflict",
+      "field": "event_chain_verified",
+      "groupId": "creative-taika-field-event_chain_verified",
+      "id": "creative-taika-field-event_chain_verified-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/event_chain_verified",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false
+      ],
+      "before": [
+        false
+      ],
+      "expected": "same",
+      "field": "published",
+      "groupId": "creative-taika-field-published",
+      "id": "creative-taika-field-published-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/published",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": false,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "expected": "same",
+      "field": "published",
+      "groupId": "creative-taika-field-published",
+      "id": "creative-taika-field-published-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/published",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": false,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        false
+      ],
+      "expected": "changed",
+      "field": "published",
+      "groupId": "creative-taika-field-published",
+      "id": "creative-taika-field-published-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/published",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": false,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "published",
+      "groupId": "creative-taika-field-published",
+      "id": "creative-taika-field-published-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/published",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": false,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [],
+      "before": [
+        false
+      ],
+      "expected": "missing",
+      "field": "published",
+      "groupId": "creative-taika-field-published",
+      "id": "creative-taika-field-published-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/published",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": false,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "expected": "conflict",
+      "field": "published",
+      "groupId": "creative-taika-field-published",
+      "id": "creative-taika-field-published-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/published",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": false,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false,
+        true
+      ],
+      "before": [
+        false
+      ],
+      "expected": "conflict",
+      "field": "published",
+      "groupId": "creative-taika-field-published",
+      "id": "creative-taika-field-published-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "5c0bdd44a2ca5203ebeb7ace5d4499f998f84479",
+        "path": "studio-v2/verification/field-editable-workflow-20261208/integrated-ci03-receipt.json",
+        "ref": "ca081b1321ffdef967a40faf954024aabe2475c6",
+        "repo": "SalesSquad/taika-creative-studio",
+        "selector": "value:/journey/published",
+        "sha256": "b5078013c401a256a0fdedf5ebf514fa96427c02787792ad6257907fa197ab59"
+      },
+      "sourceBaselineValue": false,
+      "sourceFamily": "creative-taika-field",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2
+      ],
+      "expected": "same",
+      "field": "component_count",
+      "groupId": "creative-rive-manifest-component_count",
+      "id": "creative-rive-manifest-component_count-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "count:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2,
+        2
+      ],
+      "expected": "same",
+      "field": "component_count",
+      "groupId": "creative-rive-manifest-component_count",
+      "id": "creative-rive-manifest-component_count-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "count:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        2
+      ],
+      "expected": "changed",
+      "field": "component_count",
+      "groupId": "creative-rive-manifest-component_count",
+      "id": "creative-rive-manifest-component_count-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "count:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "component_count",
+      "groupId": "creative-rive-manifest-component_count",
+      "id": "creative-rive-manifest-component_count-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "count:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        2
+      ],
+      "expected": "missing",
+      "field": "component_count",
+      "groupId": "creative-rive-manifest-component_count",
+      "id": "creative-rive-manifest-component_count-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "count:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2
+      ],
+      "before": [
+        2,
+        3
+      ],
+      "expected": "conflict",
+      "field": "component_count",
+      "groupId": "creative-rive-manifest-component_count",
+      "id": "creative-rive-manifest-component_count-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "count:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2,
+        3
+      ],
+      "before": [
+        2
+      ],
+      "expected": "conflict",
+      "field": "component_count",
+      "groupId": "creative-rive-manifest-component_count",
+      "id": "creative-rive-manifest-component_count-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "count:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 2,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6871
+      ],
+      "before": [
+        6871
+      ],
+      "expected": "same",
+      "field": "total_asset_bytes",
+      "groupId": "creative-rive-manifest-total_asset_bytes",
+      "id": "creative-rive-manifest-total_asset_bytes-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum:bytes:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6871,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6871
+      ],
+      "before": [
+        6871,
+        6871
+      ],
+      "expected": "same",
+      "field": "total_asset_bytes",
+      "groupId": "creative-rive-manifest-total_asset_bytes",
+      "id": "creative-rive-manifest-total_asset_bytes-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum:bytes:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6871,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6872
+      ],
+      "before": [
+        6871
+      ],
+      "expected": "changed",
+      "field": "total_asset_bytes",
+      "groupId": "creative-rive-manifest-total_asset_bytes",
+      "id": "creative-rive-manifest-total_asset_bytes-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum:bytes:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6871,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6871
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "total_asset_bytes",
+      "groupId": "creative-rive-manifest-total_asset_bytes",
+      "id": "creative-rive-manifest-total_asset_bytes-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum:bytes:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6871,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        6871
+      ],
+      "expected": "missing",
+      "field": "total_asset_bytes",
+      "groupId": "creative-rive-manifest-total_asset_bytes",
+      "id": "creative-rive-manifest-total_asset_bytes-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum:bytes:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6871,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6871
+      ],
+      "before": [
+        6871,
+        6872
+      ],
+      "expected": "conflict",
+      "field": "total_asset_bytes",
+      "groupId": "creative-rive-manifest-total_asset_bytes",
+      "id": "creative-rive-manifest-total_asset_bytes-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum:bytes:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6871,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6871,
+        6872
+      ],
+      "before": [
+        6871
+      ],
+      "expected": "conflict",
+      "field": "total_asset_bytes",
+      "groupId": "creative-rive-manifest-total_asset_bytes",
+      "id": "creative-rive-manifest-total_asset_bytes-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum:bytes:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6871,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [
+        6
+      ],
+      "expected": "same",
+      "field": "binding_count",
+      "groupId": "creative-rive-manifest-binding_count",
+      "id": "creative-rive-manifest-binding_count-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum_count:bindings:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [
+        6,
+        6
+      ],
+      "expected": "same",
+      "field": "binding_count",
+      "groupId": "creative-rive-manifest-binding_count",
+      "id": "creative-rive-manifest-binding_count-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum_count:bindings:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        7
+      ],
+      "before": [
+        6
+      ],
+      "expected": "changed",
+      "field": "binding_count",
+      "groupId": "creative-rive-manifest-binding_count",
+      "id": "creative-rive-manifest-binding_count-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum_count:bindings:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "binding_count",
+      "groupId": "creative-rive-manifest-binding_count",
+      "id": "creative-rive-manifest-binding_count-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum_count:bindings:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        6
+      ],
+      "expected": "missing",
+      "field": "binding_count",
+      "groupId": "creative-rive-manifest-binding_count",
+      "id": "creative-rive-manifest-binding_count-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum_count:bindings:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [
+        6,
+        7
+      ],
+      "expected": "conflict",
+      "field": "binding_count",
+      "groupId": "creative-rive-manifest-binding_count",
+      "id": "creative-rive-manifest-binding_count-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum_count:bindings:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6,
+        7
+      ],
+      "before": [
+        6
+      ],
+      "expected": "conflict",
+      "field": "binding_count",
+      "groupId": "creative-rive-manifest-binding_count",
+      "id": "creative-rive-manifest-binding_count-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "sum_count:bindings:/components",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        74
+      ],
+      "before": [
+        74
+      ],
+      "expected": "same",
+      "field": "first_progress_default",
+      "groupId": "creative-rive-manifest-first_progress_default",
+      "id": "creative-rive-manifest-first_progress_default-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bindings/0/default",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 74,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        74
+      ],
+      "before": [
+        74,
+        74
+      ],
+      "expected": "same",
+      "field": "first_progress_default",
+      "groupId": "creative-rive-manifest-first_progress_default",
+      "id": "creative-rive-manifest-first_progress_default-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bindings/0/default",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 74,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        75
+      ],
+      "before": [
+        74
+      ],
+      "expected": "changed",
+      "field": "first_progress_default",
+      "groupId": "creative-rive-manifest-first_progress_default",
+      "id": "creative-rive-manifest-first_progress_default-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bindings/0/default",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 74,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        74
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "first_progress_default",
+      "groupId": "creative-rive-manifest-first_progress_default",
+      "id": "creative-rive-manifest-first_progress_default-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bindings/0/default",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 74,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        74
+      ],
+      "expected": "missing",
+      "field": "first_progress_default",
+      "groupId": "creative-rive-manifest-first_progress_default",
+      "id": "creative-rive-manifest-first_progress_default-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bindings/0/default",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 74,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        74
+      ],
+      "before": [
+        74,
+        75
+      ],
+      "expected": "conflict",
+      "field": "first_progress_default",
+      "groupId": "creative-rive-manifest-first_progress_default",
+      "id": "creative-rive-manifest-first_progress_default-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bindings/0/default",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 74,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        74,
+        75
+      ],
+      "before": [
+        74
+      ],
+      "expected": "conflict",
+      "field": "first_progress_default",
+      "groupId": "creative-rive-manifest-first_progress_default",
+      "id": "creative-rive-manifest-first_progress_default-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bindings/0/default",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 74,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3218
+      ],
+      "before": [
+        3218
+      ],
+      "expected": "same",
+      "field": "first_component_bytes",
+      "groupId": "creative-rive-manifest-first_component_bytes",
+      "id": "creative-rive-manifest-first_component_bytes-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3218,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3218
+      ],
+      "before": [
+        3218,
+        3218
+      ],
+      "expected": "same",
+      "field": "first_component_bytes",
+      "groupId": "creative-rive-manifest-first_component_bytes",
+      "id": "creative-rive-manifest-first_component_bytes-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3218,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3219
+      ],
+      "before": [
+        3218
+      ],
+      "expected": "changed",
+      "field": "first_component_bytes",
+      "groupId": "creative-rive-manifest-first_component_bytes",
+      "id": "creative-rive-manifest-first_component_bytes-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3218,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3218
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "first_component_bytes",
+      "groupId": "creative-rive-manifest-first_component_bytes",
+      "id": "creative-rive-manifest-first_component_bytes-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3218,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        3218
+      ],
+      "expected": "missing",
+      "field": "first_component_bytes",
+      "groupId": "creative-rive-manifest-first_component_bytes",
+      "id": "creative-rive-manifest-first_component_bytes-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3218,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3218
+      ],
+      "before": [
+        3218,
+        3219
+      ],
+      "expected": "conflict",
+      "field": "first_component_bytes",
+      "groupId": "creative-rive-manifest-first_component_bytes",
+      "id": "creative-rive-manifest-first_component_bytes-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3218,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3218,
+        3219
+      ],
+      "before": [
+        3218
+      ],
+      "expected": "conflict",
+      "field": "first_component_bytes",
+      "groupId": "creative-rive-manifest-first_component_bytes",
+      "id": "creative-rive-manifest-first_component_bytes-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/0/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3218,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3653
+      ],
+      "before": [
+        3653
+      ],
+      "expected": "same",
+      "field": "second_component_bytes",
+      "groupId": "creative-rive-manifest-second_component_bytes",
+      "id": "creative-rive-manifest-second_component_bytes-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/1/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3653,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3653
+      ],
+      "before": [
+        3653,
+        3653
+      ],
+      "expected": "same",
+      "field": "second_component_bytes",
+      "groupId": "creative-rive-manifest-second_component_bytes",
+      "id": "creative-rive-manifest-second_component_bytes-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/1/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3653,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3654
+      ],
+      "before": [
+        3653
+      ],
+      "expected": "changed",
+      "field": "second_component_bytes",
+      "groupId": "creative-rive-manifest-second_component_bytes",
+      "id": "creative-rive-manifest-second_component_bytes-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/1/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3653,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3653
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "second_component_bytes",
+      "groupId": "creative-rive-manifest-second_component_bytes",
+      "id": "creative-rive-manifest-second_component_bytes-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/1/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3653,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        3653
+      ],
+      "expected": "missing",
+      "field": "second_component_bytes",
+      "groupId": "creative-rive-manifest-second_component_bytes",
+      "id": "creative-rive-manifest-second_component_bytes-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/1/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3653,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3653
+      ],
+      "before": [
+        3653,
+        3654
+      ],
+      "expected": "conflict",
+      "field": "second_component_bytes",
+      "groupId": "creative-rive-manifest-second_component_bytes",
+      "id": "creative-rive-manifest-second_component_bytes-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/1/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3653,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3653,
+        3654
+      ],
+      "before": [
+        3653
+      ],
+      "expected": "conflict",
+      "field": "second_component_bytes",
+      "groupId": "creative-rive-manifest-second_component_bytes",
+      "id": "creative-rive-manifest-second_component_bytes-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "c7949356f3aac9ae95530ce0d4d28ec8a3f8a27d",
+        "path": "apps/consumer-fixture/fixtures/manifest.json",
+        "ref": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "repo": "SalesSquad/RiveMotionKit",
+        "selector": "value:/components/1/bytes",
+        "sha256": "b4375e16c26e78cf247bb4f4cc76b3438c514235d2779030b27a48a7aa1bf891"
+      },
+      "sourceBaselineValue": 3653,
+      "sourceFamily": "creative-rive-manifest",
+      "split": "dev",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        3
+      ],
+      "expected": "same",
+      "field": "negative_cases",
+      "groupId": "creative-loom-motion-negative_cases",
+      "id": "creative-loom-motion-negative_cases-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/negative_cases",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        3,
+        3
+      ],
+      "expected": "same",
+      "field": "negative_cases",
+      "groupId": "creative-loom-motion-negative_cases",
+      "id": "creative-loom-motion-negative_cases-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/negative_cases",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        4
+      ],
+      "before": [
+        3
+      ],
+      "expected": "changed",
+      "field": "negative_cases",
+      "groupId": "creative-loom-motion-negative_cases",
+      "id": "creative-loom-motion-negative_cases-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/negative_cases",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "negative_cases",
+      "groupId": "creative-loom-motion-negative_cases",
+      "id": "creative-loom-motion-negative_cases-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/negative_cases",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        3
+      ],
+      "expected": "missing",
+      "field": "negative_cases",
+      "groupId": "creative-loom-motion-negative_cases",
+      "id": "creative-loom-motion-negative_cases-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/negative_cases",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3
+      ],
+      "before": [
+        3,
+        4
+      ],
+      "expected": "conflict",
+      "field": "negative_cases",
+      "groupId": "creative-loom-motion-negative_cases",
+      "id": "creative-loom-motion-negative_cases-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/negative_cases",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        3,
+        4
+      ],
+      "before": [
+        3
+      ],
+      "expected": "conflict",
+      "field": "negative_cases",
+      "groupId": "creative-loom-motion-negative_cases",
+      "id": "creative-loom-motion-negative_cases-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/negative_cases",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 3,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true
+      ],
+      "expected": "same",
+      "field": "cancel_restores",
+      "groupId": "creative-loom-motion-cancel_restores",
+      "id": "creative-loom-motion-cancel_restores-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/cancel_restores",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true,
+        true
+      ],
+      "expected": "same",
+      "field": "cancel_restores",
+      "groupId": "creative-loom-motion-cancel_restores",
+      "id": "creative-loom-motion-cancel_restores-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/cancel_restores",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false
+      ],
+      "before": [
+        true
+      ],
+      "expected": "changed",
+      "field": "cancel_restores",
+      "groupId": "creative-loom-motion-cancel_restores",
+      "id": "creative-loom-motion-cancel_restores-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/cancel_restores",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "cancel_restores",
+      "groupId": "creative-loom-motion-cancel_restores",
+      "id": "creative-loom-motion-cancel_restores-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/cancel_restores",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [],
+      "before": [
+        true
+      ],
+      "expected": "missing",
+      "field": "cancel_restores",
+      "groupId": "creative-loom-motion-cancel_restores",
+      "id": "creative-loom-motion-cancel_restores-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/cancel_restores",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true,
+        false
+      ],
+      "expected": "conflict",
+      "field": "cancel_restores",
+      "groupId": "creative-loom-motion-cancel_restores",
+      "id": "creative-loom-motion-cancel_restores-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/cancel_restores",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true,
+        false
+      ],
+      "before": [
+        true
+      ],
+      "expected": "conflict",
+      "field": "cancel_restores",
+      "groupId": "creative-loom-motion-cancel_restores",
+      "id": "creative-loom-motion-cancel_restores-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/cancel_restores",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true
+      ],
+      "expected": "same",
+      "field": "saved_document_reopened",
+      "groupId": "creative-loom-motion-saved_document_reopened",
+      "id": "creative-loom-motion-saved_document_reopened-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/saved_document_reopened",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true,
+        true
+      ],
+      "expected": "same",
+      "field": "saved_document_reopened",
+      "groupId": "creative-loom-motion-saved_document_reopened",
+      "id": "creative-loom-motion-saved_document_reopened-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/saved_document_reopened",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        false
+      ],
+      "before": [
+        true
+      ],
+      "expected": "changed",
+      "field": "saved_document_reopened",
+      "groupId": "creative-loom-motion-saved_document_reopened",
+      "id": "creative-loom-motion-saved_document_reopened-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/saved_document_reopened",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "saved_document_reopened",
+      "groupId": "creative-loom-motion-saved_document_reopened",
+      "id": "creative-loom-motion-saved_document_reopened-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/saved_document_reopened",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [],
+      "before": [
+        true
+      ],
+      "expected": "missing",
+      "field": "saved_document_reopened",
+      "groupId": "creative-loom-motion-saved_document_reopened",
+      "id": "creative-loom-motion-saved_document_reopened-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/saved_document_reopened",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true
+      ],
+      "before": [
+        true,
+        false
+      ],
+      "expected": "conflict",
+      "field": "saved_document_reopened",
+      "groupId": "creative-loom-motion-saved_document_reopened",
+      "id": "creative-loom-motion-saved_document_reopened-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/saved_document_reopened",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        true,
+        false
+      ],
+      "before": [
+        true
+      ],
+      "expected": "conflict",
+      "field": "saved_document_reopened",
+      "groupId": "creative-loom-motion-saved_document_reopened",
+      "id": "creative-loom-motion-saved_document_reopened-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/saved_document_reopened",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": true,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "boolean"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [
+        0
+      ],
+      "expected": "same",
+      "field": "endpoint_changed_pixels",
+      "groupId": "creative-loom-motion-endpoint_changed_pixels",
+      "id": "creative-loom-motion-endpoint_changed_pixels-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/endpoint/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "expected": "same",
+      "field": "endpoint_changed_pixels",
+      "groupId": "creative-loom-motion-endpoint_changed_pixels",
+      "id": "creative-loom-motion-endpoint_changed_pixels-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/endpoint/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1
+      ],
+      "before": [
+        0
+      ],
+      "expected": "changed",
+      "field": "endpoint_changed_pixels",
+      "groupId": "creative-loom-motion-endpoint_changed_pixels",
+      "id": "creative-loom-motion-endpoint_changed_pixels-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/endpoint/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "endpoint_changed_pixels",
+      "groupId": "creative-loom-motion-endpoint_changed_pixels",
+      "id": "creative-loom-motion-endpoint_changed_pixels-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/endpoint/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        0
+      ],
+      "expected": "missing",
+      "field": "endpoint_changed_pixels",
+      "groupId": "creative-loom-motion-endpoint_changed_pixels",
+      "id": "creative-loom-motion-endpoint_changed_pixels-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/endpoint/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "expected": "conflict",
+      "field": "endpoint_changed_pixels",
+      "groupId": "creative-loom-motion-endpoint_changed_pixels",
+      "id": "creative-loom-motion-endpoint_changed_pixels-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/endpoint/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0,
+        1
+      ],
+      "before": [
+        0
+      ],
+      "expected": "conflict",
+      "field": "endpoint_changed_pixels",
+      "groupId": "creative-loom-motion-endpoint_changed_pixels",
+      "id": "creative-loom-motion-endpoint_changed_pixels-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/endpoint/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        15920
+      ],
+      "before": [
+        15920
+      ],
+      "expected": "same",
+      "field": "motion_changed_pixels",
+      "groupId": "creative-loom-motion-motion_changed_pixels",
+      "id": "creative-loom-motion-motion_changed_pixels-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/motion/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 15920,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        15920
+      ],
+      "before": [
+        15920,
+        15920
+      ],
+      "expected": "same",
+      "field": "motion_changed_pixels",
+      "groupId": "creative-loom-motion-motion_changed_pixels",
+      "id": "creative-loom-motion-motion_changed_pixels-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/motion/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 15920,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        15921
+      ],
+      "before": [
+        15920
+      ],
+      "expected": "changed",
+      "field": "motion_changed_pixels",
+      "groupId": "creative-loom-motion-motion_changed_pixels",
+      "id": "creative-loom-motion-motion_changed_pixels-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/motion/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 15920,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        15920
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "motion_changed_pixels",
+      "groupId": "creative-loom-motion-motion_changed_pixels",
+      "id": "creative-loom-motion-motion_changed_pixels-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/motion/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 15920,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        15920
+      ],
+      "expected": "missing",
+      "field": "motion_changed_pixels",
+      "groupId": "creative-loom-motion-motion_changed_pixels",
+      "id": "creative-loom-motion-motion_changed_pixels-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/motion/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 15920,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        15920
+      ],
+      "before": [
+        15920,
+        15921
+      ],
+      "expected": "conflict",
+      "field": "motion_changed_pixels",
+      "groupId": "creative-loom-motion-motion_changed_pixels",
+      "id": "creative-loom-motion-motion_changed_pixels-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/motion/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 15920,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        15920,
+        15921
+      ],
+      "before": [
+        15920
+      ],
+      "expected": "conflict",
+      "field": "motion_changed_pixels",
+      "groupId": "creative-loom-motion-motion_changed_pixels",
+      "id": "creative-loom-motion-motion_changed_pixels-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/motion/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 15920,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [
+        0
+      ],
+      "expected": "same",
+      "field": "reduced_changed_pixels",
+      "groupId": "creative-loom-motion-reduced_changed_pixels",
+      "id": "creative-loom-motion-reduced_changed_pixels-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/reduced/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "expected": "same",
+      "field": "reduced_changed_pixels",
+      "groupId": "creative-loom-motion-reduced_changed_pixels",
+      "id": "creative-loom-motion-reduced_changed_pixels-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/reduced/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1
+      ],
+      "before": [
+        0
+      ],
+      "expected": "changed",
+      "field": "reduced_changed_pixels",
+      "groupId": "creative-loom-motion-reduced_changed_pixels",
+      "id": "creative-loom-motion-reduced_changed_pixels-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/reduced/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "reduced_changed_pixels",
+      "groupId": "creative-loom-motion-reduced_changed_pixels",
+      "id": "creative-loom-motion-reduced_changed_pixels-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/reduced/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        0
+      ],
+      "expected": "missing",
+      "field": "reduced_changed_pixels",
+      "groupId": "creative-loom-motion-reduced_changed_pixels",
+      "id": "creative-loom-motion-reduced_changed_pixels-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/reduced/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "expected": "conflict",
+      "field": "reduced_changed_pixels",
+      "groupId": "creative-loom-motion-reduced_changed_pixels",
+      "id": "creative-loom-motion-reduced_changed_pixels-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/reduced/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        0,
+        1
+      ],
+      "before": [
+        0
+      ],
+      "expected": "conflict",
+      "field": "reduced_changed_pixels",
+      "groupId": "creative-loom-motion-reduced_changed_pixels",
+      "id": "creative-loom-motion-reduced_changed_pixels-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "956fe83a68ac91915c040d849c475cb65ec0bb34",
+        "path": "docs/evidence/motion-preview-editor/receipt.json",
+        "ref": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "repo": "SalesSquad/loom",
+        "selector": "value:/comparisons/reduced/changed_pixels_gt_3",
+        "sha256": "c0563be32f862120598bc0b55d6bbe350ecc7f3f95da942e0f397afac15de77d"
+      },
+      "sourceBaselineValue": 0,
+      "sourceFamily": "creative-loom-motion",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [
+        6
+      ],
+      "expected": "same",
+      "field": "part_count",
+      "groupId": "creative-design-native-part_count",
+      "id": "creative-design-native-part_count-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [
+        6,
+        6
+      ],
+      "expected": "same",
+      "field": "part_count",
+      "groupId": "creative-design-native-part_count",
+      "id": "creative-design-native-part_count-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        7
+      ],
+      "before": [
+        6
+      ],
+      "expected": "changed",
+      "field": "part_count",
+      "groupId": "creative-design-native-part_count",
+      "id": "creative-design-native-part_count-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "part_count",
+      "groupId": "creative-design-native-part_count",
+      "id": "creative-design-native-part_count-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        6
+      ],
+      "expected": "missing",
+      "field": "part_count",
+      "groupId": "creative-design-native-part_count",
+      "id": "creative-design-native-part_count-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [
+        6,
+        7
+      ],
+      "expected": "conflict",
+      "field": "part_count",
+      "groupId": "creative-design-native-part_count",
+      "id": "creative-design-native-part_count-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6,
+        7
+      ],
+      "before": [
+        6
+      ],
+      "expected": "conflict",
+      "field": "part_count",
+      "groupId": "creative-design-native-part_count",
+      "id": "creative-design-native-part_count-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 6,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        24
+      ],
+      "before": [
+        24
+      ],
+      "expected": "same",
+      "field": "samples",
+      "groupId": "creative-design-native-samples",
+      "id": "creative-design-native-samples-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/samples",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 24,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        24
+      ],
+      "before": [
+        24,
+        24
+      ],
+      "expected": "same",
+      "field": "samples",
+      "groupId": "creative-design-native-samples",
+      "id": "creative-design-native-samples-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/samples",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 24,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        25
+      ],
+      "before": [
+        24
+      ],
+      "expected": "changed",
+      "field": "samples",
+      "groupId": "creative-design-native-samples",
+      "id": "creative-design-native-samples-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/samples",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 24,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        24
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "samples",
+      "groupId": "creative-design-native-samples",
+      "id": "creative-design-native-samples-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/samples",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 24,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        24
+      ],
+      "expected": "missing",
+      "field": "samples",
+      "groupId": "creative-design-native-samples",
+      "id": "creative-design-native-samples-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/samples",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 24,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        24
+      ],
+      "before": [
+        24,
+        25
+      ],
+      "expected": "conflict",
+      "field": "samples",
+      "groupId": "creative-design-native-samples",
+      "id": "creative-design-native-samples-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/samples",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 24,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        24,
+        25
+      ],
+      "before": [
+        24
+      ],
+      "expected": "conflict",
+      "field": "samples",
+      "groupId": "creative-design-native-samples",
+      "id": "creative-design-native-samples-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/samples",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 24,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1000
+      ],
+      "before": [
+        1000
+      ],
+      "expected": "same",
+      "field": "resolution_width",
+      "groupId": "creative-design-native-resolution_width",
+      "id": "creative-design-native-resolution_width-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/resolution/0",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 1000,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1000
+      ],
+      "before": [
+        1000,
+        1000
+      ],
+      "expected": "same",
+      "field": "resolution_width",
+      "groupId": "creative-design-native-resolution_width",
+      "id": "creative-design-native-resolution_width-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/resolution/0",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 1000,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1001
+      ],
+      "before": [
+        1000
+      ],
+      "expected": "changed",
+      "field": "resolution_width",
+      "groupId": "creative-design-native-resolution_width",
+      "id": "creative-design-native-resolution_width-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/resolution/0",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 1000,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1000
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "resolution_width",
+      "groupId": "creative-design-native-resolution_width",
+      "id": "creative-design-native-resolution_width-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/resolution/0",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 1000,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        1000
+      ],
+      "expected": "missing",
+      "field": "resolution_width",
+      "groupId": "creative-design-native-resolution_width",
+      "id": "creative-design-native-resolution_width-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/resolution/0",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 1000,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1000
+      ],
+      "before": [
+        1000,
+        1001
+      ],
+      "expected": "conflict",
+      "field": "resolution_width",
+      "groupId": "creative-design-native-resolution_width",
+      "id": "creative-design-native-resolution_width-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/resolution/0",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 1000,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        1000,
+        1001
+      ],
+      "before": [
+        1000
+      ],
+      "expected": "conflict",
+      "field": "resolution_width",
+      "groupId": "creative-design-native-resolution_width",
+      "id": "creative-design-native-resolution_width-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "value:/geometry/resolution/0",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 1000,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5
+      ],
+      "before": [
+        5
+      ],
+      "expected": "same",
+      "field": "file_count",
+      "groupId": "creative-design-native-file_count",
+      "id": "creative-design-native-file_count-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/files",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5
+      ],
+      "before": [
+        5,
+        5
+      ],
+      "expected": "same",
+      "field": "file_count",
+      "groupId": "creative-design-native-file_count",
+      "id": "creative-design-native-file_count-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/files",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        6
+      ],
+      "before": [
+        5
+      ],
+      "expected": "changed",
+      "field": "file_count",
+      "groupId": "creative-design-native-file_count",
+      "id": "creative-design-native-file_count-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/files",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "file_count",
+      "groupId": "creative-design-native-file_count",
+      "id": "creative-design-native-file_count-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/files",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        5
+      ],
+      "expected": "missing",
+      "field": "file_count",
+      "groupId": "creative-design-native-file_count",
+      "id": "creative-design-native-file_count-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/files",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5
+      ],
+      "before": [
+        5,
+        6
+      ],
+      "expected": "conflict",
+      "field": "file_count",
+      "groupId": "creative-design-native-file_count",
+      "id": "creative-design-native-file_count-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/files",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5,
+        6
+      ],
+      "before": [
+        5
+      ],
+      "expected": "conflict",
+      "field": "file_count",
+      "groupId": "creative-design-native-file_count",
+      "id": "creative-design-native-file_count-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "count:/files",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2820
+      ],
+      "before": [
+        2820
+      ],
+      "expected": "same",
+      "field": "vertices_total",
+      "groupId": "creative-design-native-vertices_total",
+      "id": "creative-design-native-vertices_total-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:vertices:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 2820,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2820
+      ],
+      "before": [
+        2820,
+        2820
+      ],
+      "expected": "same",
+      "field": "vertices_total",
+      "groupId": "creative-design-native-vertices_total",
+      "id": "creative-design-native-vertices_total-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:vertices:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 2820,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2821
+      ],
+      "before": [
+        2820
+      ],
+      "expected": "changed",
+      "field": "vertices_total",
+      "groupId": "creative-design-native-vertices_total",
+      "id": "creative-design-native-vertices_total-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:vertices:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 2820,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2820
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "vertices_total",
+      "groupId": "creative-design-native-vertices_total",
+      "id": "creative-design-native-vertices_total-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:vertices:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 2820,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        2820
+      ],
+      "expected": "missing",
+      "field": "vertices_total",
+      "groupId": "creative-design-native-vertices_total",
+      "id": "creative-design-native-vertices_total-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:vertices:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 2820,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2820
+      ],
+      "before": [
+        2820,
+        2821
+      ],
+      "expected": "conflict",
+      "field": "vertices_total",
+      "groupId": "creative-design-native-vertices_total",
+      "id": "creative-design-native-vertices_total-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:vertices:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 2820,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        2820,
+        2821
+      ],
+      "before": [
+        2820
+      ],
+      "expected": "conflict",
+      "field": "vertices_total",
+      "groupId": "creative-design-native-vertices_total",
+      "id": "creative-design-native-vertices_total-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:vertices:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 2820,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5616
+      ],
+      "before": [
+        5616
+      ],
+      "expected": "same",
+      "field": "faces_total",
+      "groupId": "creative-design-native-faces_total",
+      "id": "creative-design-native-faces_total-same",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:faces:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5616,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5616
+      ],
+      "before": [
+        5616,
+        5616
+      ],
+      "expected": "same",
+      "field": "faces_total",
+      "groupId": "creative-design-native-faces_total",
+      "id": "creative-design-native-faces_total-same_duplicate",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "same_duplicate",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:faces:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5616,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5617
+      ],
+      "before": [
+        5616
+      ],
+      "expected": "changed",
+      "field": "faces_total",
+      "groupId": "creative-design-native-faces_total",
+      "id": "creative-design-native-faces_total-changed",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "changed",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:faces:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5616,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5616
+      ],
+      "before": [],
+      "expected": "missing",
+      "field": "faces_total",
+      "groupId": "creative-design-native-faces_total",
+      "id": "creative-design-native-faces_total-missing_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:faces:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5616,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [],
+      "before": [
+        5616
+      ],
+      "expected": "missing",
+      "field": "faces_total",
+      "groupId": "creative-design-native-faces_total",
+      "id": "creative-design-native-faces_total-missing_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "missing_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:faces:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5616,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5616
+      ],
+      "before": [
+        5616,
+        5617
+      ],
+      "expected": "conflict",
+      "field": "faces_total",
+      "groupId": "creative-design-native-faces_total",
+      "id": "creative-design-native-faces_total-conflict_before",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_before",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:faces:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5616,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    },
+    {
+      "after": [
+        5616,
+        5617
+      ],
+      "before": [
+        5616
+      ],
+      "expected": "conflict",
+      "field": "faces_total",
+      "groupId": "creative-design-native-faces_total",
+      "id": "creative-design-native-faces_total-conflict_after",
+      "labelKind": "deterministic-synthetic-oracle-not-gold",
+      "mutation": "conflict_after",
+      "origin": "synthetic-derived-from-pinned-owner-evidence",
+      "publicationEligible": false,
+      "rights": "owner-private-source-reference-only",
+      "source": {
+        "blob": "950f013c13d3ef5730227e8a25c9661271ba40ef",
+        "path": "creative-operations/aether-living/evidence-v2/native-spatial-receipt.json",
+        "ref": "9b1ea0323129b063719f8fad804f1400ca9d07d5",
+        "repo": "SalesSquad/design-studio",
+        "selector": "sum:faces:/geometry/parts",
+        "sha256": "e84ab940331165c24eb28c0818ff4388f4910edefb6a41b6fd255e37463f1006"
+      },
+      "sourceBaselineValue": 5616,
+      "sourceFamily": "creative-design-native",
+      "split": "holdout",
+      "trainingEligible": false,
+      "type": "integer"
+    }
+  ],
+  "schema": "butler.evidence-shift-creative/v1",
+  "scope": "offline derived synthetic observations only; no actual temporal change, entity inference, efficacy, training, or publication claim"
+}
