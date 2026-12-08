@@ -1,0 +1,214 @@
+/** Explicit source-native entity/field audit; rankings are discovery only. */
+import {createHash} from "node:crypto";
+import {canonicalJson} from "../lib/council.ts";
+import {lexicalRank} from "../memory/ranking.ts";
+import {auditLocalSources,replayLocalSourceAudit} from "./localSourceAudit.mjs";
+const sha=(x,alg="sha256")=>createHash(alg).update(x).digest("hex");
+const digest=x=>sha(canonicalJson(x));
+const need=(v,msg="invalid scoped local source audit")=>{if(!v)throw Error(msg);};
+const exact=(x,keys)=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).sort().join(",")===keys.split(",").sort().join(",");
+const id=x=>typeof x==="string"&&/^[A-Za-z0-9_.-]{1,80}$/u.test(x);
+const text=(x,n)=>typeof x==="string"&&x.isWellFormed()&&x.trim().length>0&&x.length<=n;
+const hex=(x,n)=>typeof x==="string"&&x.length===n&&/^[a-f0-9]+$/u.test(x);
+const pathParts=x=>Array.isArray(x)&&x.length<=16&&x.every(v=>(typeof v==="string"&&v.isWellFormed()&&v.length>0&&v.length<=200)||(Number.isSafeInteger(v)&&v>=0));
+const E5_MODEL_REVISION="614241f622f53c4eeff9890bdc4f31cfecc418b3";
+const E5_MODEL_PINS={"model.onnx":"dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88","tokenizer.json":"0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"};
+const asBytes=s=>Buffer.from(s,"utf8");
+function span(b,start,end,max=128*1024){
+ need(Number.isSafeInteger(start)&&Number.isSafeInteger(end)&&0<=start&&start<end&&end<=b.length&&end-start<=max);
+ const raw=b.subarray(start,end);return {start,end,sha256:sha(raw),text:new TextDecoder("utf-8",{fatal:true}).decode(raw)};
+}
+function pinnedSpan(b,x,max){
+ need(exact(x,"start,end,sha256")&&hex(x.sha256,64));
+ const s=span(b,x.start,x.end,max);need(s.sha256===x.sha256,"source span digest mismatch");return s;
+}
+const withoutText=({start,end,sha256})=>({start,end,sha256});
+/** Strict bounded JSON parser preserving token offsets and rejecting duplicate
+ * decoded object keys. JSON object relations, not string-anchor co-occurrence,
+ * bind a field to the explicit caller-selected entity object. */
+function parseSourceJson(src){
+ let i=0,nodes=0;
+ const fail=()=>{throw Error("invalid or duplicate-key source JSON");};
+ const ws=()=>{while(i<src.length&&/[ \t\r\n]/u.test(src[i]))i++;};
+ function string(){
+  const start=i;need(src[i++]==='"');let closed=false;
+  while(i<src.length){
+   const c=src[i++];if(c==='"'){closed=true;break;}
+   if(c==="\\"){if(i>=src.length)fail();i++;}
+  }
+  if(!closed)fail();
+  let value;try{value=JSON.parse(src.slice(start,i));}catch{fail();}
+  if(typeof value!=="string"||!value.isWellFormed())fail();
+  return {kind:"string",start,end:i,value};
+ }
+ function value(depth){
+  if(depth>64||++nodes>50000)fail();ws();const start=i,c=src[i];
+  if(c==='"')return string();
+  if(c==="{"){
+   i++;ws();const entries=new Map();
+   if(src[i]==="}"){i++;return {kind:"object",start,end:i,entries};}
+   while(i<src.length){
+    ws();if(src[i]!=='"')fail();const key=string();if(entries.has(key.value))fail();
+    ws();if(src[i++]!==":")fail();const child=value(depth+1);entries.set(key.value,{key,node:child});
+    ws();if(src[i]==="}"){i++;return {kind:"object",start,end:i,entries};}
+    if(src[i++]!==",")fail();
+   }
+   fail();
+  }
+  if(c==="["){
+   i++;ws();const items=[];
+   if(src[i]==="]"){i++;return {kind:"array",start,end:i,items};}
+   while(i<src.length){items.push(value(depth+1));ws();if(src[i]==="]"){i++;return {kind:"array",start,end:i,items};}if(src[i++]!==",")fail();}
+   fail();
+  }
+  const rest=src.slice(i),m=rest.match(/^(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/u);
+  if(!m)fail();i+=m[0].length;
+  let literal;try{literal=JSON.parse(m[0]);}catch{fail();}
+  if(typeof literal==="number"&&!Number.isFinite(literal))fail();
+  return {kind:literal===null?"null":typeof literal,start,end:i,value:literal};
+ }
+ const root=value(0);ws();if(i!==src.length)fail();return root;
+}
+function at(root,path){
+ let n=root,entry=null;
+ for(const p of path){
+  if(n?.kind==="object"&&typeof p==="string"){entry=n.entries.get(p);n=entry?.node;}
+  else if(n?.kind==="array"&&Number.isSafeInteger(p)){entry=null;n=n.items[p];}
+  else return null;
+  if(!n)return null;
+ }
+ return {node:n,entry};
+}
+function sourceIdentity(s){
+ need(exact(s,"id,repository,revision,path,blobSha,sha256,text,discoverySpan")&&id(s.id)&&typeof s.repository==="string"&&/^[\w.-]+\/[\w.-]+$/u.test(s.repository)&&hex(s.revision,40)&&hex(s.blobSha,40)&&hex(s.sha256,64)&&text(s.path,400)&&!s.path.startsWith("/")&&!s.path.split("/").some(p=>!p||p==="."||p==="..")&&text(s.text,131072));
+ const b=asBytes(s.text);need(b.length<=128*1024&&sha(b)===s.sha256&&sha(Buffer.concat([Buffer.from("blob "+b.length+"\0"),b]),"sha1")===s.blobSha,"source bytes or Git blob mismatch");
+ const d=pinnedSpan(b,s.discoverySpan,24000);return {s,b,discovery:d,parsed:null};
+}
+function validateField(f,byId){
+ need(exact(f,"id,question,query,language,type,selector,scopes")&&id(f.id)&&text(f.question,400)&&text(f.query,512)&&["en","fi"].includes(f.language)&&["integer","boolean","text"].includes(f.type)&&Array.isArray(f.scopes)&&f.scopes.length>=1&&f.scopes.length<=8);
+ const q=f.selector;need(q&&text(q.entity,200));
+ if(q.kind==="json-object-field"){
+  need(exact(q,"kind,entity,entityKey,fieldPath")&&text(q.entityKey,200)&&pathParts(q.fieldPath)&&q.fieldPath.length>0&&typeof q.fieldPath.at(-1)==="string");
+  for(const a of f.scopes)need(exact(a,"sourceId,objectPath")&&byId.has(a.sourceId)&&pathParts(a.objectPath));
+ }else if(q.kind==="record-block"){
+  need(exact(q,"kind,entity,field")&&text(q.field,200)&&!/[\r\n]/u.test(q.entity+q.field));
+  for(const a of f.scopes)need(exact(a,"sourceId,recordSpan")&&byId.has(a.sourceId)&&exact(a.recordSpan,"start,end,sha256"));
+ }else need(false,"unsupported explicit selector");
+ need(new Set(f.scopes.map(a=>canonicalJson(a))).size===f.scopes.length,"duplicate scope");
+}
+function normalize(input){
+ need(exact(input,"sources,fields")&&Array.isArray(input.sources)&&input.sources.length>=1&&input.sources.length<=8&&Array.isArray(input.fields)&&input.fields.length>=1&&input.fields.length<=16);
+ const byId=new Map(),coords=new Set();
+ for(const s of input.sources){const r=sourceIdentity(s),c=s.repository.toLowerCase()+"@"+s.revision+":"+s.path;need(!byId.has(s.id)&&!coords.has(c),"duplicate source");coords.add(c);byId.set(s.id,r);}
+ const ids=new Set();for(const f of input.fields){validateField(f,byId);need(!ids.has(f.id),"duplicate field");ids.add(f.id);}
+ return byId;
+}
+function typedLiteral(raw,t){
+ if(!text(raw,400)||raw.trim()!==raw)return null;
+ if(t==="text")return raw;
+ if(t==="boolean")return raw==="true"?true:raw==="false"?false:null;
+ if(!/^-?(0|[1-9][0-9]*)$/u.test(raw)||!Number.isSafeInteger(Number(raw))||Object.is(Number(raw),-0))return null;
+ return Number(raw);
+}
+function makeSelection(sourceId,b,value,context){
+ return {sourceId,start:value.start,end:value.end,sha256:value.sha256,contextStart:context.start,contextEnd:context.end,contextSha256:context.sha256};
+}
+function jsonObservation(src,field,scope){
+ const q=field.selector,b=src.b,s=src.s.text,base={sourceId:scope.sourceId,objectPath:scope.objectPath};
+ if(src.parsed===null)src.parsed=parseSourceJson(s); // malformed JSON refuses, never silently ignores duplicates
+ const root=at(src.parsed,scope.objectPath)?.node;
+ if(root?.kind!=="object")return {...base,status:"unresolved_entity"};
+ const en=root.entries.get(q.entityKey);
+ if(en?.node.kind!=="string")return {...base,status:"unresolved_entity"};
+ const offset=i=>Buffer.byteLength(s.slice(0,i),"utf8");
+ const tok=n=>withoutText(span(b,offset(n.start),offset(n.end)));
+ const entityAnchor=tok(en.node),objectAnchor=tok(root);
+ if(en.node.value!==q.entity)return {...base,status:"different_entity",entityAnchor,objectAnchor};
+ const target=at(root,q.fieldPath);
+ if(!target)return {...base,status:"field_missing",entityAnchor,objectAnchor};
+ const n=target.node,key=target.entry?.key;
+ if(!key||!["string","number","boolean"].includes(n.kind))return {...base,status:"field_unsupported",entityAnchor,objectAnchor};
+ const fieldAnchor=tok(key);
+ let start=n.start,end=n.end;
+ if(n.kind==="string"){
+  if(field.type!=="text")return {...base,status:"field_unsupported",entityAnchor,objectAnchor,fieldAnchor};
+  start++;end--;
+  // A decoded escaped value is not the same byte literal; abstain.
+  if(s.slice(start,end)!==n.value)return {...base,status:"field_unsupported",entityAnchor,objectAnchor,fieldAnchor};
+ }else if((n.kind==="number"&&field.type!=="integer")||(n.kind==="boolean"&&field.type!=="boolean"))return {...base,status:"field_unsupported",entityAnchor,objectAnchor,fieldAnchor};
+ if(start>=end)return {...base,status:"field_unsupported",entityAnchor,objectAnchor,fieldAnchor};
+ const v=span(b,offset(start),offset(end)),typed=typedLiteral(v.text,field.type);
+ if(typed===null||offset(n.end)-offset(key.start)>4096)return {...base,status:"field_unsupported",entityAnchor,objectAnchor,fieldAnchor};
+ const ctx=span(b,offset(key.start),offset(n.end),4096);
+ return {...base,status:"literal",entityAnchor,objectAnchor,fieldAnchor,valueAnchor:withoutText(v),value:typed,selection:makeSelection(scope.sourceId,b,v,ctx)};
+}
+function recordObservation(src,field,scope){
+ const b=src.b,q=field.selector,whole=pinnedSpan(b,scope.recordSpan,4096),base={sourceId:scope.sourceId,recordAnchor:withoutText(whole)};
+ // An explicit complete record block; no inferred boundaries or regex from caller.
+ if(!((whole.start===0||b[whole.start-1]===10)&&(whole.end===b.length||b[whole.end]===10||(b[whole.end]===13&&b[whole.end+1]===10)||b[whole.end-1]===10)))return {...base,status:"unresolved_entity"};
+ const m=whole.text.match(/^Entity: ([^\r\n]+)\r?\nField: ([^\r\n]+)\r?\nValue: ([^\r\n]+)(?:\r?\n)?$/u);
+ if(!m)return {...base,status:"unresolved_entity"};
+ const loc=(marker,v)=>{const at=marker==="Entity: "?marker.length:whole.text.indexOf("\n"+marker)+1+marker.length;return span(b,whole.start+Buffer.byteLength(whole.text.slice(0,at)),whole.start+Buffer.byteLength(whole.text.slice(0,at+v.length)));};
+ const entity=loc("Entity: ",m[1]),fieldToken=loc("Field: ",m[2]);
+ const anchors={entityAnchor:withoutText(entity),fieldAnchor:withoutText(fieldToken)};
+ if(m[1]!==q.entity)return {...base,...anchors,status:"different_entity"};
+ if(m[2]!==q.field)return {...base,...anchors,status:"field_missing"};
+ const v=loc("Value: ",m[3]),typed=typedLiteral(v.text,field.type);
+ if(typed===null)return {...base,...anchors,status:"field_unsupported"};
+ return {...base,...anchors,status:"literal",value:typed,valueAnchor:withoutText(v),selection:makeSelection(scope.sourceId,b,v,whole)};
+}
+function discoveryPacket(input,byId){
+ const used=new Set(input.fields.flatMap(f=>f.scopes.map(s=>s.sourceId)));
+ return {schema:"butler.scoped-discovery-input/v1",documents:input.sources.filter(s=>used.has(s.id)).map(s=>({id:s.id,text:byId.get(s.id).discovery.text})),queries:input.fields.map(f=>({id:f.id,query:f.query,language:f.language,sourceIds:[...new Set(f.scopes.map(s=>s.sourceId))]}))};
+}
+export function prepareScopedDiscovery(input){
+ const byId=normalize(input),packet=discoveryPacket(input,byId),bytes=Buffer.from(canonicalJson(packet),"utf8");
+ return {packet,bytes,inputSha256:sha(bytes)};
+}
+function validateE5(receipt,packet,inputSha256){
+ need(exact(receipt,"schema,inputSha256,modelRevision,modelPins,rows")&&receipt.schema==="butler.scoped-e5-discovery/v1"&&receipt.inputSha256===inputSha256&&receipt.modelRevision===E5_MODEL_REVISION&&canonicalJson(receipt.modelPins)===canonicalJson(E5_MODEL_PINS)&&Array.isArray(receipt.rows)&&receipt.rows.length===packet.queries.length,"invalid E5 discovery binding");
+ const map=new Map();
+ for(const r of receipt.rows){
+  need(exact(r,"id,rankedSourceIds,unavailableSourceIds,queryUnavailable")&&typeof r.queryUnavailable==="boolean"&&!map.has(r.id));
+  const q=packet.queries.find(x=>x.id===r.id);need(q&&Array.isArray(r.rankedSourceIds)&&Array.isArray(r.unavailableSourceIds));
+  const seen=new Set([...r.rankedSourceIds,...r.unavailableSourceIds]);
+  need(seen.size===r.rankedSourceIds.length+r.unavailableSourceIds.length&&[...seen].every(x=>q.sourceIds.includes(x))&&seen.size===q.sourceIds.length&&(!r.queryUnavailable||r.rankedSourceIds.length===0),"invalid E5 rank scope");
+  map.set(r.id,r);
+ }
+ return map;
+}
+async function build(input,{e5Receipt=null,e5Unavailable=false}={}){
+ need(typeof e5Unavailable==="boolean"&&!(e5Unavailable&&e5Receipt));
+ const byId=normalize(input),packet=discoveryPacket(input,byId),inputSha=sha(Buffer.from(canonicalJson(packet),"utf8")),e5=e5Receipt?validateE5(e5Receipt,packet,inputSha):null;
+ const legacyFields=[],meta=[];
+ for(const f of input.fields){
+  const observations=f.scopes.map(scope=>{const src=byId.get(scope.sourceId);return f.selector.kind==="json-object-field"?jsonObservation(src,f,scope):recordObservation(src,f,scope);});
+  const good=observations.filter(x=>x.status==="literal"),values=new Set(good.map(x=>canonicalJson(x.value)));
+  const unresolved=observations.some(x=>["unresolved_entity","field_unsupported"].includes(x.status));
+  // Known distinct values conflict even if other scopes are unavailable.
+  // A unique value cannot establish support alongside unresolved scopes.
+  const selected=values.size>1||!unresolved?good:[];
+  const distinct=[...new Map(selected.map(x=>[canonicalJson(x.selection),x.selection])).values()];
+  legacyFields.push({id:f.id,question:f.question,query:f.query,language:f.language,type:f.type,selections:distinct});
+  const docs=packet.documents.filter(d=>f.scopes.some(x=>x.sourceId===d.id));
+  const rank=lexicalRank(f.query,docs),r=e5?.get(f.id);
+  meta.push({id:f.id,selector:f.selector,scopeObservations:observations.map(({selection,...x})=>x),
+   answerScope:"exact caller-bound source-native entity and field only",unresolvedScope:unresolved,
+   discovery:{authority:"discovery-only; ranks do not select or establish evidence",lexicalRankedSourceIds:rank,
+    e5:r?{status:"receipt",modelRevision:E5_MODEL_REVISION,rankedSourceIds:r.rankedSourceIds,unavailableSourceIds:r.unavailableSourceIds,queryUnavailable:r.queryUnavailable,producerIdentityAuthenticated:false}:e5Unavailable?{status:"unavailable"}:{status:"not-requested"}}});
+ }
+ const legacyInput={sources:input.sources.map(({discoverySpan,...s})=>s),fields:legacyFields,challenger:"none"};
+ const sourceAudit=await auditLocalSources(legacyInput);
+ const rows=sourceAudit.rows.map((r,i)=>({...meta[i],answerState:r.status,choices:r.choices,packet:r.packet}));
+ const body={schema:"butler.scoped-local-source-audit/v1",sourceInputSha256:digest(input),discoveryInputSha256:inputSha,sourceAuditDigest:sourceAudit.auditDigest,sourceManifest:sourceAudit.sourceManifest,
+  discoveryReceipt:e5Receipt,discoveryUnavailable:e5Unavailable,authority:"advisory-only",humanReviewRequired:true,publisherIdentityAuthenticated:false,semanticSupportEstablished:false,sourceCurrentStateVerified:false,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,providerCalls:0,
+  coverage:{captured:rows.filter(x=>x.answerState==="captured").length,unknown:rows.filter(x=>x.answerState==="unknown").length,conflict:rows.filter(x=>x.answerState==="conflict").length},rows};
+ return {audit:{...body,auditDigest:digest(body)},legacyInput,sourceAudit};
+}
+export async function auditScopedLocalSources(input,options={}){return (await build(input,options)).audit;}
+export async function replayScopedLocalAudit(input,audit,options={}){
+ const b=await build(input,options);need(canonicalJson(b.audit)===canonicalJson(audit),"scoped audit replay mismatch");
+ const replay=await replayLocalSourceAudit(b.legacyInput,b.sourceAudit);
+ const body={schema:"butler.scoped-local-source-audit-replay/v1",auditDigest:b.audit.auditDigest,sourceAuditReplayDigest:replay.replayDigest,sourceBytesMatched:true,extractionReplayed:true,humanReviewPerformed:false,providerCalls:0,externalActionExecuted:false,results:replay.results};
+ return {...body,replayDigest:digest(body)};
+}
