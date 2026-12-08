@@ -1,0 +1,99 @@
+{
+  "schema": "butler.design-source-evidence/v1",
+  "scope": "three fixed public design accessibility documents",
+  "receipt": {
+    "sourceRevision": "86f2d2aec0b17179297802699f26dcaad6bbe67d",
+    "job": "da85dd74ab7cfd61",
+    "environment": "UpCloud CI01",
+    "exitCode": 0,
+    "testsPassed": 3
+  },
+  "sources": [
+    {
+      "source_id": "focus-appearance",
+      "criterion": "2.4.13",
+      "source_sha256": "bf0caf59755cb7b5b6d5b7326e9bd08ec5bb7e3e564478a75b3ad7358e951263",
+      "section_sha256": "f2578148809b9f72285dd872eddfa51afe6d9154e165538bb53433771317671c",
+      "observed_at": "2026-12-08T06:25:00.370410+00:00",
+      "summary": "Visible focus indicator area and focused/unfocused contrast, with explicit exceptions.",
+      "product_links": [
+        {
+          "owner": "SalesSquad/newcomp",
+          "evidence": "https://github.com/SalesSquad/newcomp/pull/49",
+          "state": "scoped_browser_evidence",
+          "observed": "Cold keyboard use 0/4 to 4/4; visual focus appearance separate."
+        },
+        {
+          "owner": "SalesSquad/design-studio",
+          "evidence": "https://github.com/SalesSquad/design-studio/pull/120",
+          "state": "fixture_only",
+          "observed": "Retry focus 0/4 to 12/12; production controller unchanged."
+        }
+      ],
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+      "locator": "Success Criterion (SC) section",
+      "source_kind": "informative_w3c_explanation",
+      "status": "section_observed",
+      "full_document_read": true,
+      "specific_section_markers_verified": true,
+      "conformance_certified": false,
+      "raw_full_text_retained": false
+    },
+    {
+      "source_id": "target-size-enhanced",
+      "criterion": "2.5.5",
+      "source_sha256": "625083fa37cb3d3d623cc34114b510534c344b725853b44e530345d4c0866dc5",
+      "section_sha256": "33decc741691f50f637fcfabd960a0c7685acddd95606e478b16d5dd8a79b1c0",
+      "observed_at": "2026-12-08T06:25:00.507742+00:00",
+      "summary": "Enhanced pointer targets 44x44 CSS pixels with exceptions.",
+      "product_links": [
+        {
+          "owner": "SalesSquad/taimivideogen",
+          "evidence": "https://github.com/SalesSquad/taimivideogen/pull/148",
+          "state": "scoped_browser_evidence",
+          "observed": "Mobile Undo/Redo/Save restored to 44px; other controls not assessed."
+        }
+      ],
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+      "locator": "Success Criterion (SC) section",
+      "source_kind": "informative_w3c_explanation",
+      "status": "section_observed",
+      "full_document_read": true,
+      "specific_section_markers_verified": true,
+      "conformance_certified": false,
+      "raw_full_text_retained": false
+    },
+    {
+      "source_id": "animation-from-interactions",
+      "criterion": "2.3.3",
+      "source_sha256": "d326783f145345139d265ed3a5c8b009fde734e7d1f627a9aaa9c3ec239b5beb",
+      "section_sha256": "2870b3e9c4d4c8c7c0f66c625d29e449ff1d101116673e40288b026fc8f9dc83",
+      "observed_at": "2026-12-08T06:25:00.642083+00:00",
+      "summary": "Nonessential motion from interaction should be disableable.",
+      "product_links": [
+        {
+          "owner": "SalesSquad/design-studio",
+          "evidence": "https://github.com/SalesSquad/design-studio/pull/120",
+          "state": "fixture_only",
+          "observed": "Reduced-motion checks on local fixture made no Rive requests."
+        },
+        {
+          "owner": "SalesSquad/taika-motion-cloud",
+          "evidence": "https://github.com/SalesSquad/taika-motion-cloud/pull/4",
+          "state": "scoped_browser_evidence",
+          "observed": "Reduced-motion handling and detached animated accents corrected; craft hold."
+        }
+      ],
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "locator": "Success Criterion (SC) section",
+      "source_kind": "informative_w3c_explanation",
+      "status": "section_observed",
+      "full_document_read": true,
+      "specific_section_markers_verified": true,
+      "conformance_certified": false,
+      "raw_full_text_retained": false
+    }
+  ],
+  "no_conformance_claim": true,
+  "trainingEligible": false
+}
