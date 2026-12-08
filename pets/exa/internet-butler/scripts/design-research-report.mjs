@@ -71,7 +71,7 @@ function sourceText(value) {
   }
   return out+escapeHtml(value.slice(at));
 }
-export function renderDesignResearchHtml(report, bibliography = null) {
+export function renderDesignResearchHtml(report, bibliography = null, navigation = null) {
   const grouped=Object.entries(TOPICS).filter(([k])=>k!=='all')
     .map(([key,subjects])=>[key,report.records.filter(r=>subjects.includes(r.subject))])
     .filter(([,rows])=>rows.length);
@@ -88,6 +88,7 @@ export function renderDesignResearchHtml(report, bibliography = null) {
   const nav=grouped.filter(([key])=>sections.some(s=>s.includes('id="'+key+'"')))
     .map(([key])=>'<a href="#'+key+'">'+escapeHtml(key)+'</a>').join('');
   const bibliographyHtml = bibliography ? '<section><h2>Public scholarly metadata</h2><p>Fixed public bibliography reads only. These records identify possible sources; their full text and support for any claim have not been reviewed.</p>'+bibliography.sources.map(s=>'<h3>'+escapeHtml(s.provider)+'</h3><p class="meta">'+escapeHtml(s.status)+' · '+escapeHtml(s.observedAt)+'</p>'+s.records.map(r=>{const url=r.sourceUrl;const safe=/^https:\/\/(doi\.org\/10\.\d{4,9}\/|finna\.fi\/Record\/)/.test(url);return '<article><h3>'+(safe?'<a href="'+escapeHtml(url)+'">'+escapeHtml(r.title)+'</a>':escapeHtml(r.title))+'</h3><p class="meta">'+escapeHtml(r.id)+' · '+escapeHtml(r.year??'Date not supplied')+'</p></article>';}).join('')).join('')+'</section>':'';
+  const ownerHtml = navigation ? '<section><h2>Existing portfolio research references</h2><p>'+navigation.matched+' metadata matches, not visual approval or asset rights. Hold entries stay visibly held.</p>'+navigation.records.map(r=>'<article><h3>'+escapeHtml(r.title)+'</h3><p class="meta">'+escapeHtml(r.category)+' · '+escapeHtml(r.policy)+' · '+escapeHtml(r.evidence)+'</p><p><a href="https://github.com/'+escapeHtml(r.ownerSource.repo)+'/blob/'+escapeHtml(r.ownerSource.revision)+'/'+escapeHtml(r.ownerSource.path)+'">Original owner catalog</a></p></article>').join('')+'</section>':'';
   return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'+
     '<title>Butler · Design research</title><style>'+
@@ -101,7 +102,7 @@ export function renderDesignResearchHtml(report, bibliography = null) {
     '</style><main><header><div class="meta">BUTLER / ORIGINAL DESIGN EVIDENCE</div><h1>Research, with its limits visible.</h1>'+
     '<p>'+report.records.length+' research topics · '+report.references.length+' source references · '+escapeHtml(report.sourceDate)+'</p>'+
     '<p class="meta">Offline source snapshot, SHA-256 '+escapeHtml(report.sourceSha256)+'</p></header>'+
-    '<nav aria-label="Research sections">'+nav+'</nav>'+sections.join('')+bibliographyHtml+
+    '<nav aria-label="Research sections">'+nav+'</nav>'+sections.join('')+bibliographyHtml+ownerHtml+
     '<section><h2>Scope and uncertainty</h2><ul>'+report.limitations.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></section></main></html>';
 }
 
