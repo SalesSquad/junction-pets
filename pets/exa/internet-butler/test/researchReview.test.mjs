@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { spawn } from "node:child_process";
@@ -14,7 +15,7 @@ Object.assign(process.env,{EXA_API_KEY:"",EXA_MCP_FALLBACK:"0",TYPESAFE_API_KEY:
 const {createRelay}=await import("../relay/server.mjs");
 const token="synthetic-review-test-token-000000000000";
 const run=(port,input,auth=token)=>new Promise((resolve,reject)=>{
- const child=spawn(process.execPath,["scripts/research-review.mjs"],{
+ const child=spawn(process.execPath,[fileURLToPath(new URL("../scripts/research-review.mjs",import.meta.url))],{
   env:{PATH:process.env.PATH??"",RELAY_PORT:String(port),BUTLER_PUBLIC_RESEARCH_TOKEN:auth},
   stdio:["pipe","pipe","pipe"]});
  let out="",err="";child.stdout.on("data",x=>out+=x);child.stderr.on("data",x=>err+=x);

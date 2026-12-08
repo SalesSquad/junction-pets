@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { mkdtempSync, rmSync, realpathSync } from "node:fs";
@@ -54,7 +55,7 @@ test("actual owner history/diff output projects deterministic captured-citation 
  assert.equal(p.fullAttemptHistoryVerified,false);
  assert.ok(!JSON.stringify(p).includes("Museum"));
  assert.ok(!JSON.stringify(p).includes("museum.example.org"));
- const cli=spawnSync(process.execPath,["--experimental-strip-types","scripts/research-history.mjs"],{input:JSON.stringify({history:f.history,snapshots:f.snapshots}),encoding:"utf8"});
+ const cli=spawnSync(process.execPath,["--experimental-strip-types",fileURLToPath(new URL("../scripts/research-history.mjs",import.meta.url))],{input:JSON.stringify({history:f.history,snapshots:f.snapshots}),encoding:"utf8"});
  assert.equal(cli.status,0,cli.stderr);
  assert.deepEqual(JSON.parse(cli.stdout),p);
 });

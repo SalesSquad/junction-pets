@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHash } from "node:crypto";
@@ -175,7 +176,7 @@ test("public fixture end-to-end: two retained tasks, exact cited datasets, colle
       assert.equal(row.cells.find(c=>c.column==="statement").choices[0].value,claim.data.text);
       assert.deepEqual(row.cells.find(c=>c.column==="saturday"),{column:"saturday",status:"unknown",choices:[]});
     }
-    const cli=JSON.parse(execFileSync(process.execPath,["scripts/research-table.mjs"],{input:JSON.stringify({collection,plan}),encoding:"utf8",timeout:5000}));
+    const cli=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL("../scripts/research-table.mjs",import.meta.url))],{input:JSON.stringify({collection,plan}),encoding:"utf8",timeout:5000}));
     assert.deepEqual(cli,table);
     await close();
     await open();
