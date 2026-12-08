@@ -12,6 +12,7 @@ const text=(x,n)=>typeof x==="string"&&x.isWellFormed()&&x.trim().length>0&&x.le
 const hex=(x,n)=>typeof x==="string"&&x.length===n&&/^[a-f0-9]+$/u.test(x);
 const pathParts=x=>Array.isArray(x)&&x.length<=16&&x.every(v=>(typeof v==="string"&&v.isWellFormed()&&v.length>0&&v.length<=200)||(Number.isSafeInteger(v)&&v>=0));
 const E5_MODEL_REVISION="614241f622f53c4eeff9890bdc4f31cfecc418b3";
+const E5_WINDOW_POLICY={contentTokens:384,overlapTokens:64,maxWindowsPerSource:32,maxModelTokens:512,aggregation:"max-cosine-per-source"};
 const E5_MODEL_PINS={"model.onnx":"dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88","tokenizer.json":"0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"};
 const asBytes=s=>Buffer.from(s,"utf8");
 function span(b,start,end,max=128*1024){
@@ -157,12 +158,13 @@ function recordObservation(src,field,scope){
  if(typed===null)return {...base,...anchors,status:"field_unsupported"};
  return {...base,...anchors,status:"literal",value:typed,valueAnchor:withoutText(v),selection:makeSelection(scope.sourceId,b,v,whole)};
 }
-function discoveryPacket(input,byId){
+function discoveryPacket(input,byId,chunked=false){
  const used=new Set(input.fields.flatMap(f=>f.scopes.map(s=>s.sourceId)));
- return {schema:"butler.scoped-discovery-input/v1",documents:input.sources.filter(s=>used.has(s.id)).map(s=>({id:s.id,text:byId.get(s.id).discovery.text})),queries:input.fields.map(f=>({id:f.id,query:f.query,language:f.language,sourceIds:[...new Set(f.scopes.map(s=>s.sourceId))]}))};
+ return {schema:chunked?"butler.scoped-discovery-input/v2":"butler.scoped-discovery-input/v1",documents:input.sources.filter(s=>used.has(s.id)).map(s=>({id:s.id,text:byId.get(s.id).discovery.text,...(chunked?{sourceSpan:withoutText(byId.get(s.id).discovery)}:{})})),queries:input.fields.map(f=>({id:f.id,query:f.query,language:f.language,sourceIds:[...new Set(f.scopes.map(s=>s.sourceId))]}))};
 }
-export function prepareScopedDiscovery(input){
- const byId=normalize(input),packet=discoveryPacket(input,byId),bytes=Buffer.from(canonicalJson(packet),"utf8");
+export function prepareScopedDiscovery(input,{chunked=false}={}){
+ need(typeof chunked==="boolean");
+ const byId=normalize(input),packet=discoveryPacket(input,byId,chunked),bytes=Buffer.from(canonicalJson(packet),"utf8");
  return {packet,bytes,inputSha256:sha(bytes)};
 }
 function validateE5(receipt,packet,inputSha256){
@@ -177,9 +179,46 @@ function validateE5(receipt,packet,inputSha256){
  }
  return map;
 }
+function validateE5Chunked(receipt,packet,inputSha256){
+ need(exact(receipt,"schema,inputSha256,modelRevision,modelPins,windowPolicy,documents,rows")&&receipt.schema==="butler.scoped-e5-discovery/v2"&&receipt.inputSha256===inputSha256&&receipt.modelRevision===E5_MODEL_REVISION&&canonicalJson(receipt.modelPins)===canonicalJson(E5_MODEL_PINS)&&canonicalJson(receipt.windowPolicy)===canonicalJson(E5_WINDOW_POLICY)&&Array.isArray(receipt.documents)&&receipt.documents.length===packet.documents.length&&Array.isArray(receipt.rows)&&receipt.rows.length===packet.queries.length,"invalid chunked E5 binding");
+ const docs=new Map(),map=new Map(),reasons=new Set(["empty-tokenization","token-offset-invalid","window-limit","window-token-limit","embedding-invalid"]);
+ for(const d of receipt.documents){
+  need(exact(d,"id,sourceTokenCount,windows,unavailableReason")&&!docs.has(d.id)&&Number.isSafeInteger(d.sourceTokenCount)&&d.sourceTokenCount>=0&&Array.isArray(d.windows)&&d.windows.length<=E5_WINDOW_POLICY.maxWindowsPerSource,"invalid chunk document");
+  const src=packet.documents.find(x=>x.id===d.id);need(src,"chunk document scope");
+  if(d.unavailableReason!==null){need(reasons.has(d.unavailableReason)&&d.windows.length===0,"invalid unavailable chunk source");docs.set(d.id,d);continue;}
+  need(d.sourceTokenCount>0&&d.windows.length>0,"no available windows");
+  const bytes=asBytes(src.text),base=src.sourceSpan.start,limit=src.sourceSpan.end;
+  let previous=null;
+  for(const [index,w] of d.windows.entries()){
+   need(exact(w,"index,start,end,sha256,tokenStart,tokenEnd,modelTokenCount")&&w.index===index&&Number.isSafeInteger(w.start)&&Number.isSafeInteger(w.end)&&w.start>=base&&w.end<=limit&&w.end>w.start&&hex(w.sha256,64)&&Number.isSafeInteger(w.tokenStart)&&Number.isSafeInteger(w.tokenEnd)&&w.tokenStart>=0&&w.tokenEnd>w.tokenStart&&w.tokenEnd<=d.sourceTokenCount&&w.tokenEnd-w.tokenStart<=E5_WINDOW_POLICY.contentTokens&&Number.isSafeInteger(w.modelTokenCount)&&w.modelTokenCount>=1&&w.modelTokenCount<=E5_WINDOW_POLICY.maxModelTokens,"invalid chunk window");
+   const actual=span(bytes,w.start-base,w.end-base,24000);need(actual.sha256===w.sha256,"chunk source digest mismatch");
+   if(previous)need(w.tokenStart===previous.tokenEnd-E5_WINDOW_POLICY.overlapTokens&&previous.tokenEnd-previous.tokenStart===E5_WINDOW_POLICY.contentTokens&&w.start<=previous.end&&w.end>previous.end,"chunk coverage gap");
+   else need(w.tokenStart===0&&w.start===base,"chunk prefix coverage");
+   previous=w;
+  }
+  need(previous.tokenEnd===d.sourceTokenCount&&previous.end===limit,"chunk suffix coverage");
+  docs.set(d.id,d);
+ }
+ for(const r of receipt.rows){
+  need(exact(r,"id,rankedSourceIds,unavailableSourceIds,queryUnavailable,winningWindows")&&typeof r.queryUnavailable==="boolean"&&!map.has(r.id)&&Array.isArray(r.rankedSourceIds)&&Array.isArray(r.unavailableSourceIds)&&Array.isArray(r.winningWindows),"invalid chunked E5 rank");
+  const q=packet.queries.find(x=>x.id===r.id);need(q,"unknown query");
+  const ids=new Set([...r.rankedSourceIds,...r.unavailableSourceIds]);
+  need(ids.size===r.rankedSourceIds.length+r.unavailableSourceIds.length&&ids.size===q.sourceIds.length&&[...ids].every(x=>q.sourceIds.includes(x)),"chunked rank scope");
+  if(r.queryUnavailable)need(r.rankedSourceIds.length===0&&r.winningWindows.length===0,"unavailable query ranked");
+  else{
+   need(r.winningWindows.length===r.rankedSourceIds.length&&r.unavailableSourceIds.every(x=>docs.get(x)?.unavailableReason!==null),"chunked unavailable scope");
+   for(const [i,win] of r.winningWindows.entries()){
+    const doc=docs.get(r.rankedSourceIds[i]);
+    need(exact(win,"sourceId,windowIndex")&&win.sourceId===r.rankedSourceIds[i]&&doc?.unavailableReason===null&&Number.isSafeInteger(win.windowIndex)&&win.windowIndex>=0&&win.windowIndex<doc.windows.length,"invalid winning window");
+   }
+  }
+  map.set(r.id,r);
+ }
+ return map;
+}
 async function build(input,{e5Receipt=null,e5Unavailable=false}={}){
  need(typeof e5Unavailable==="boolean"&&!(e5Unavailable&&e5Receipt));
- const byId=normalize(input),packet=discoveryPacket(input,byId),inputSha=sha(Buffer.from(canonicalJson(packet),"utf8")),e5=e5Receipt?validateE5(e5Receipt,packet,inputSha):null;
+ const byId=normalize(input),chunked=e5Receipt?.schema==="butler.scoped-e5-discovery/v2",packet=discoveryPacket(input,byId,chunked),inputSha=sha(Buffer.from(canonicalJson(packet),"utf8")),e5=e5Receipt?(chunked?validateE5Chunked(e5Receipt,packet,inputSha):validateE5(e5Receipt,packet,inputSha)):null;
  const legacyFields=[],meta=[];
  for(const f of input.fields){
   const observations=f.scopes.map(scope=>{const src=byId.get(scope.sourceId);return f.selector.kind==="json-object-field"?jsonObservation(src,f,scope):recordObservation(src,f,scope);});
@@ -195,7 +234,7 @@ async function build(input,{e5Receipt=null,e5Unavailable=false}={}){
   meta.push({id:f.id,selector:f.selector,scopeObservations:observations.map(({selection,...x})=>x),
    answerScope:"exact caller-bound source-native entity and field only",unresolvedScope:unresolved,
    discovery:{authority:"discovery-only; ranks do not select or establish evidence",lexicalRankedSourceIds:rank,
-    e5:r?{status:"receipt",modelRevision:E5_MODEL_REVISION,rankedSourceIds:r.rankedSourceIds,unavailableSourceIds:r.unavailableSourceIds,queryUnavailable:r.queryUnavailable,producerIdentityAuthenticated:false}:e5Unavailable?{status:"unavailable"}:{status:"not-requested"}}});
+    e5:r?{status:"receipt",modelRevision:E5_MODEL_REVISION,rankedSourceIds:r.rankedSourceIds,unavailableSourceIds:r.unavailableSourceIds,queryUnavailable:r.queryUnavailable,producerIdentityAuthenticated:false,...(chunked?{windowPolicy:E5_WINDOW_POLICY,winningWindows:r.winningWindows}:{})}:e5Unavailable?{status:"unavailable"}:{status:"not-requested"}}});
  }
  const legacyInput={sources:input.sources.map(({discoverySpan,...s})=>s),fields:legacyFields,challenger:"none"};
  const sourceAudit=await auditLocalSources(legacyInput);
