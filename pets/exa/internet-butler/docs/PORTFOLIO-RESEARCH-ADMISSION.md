@@ -102,3 +102,6 @@ checked. Six optimized-mode methods, eight original V4 methods, original
 refresh create/replay/tamper tests pass.
 
 Exact focused log SHA256: ad4126a80b7acad4652d0c7899705b00dee5952d4ecd58b8f852d44a0a56ff91.
+
+### Owner product-design research evidence (8 December)
+[Dated, source-bound original product research dossier](PRODUCT-DESIGN-RESEARCH-EVIDENCE-20261208.md): ten scoped design, document and creative-product sources, actual positive and negative results, original acceptance boundaries. Source reference and regression evidence only; no training eligibility or labels, no generalized decision policy or activation.
