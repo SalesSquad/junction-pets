@@ -1,0 +1,17 @@
+# Butler retained public-document citation history
+
+Canonical owner: existing `relay/research-tasks.mjs`, Evidence Kit snapshot contract, and existing task history/snapshot/diff operations (starting main `aef611f08e83a388b0f2aadbfb2324960c42777a`). This is an offline consumer of those existing captures, not a second collection, scheduler, storage layer, data access route, or decision authority. The product's original 30-retained-observation cap remains unchanged.
+
+Supply explicit, already obtained owner-local public observations as one JSON object with `history` (the original `butler.research-history/v1` response) and `snapshots` (every pinned `butler.research-historical-dataset/v1` response at that exact task ID and revision). Capture order is arbitrary. From the Butler root:
+
+```sh
+node --experimental-strip-types scripts/research-history.mjs < reviewed-captures.json
+```
+
+The CLI accepts at most 12 MiB input; no provider calls, file writes, follow-up requests, URL loads, scheduling or login. It restores each existing Evidence Kit generation and checks the source result pin and exact canonical citation binding digest. It reconciles adjacent sets independently, reports added/removed/unchanged captures (null for the first retained snapshot), and tracks every citation binding across retained snapshot sequences. URLs are represented only by SHA256, and titles, claim text, raw content and quoted excerpts are not emitted. The public-origin label comes from the operator and producer contract, not independent publisher validation. Rights remain unknown; neither publication nor training is eligible. The source chain links and exact supplied snapshot pins are checked, but authenticity or snapshotDigest recomputation cannot be established without the original producer specHash. An incomplete legacy prefix remains explicit and a wall-clock regression is reported without reordering the producer's sequence. Failed attempts are not in this retained verified-observation history, and never inferred absent. Changes describe captured citation bindings, not proven real-world changes or truth.
+
+## Qualification, 2026-12-08
+
+Actual isolated UpCloud `claude-fleet-index` Node v26.14.0, locked dependencies installed offline (`npm ci --offline --ignore-scripts --no-audit`). Existing owner task runtime and SQLite produce four and 30 observations with injected public museum fixture transport. Independent projection matches all 3/29 actual adjacent owner diff results; exact roundtrip through CLI; reversed snapshot input equal; missing, duplicate, foreign, modified generation, modified evidence binding, chain mismatch and cap overflow rejected. No extra transport calls during owner history/diff reads or consumer execution. Explicit legacy absence and clock regression covered. These are real existing local runtime calls with synthetic provider transport, not live provider or publisher evidence.
+
+Focused test command `node --experimental-strip-types --test test/researchHistory.test.mjs test/researchTasks.test.mjs`: 21/21, zero skipped. Whole `npm test`: 328 passed, 3 existing Kättely/libsodium unavailable skips of 331, no failures. Fresh files: module blob `cc7999c0a2dc002a8bb9e88bbe031a36fd759fa2`, CLI `75a848b22b5b75d15f40eb1efe2382ea2835f289`, test `7f3eb85e39971386a02e62c157a5b63b33fd7a43`. No deployment or live collection initiated; current source owner's collection route and existing external action holds remain unchanged.
