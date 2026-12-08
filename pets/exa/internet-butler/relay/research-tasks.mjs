@@ -9,6 +9,7 @@ import { randomUUID } from "node:crypto";
 import { canonicalJson, sha256Hex } from "../src/lib/council.ts";
 import { THRESHOLDS } from "../src/lib/judge.ts";
 import { validatePublicResearchInput, normalizePublicResearchInput } from "./public-research.mjs";
+import { admitSource, createDataset } from "../../../../services/evidence-kit/src/dataset.mjs";
 
 const ZERO="0".repeat(64), MAX_RESULT=256*1024;
 const hash=x=>sha256Hex(canonicalJson(x));
@@ -150,6 +151,20 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    if(!exact(b,"op,limit")||!number(b.limit,1,50))return error(400,"bounded due query required");
    const jobs=db.prepare("SELECT data FROM research_jobs WHERE state IN ('queued','waiting') AND due<=? ORDER BY due,id LIMIT ?").all(clock(),maxJobs).map(r=>JSON.parse(r.data)).filter(j=>j.expiresAt>clock()&&j.attempts<j.spec.maxRuns).slice(0,b.limit);
    return okay({schema:"butler.research-tasks-due/v1",jobs:jobs.map(lite)});
+  }
+  if(b.op==="export"){
+   if(!exact(b,"op,id,expectedRevision,observationDigest")||!validId(b.id)||!number(b.expectedRevision,1,Number.MAX_SAFE_INTEGER)||!hex(b.observationDigest))return error(400,"bound dataset export required");
+   const j=load(b.id);
+   if(!j)return error(404,"task not found");
+   if(j.rev!==b.expectedRevision||j.state==="running"||!j.observation||j.observation.evidenceDigest!==b.observationDigest||!await validStored(j))return error(409,"no matching verified observation");
+   const body=j.observation.body;
+   const source=await admitSource(new TextEncoder().encode(canonicalJson(body)),{filename:"public-research-observation.json",mediaType:"application/json",adapter:{id:"butler.research-task",version:"1"},units:null,frame:null,rights:{kind:"unknown",attribution:"Captured public research; publication, redistribution and training rights not established."}},{expectedSha256:j.observation.resultDigest});
+   const rows=body.claims.map((c,i)=>({id:"claim-"+(i+1),kind:"advisory_claim",locator:{url:c.evidence.url,sourceSha256:c.evidence.sourceSha256,quoteSha256:c.evidence.quoteSha256,highlightSha256:c.evidence.highlightSha256,highlightIndex:c.evidence.highlightIndex},data:{text:c.text,confidence:c.probability,verdict:c.verdict}}));
+   const dataset=await createDataset(source,rows);
+   // Re-read the durable revision before returning a snapshot; no provider calls or new state.
+   const current=load(j.id);
+   if(!current||canonicalJson(current)!==canonicalJson(j))return error(409,"observation changed during export");
+   return okay({schema:"butler.research-dataset/v1",taskId:j.id,revision:j.rev,evidenceDigest:j.observation.evidenceDigest,resultDigest:j.observation.resultDigest,captureMode:body.captureMode,observedAt:j.observation.observedAt,taskState:j.state,lastAttemptOutcome:j.lastAttempt?.outcome??null,observationalStatus:["waiting","completed"].includes(j.state)&&j.lastAttempt?.outcome==="verified_advisory"&&j.expiresAt>clock()?"last_verified":"historical_review_required",authority:"advisory-only",humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,dataset:dataset.snapshot()});
   }
   if(b.op==="get"||b.op==="verify"){
    if(!exact(b,"op,id")||!validId(b.id))return error(400,"invalid task ID");

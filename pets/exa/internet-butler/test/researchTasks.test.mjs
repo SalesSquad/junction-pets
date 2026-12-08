@@ -105,6 +105,7 @@ test("partial/injected evidence cannot overwrite the previous verified observati
  const {task,f,tick}=env(t);let j=await advance(task,await create(task));
  const digest=j.observation.resultDigest;tick(60*60000);f.setMode("hostile");
  j=await advance(task,j);assert.equal(j.state,"review_required");assert.equal(j.observation.resultDigest,digest);
+ const heldExport=await task.run(req,op("export",j,{observationDigest:j.observation.evidenceDigest}));assert.equal(heldExport.status,200);assert.equal(heldExport.body.observationalStatus,"historical_review_required");
  assert.equal((await task.run(req,op("advance",j))).status,409);
  f.setMode("ok");const next=await task.run(req,op("resume",j));assert.equal(next.body.state,"completed");assert.equal(next.body.observation.change,"unchanged");
 });
@@ -156,10 +157,13 @@ test("task endpoint survives an HTTP relay restart; auth is checked before JSON 
   const cr=await a.call(spec({maxRuns:1,intervalMinutes:0}));assert.equal(cr.status,201);const j=await cr.json();
   const rr=await a.call(op("advance",j));assert.equal(rr.status,200);const done=await rr.json();
   assert.equal(done.state,"completed");assert.equal(done.observation.body.externalActionExecuted,false);
+  const snapshotRequest=op("export",done,{observationDigest:done.observation.evidenceDigest});
+  const ex=await a.call(snapshotRequest);assert.equal(ex.status,200);const exported=await ex.json();assert.equal(exported.dataset.manifest.entityCount,1);
   await a.close();a=null;
   const b=await serve();
   try{
    assert.deepEqual(await (await b.call({op:"get",id:j.id})).json(),done);
+   assert.deepEqual(await (await b.call(snapshotRequest)).json(),exported);
    assert.equal((await b.call(op("advance",done))).status,409);
   }finally{await b.close();}
  }finally{if(a)await a.close();}
@@ -209,4 +213,31 @@ test("bounded authenticated listing exposes interrupted, expired and review stat
  assert.ok(all.every(j=>!Object.hasOwn(j,"spec")&&!Object.hasOwn(j,"body")));
  assert.equal((await task.run({...req,headers:{}},{op:"list",after:null,limit:10})).status,401);
  assert.equal(f.calls(),0);
+});
+
+test("bound dataset export uses existing Evidence Kit and no provider calls; stale and tampered observations refuse",async t=>{
+ const {task,path,f,open}=env(t);
+ const j0=await create(task);
+ assert.equal((await task.run(req,op("export",j0,{observationDigest:"0".repeat(64)}))).status,409);
+ const j=await advance(task,j0), calls=f.calls();
+ const request=op("export",j,{observationDigest:j.observation.evidenceDigest});
+ assert.equal((await task.run({...req,headers:{}},request)).status,401);
+ const e=await task.run(req,request);
+ assert.equal(e.status,200);assert.equal(e.body.schema,"butler.research-dataset/v1");
+ assert.equal(e.body.trainingEligible,false);assert.equal(e.body.publicationEligible,false);
+ assert.equal(e.body.captureMode,"injected-transport-unattested");assert.equal(e.body.observationalStatus,"last_verified");assert.equal(e.body.observedAt,j.observation.observedAt);
+ assert.equal(e.body.dataset.manifest.source.sha256,j.observation.resultDigest);
+ assert.equal(e.body.dataset.manifest.source.rights.kind,"unknown");
+ assert.equal(e.body.dataset.entities.length,j.observation.body.claims.length);
+ assert.equal(e.body.dataset.entities[0].locator.quoteSha256,j.observation.body.claims[0].evidence.quoteSha256);
+ assert.ok(!Object.hasOwn(e.body.dataset.entities[0].data,"quote"));
+ assert.deepEqual((await task.run(req,request)).body,e.body);
+ assert.equal((await task.run(req,{...request,expectedRevision:j.rev-1})).status,409);
+ assert.equal((await task.run(req,{...request,observationDigest:"0".repeat(64)})).status,409);
+ const other=open();assert.deepEqual((await other.run(req,request)).body,e.body);
+ const db=new DatabaseSync(path);
+ const changed=structuredClone(j);for(const k of ["schema","authority","externalActionExecuted","recoverable","expired"])delete changed[k];
+ changed.observation.body.claims[0].quote="changed quote";
+ db.prepare("UPDATE research_jobs SET data=? WHERE id=?").run(JSON.stringify(changed),j.id);db.close();
+ assert.equal((await other.run(req,request)).status,409);assert.equal(f.calls(),calls);
 });
