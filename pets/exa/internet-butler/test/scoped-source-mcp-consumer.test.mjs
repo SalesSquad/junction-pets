@@ -68,3 +68,42 @@ test("scoped local source opt-in is additive and exposes only two read-only non-
  [["butler_scoped_source_audit",true,false,false,false],["butler_scoped_source_replay",true,false,false,false]]);
  assert.equal(scoped.length,10);assert.equal(combined.length,12);
 });
+
+test("exact source scopes through stdio preserve literal capture, historical ambiguity and runtime unknown",
+ {skip:!sourceRoot?"Requires the exact owner technical-document checkout":false},()=>{
+ const flags=["--scoped-source-audit"];
+ const input=fixture();
+ const out=rpc(flags,[call(3,"butler_scoped_source_audit",{input}),call(4,"butler_scoped_source_audit",{input})]);
+ const audit=toolValue(out,3);
+ assert.equal(audit.schema,"butler.scoped-local-source-audit/v1");
+ assert.deepEqual(toolValue(out,4),audit);
+ assert.deepEqual(audit.rows.map(r=>[r.id,r.answerState,r.choices.map(c=>c.value)]),[
+  ["documented-version","captured",["4.61.1"]],
+  ["later-keys","captured",[512]],
+  ["ambiguous-count","conflict",[411,416]],
+  ["runtime-latency","unknown",[]]
+ ]);
+ for(const row of audit.rows)for(const observation of row.scopeObservations) {
+  // Each literal anchor must independently agree with the original source bytes.
+  if(observation.status!=="literal")continue;
+  const source=input.sources.find(s=>s.id===observation.sourceId);
+  assert.ok(source,"literal source association");
+  for(const key of ["entityAnchor","objectAnchor","fieldAnchor","valueAnchor"]){
+   const anchor=observation[key];assert.ok(anchor,key);
+   const b=Buffer.from(source.text);
+   assert.ok(Number.isInteger(anchor.start)&&Number.isInteger(anchor.end)&&anchor.start>=0&&anchor.end<=b.length&&anchor.start<anchor.end,key);
+   assert.equal(sha(b.subarray(anchor.start,anchor.end)),anchor.sha256,key);
+  }
+ }
+ const replay=toolValue(rpc(flags,[call(3,"butler_scoped_source_replay",{input,audit})]),3);
+ assert.equal(replay.schema,"butler.scoped-local-source-audit-replay/v1");
+ assert.equal(audit.providerCalls,0);
+ assert.equal(audit.semanticSupportEstablished,false);
+ assert.equal(replay.providerCalls,0);
+ // A changed local byte sequence cannot be reused as an exact original source.
+ const stale=structuredClone(input);stale.sources[0].text+=" ";
+ const bad=rpc(flags,[call(3,"butler_scoped_source_audit",{input:stale}),call(4,"butler_scoped_source_replay",{input:stale,audit})]);
+ assert.equal(bad.find(r=>r.id===3).result.isError,true);
+ assert.equal(bad.find(r=>r.id===4).result.isError,true);
+ console.log("scoped source MCP receipt",audit.auditDigest,replay.replayDigest,JSON.stringify(audit.rows.map(r=>({id:r.id,state:r.answerState}))));
+});
