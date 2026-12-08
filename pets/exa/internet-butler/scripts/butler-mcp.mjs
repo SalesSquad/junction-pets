@@ -41,8 +41,16 @@ if(args["local-source-audit"]===true){
 }
 if(args["scoped-source-audit"]===true){
  const {auditScopedLocalSources,replayScopedLocalAudit}=await import("../src/research/scopedSourceAudit.mjs");
- add("butler_scoped_source_audit","Evaluate explicitly supplied pinned local technical source bytes and caller-bound structured scopes. Advisory discovery only; no provider, filesystem, semantic inference or action.",schema({input:obj},["input"]),a=>{permit(exact(a,"input"));return auditScopedLocalSources(a.input);});
- add("butler_scoped_source_replay","Replay one scoped local source audit against the same supplied bytes and explicit scopes. No provider, persistence or authorization.",schema({input:obj,audit:obj},["input","audit"]),a=>{permit(exact(a,"input,audit"));return replayScopedLocalAudit(a.input,a.audit);});
+ const optionalDiscovery={e5Receipt:obj,e5Unavailable:bool};
+ const scopedOptions=(a,required)=>{
+  permit(a&&typeof a==="object"&&!Array.isArray(a)&&required.every(k=>Object.hasOwn(a,k))&&Object.keys(a).every(k=>required.includes(k)||Object.hasOwn(optionalDiscovery,k)));
+  const options={};
+  if(Object.hasOwn(a,"e5Receipt")){permit(a.e5Receipt!==null&&typeof a.e5Receipt==="object"&&!Array.isArray(a.e5Receipt));options.e5Receipt=a.e5Receipt;}
+  if(Object.hasOwn(a,"e5Unavailable")){permit(typeof a.e5Unavailable==="boolean");options.e5Unavailable=a.e5Unavailable;}
+  permit(!(options.e5Unavailable&&options.e5Receipt));return options;
+ };
+ add("butler_scoped_source_audit","Evaluate explicitly supplied pinned local technical source bytes and caller-bound structured scopes; optional input-bound local E5 discovery receipt is unauthenticated and advisory only. No provider, model process, filesystem, semantic inference or action.",schema({input:obj,...optionalDiscovery},["input"]),a=>{const options=scopedOptions(a,["input"]);return auditScopedLocalSources(a.input,options);});
+ add("butler_scoped_source_replay","Replay one scoped local source audit against the same supplied bytes, explicit scopes and optional discovery receipt. No provider, model process, persistence or authorization.",schema({input:obj,audit:obj,...optionalDiscovery},["input","audit"]),a=>{const options=scopedOptions(a,["input","audit"]);return replayScopedLocalAudit(a.input,a.audit,options);});
 }
 if(noteMemory){
  add("butler_remember","Explicitly retain reviewed owner-private research note and source hashes in configured existing task DB. No provider body retained.",schema({captureInput:obj,expectedBriefDigest:str,note:{type:"string",maxLength:2000},retention:{const:"reviewed-public-metadata-and-owner-note"}},["captureInput","expectedBriefDigest","note","retention"]),noteMemory.retain);
