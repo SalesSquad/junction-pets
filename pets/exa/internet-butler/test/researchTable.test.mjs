@@ -55,3 +55,21 @@ test("owner-local CLI replays the same evidence projection and refuses invalid i
  const bad=spawnSync(process.execPath,[cli],{input:"{}",encoding:"utf8"});
  assert.equal(bad.status,2);assert.equal(bad.stdout,"");
 });
+
+test("multilingual excerpt offsets preserve exact Unicode scalar text and byte digests",async()=>{
+ const texts=["Mö 🐟 café", "夜🌙光", "A𝄞B é"];
+ let inspected=0,expectedRefused=0;const discrepancies=[];
+ for(const text of texts){
+  const c=await seal([await item("a",text),await item("b","Other source")]);
+  for(let start=0;start<text.length;start++)for(let end=start+1;end<=text.length;end++){
+   const raw=text.slice(start,end), exact=Buffer.from(raw,"utf8").toString("utf8")===raw && raw.trim().length>0;
+   inspected++;if(!exact)expectedRefused++;
+   const p={columns:[{key:"excerpt",type:"text"}],rows:[{key:"example",cells:[{column:"excerpt",selections:[s("a",start,end)]}]}]};
+   let result;try{result=await projectResearchTable(c,p);}catch{}
+   if(Boolean(result)!==exact){discrepancies.push([text,start,end,exact]);continue;}
+   if(result){const choice=result.rows[0].cells[0].choices[0];assert.equal(choice.value,raw);assert.equal(choice.evidence[0].excerptSha256,await sha256Hex(raw));}
+  }
+ }
+ console.log(JSON.stringify({inspected,expectedRefused,discrepancies:discrepancies.length}));
+ assert.deepEqual(discrepancies,[]);
+});
