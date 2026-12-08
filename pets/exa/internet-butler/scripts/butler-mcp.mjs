@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-/** Local read-only MCP adapter for the existing Butler owners. No writes or scheduling. */
+/** Existing Butler MCP, read-only by default; explicit owner-private reviewed-note retention is opt-in. No scheduling. */
 import {parseArgs} from "node:util";
 import {candidateUrl} from "../src/research/openai-discovery.mjs";
+import {withdrawResearchEvidence} from "../src/research/evidenceWithdrawal.mjs";
+import {reviewPublicFieldProposals} from "../src/research/publicFieldProposals.mjs";
 import {reviewPublicCaptures,comparePublicCaptureBriefs} from "../src/research/publicCaptureBrief.mjs";
 import {projectResearchReport} from "../src/memory/researchReport.mjs";
 import {projectResearchBundle} from "../src/memory/researchBundle.mjs";
@@ -15,8 +17,9 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
+const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
 if(live&&(process.env.EXA_API_KEY||process.env.EXA_MCP_URL))throw Error("public-search requires the existing keyless fixed provider");
 const seen=new Set();
@@ -29,6 +32,12 @@ add("butler_compare","Compare two explicit retained reports; distinguish changed
 add("butler_history","Replay existing retained observation history with exact snapshot bindings.",schema({history:obj,snapshots:{type:"array",maxItems:30,items:obj}},["history","snapshots"]),async a=>{permit(exact(a,"history,snapshots"));return projectResearchHistory(a.history,a.snapshots);});
 add("butler_public_brief","Local lexical research brief over explicitly supplied retained public search and single-source fetch captures; no API or model call. Exact provider excerpts, coverage and unknown terms.",schema({query:{type:"string",minLength:1,maxLength:512},searchCaptures:{type:"array",minItems:1,maxItems:8,items:obj},fetchCaptures:{type:"array",maxItems:12,items:obj},limit:{type:"integer",minimum:1,maximum:12}},["query","searchCaptures","fetchCaptures","limit"]),reviewPublicCaptures);
 add("butler_public_delta","Compare exact retained public provider capture pairs for same query, separate observed content and selection differences. No real-world time or change proof.",schema({before:obj,after:obj},["before","after"]),comparePublicCaptureBriefs);
+add("butler_withdraw_evidence","Inspect dependence on selected retained citations or captured tasks without asserting causality.",schema({collection:obj,plan:obj,withdrawal:obj},["collection","plan","withdrawal"]),a=>{permit(exact(a,"collection,plan,withdrawal"));return withdrawResearchEvidence(a.collection,a.plan,a.withdrawal);});
+add("butler_public_fields","Evaluate explicit typed selections from retained public provider capture; preserve conflicting and missing values.",schema({captureInput:obj,fields:{type:"array",minItems:1,maxItems:16,items:obj}},["captureInput","fields"]),reviewPublicFieldProposals);
+if(noteMemory){
+ add("butler_remember","Explicitly retain reviewed owner-private research note and source hashes in configured existing task DB. No provider body retained.",schema({captureInput:obj,expectedBriefDigest:str,note:{type:"string",maxLength:2000},retention:{const:"reviewed-public-metadata-and-owner-note"}},["captureInput","expectedBriefDigest","note","retention"]),noteMemory.retain);
+ add("butler_recall","Recall local owner-reviewed advisory notes; source freshness and truth not established.",schema({query:str,limit:{type:"integer",minimum:1,maximum:20}},["query","limit"]),noteMemory.recall);
+}
 if(runtime){
  add("butler_knowledge_status","Read exact source-bound owner Knowledge OS generation status.",schema({},[]),a=>{permit(exact(a,""));return runtime.check();});
  add("butler_knowledge_lookup","Find source-owned portfolio navigation leads in the configured private Knowledge OS checkout.",schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),a=>{permit(a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>["query","repo","project","limit"].includes(k)));return runtime.query(a);});
@@ -66,7 +75,7 @@ async function handle(line){
  }
  if(!ready){error(id,-32000,"Initialize first");return;}
  if(r.method==="ping"){result({});return;}
- if(r.method==="tools/list"){result({tools:[...tools.values()].map(({run,...t})=>({...t,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:t.name==="butler_search"||t.name==="butler_fetch"}}))});return;}
+ if(r.method==="tools/list"){result({tools:[...tools.values()].map(({run,...t})=>({...t,annotations:{readOnlyHint:t.name!=="butler_remember",destructiveHint:false,openWorldHint:t.name==="butler_search"||t.name==="butler_fetch"}}))});return;}
  if(r.method!=="tools/call"){error(id,-32601,"Method not found");return;}
  const t=tools.get(r.params?.name);
  if(!t||!exact(r.params,"name,arguments")){error(id,-32602,"Invalid tool call");return;}
@@ -87,3 +96,4 @@ for await(const chunk of process.stdin){
  if(process.exitCode===2)break;
 }
 if(pending.length&&process.exitCode!==2){error(null,-32600,"Incomplete frame");process.exitCode=2;}
+noteMemory?.close();

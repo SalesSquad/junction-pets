@@ -151,7 +151,8 @@ test("authenticated owner-local research review composes collection, typed table
   call(7,"butler_history",{history,snapshots}),
   call(8,"butler_search",{scope:"public",query:"fixture",limit:1}),
   call(9,"butler_compare",{before:from,after:{...to,plan:{...to.plan,rows:to.plan.rows.slice(1)}}}),
-  call(10,"butler_compare",{before:from,after:{...from,plan:{...from.plan,rows:from.plan.rows.map((r,i,rows)=>i===0?{...r,cells:rows[1].cells}:r)}}})];
+  call(10,"butler_compare",{before:from,after:{...from,plan:{...from.plan,rows:from.plan.rows.map((r,i,rows)=>i===0?{...r,cells:rows[1].cells}:r)}}}),
+  call(11,"butler_withdraw_evidence",{collection,plan:reportPlan,withdrawal:{citationDigests:[report.citations[0].citationDigest],taskIds:[]}})];
  const {spawnSync}=await import("node:child_process");
  const child=spawnSync(process.execPath,[fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url))],{
   input:mcpRequests.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",env:{PATH:process.env.PATH??""},maxBuffer:8*1024*1024
@@ -159,7 +160,7 @@ test("authenticated owner-local research review composes collection, typed table
  assert.equal(child.status,0,child.stderr);
  const replies=new Map(child.stdout.trim().split("\n").map(s=>{const j=JSON.parse(s);return [j.id,j];}));
  assert.equal(replies.get(1).result.protocolVersion,"2025-03-26");
- assert.deepEqual(replies.get(2).result.tools.map(t=>t.name),["butler_report","butler_bundle","butler_compare","butler_history","butler_public_brief","butler_public_delta"]);
+ assert.deepEqual(replies.get(2).result.tools.map(t=>t.name),["butler_report","butler_bundle","butler_compare","butler_history","butler_public_brief","butler_public_delta","butler_withdraw_evidence","butler_public_fields"]);
  const value=id=>JSON.parse(replies.get(id).result.content[0].text);
  assert.deepEqual(value(3),report);assert.deepEqual(value(4),bundle);
  const delta=value(5);assert.deepEqual(delta.counts,{unchanged:1,changed:1,selection_changed:0,unknown:3,conflict:1});
@@ -174,6 +175,7 @@ test("authenticated owner-local research review composes collection, typed table
  assert.deepEqual(value(7),await projectResearchHistory(history,snapshots));
  assert.equal(replies.get(8).error.code,-32602);
  const selectionOnly=value(10);assert.equal(selectionOnly.counts.changed,0);assert.equal(selectionOnly.counts.selection_changed,1);
+ const withdrawn=value(11);assert.equal(withdrawn.schema,"butler.evidence-withdrawal/v1");assert.ok(withdrawn.removedEvidenceCount>0);assert.equal(withdrawn.causalityEstablished,false);
  const again=await run(port,{mode:"report",items:[...items].reverse(),plan:reportPlan});
  assert.equal(again.code,0);assert.deepEqual(JSON.parse(again.out),report);
  const h=await run(port,{mode:"history",...historyRef});
