@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { createResearchTasks } from "../relay/research-tasks.mjs";
 import { createPublicResearch } from "../relay/public-research.mjs";
+import { restoreDataset } from "../../../../services/evidence-kit/src/dataset.mjs";
 
 const token="synthetic-tasks-test-token-000000000000";
 const req={socket:{remoteAddress:"127.0.0.1",localPort:8787},headers:{authorization:"Bearer "+token}};
@@ -167,7 +168,10 @@ test("task endpoint survives an HTTP relay restart; auth is checked before JSON 
    assert.deepEqual(await (await b.call({op:"get",id:j.id})).json(),done);
    assert.deepEqual(await (await b.call(snapshotRequest)).json(),exported);
    assert.deepEqual(await (await b.call(historyRequest)).json(),history);
-   assert.deepEqual((await (await b.call(historicalRequest)).json()).dataset,exported.dataset);
+   const historic=(await (await b.call(historicalRequest)).json()).dataset;
+   assert.deepEqual(historic,exported.dataset);
+   const recipient=await restoreDataset(historic);
+   assert.deepEqual(recipient.resolve(recipient.ref(historic.entities[0].id)),historic.entities[0]);
    assert.equal((await b.call(op("advance",done))).status,409);
   }finally{await b.close();}
  }finally{if(a)await a.close();}
@@ -268,6 +272,14 @@ test("history retains every verified observation, compares captured citation bin
  const old=await task.run(req,op("snapshot",j,{snapshotDigest:a.snapshotDigest}));
  assert.equal(old.status,200);assert.equal(old.body.dataset.manifest.source.sha256,a.resultDigest);
  assert.equal(old.body.dataset.manifest.source.rights.kind,"unknown");assert.equal(old.body.trainingEligible,false);
+ const restoredOld=await restoreDataset(old.body.dataset);
+ const newResult=await task.run(req,op("snapshot",j,{snapshotDigest:c.snapshotDigest}));
+ const restoredNew=await restoreDataset(newResult.body.dataset);
+ const historicalRef=restoredOld.ref(old.body.dataset.entities[0].id);
+ assert.deepEqual(restoredOld.resolve(historicalRef),old.body.dataset.entities[0]);
+ assert.throws(()=>restoredNew.resolve(historicalRef));
+ const altered=structuredClone(old.body.dataset);altered.entities[0].data.text="altered";
+ await assert.rejects(restoreDataset(altered));
  assert.equal((await task.run(req,{...request,expectedRevision:j.rev-1})).status,409);
  assert.equal((await task.run(req,op("snapshot",j,{snapshotDigest:"0".repeat(64)}))).status,404);
  task.close();const reopened=open();assert.deepEqual((await reopened.run(req,request)).body,h);
