@@ -78,3 +78,36 @@ caller-bound structured scope 70/70 vs neural all-present majority
 unscoped literal gate failed. This implementation does not claim that
 scope can be inferred from arbitrary natural-language questions or
 that supplied source metadata establishes publisher identity.
+
+## Explicit long-document chunked discovery
+
+The separate opt-in `--e5-chunked-model-dir PATH` uses the same fixed
+local model/helper/runtime, with no default activation and no replacement of
+the original `--e5-model-dir` v1 receipt. V2 packet schema
+`butler.scoped-discovery-input/v2` includes each exact admitted discovery
+span's full-source byte coordinates and SHA-256. Deterministic source-token
+windows: 384 content tokens, 64 overlap, at most 32 windows per source.
+Every role-prefixed window must still fit ≤512 model tokens; every original
+token and full source byte span must be covered, with exact UTF-8 byte
+window digests and declared source token counts. Offset anomalies,
+window/token limits, zero/nonfinite embeddings make that source explicitly
+unavailable (no partial/truncated rank). Unavailable query yields no rank.
+
+V2 receipt `butler.scoped-e5-discovery/v2` contains exact model and input
+pins, window policy, per-document source token count, byte anchors and
+unavailable reason, ranked source IDs, unavailable source IDs and each
+ranked source's winning window index. Score aggregation is fixed max
+cosine per document; no calibrated confidence, evidence, or claim that
+longer documents are unbiased. JS validates source byte hashes, complete
+declared token/byte coverage and rank/window references, not caller producer
+identity. Candidate source ranking is always advisory. Exact answer scopes
+and Evidence Kit replay remain unchanged. Existing v1 receipt and replay
+stay compatible; v2 replay without flag uses stored receipt, with the
+chunked flag reruns exact local inference.
+
+Original sealed fresh32 v1 negative availability is preserved; chunking is
+a separately frozen candidate. Synthetic development smoke observed actual
+2401-token source in eight windows (largest prefixed388 tokens) and short
+source in one window, both rankable; prior v1 long source unavailable.
+Original real short-doc v1 output remained byte-identical. Independent
+fresh long/short source panel required before adoption.
