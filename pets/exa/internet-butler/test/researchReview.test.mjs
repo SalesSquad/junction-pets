@@ -129,6 +129,51 @@ test("authenticated owner-local research review composes collection, typed table
  const tampered=structuredClone(collection);tampered.items[0].snapshot.evidenceDigest="0".repeat(64);
  const {collectionDigest:discard,...tamperedBody}=tampered;tampered.collectionDigest=digest(canonicalJson(tamperedBody));
  await assert.rejects(projectResearchReport(tampered,reportPlan));
+
+ const moreItems=items.map(it=>it.id===one.id?{...it,snapshotDigest:history.snapshots[1].snapshotDigest}:it);
+ const later=await post({op:"collect",items:moreItems});
+ function comparisonPlan(col){
+  const selected=col.items.map(it=>{const claim=it.dataset.entities[0],match=/\b(?:9|10|11)\b/.exec(claim.data.text);assert.ok(match);return {taskId:it.taskId,claimId:claim.id,start:match.index,end:match.index+match[0].length};});
+  return {columns:[{key:"hour",type:"integer"},{key:"ticket",type:"integer"}],rows:[
+   ...selected.map(sel=>({key:sel.taskId,cells:[{column:"hour",selections:[sel]}]})),
+   {key:"compared",cells:[{column:"hour",selections:selected}]}
+  ]};
+ }
+ const from={collection,plan:comparisonPlan(collection)},to={collection:later,plan:comparisonPlan(later)};
+ const req=(id,method,params)=>({jsonrpc:"2.0",id,method,params});
+ const call=(id,name,args)=>req(id,"tools/call",{name,arguments:args});
+ const mcpRequests=[req(1,"initialize",{protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"test",version:"1"}}),
+  {jsonrpc:"2.0",method:"notifications/initialized"},req(2,"tools/list",{}),
+  call(3,"butler_report",{collection,plan:reportPlan}),
+  call(4,"butler_bundle",{collection,plan:reportPlan}),
+  call(5,"butler_compare",{before:from,after:to}),
+  call(6,"butler_compare",{before:to,after:from}),
+  call(7,"butler_history",{history,snapshots}),
+  call(8,"butler_search",{scope:"public",query:"fixture",limit:1}),
+  call(9,"butler_compare",{before:from,after:{...to,plan:{...to.plan,rows:to.plan.rows.slice(1)}}}),
+  call(10,"butler_compare",{before:from,after:{...from,plan:{...from.plan,rows:from.plan.rows.map((r,i,rows)=>i===0?{...r,cells:rows[1].cells}:r)}}})];
+ const {spawnSync}=await import("node:child_process");
+ const child=spawnSync(process.execPath,[fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url))],{
+  input:mcpRequests.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",env:{PATH:process.env.PATH??""},maxBuffer:8*1024*1024
+ });
+ assert.equal(child.status,0,child.stderr);
+ const replies=new Map(child.stdout.trim().split("\n").map(s=>{const j=JSON.parse(s);return [j.id,j];}));
+ assert.equal(replies.get(1).result.protocolVersion,"2025-03-26");
+ assert.deepEqual(replies.get(2).result.tools.map(t=>t.name),["butler_report","butler_bundle","butler_compare","butler_history"]);
+ const value=id=>JSON.parse(replies.get(id).result.content[0].text);
+ assert.deepEqual(value(3),report);assert.deepEqual(value(4),bundle);
+ const delta=value(5);assert.deepEqual(delta.counts,{unchanged:1,changed:1,selection_changed:0,unknown:3,conflict:1});
+ assert.equal(delta.realWorldChangeEstablished,false);
+ const {comparisonDigest,...deltaBody}=delta;assert.equal(comparisonDigest,digest(canonicalJson(deltaBody)));
+ const revised=delta.rows.find(r=>r.rowKey===one.id).fields.find(f=>f.key==="hour");
+ assert.equal(revised.before.choices[0].value,10);assert.equal(revised.after.choices[0].value,11);
+ assert.equal(revised.evidenceChange,"changed");
+ assert.equal(delta.rows.find(r=>r.rowKey===two.id).fields.find(f=>f.key==="hour").evidenceChange,"same");
+ assert.equal(delta.rows.find(r=>r.rowKey===two.id).fields.find(f=>f.key==="ticket").evidenceChange,"not_observed");
+ assert.ok(replies.get(6).result.isError);assert.ok(replies.get(9).result.isError);
+ assert.deepEqual(value(7),await projectResearchHistory(history,snapshots));
+ assert.equal(replies.get(8).error.code,-32602);
+ const selectionOnly=value(10);assert.equal(selectionOnly.counts.changed,0);assert.equal(selectionOnly.counts.selection_changed,1);
  const again=await run(port,{mode:"report",items:[...items].reverse(),plan:reportPlan});
  assert.equal(again.code,0);assert.deepEqual(JSON.parse(again.out),report);
  const h=await run(port,{mode:"history",...historyRef});

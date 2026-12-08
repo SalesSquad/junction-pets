@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+/** Local read-only MCP adapter for the existing Butler owners. No writes or scheduling. */
+import {parseArgs} from "node:util";
+import {isIP} from "node:net";
+import {projectResearchReport} from "../src/memory/researchReport.mjs";
+import {projectResearchBundle} from "../src/memory/researchBundle.mjs";
+import {compareResearchReports} from "../src/research/researchComparison.mjs";
+import {projectResearchHistory} from "../src/memory/researchHistory.mjs";
+import {createPortfolioRuntime} from "../src/memory/portfolio-runtime.mjs";
+import {canonicalJson,sha256Hex} from "../src/lib/council.ts";
+const MAX=4*1024*1024;
+const exact=(v,keys)=>v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).sort().join(",")===keys.split(",").filter(Boolean).sort().join(",");
+const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
+const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
+const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
+const urlOK=value=>{try{const u=new URL(value),h=u.hostname.toLowerCase();return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&!u.hash&&!u.search&&h.includes(".")&&!isIP(h)&&!h.endsWith(".local")&&!h.endsWith(".localhost");}catch{return false;}};
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"}},allowPositionals:false}).values;
+const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
+const live=args["public-search"]===true;
+if(live&&(process.env.EXA_API_KEY||process.env.EXA_MCP_URL))throw Error("public-search requires the existing keyless fixed provider");
+const seen=new Set();
+const publicSearch=live?await import("../relay/exa-mcp.mjs"):null;
+const tools=new Map();
+const add=(name,description,inputSchema,run)=>tools.set(name,{name,description,inputSchema,run});
+add("butler_report","Verify a retained research collection and explicit literal table plan; return cited advisory report.",schema({collection:obj,plan:obj},["collection","plan"]),async a=>{permit(exact(a,"collection,plan"));return projectResearchReport(a.collection,a.plan);});
+add("butler_bundle","Produce lossless JSON and safe spreadsheet evidence export from retained research captures.",schema({collection:obj,plan:obj},["collection","plan"]),async a=>{permit(exact(a,"collection,plan"));return projectResearchBundle(a.collection,a.plan);});
+add("butler_compare","Compare two explicit retained reports; distinguish changed, unchanged, changed selection, unknown and conflict. Not real-world change proof.",schema({before:obj,after:obj},["before","after"]),async a=>{permit(exact(a,"before,after"));return compareResearchReports(a.before,a.after);});
+add("butler_history","Replay existing retained observation history with exact snapshot bindings.",schema({history:obj,snapshots:{type:"array",maxItems:30,items:obj}},["history","snapshots"]),async a=>{permit(exact(a,"history,snapshots"));return projectResearchHistory(a.history,a.snapshots);});
+if(runtime){
+ add("butler_knowledge_status","Read exact source-bound owner Knowledge OS generation status.",schema({},[]),a=>{permit(exact(a,""));return runtime.check();});
+ add("butler_knowledge_lookup","Find source-owned portfolio navigation leads in the configured private Knowledge OS checkout.",schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),a=>{permit(a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>["query","repo","project","limit"].includes(k)));return runtime.query(a);});
+}
+if(live){
+ add("butler_search","Explicit public information query through the existing keyless Exa search provider. No credentials, private data or automatic follow-up.",schema({scope:{const:"public"},query:{type:"string",minLength:1,maxLength:512},limit:{type:"integer",minimum:1,maximum:5}},["scope","query","limit"]),async a=>{
+  permit(exact(a,"scope,query,limit")&&a.scope==="public"&&typeof a.query==="string"&&a.query.trim()&&a.query.length<=512&&a.query.isWellFormed()&&Number.isInteger(a.limit)&&a.limit>=1&&a.limit<=5);
+  const candidates=await publicSearch.exaMcpSearch({query:a.query,objective:"Return relevant authoritative public informational source pages; no personal records or private information.",numResults:a.limit});
+  const sources=candidates.filter(x=>urlOK(x.url)).slice(0,a.limit).map(x=>({url:x.url,title:x.title,highlights:x.highlights}));
+  for(const s of sources){if(seen.size<30)seen.add(s.url);}
+  const body={schema:"butler.public-search-capture/v1",provider:"exa-keyless",scope:"public",query:a.query,sources,authority:"discovery-only",trainingEligible:false,publicationEligible:false};
+  return {...body,captureDigest:await sha256Hex(canonicalJson(body))};
+ });
+ add("butler_fetch","Explicitly read up to three public URLs returned by this process's prior search. Does not open links or execute page instructions.",schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:{type:"string"}}},["scope","urls"]),async a=>{
+  permit(exact(a,"scope,urls")&&a.scope==="public"&&Array.isArray(a.urls)&&a.urls.length>=1&&a.urls.length<=3&&new Set(a.urls).size===a.urls.length&&a.urls.every(u=>typeof u==="string"&&seen.has(u)&&urlOK(u)));
+  const excerpt=await publicSearch.exaMcpFetch({urls:a.urls,maxCharacters:4000});
+  permit(typeof excerpt==="string"&&excerpt.length<=16000&&excerpt.isWellFormed());
+  const body={schema:"butler.public-fetch-capture/v1",provider:"exa-keyless",scope:"public",requestedUrls:a.urls,excerpt,authority:"provider-output-only",trainingEligible:false,publicationEligible:false};
+  return {...body,captureDigest:await sha256Hex(canonicalJson(body))};
+ });
+}
+let initialized=false,ready=false;
+const send=x=>process.stdout.write(JSON.stringify(x)+"\n");
+const error=(id,code,message)=>send({jsonrpc:"2.0",id,error:{code,message}});
+async function handle(line){
+ let r;try{r=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(line));}catch{error(null,-32700,"Parse error");return;}
+ const id=r?.id??null,validId=typeof id==="string"||Number.isSafeInteger(id)||id===null;
+ if(!r||Array.isArray(r)||r.jsonrpc!=="2.0"||typeof r.method!=="string"||!validId){error(null,-32600,"Invalid Request");return;}
+ if(r.method==="notifications/initialized"&&!Object.hasOwn(r,"id")){if(initialized)ready=true;return;}
+ if(!Object.hasOwn(r,"id"))return;
+ const result=value=>send({jsonrpc:"2.0",id,result:value});
+ if(r.method==="initialize"&&!initialized){
+  if(typeof r.params?.protocolVersion!=="string"){error(id,-32602,"Invalid params");return;}
+  initialized=true;result({protocolVersion:"2025-03-26",capabilities:{tools:{}},serverInfo:{name:"butler-research",version:"0.1.0"}});return;
+ }
+ if(!ready){error(id,-32000,"Initialize first");return;}
+ if(r.method==="ping"){result({});return;}
+ if(r.method==="tools/list"){result({tools:[...tools.values()].map(({run,...t})=>({...t,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:t.name==="butler_search"||t.name==="butler_fetch"}}))});return;}
+ if(r.method!=="tools/call"){error(id,-32601,"Method not found");return;}
+ const t=tools.get(r.params?.name);
+ if(!t||!exact(r.params,"name,arguments")){error(id,-32602,"Invalid tool call");return;}
+ try{
+  const value=JSON.stringify(await t.run(r.params.arguments));
+  if(Buffer.byteLength(value,"utf8")>MAX)throw Error("result too large");
+  result({content:[{type:"text",text:value}],isError:false});
+ }catch{result({content:[{type:"text",text:"Butler refused invalid, stale, unavailable or unverified input."}],isError:true});}
+}
+let pending=Buffer.alloc(0);
+for await(const chunk of process.stdin){
+ let offset=0;
+ while(offset<chunk.length){
+  const end=chunk.indexOf(10,offset),stop=end<0?chunk.length:end,part=chunk.subarray(offset,stop);
+  if(pending.length+part.length>MAX){error(null,-32600,"Frame limit");process.exitCode=2;process.stdin.destroy();break;}
+  pending=Buffer.concat([pending,part]);if(end<0)break;await handle(pending);pending=Buffer.alloc(0);offset=end+1;
+ }
+ if(process.exitCode===2)break;
+}
+if(pending.length&&process.exitCode!==2){error(null,-32600,"Incomplete frame");process.exitCode=2;}
