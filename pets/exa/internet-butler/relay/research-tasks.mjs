@@ -5,7 +5,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { constants, openSync, closeSync, fstatSync, lstatSync, realpathSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 import { canonicalJson, sha256Hex } from "../src/lib/council.ts";
 import { THRESHOLDS } from "../src/lib/judge.ts";
 import { validatePublicResearchInput, normalizePublicResearchInput } from "./public-research.mjs";
@@ -13,6 +13,7 @@ import { admitSource, createDataset } from "../../../../services/evidence-kit/sr
 
 const ZERO="0".repeat(64), MAX_RESULT=256*1024;
 const hash=x=>sha256Hex(canonicalJson(x));
+const syncHash=x=>createHash("sha256").update(canonicalJson(x)).digest("hex");
 const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const object=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const exact=(x,keys)=>object(x)&&Object.keys(x).sort().join(",")===keys.split(",").sort().join(",");
@@ -36,6 +37,7 @@ function privateDatabase(path){
  const db=new DatabaseSync(path);
  db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL; PRAGMA trusted_schema=OFF; PRAGMA foreign_keys=ON;");
  db.exec("CREATE TABLE IF NOT EXISTS research_jobs(id TEXT PRIMARY KEY, request_key TEXT NOT NULL UNIQUE, spec_hash TEXT NOT NULL, rev INTEGER NOT NULL, state TEXT NOT NULL, due INTEGER, lease INTEGER, updated INTEGER NOT NULL, data TEXT NOT NULL); CREATE INDEX IF NOT EXISTS research_jobs_due ON research_jobs(state,due);");
+ db.exec("CREATE TABLE IF NOT EXISTS research_observations(task_id TEXT NOT NULL REFERENCES research_jobs(id), sequence INTEGER NOT NULL, digest TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY(task_id,sequence), UNIQUE(task_id,digest));");
  return db;
 }
 
@@ -88,6 +90,15 @@ async function verifiedObservation(body,input){
  return {evidenceDigest:await hash(keys),keys,resultDigest:await hash(body),receiptRoot:prev,body};
 }
 
+async function datasetFor(observation){
+ const body=observation.body;
+ const source=await admitSource(new TextEncoder().encode(canonicalJson(body)),{filename:"public-research-observation.json",mediaType:"application/json",adapter:{id:"butler.research-task",version:"1"},units:null,frame:null,rights:{kind:"unknown",attribution:"Captured public research; publication, redistribution and training rights not established."}},{expectedSha256:observation.resultDigest});
+ const rows=body.claims.map((c,i)=>({id:"claim-"+(i+1),kind:"advisory_claim",locator:{url:c.evidence.url,sourceSha256:c.evidence.sourceSha256,quoteSha256:c.evidence.quoteSha256,highlightSha256:c.evidence.highlightSha256,highlightIndex:c.evidence.highlightIndex},data:{text:c.text,confidence:c.probability,verdict:c.verdict}}));
+ return (await createDataset(source,rows)).snapshot();
+}
+const historyAuthority={authority:"advisory-only",humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false};
+const emptyHistory=()=>({count:0,head:ZERO,legacyGap:false});
+
 export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=10*60*1000,maxJobs=200}={}){
  const enabled=!!research?.enabled&&typeof path==="string"&&path.length>0;
  if(!enabled)return {enabled:false,admit:()=>error(503,"durable public research is disabled"),run:async()=>error(503,"durable public research is disabled"),close(){}};
@@ -98,6 +109,37 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
  const insert=db.prepare("INSERT INTO research_jobs(id,request_key,spec_hash,rev,state,due,lease,updated,data) VALUES(?,?,?,?,?,?,?,?,?)");
  const update=db.prepare("UPDATE research_jobs SET rev=?,state=?,due=?,lease=?,updated=?,data=? WHERE id=? AND rev=?");
  const load=id=>{const r=find.get(id);return r?JSON.parse(r.data):null;};
+ const observations=db.prepare("SELECT sequence,digest,data FROM research_observations WHERE task_id=? ORDER BY sequence LIMIT 31");
+ const append=db.prepare("INSERT INTO research_observations(task_id,sequence,digest,data) VALUES(?,?,?,?)");
+ function snapshotEntry(j,observation,committedRevision){
+  const h=j.history;
+  const meta={sequence:h.count+1,prevDigest:h.head,committedRevision,observedAt:observation.observedAt,evidenceDigest:observation.evidenceDigest,resultDigest:observation.resultDigest,receiptRoot:observation.receiptRoot,captureMode:observation.body.captureMode};
+  const snapshotDigest=syncHash({taskId:j.id,specHash:j.specHash,...meta});
+  append.run(j.id,meta.sequence,snapshotDigest,JSON.stringify({meta,observation}));
+  j.history={...h,count:meta.sequence,head:snapshotDigest};
+ }
+ async function readHistory(j){
+  const stored=observations.all(j.id);
+  if(!j.history)return stored.length===0?[]:null;
+  const h=j.history;
+  if(!exact(h,"count,head,legacyGap")||!number(h.count,0,30)||!hex(h.head)||typeof h.legacyGap!=="boolean"||stored.length!==h.count)return null;
+  let prev=ZERO, last=null;
+  const rows=[];
+  for(const row of stored){
+   let entry;try{entry=JSON.parse(row.data);}catch{return null;}
+   const m=entry?.meta,o=entry?.observation;
+   if(!object(m)||!object(o)||!exact(m,"sequence,prevDigest,committedRevision,observedAt,evidenceDigest,resultDigest,receiptRoot,captureMode")||m.sequence!==rows.length+1||row.sequence!==m.sequence||m.prevDigest!==prev||
+     (m.committedRevision===null?!(h.legacyGap&&m.sequence===1):!number(m.committedRevision,2,j.rev))||
+     (last?.committedRevision!==null&&last?.committedRevision!==undefined&&m.committedRevision<=last.committedRevision)||
+     !number(m.observedAt,0,Number.MAX_SAFE_INTEGER)||m.observedAt!==o.observedAt||m.evidenceDigest!==o.evidenceDigest||m.resultDigest!==o.resultDigest||m.receiptRoot!==o.receiptRoot||m.captureMode!==o.body?.captureMode||
+     row.digest!==syncHash({taskId:j.id,specHash:j.specHash,...m}))return null;
+   const checked=await verifiedObservation(o.body,j.spec.input);
+   if(!checked||checked.resultDigest!==m.resultDigest||checked.evidenceDigest!==m.evidenceDigest||checked.receiptRoot!==m.receiptRoot||canonicalJson(checked.keys)!==canonicalJson(o.keys))return null;
+   rows.push({meta:{...m,snapshotDigest:row.digest},observation:o});last=m;prev=row.digest;
+  }
+  if(prev!==h.head||(last?(!j.observation||last.resultDigest!==j.observation.resultDigest||last.evidenceDigest!==j.observation.evidenceDigest||last.observedAt!==j.observation.observedAt):!!j.observation))return null;
+  return rows;
+ }
  const save=(j,prior)=>{
   j.rev=prior+1;
   j.updatedAt=clock();
@@ -135,7 +177,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
     const prior=byKey.get(b.requestKey);
     if(prior)return prior.spec_hash===specHash?okay(getView(JSON.parse(prior.data))):error(409,"idempotency key already bound to different terms");
     if(db.prepare("SELECT COUNT(*) AS n FROM research_jobs").get().n>=maxJobs)return error(409,"local task capacity reached; operator retention review required");
-    const now=clock(),j={id:randomUUID(),requestKey:b.requestKey,spec,specHash,rev:1,state:"queued",attempts:0,createdAt:now,updatedAt:now,expiresAt:now+b.ttlMinutes*60000,dueAt:now,leaseUntil:null,attemptId:null,observation:null,previousObservation:null,feedback:null,feedbackHistory:[],lastAttempt:null};
+    const now=clock(),j={id:randomUUID(),requestKey:b.requestKey,spec,specHash,rev:1,state:"queued",attempts:0,createdAt:now,updatedAt:now,expiresAt:now+b.ttlMinutes*60000,dueAt:now,leaseUntil:null,attemptId:null,observation:null,previousObservation:null,history:emptyHistory(),feedback:null,feedbackHistory:[],lastAttempt:null};
     insert.run(j.id,j.requestKey,j.specHash,j.rev,j.state,j.dueAt,j.leaseUntil,j.updatedAt,JSON.stringify(j));
     return {status:201,body:getView(j)};
    });
@@ -158,13 +200,37 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    if(!j)return error(404,"task not found");
    if(j.rev!==b.expectedRevision||j.state==="running"||!j.observation||j.observation.evidenceDigest!==b.observationDigest||!await validStored(j))return error(409,"no matching verified observation");
    const body=j.observation.body;
-   const source=await admitSource(new TextEncoder().encode(canonicalJson(body)),{filename:"public-research-observation.json",mediaType:"application/json",adapter:{id:"butler.research-task",version:"1"},units:null,frame:null,rights:{kind:"unknown",attribution:"Captured public research; publication, redistribution and training rights not established."}},{expectedSha256:j.observation.resultDigest});
-   const rows=body.claims.map((c,i)=>({id:"claim-"+(i+1),kind:"advisory_claim",locator:{url:c.evidence.url,sourceSha256:c.evidence.sourceSha256,quoteSha256:c.evidence.quoteSha256,highlightSha256:c.evidence.highlightSha256,highlightIndex:c.evidence.highlightIndex},data:{text:c.text,confidence:c.probability,verdict:c.verdict}}));
-   const dataset=await createDataset(source,rows);
+   const dataset=await datasetFor(j.observation);
    // Re-read the durable revision before returning a snapshot; no provider calls or new state.
    const current=load(j.id);
    if(!current||canonicalJson(current)!==canonicalJson(j))return error(409,"observation changed during export");
-   return okay({schema:"butler.research-dataset/v1",taskId:j.id,revision:j.rev,evidenceDigest:j.observation.evidenceDigest,resultDigest:j.observation.resultDigest,captureMode:body.captureMode,observedAt:j.observation.observedAt,taskState:j.state,lastAttemptOutcome:j.lastAttempt?.outcome??null,observationalStatus:["waiting","completed"].includes(j.state)&&j.lastAttempt?.outcome==="verified_advisory"&&j.expiresAt>clock()?"last_verified":"historical_review_required",authority:"advisory-only",humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,dataset:dataset.snapshot()});
+   return okay({schema:"butler.research-dataset/v1",taskId:j.id,revision:j.rev,evidenceDigest:j.observation.evidenceDigest,resultDigest:j.observation.resultDigest,captureMode:body.captureMode,observedAt:j.observation.observedAt,taskState:j.state,lastAttemptOutcome:j.lastAttempt?.outcome??null,observationalStatus:["waiting","completed"].includes(j.state)&&j.lastAttempt?.outcome==="verified_advisory"&&j.expiresAt>clock()?"last_verified":"historical_review_required",authority:"advisory-only",humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,dataset});
+  }
+  if(["history","snapshot","diff"].includes(b.op)){
+   const fields=b.op==="history"?"op,id,expectedRevision":b.op==="snapshot"?"op,id,expectedRevision,snapshotDigest":"op,id,expectedRevision,fromDigest,toDigest";
+   if(!exact(b,fields)||!validId(b.id)||!number(b.expectedRevision,1,Number.MAX_SAFE_INTEGER)||
+     (b.op==="snapshot"&&!hex(b.snapshotDigest))||(b.op==="diff"&&(!hex(b.fromDigest)||!hex(b.toDigest))))return error(400,"bound history read required");
+   const j=load(b.id);if(!j)return error(404,"task not found");
+   if(j.rev!==b.expectedRevision||j.state==="running"||!await validStored(j))return error(409,"no matching verified task");
+   const rows=await readHistory(j);
+   if(!rows)return error(409,"observation history integrity failure");
+   const common={taskId:j.id,revision:j.rev,taskState:j.state,retention:!j.history?"legacy_not_retained":j.history.legacyGap?"legacy_prefix_unavailable":"retained_since_creation",...historyAuthority};
+   let body;
+   if(b.op==="history")body={schema:"butler.research-history/v1",...common,snapshots:rows.map(x=>x.meta)};
+   else if(b.op==="snapshot"){
+    const item=rows.find(x=>x.meta.snapshotDigest===b.snapshotDigest);
+    if(!item)return error(404,"snapshot not retained");
+    body={schema:"butler.research-historical-dataset/v1",...common,snapshot:item.meta,dataset:await datasetFor(item.observation)};
+   }else{
+    const from=rows.find(x=>x.meta.snapshotDigest===b.fromDigest),to=rows.find(x=>x.meta.snapshotDigest===b.toDigest);
+    if(!from||!to)return error(404,"snapshot not retained");
+    const a=new Set(from.observation.keys),z=new Set(to.observation.keys);
+    const added=[...z].filter(k=>!a.has(k)).map(JSON.parse),removed=[...a].filter(k=>!z.has(k)).map(JSON.parse);
+    body={schema:"butler.research-history-diff/v1",...common,from:from.meta,to:to.meta,capturedEvidenceChanged:added.length>0||removed.length>0,added,removed,unchanged:[...a].filter(k=>z.has(k)).length,interpretation:"Captured citation bindings only; not a finding of real-world change or truth."};
+   }
+   const current=load(j.id);
+   if(!current||canonicalJson(current)!==canonicalJson(j))return error(409,"task changed during history read");
+   return okay(body);
   }
   if(b.op==="get"||b.op==="verify"){
    if(!exact(b,"op,id")||!validId(b.id))return error(400,"invalid task ID");
@@ -199,6 +265,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
    });
   }
   if(!["advance","resume"].includes(b.op)||!exact(b,"op,id,expectedRevision"))return error(400,"unknown task operation");
+  if(snapshot&&!await readHistory(snapshot))return error(409,"observation history integrity failure");
   const started=txn(()=>{
    const j=load(b.id);if(!j)return error(404,"task not found");
    if(j.rev!==b.expectedRevision||canonicalJson(snapshot)!==canonicalJson(j))return error(409,"stale revision; read task first");
@@ -224,7 +291,7 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
   try{response=await research.run(req,j.spec.input);if(response.status===200)verified=await verifiedObservation(response.body,j.spec.input);}catch{}
   return txn(()=>{
    const current=load(j.id);
-   if(!current||current.rev!==j.rev||current.attemptId!==j.attemptId||current.state!=="running")return error(409,"attempt superseded; result not committed");
+   if(!current||current.rev!==j.rev||current.attemptId!==j.attemptId||current.state!=="running"||canonicalJson(current)!==canonicalJson(j))return error(409,"attempt superseded; result not committed");
    const now=clock();
    current.leaseUntil=null;current.attemptId=null;
    current.lastAttempt={...current.lastAttempt,finishedAt:now,outcome:verified?"verified_advisory":response?.status===200?"review_required":"unknown"};
@@ -232,9 +299,14 @@ export function createResearchTasks({research,path,clock=()=>Date.now(),leaseMs=
     current.state="expired";current.dueAt=null;current.lastAttempt.outcome="expired_during_attempt";
    }else if(verified){
     const prior=current.observation;
+    if(!current.history){
+     current.history={...emptyHistory(),legacyGap:!!prior||current.attempts>1};
+     if(prior)snapshotEntry(current,prior,null);
+    }
     const change=!prior?"initial":prior.evidenceDigest===verified.evidenceDigest?"unchanged":"evidence_changed";
     current.previousObservation=prior?{evidenceDigest:prior.evidenceDigest,resultDigest:prior.resultDigest,observedAt:prior.observedAt,keys:prior.keys}:null;
     current.observation={...verified,observedAt:now,change,added:verified.keys.filter(k=>!prior?.keys.includes(k)).length,removed:prior?prior.keys.filter(k=>!verified.keys.includes(k)).length:0};
+    snapshotEntry(current,current.observation,current.rev+1);
     current.feedback=null;
     const due=now+current.spec.intervalMinutes*60000;
     if(current.attempts<current.spec.maxRuns&&due<current.expiresAt){current.state="waiting";current.dueAt=due;}

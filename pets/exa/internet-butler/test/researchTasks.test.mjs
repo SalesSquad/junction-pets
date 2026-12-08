@@ -159,11 +159,15 @@ test("task endpoint survives an HTTP relay restart; auth is checked before JSON 
   assert.equal(done.state,"completed");assert.equal(done.observation.body.externalActionExecuted,false);
   const snapshotRequest=op("export",done,{observationDigest:done.observation.evidenceDigest});
   const ex=await a.call(snapshotRequest);assert.equal(ex.status,200);const exported=await ex.json();assert.equal(exported.dataset.manifest.entityCount,1);
+  const historyRequest=op("history",done);const historyResponse=await a.call(historyRequest);assert.equal(historyResponse.status,200);const history=await historyResponse.json();assert.equal(history.snapshots.length,1);
+  const historicalRequest=op("snapshot",done,{snapshotDigest:history.snapshots[0].snapshotDigest});
   await a.close();a=null;
   const b=await serve();
   try{
    assert.deepEqual(await (await b.call({op:"get",id:j.id})).json(),done);
    assert.deepEqual(await (await b.call(snapshotRequest)).json(),exported);
+   assert.deepEqual(await (await b.call(historyRequest)).json(),history);
+   assert.deepEqual((await (await b.call(historicalRequest)).json()).dataset,exported.dataset);
    assert.equal((await b.call(op("advance",done))).status,409);
   }finally{await b.close();}
  }finally{if(a)await a.close();}
@@ -240,4 +244,63 @@ test("bound dataset export uses existing Evidence Kit and no provider calls; sta
  changed.observation.body.claims[0].quote="changed quote";
  db.prepare("UPDATE research_jobs SET data=? WHERE id=?").run(JSON.stringify(changed),j.id);db.close();
  assert.equal((await other.run(req,request)).status,409);assert.equal(f.calls(),calls);
+});
+
+test("history retains every verified observation, compares captured citation bindings, reopens without provider calls",async t=>{
+ const {task,open,f,tick}=env(t);let j=await create(task);
+ assert.deepEqual((await task.run(req,op("history",j))).body.snapshots,[]);
+ j=await advance(task,j);
+ tick(60*60000);j=await advance(task,j);
+ tick(60*60000);f.setText("The museum opens at 11 AM every weekday.");j=await advance(task,j);
+ const calls=f.calls(),request=op("history",j);
+ const h=(await task.run(req,request)).body;
+ assert.equal(h.retention,"retained_since_creation");assert.equal(h.snapshots.length,3);
+ const [a,b,c]=h.snapshots;
+ assert.equal(a.evidenceDigest,b.evidenceDigest);assert.notEqual(a.snapshotDigest,b.snapshotDigest);
+ assert.equal(b.prevDigest,a.snapshotDigest);assert.equal(c.prevDigest,b.snapshotDigest);
+ assert.equal(c.resultDigest,j.observation.resultDigest);
+ assert.equal((await task.run({...req,headers:{}},request)).status,401);
+ const d=(from,to)=>task.run(req,op("diff",j,{fromDigest:from.snapshotDigest,toDigest:to.snapshotDigest}));
+ let x=await d(a,b);assert.equal(x.status,200);assert.equal(x.body.capturedEvidenceChanged,false);assert.equal(x.body.unchanged,1);
+ x=await d(a,c);assert.equal(x.body.capturedEvidenceChanged,true);assert.equal(x.body.added.length,1);assert.equal(x.body.removed.length,1);assert.equal(x.body.unchanged,0);
+ assert.ok(x.body.interpretation.includes("not a finding"));
+ const rev=await d(c,a);assert.deepEqual(rev.body.added,x.body.removed);assert.deepEqual(rev.body.removed,x.body.added);
+ const old=await task.run(req,op("snapshot",j,{snapshotDigest:a.snapshotDigest}));
+ assert.equal(old.status,200);assert.equal(old.body.dataset.manifest.source.sha256,a.resultDigest);
+ assert.equal(old.body.dataset.manifest.source.rights.kind,"unknown");assert.equal(old.body.trainingEligible,false);
+ assert.equal((await task.run(req,{...request,expectedRevision:j.rev-1})).status,409);
+ assert.equal((await task.run(req,op("snapshot",j,{snapshotDigest:"0".repeat(64)}))).status,404);
+ task.close();const reopened=open();assert.deepEqual((await reopened.run(req,request)).body,h);
+ assert.deepEqual((await reopened.run(req,op("snapshot",j,{snapshotDigest:a.snapshotDigest}))).body,old.body);
+ assert.equal(f.calls(),calls);
+});
+test("failed attempts do not append history; retained earlier snapshots remain advisory",async t=>{
+ const {task,f,tick}=env(t);let j=await advance(task,await create(task));
+ tick(60*60000);f.setMode("hostile");j=await advance(task,j);
+ assert.equal(j.state,"review_required");
+ const h=await task.run(req,op("history",j));assert.equal(h.status,200);assert.equal(h.body.snapshots.length,1);
+ assert.equal(h.body.taskState,"review_required");assert.equal(h.body.humanReviewRequired,true);
+});
+test("legacy task does not invent history and preserves last retained capture on next verified observation",async t=>{
+ const {task,path,f,tick,open}=env(t);let j=await advance(task,await create(task));
+ const old=j.observation.resultDigest;task.close();
+ const db=new DatabaseSync(path);
+ const row=db.prepare("SELECT data FROM research_jobs WHERE id=?").get(j.id);
+ const original=JSON.parse(row.data);delete original.history;
+ db.prepare("UPDATE research_jobs SET data=? WHERE id=?").run(JSON.stringify(original),j.id);
+ db.prepare("DELETE FROM research_observations WHERE task_id=?").run(j.id);db.close();
+ const reopened=open();
+ const legacy=await reopened.run(req,op("history",j));assert.equal(legacy.status,200);assert.equal(legacy.body.retention,"legacy_not_retained");assert.deepEqual(legacy.body.snapshots,[]);
+ tick(60*60000);f.setText("The museum opens at 11 AM every weekday.");j=await advance(reopened,j);
+ const h=await reopened.run(req,op("history",j));assert.equal(h.status,200);assert.equal(h.body.retention,"legacy_prefix_unavailable");
+ assert.equal(h.body.snapshots[0].committedRevision,null);assert.equal(h.body.snapshots[0].resultDigest,old);assert.equal(h.body.snapshots.length,2);
+});
+test("history reader rejects corruption and deleted snapshots instead of claiming completeness",async t=>{
+ for(const mutation of ["body","delete"]){
+  const {task,path}=env(t);const j=await advance(task,await create(task));
+  const db=new DatabaseSync(path);
+  if(mutation==="delete")db.prepare("DELETE FROM research_observations WHERE task_id=?").run(j.id);
+  else{const row=db.prepare("SELECT data FROM research_observations WHERE task_id=?").get(j.id);const data=JSON.parse(row.data);data.observation.body.claims[0].quote="altered";db.prepare("UPDATE research_observations SET data=? WHERE task_id=?").run(JSON.stringify(data),j.id);}
+  db.close();assert.equal((await task.run(req,op("history",j))).status,409);
+ }
 });
