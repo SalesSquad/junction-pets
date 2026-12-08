@@ -17,7 +17,7 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
@@ -38,6 +38,11 @@ if(args["local-source-audit"]===true){
  const {auditLocalSources,replayLocalSourceAudit}=await import("../src/research/localSourceAudit.mjs");
  add("butler_local_source_audit","Audit explicitly supplied pinned local document bytes and caller-selected literal spans; return advisory EN/FI source choices, conflict and unknown. No file access, provider calls or inference.",schema({input:obj},["input"]),a=>{permit(exact(a,"input"));return auditLocalSources(a.input);});
  add("butler_local_source_replay","Replay one existing local source audit from the same caller-supplied bytes, with exact evidence checks. No provider, persistence or human approval.",schema({input:obj,audit:obj},["input","audit"]),a=>{permit(exact(a,"input,audit"));return replayLocalSourceAudit(a.input,a.audit);});
+}
+if(args["scoped-source-audit"]===true){
+ const {auditScopedLocalSources,replayScopedLocalAudit}=await import("../src/research/scopedSourceAudit.mjs");
+ add("butler_scoped_source_audit","Evaluate explicitly supplied pinned local technical source bytes and caller-bound structured scopes. Advisory discovery only; no provider, filesystem, semantic inference or action.",schema({input:obj},["input"]),a=>{permit(exact(a,"input"));return auditScopedLocalSources(a.input);});
+ add("butler_scoped_source_replay","Replay one scoped local source audit against the same supplied bytes and explicit scopes. No provider, persistence or authorization.",schema({input:obj,audit:obj},["input","audit"]),a=>{permit(exact(a,"input,audit"));return replayScopedLocalAudit(a.input,a.audit);});
 }
 if(noteMemory){
  add("butler_remember","Explicitly retain reviewed owner-private research note and source hashes in configured existing task DB. No provider body retained.",schema({captureInput:obj,expectedBriefDigest:str,note:{type:"string",maxLength:2000},retention:{const:"reviewed-public-metadata-and-owner-note"}},["captureInput","expectedBriefDigest","note","retention"]),noteMemory.retain);
