@@ -81,3 +81,20 @@ export function portfolioEvidenceRank(query:string,docs:PortfolioDoc[]):string[]
 
 // Explicit opt-in preserves the original custom ranking callback input shape.
 Object.defineProperty(portfolioEvidenceRank,"portfolioFields",{value:true});
+
+// Experimental, explicitly Finnish, single-token lexical fallback. Exact
+// matches retain their original BM25 ordering; this is candidate discovery,
+// not semantic entailment, answer acceptance or a full morphological analyzer.
+const finnishNominalSuffixes = new Set(["ssa","ssä","sta","stä","lla","llä","lta","ltä","lle","ksi","na","nä","tta","ttä","issa","issä","ista","istä","illa","illä","ilta","iltä","ille","iksi","ina","inä"]);
+export function finnishNominalRank(query:string,docs:Array<{id:string;text:string}>,locale:string):string[]{
+ const exact=lexicalRank(query,docs);
+ if(exact.length||locale!=="fi")return exact;
+ const words=tokens(query);
+ if(words.length!==1||words[0]!.length<5||!/^[a-zåäö]+$/u.test(words[0]!))return exact;
+ const stem=words[0]!;
+ const matches=new Set<string>();
+ for(const doc of docs){
+  if(tokens(doc.text).some(w=>w.startsWith(stem)&&finnishNominalSuffixes.has(w.slice(stem.length))))matches.add(doc.id);
+ }
+ return [...matches].sort((a,b)=>a<b?-1:a>b?1:0);
+}
