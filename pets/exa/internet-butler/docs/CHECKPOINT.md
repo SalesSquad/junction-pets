@@ -12,6 +12,39 @@
 | Qualification | V4 strict source-bound gate and 31/31 requirement mutations; calibration threshold 1.01, zero authorized coverage. No live model replacement. |
 | Portfolio knowledge | Existing Knowledge OS projection adapter and exact scope ranker validation; no separate registry. |
 
+### Typed literal evidence boundaries — source-grounded report regression (9 December 2026)
+
+Canonical parent `63eba8ce350b18cb2eed4ab33d136a4b33561755` after #428.
+The existing table's integer/boolean token delimiter used one UTF-16 code
+unit on each side and a small ASCII punctuation set. A numeric or boolean
+fragment next to an astral number/letter, combining mark, Unicode minus,
+fullwidth plus or Arabic decimal punctuation could become a false
+captured value and manufacture a conflict. Keep ASCII typed grammar and
+explicit selections; examine at most two adjacent UTF-16 units per side,
+preserve existing conservative punctuation refusals, and extend only a
+bounded set of Unicode token-continuation/sign/separator characters.
+Raw text excerpts and exact UTF-8 excerpt digests are unchanged. No
+unbounded multilingual parser, separator interpretation, claim truth,
+source completeness or authority is asserted.
+
+Frozen fixture SHA256
+`1d035d72d856790d17642b429906a295995fa6b9d044d5c7b129ba11431e4167`, finalized
+at `f4be58c4123e54fe5101fc3f8bde70771371a8d3` before either implementation or
+evaluation. Four development and twelve family-disjoint authored synthetic
+public-document-style cases, not independent publisher captures. Exact
+parent held-out: 5/12 correct, seven false captured partial values.
+Candidate 12/12, all five positive captures unchanged, all seven negatives
+refused. Actual original table and direct report projector both reject an
+invalid fragment rather than fabricate conflict, preserve valid distinct
+typed values as conflict, and preserve absent selections as unknown, with
+citation digests and existing advisory-only flags.
+
+Supported Node24.22.3 actual `test/researchTable.test.mjs` and
+`test/typed-evidence-boundaries.test.mjs` 9/9 tests, original86 multilingual
+excerpts (23 expected refusals, zero discrepancies) retained. No network,
+provider, login, model, action or authority change. No root monorepo build,
+live publisher provenance, NLI/encoder score or release qualification.
+
 ### Contiguous citation presence — legacy normalization regression (9 December 2026)
 
 Source owner same canonical Junction Pets, parent
