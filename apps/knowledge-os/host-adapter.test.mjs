@@ -115,3 +115,39 @@ test('context GET denies explicit cross-origin signals without requiring an Orig
     assert.equal((await createKnowledgeAppHandler(dependencies())(new Request(contextRequest(), {headers}))).status, 200);
   }
 });
+
+test('immutable snapshot coverage cannot be upgraded or downgraded by search response', async () => {
+  for (const [declared, returned] of [['partial', 'complete_for_declared_source'], ['complete_for_declared_source', 'partial']]) {
+    const handle = createKnowledgeAppHandler(dependencies({
+      listDatasets: async () => [{...descriptor, coverage: declared}],
+      searchDataset: async () => ({...result, coverage: returned}),
+    }));
+    const response = await handle(searchRequest());
+    assert.equal(response.status, 503);
+  }
+  for (const coverage of ['partial', 'complete_for_declared_source']) {
+    const handle = createKnowledgeAppHandler(dependencies({
+      listDatasets: async () => [{...descriptor, coverage}],
+      searchDataset: async () => ({...result, coverage}),
+    }));
+    const response = await handle(searchRequest());
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).coverage, coverage);
+  }
+});
+
+test('search projection preserves explicit incomplete count and unique record identity', async () => {
+  for (const candidate of [
+    {...result, total: 2, truncated: false},
+    {...result, total: Number.MAX_SAFE_INTEGER + 1, truncated: true},
+    {...result, total: 2, items: [result.items[0], {...result.items[0]}]},
+  ]) {
+    const handle = createKnowledgeAppHandler(dependencies({searchDataset: async () => candidate}));
+    assert.equal((await handle(searchRequest())).status, 503);
+  }
+  // Archived catalog queries may report only returned rows and mark a full page
+  // bounded. Do not falsely require a known total across the external catalog.
+  const bounded = {...result, truncated: true};
+  const handle = createKnowledgeAppHandler(dependencies({searchDataset: async () => bounded}));
+  assert.equal((await handle(searchRequest())).status, 200);
+});
