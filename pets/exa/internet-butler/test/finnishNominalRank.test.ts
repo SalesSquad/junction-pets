@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
+import {readFileSync} from "node:fs";
 import {lexicalRank,finnishNominalRank,technicalDocumentRank,finnishMultiwordNominalRank} from "../src/memory/ranking.ts";
 test("Finnish fallback is explicit, exact-first, deterministic and ranking-only",()=>{
  const docs=[{id:"b",text:"kaupungissa"},{id:"a",text:"koululle"},{id:"c",text:"kaupungista"}];
@@ -50,4 +51,25 @@ test("multiword hints refuse unsupported query shape and preserve exact behavior
  assert.deepEqual(finnishMultiwordNominalRank("kirjasto palvelu",[{id:"a",text:"kirjastopalvelu"}],"fi").nominalMultiword.supplementalIds,[]);
  assert.deepEqual(finnishMultiwordNominalRank("kirjasto palvelu",[{id:"a",text:"kirjastossa kirjastossa"}],"fi").nominalMultiword.supplementalIds,[]);
  assert.throws(()=>finnishMultiwordNominalRank("kirjasto palvelu",[...docs,...docs],"fi"),/invalid technical candidate/);
+});
+
+test("frozen Finnish multiword comparison retains withdrawals and hard known misses",()=>{
+ const f=JSON.parse(readFileSync(new URL("../bench/finnish-multiword-nominal-fixture-20261209.json",import.meta.url),"utf8"));
+ const counts={baseKnown:0,baseMissing:0,looseKnown:0,looseMissing:0,candidateKnown:0,candidateMissing:0,baseTop1:0,looseTop1:0,candidateTop1:0};
+ for(const c of f.cases)for(const [kind,docs] of [["known",c.docs],["missing",c.withdrawn]] as const){
+  const base=technicalDocumentRank(c.q,docs,"fi");
+  const loose=[...new Set<string>(c.q.split(" ").flatMap((q:string)=>finnishNominalRank(q,docs,"fi")))].sort();
+  const r=finnishMultiwordNominalRank(c.q,docs,"fi");
+  assert.deepEqual(r.rankedIds.slice(0,base.rankedIds.length),base.rankedIds);
+  assert.deepEqual(r.discovery,base.discovery);assert.equal(r.nominalMultiword.evidenceEstablished,false);
+  if(kind==="known"){
+   counts.baseKnown+=Number(base.rankedIds.includes(c.known));counts.looseKnown+=Number(loose.includes(c.known));
+   counts.candidateKnown+=Number(r.rankedIds.includes(c.known));
+   counts.baseTop1+=Number(base.rankedIds[0]===c.known);counts.looseTop1+=Number(loose[0]===c.known);
+   counts.candidateTop1+=Number(r.rankedIds[0]===c.known);
+  }else{
+   counts.baseMissing+=Number(base.rankedIds.length>0);counts.looseMissing+=Number(loose.length>0);counts.candidateMissing+=Number(r.rankedIds.length>0);
+  }
+ }
+ assert.deepEqual(counts,{baseKnown:0,baseMissing:0,looseKnown:8,looseMissing:8,candidateKnown:6,candidateMissing:0,baseTop1:0,looseTop1:1,candidateTop1:6});
 });
