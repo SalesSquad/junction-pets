@@ -162,3 +162,44 @@ export function technicalDocumentRank(query:string,docs:Array<{id:string;text:st
   {state:"unknown",candidateId:null,reason:"no_complete_literal_or_identifier"};
  return {rankedIds:[...lexicalIds,...fallbackIds],lexicalIds,fallbackIds,method,discovery,semanticSupportEstablished:false};
 }
+
+
+/** Explicit opt-in discovery hints for bounded same-language nominal queries.
+ * Preserve the complete technical rank and its decision. Only regular
+ * suffixes on distinct terms with distinct document-token witnesses are
+ * considered; no stem alternation, translation, semantics or acceptance. */
+export function finnishMultiwordNominalRank(
+ query:string,docs:Array<{id:string;text:string}>,locale:"en"|"fi"="fi"
+):TechnicalDocumentDiscovery & {nominalMultiword:{
+ supplementalIds:string[]; evidenceEstablished:false; defaultActivated:false
+}}{
+ const incumbent=technicalDocumentRank(query,docs,locale);
+ const supplementalIds:string[]=[];
+ const result=()=>({...incumbent,rankedIds:[...incumbent.rankedIds,...supplementalIds],
+  nominalMultiword:{supplementalIds,evidenceEstablished:false as const,defaultActivated:false as const}});
+ if(locale!=="fi")return result();
+ const terms=query.trim().normalize("NFKC").toLowerCase().split(/\s+/);
+ if(terms.length<2||terms.length>4||new Set(terms).size!==terms.length||
+  terms.some(t=>t.length<5||!/^[a-zåäö]+$/u.test(t)))return result();
+ const incumbentIds=new Set(incumbent.rankedIds);
+ for(const doc of docs){
+  if(incumbentIds.has(doc.id))continue;
+  const words=new Set(tokens(doc.text));
+  // Enumerate only literal and declared regular-suffix forms, not prefixes.
+  const choices=terms.map(t=>[t,...[...finnishNominalSuffixes].map(s=>t+s)].filter(w=>words.has(w)));
+  if(choices.some(c=>!c.length))continue;
+  const assigned=new Map<string,number>();
+  const match=(i:number,seen:Set<string>):boolean=>{
+   for(const w of choices[i]!){
+    if(seen.has(w))continue;
+    seen.add(w);
+    const old=assigned.get(w);
+    if(old===undefined||match(old,seen)){assigned.set(w,i);return true;}
+   }
+   return false;
+  };
+  if(terms.every((_,i)=>match(i,new Set())))supplementalIds.push(doc.id);
+ }
+ supplementalIds.sort(stable);
+ return result();
+}
