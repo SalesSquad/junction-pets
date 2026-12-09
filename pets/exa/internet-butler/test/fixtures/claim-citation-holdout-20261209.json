@@ -1,0 +1,366 @@
+{
+  "schema": "butler.synthetic-claim-citation/v1",
+  "scope": "Author-adjudicated fictional public-style excerpts, not publisher capture or blinded review. Each target is answered only by the stated evidence sets. Contradiction is explicit authored gold. Selected tokens are literal integers, not inferred semantic claims.",
+  "cases": [
+    {
+      "id": "dev-archive",
+      "split": "development",
+      "family": "archive",
+      "claim": "The archive opens at 9 on its regular schedule.",
+      "sources": [
+        "Regular archive opening hour is 9.",
+        "The archive calendar lists regular days."
+      ],
+      "tokens": [
+        "9",
+        null
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        0
+      ],
+      "expected": "supported",
+      "literal": "captured"
+    },
+    {
+      "id": "dev-museum",
+      "split": "development",
+      "family": "museum",
+      "claim": "Museum entry costs 7.",
+      "sources": [
+        "Entry price is 7.",
+        "Gift shop voucher is 7."
+      ],
+      "tokens": [
+        "7",
+        "7"
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        1
+      ],
+      "expected": "unknown",
+      "literal": "captured"
+    },
+    {
+      "id": "h1",
+      "split": "holdout",
+      "family": "garden",
+      "claim": "The north garden gate opens at 8.",
+      "sources": [
+        "North garden gate opens at 8.",
+        "South garden gate opens at 10."
+      ],
+      "tokens": [
+        "8",
+        "10"
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        0
+      ],
+      "expected": "supported",
+      "literal": "captured"
+    },
+    {
+      "id": "h2",
+      "split": "holdout",
+      "family": "ferry",
+      "claim": "Ferry route 12 includes bicycle carriage on summer trips.",
+      "sources": [
+        "Summer bicycle carriage is available on ferry route 12.",
+        "Timetable lists route 12."
+      ],
+      "tokens": [
+        "12",
+        "12"
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        0,
+        1
+      ],
+      "expected": "supported",
+      "literal": "captured"
+    },
+    {
+      "id": "h3",
+      "split": "holdout",
+      "family": "studio",
+      "claim": "Studio room 4 is a quiet bookable workspace.",
+      "sources": [
+        "Studio room 4 is quiet.",
+        "Studio room 4 is bookable.",
+        "Studio room 9 is quiet."
+      ],
+      "tokens": [
+        "4",
+        "4",
+        "9"
+      ],
+      "support": [
+        [
+          0,
+          1
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        0,
+        1
+      ],
+      "expected": "supported",
+      "literal": "captured"
+    },
+    {
+      "id": "h4",
+      "split": "holdout",
+      "family": "planetarium",
+      "claim": "Planetarium slot 6 is both wheelchair accessible and subtitled.",
+      "sources": [
+        "Planetarium slot 6 is wheelchair accessible.",
+        "Planetarium slot 6 is subtitled."
+      ],
+      "tokens": [
+        "6",
+        "6"
+      ],
+      "support": [
+        [
+          0,
+          1
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        0
+      ],
+      "expected": "unknown",
+      "literal": "captured"
+    },
+    {
+      "id": "h5",
+      "split": "holdout",
+      "family": "theatre",
+      "claim": "Theatre balcony row 5 is open.",
+      "sources": [
+        "Theatre balcony row 5 is open.",
+        "Theatre balcony row 5 is closed."
+      ],
+      "tokens": [
+        "5",
+        "5"
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [
+        1
+      ],
+      "selected": [
+        0,
+        1
+      ],
+      "expected": "conflict",
+      "literal": "captured"
+    },
+    {
+      "id": "h6",
+      "split": "holdout",
+      "family": "library",
+      "claim": "The library loan limit is 11.",
+      "sources": [
+        "The library loan limit is 11.",
+        "The library loan limit is instead 13."
+      ],
+      "tokens": [
+        "11",
+        "13"
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [
+        1
+      ],
+      "selected": [
+        0,
+        1
+      ],
+      "expected": "conflict",
+      "literal": "conflict"
+    },
+    {
+      "id": "h7",
+      "split": "holdout",
+      "family": "workshop",
+      "claim": "Workshop fee is 5.",
+      "sources": [
+        "Workshop schedule is still being prepared.",
+        "A separate tool hire costs 5."
+      ],
+      "tokens": [
+        null,
+        "5"
+      ],
+      "support": [],
+      "contradict": [],
+      "selected": [
+        1
+      ],
+      "expected": "unknown",
+      "literal": "captured"
+    },
+    {
+      "id": "h8",
+      "split": "holdout",
+      "family": "hiking",
+      "claim": "The trail notice lists 3 bridges.",
+      "sources": [
+        "Trail notice is not published.",
+        "The visitor map has contour intervals."
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "support": [],
+      "contradict": [],
+      "selected": [],
+      "expected": "unknown",
+      "literal": "unknown"
+    },
+    {
+      "id": "h9",
+      "split": "holdout",
+      "family": "observatory",
+      "claim": "Observatory dome 2 is open on Sundays.",
+      "sources": [
+        "Observatory dome 2 is open on Sundays.",
+        "Observatory dome 2 is closed on Sundays."
+      ],
+      "tokens": [
+        "2",
+        "2"
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "expected": "unknown",
+      "literal": "captured"
+    },
+    {
+      "id": "h10",
+      "split": "holdout",
+      "family": "gallery",
+      "claim": "Gallery ticket price is 14.",
+      "sources": [
+        "Gallery ticket price is 14.",
+        "Gallery ticket price is 14 for this exhibition."
+      ],
+      "tokens": [
+        "14",
+        "14"
+      ],
+      "support": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        0,
+        1
+      ],
+      "expected": "supported",
+      "literal": "captured"
+    },
+    {
+      "id": "h11",
+      "split": "holdout",
+      "family": "market",
+      "claim": "Market stall 17 offers pottery.",
+      "sources": [
+        "Market map lists stall 17.",
+        "Market stall 17 is listed as selling only books."
+      ],
+      "tokens": [
+        "17",
+        "17"
+      ],
+      "support": [],
+      "contradict": [
+        1
+      ],
+      "selected": [
+        1
+      ],
+      "expected": "refuted",
+      "literal": "captured"
+    },
+    {
+      "id": "h12",
+      "split": "holdout",
+      "family": "park",
+      "claim": "Park picnic area 3 is shaded.",
+      "sources": [
+        "Park picnic area 3 is shaded.",
+        "Park picnic area 3 has tables.",
+        "Park picnic area 4 is shaded."
+      ],
+      "tokens": [
+        "3",
+        "3",
+        "4"
+      ],
+      "support": [
+        [
+          0
+        ]
+      ],
+      "contradict": [],
+      "selected": [
+        0,
+        1,
+        1
+      ],
+      "expected": "supported",
+      "literal": "captured"
+    }
+  ]
+}
