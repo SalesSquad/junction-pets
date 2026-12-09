@@ -12,6 +12,35 @@
 | Qualification | V4 strict source-bound gate and 31/31 requirement mutations; calibration threshold 1.01, zero authorized coverage. No live model replacement. |
 | Portfolio knowledge | Existing Knowledge OS projection adapter and exact scope ranker validation; no separate registry. |
 
+### Contiguous citation presence — legacy normalization regression (9 December 2026)
+
+Source owner same canonical Junction Pets, parent
+`f6e5b9924703cca421c63457fc03c124ea5115ed`; standalone remains historical.
+The legacy normalized presence check joined independent highlights, so a
+synthetic fabricated contiguous quote could be accepted as present even
+though neither captured excerpt contained it. The strict exact path already
+requires one actual highlight. This repair applies the legacy's existing
+normalization to each highlight separately; no source acquisition, provider,
+judgment threshold, strict mode, action authority or release changed.
+Normalized presence remains only a first pass, not semantic entailment or a
+verbatim byte-level citation. Fabricated results remain held even when a
+synthetic positive judgment is supplied.
+
+Frozen fixture SHA-256
+`cb5e6d68e6e1f51778c70d7ceff51fffba5084e11737d2cbcf43bdef44b1efe5`, committed
+before implementation. Three development and twelve family-disjoint
+holdout cases, manually authored synthetic public-document text, not
+publisher captures, independent real labels or a model benchmark.
+On exact parent, 7/12 holdout classifications correct, five unsupported
+cross-highlight quotations accepted. Candidate matches 12/12, all five
+valid normalized quotes preserved and all seven negative cases refused;
+the five false presence accepts removed. Existing strict byte matching
+remains stricter than normalized presence. Node 24.22.3 actual focused
+`test/core.test.ts` and `test/citations-contiguous.test.ts`: 15/15, no
+provider calls (existing core uses an injected fixture transport); no full
+root monorepo build, live site or provider parity. No NLI/encoder score
+change. Preserve the 80.85% exposed ContractNLI and negative model receipts.
+
 ### Conflict Intelligence V2 — review-only dossier and applicability classification (5 December 2026)
 
 Base `921f8f1e96e9fa6f09ace89bb573a2c3b3918722`. Extends the existing opt-in cross-source review without changing the existing judge, Council, provider admission or held-claim decision. The direct public research response now retains a separate `conflictDossier` for a terminal contradiction when the exact original and alternate excerpts can be rebound without redaction. Otherwise the dossier is withheld; claims, sources and proposal remain held. Publication dates are descriptive only. No automatic authoritative interval inference or winner selection.
