@@ -9,6 +9,17 @@ const text=(s,n)=>typeof s==="string"&&s.trim().length>0&&s.length<=n;
 const hash=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const fail=m=>{throw new Error(m)};
 const types=new Set(["text","integer","boolean"]);
+// Examine only the adjacent Unicode scalars (at most two UTF-16 units
+// per side). Integer and boolean grammar remains intentionally ASCII.
+// A nearby letter, number, combining mark, connector, or select sign/
+// grouping/decimal punctuation can make a seemingly typed substring
+// only part of a larger token; refuse rather than invent a value.
+const typedNeighbor=/[\p{L}\p{N}\p{M}\p{Pc}.+,\-\u2212\uFF0B\uFF0D\uFE62\uFE63\u066B\u066C\uFF0E\uFF0C]/u;
+function adjacentScalars(text,start,end){
+ const before=Array.from(text.slice(Math.max(0,start-2),start)).at(-1)??"";
+ const after=Array.from(text.slice(end,end+2))[0]??"";
+ return before+after;
+}
 function parse(raw,type){
  if(type==="text"&&text(raw,4000))return raw;
  if(type==="integer"&&/^(?:0|-?[1-9][0-9]*)$/.test(raw)&&Number.isSafeInteger(Number(raw)))return Number(raw);
@@ -59,8 +70,8 @@ export async function projectResearchTable(collection,plan){
      !hash(claim.locator.sourceSha256)||!hash(claim.locator.quoteSha256)||!hash(claim.locator.highlightSha256))fail("invalid claim evidence");
     const raw=claim.data.text.slice(sel.start,sel.end);
     if(!raw.isWellFormed())fail("excerpt splits a Unicode scalar");
-    const type=columns.get(cell.column),before=claim.data.text[sel.start-1]??"",after=claim.data.text[sel.end]??"";
-    if(type!=="text"&&/[\p{L}\p{N}_.+,-]/u.test(before+after))fail("excerpt must be an entire typed token");
+    const type=columns.get(cell.column);
+    if(type!=="text"&&typedNeighbor.test(adjacentScalars(claim.data.text,sel.start,sel.end)))fail("excerpt must be an entire typed token");
     const value=parse(raw,columns.get(cell.column)),key=canonicalJson(value);
     if(!values.has(key))values.set(key,{value,evidence:[]});
     const evidence={taskId:sel.taskId,snapshotDigest:member.snapshotDigest,reference:ref,start:sel.start,end:sel.end,excerptSha256:await sha256Hex(raw)};
