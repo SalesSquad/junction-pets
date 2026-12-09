@@ -115,3 +115,25 @@ test('context GET denies explicit cross-origin signals without requiring an Orig
     assert.equal((await createKnowledgeAppHandler(dependencies())(new Request(contextRequest(), {headers}))).status, 200);
   }
 });
+
+
+test('immutable snapshot coverage cannot be silently upgraded or downgraded by search', async () => {
+  for (const [declared, observed] of [['partial','complete_for_declared_source'],['complete_for_declared_source','partial']]) {
+    const handler=createKnowledgeAppHandler(dependencies({
+      async listDatasets(){return [{...descriptor,coverage:declared}];},
+      async searchDataset(){return {...result,coverage:observed};},
+    }));
+    const response=await handler(searchRequest());
+    assert.equal(response.status,503);
+    const body=await response.json();
+    assert.equal(Object.hasOwn(body,'coverage'),false);
+    assert.equal(Object.hasOwn(body,'items'),false);
+  }
+  const handler=createKnowledgeAppHandler(dependencies({
+    async listDatasets(){return [{...descriptor,coverage:'complete_for_declared_source'}];},
+    async searchDataset(){return {...result,coverage:'complete_for_declared_source'};},
+  }));
+  const response=await handler(searchRequest());
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).coverage,'complete_for_declared_source');
+});

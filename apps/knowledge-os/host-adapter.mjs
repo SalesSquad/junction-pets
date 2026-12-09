@@ -38,10 +38,10 @@ function projectProjection(value, projectId) {
     }),
   };
 }
-function searchProjection(value, selector) {
+function searchProjection(value, selector, descriptor) {
   if (!object(value) || value.projectId !== selector.projectId || value.module !== selector.module || value.digest !== selector.digest ||
       !Array.isArray(value.items) || value.items.length > selector.limit || !Number.isInteger(value.total) || value.total < value.items.length ||
-      typeof value.truncated !== 'boolean' || !['partial', 'complete_for_declared_source'].includes(value.coverage)) throw new Error('Mismatched search projection');
+      typeof value.truncated !== 'boolean' || value.coverage !== descriptor.coverage) throw new Error('Mismatched search projection');
   const items = value.items.map(item => {
     if (!object(item) || !safeText(item.id, 160) || !safeText(item.title, 180) || !safeText(item.summary, 600) ||
         !safeText(item.sourceRef, 1200) || !safeText(item.sourceRevision, 160) || !stamp(item.observedAt)) throw new Error('Invalid search record');
@@ -99,9 +99,10 @@ export function createKnowledgeAppHandler(dependencies = {}) {
       try {
         const scope = {actorId: session.actorId, projectId: selector.projectId};
         const manifest = descriptors(await dependencies.listDatasets(scope), selector.projectId);
-        if (!manifest.some(item => item.module === selector.module && item.digest === selector.digest)) return response({error: 'Snapshot is not declared for this project and module.'}, 409);
+        const descriptor = manifest.find(item => item.module === selector.module && item.digest === selector.digest);
+        if (!descriptor) return response({error: 'Snapshot is not declared for this project and module.'}, 409);
         const result = await dependencies.searchDataset({...selector, actorId: session.actorId});
-        return response(searchProjection(result, selector));
+        return response(searchProjection(result, selector, descriptor));
       } catch {return response({error: 'Snapshot reader unavailable; previous results are not refreshed.'}, 503);}
     }
     return response({error: 'Route not found.'}, 404);

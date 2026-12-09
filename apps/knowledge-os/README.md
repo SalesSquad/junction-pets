@@ -25,7 +25,7 @@ A static preview intentionally cannot read private sources: its missing API is s
 
 The Workspace's existing knowledge reader result shape is retained. The host must bind each reader to the authorized owner and the selected manifest's policy. Unattended Node data access and visitor identity are distinct; do not fabricate an actor from a service token or expose an unauthenticated proxy. Private endpoint URLs and credentials belong in the existing host binding, not this app's public bundle.
 
-The API rejects anonymous access, foreign-origin search, undeclared or mismatched project/module/digest selectors, oversized input and mismatched upstream records. Provider errors return fixed messages. Search results show source evidence and coverage; they do not attest live Graphify execution or a completed cloud migration. Existing Cala/RoundLens source and ownership remain unchanged.
+The API rejects anonymous access, foreign-origin search, undeclared or mismatched project/module/digest selectors, oversized input and mismatched upstream records. The same immutable dataset digest must retain its manifest coverage; if the reader reports a different coverage, the result is unavailable rather than silently upgrading or downgrading the source. Query truncation remains a separate field. Provider errors return fixed messages. Search results show source evidence and coverage; they do not attest live Graphify execution or a completed cloud migration. Existing Cala/RoundLens source and ownership remain unchanged.
 
 ## Focused checks
 
