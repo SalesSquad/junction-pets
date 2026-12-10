@@ -151,3 +151,29 @@ test('search projection preserves explicit incomplete count and unique record id
   const handle = createKnowledgeAppHandler(dependencies({searchDataset: async () => bounded}));
   assert.equal((await handle(searchRequest())).status, 200);
 });
+
+test('search rows require visible source provenance and record identity', async () => {
+  // These are ordinary local metadata omissions, not authentication cases.
+  for (const field of ['id', 'title', 'sourceRef', 'sourceRevision']) {
+    for (const missing of ['', '   ']) {
+      const candidate = {...result, items: [{...result.items[0], [field]: missing}]};
+      const handle = createKnowledgeAppHandler(dependencies({searchDataset: async () => candidate}));
+      const response = await handle(searchRequest());
+      assert.equal(response.status, 503, field + ' is missing');
+    }
+  }
+});
+
+test('source reader retains attributable opaque references and optional summary', async () => {
+  for (const item of [
+    result.items[0],
+    {...result.items[0], summary: '', sourceRef: 'Catalog note: Finnish design', sourceRevision: 'snapshot-2026-11-01'},
+    {...result.items[0], title: 'Lähdeviite', summary: 'Suomenkielinen muistio', sourceRef: 'Muistio: lähdemerkintä'},
+  ]) {
+    const candidate = {...result, items: [item]};
+    const handle = createKnowledgeAppHandler(dependencies({searchDataset: async () => candidate}));
+    const response = await handle(searchRequest());
+    assert.equal(response.status, 200);
+    assert.deepEqual((await response.json()).items, [item]);
+  }
+});
