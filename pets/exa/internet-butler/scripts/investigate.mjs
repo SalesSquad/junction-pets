@@ -7,7 +7,9 @@ import {auditCoverage,auditDelta,importGitInventory,importOpenApi,planAudit} fro
 import {compileAuditRuntime,runAuditRuntime} from '../src/research/auditRuntime.mjs';
 import {importProtocolInventory} from '../src/research/protocolInventory.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(repository-structure|rust-parser|rust-parser-sha256|rust-root|protocol-inventory|protocol|audit-runtime|audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(repository-structure|rust-parser|rust-parser-sha256|rust-root|protocol-inventory|protocol|audit-runtime|audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|readback-parallel|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+if(flags.has('readback-parallel')&&(!flags.has('audit-runtime')&&!flags.has('manifest')||!flags.has('prepare')&&!flags.has('execute')||typeof flags.get('readback-parallel')!=='string'||!/^[1-6]$/.test(flags.get('readback-parallel'))))throw Error('readback parallelism requires explicit execution mode and 1..6 reads');
+const readbackParallelism=Number(flags.get('readback-parallel')??1);
 if(flags.has('profile')&&(!flags.has('compile')||[...flags.keys()].some(k=>!['compile','language','profile'].includes(k))))throw Error('profile requires offline compile');
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
@@ -42,13 +44,13 @@ if(flags.has('repository-structure')||['rust-parser','rust-parser-sha256','rust-
  const capture=importProtocolInventory(flags.get('protocol'),parse(flags.get('protocol-inventory')),flags.get('audit-target'));
  console.log(JSON.stringify({capture,coverage:auditCoverage(capture),delta:flags.has('audit-before')?auditDelta(parse(flags.get('audit-before')),capture):null},null,2));process.exitCode=2;
 }else if(flags.has('audit-runtime')){
- if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['audit-runtime','data-scope','prepare','execute'].includes(k))||flags.has('prepare')&&flags.has('execute')||flags.has('prepare')&&flags.get('prepare')!==true)throw Error('runtime requires explicit public scope and one execution mode');
+ if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['audit-runtime','data-scope','prepare','execute','readback-parallel'].includes(k))||flags.has('prepare')&&flags.has('execute')||flags.has('prepare')&&flags.get('prepare')!==true)throw Error('runtime requires explicit public scope and one execution mode');
  const input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(flags.get('audit-runtime')))),plan=compileAuditRuntime(input);
  if(!flags.has('prepare')&&!flags.has('execute'))console.log(JSON.stringify({...plan,providerCalls:0},null,2));
  else{
   const value=flags.get('execute'),budget=value===undefined?0:typeof value==='string'&&/^(?:[1-9]|1[0-9]|2[0-4])$/.test(value)?Number(value):NaN;
   if(!Number.isInteger(budget)||budget>6+(plan.config.maxRounds-1)*plan.config.maxFollowups)throw Error('explicit bounded runtime advance budget required');
-  const result=await runAuditRuntime(input,taskClient(),{advanceBudget:budget});console.log(JSON.stringify(result,null,2));
+  const result=await runAuditRuntime(input,taskClient(),{advanceBudget:budget,readbackParallelism});console.log(JSON.stringify(result,null,2));
   process.exitCode=2;
  }
 }else if(flags.has('audit-source')||flags.has('source-identity')){
@@ -94,6 +96,6 @@ else if(flags.has('compile')){
   const value=flags.get('execute'),budget=value===undefined?0:typeof value==='string'&&/^[1-6]$/.test(value)?Number(value):NaN;
   if(!Number.isInteger(budget)||budget>plan.tasks.length)throw Error('explicit --execute=1..6 bounded by facets required');
   const call=taskClient();
-  const result=await runInvestigation(input,call,{advanceBudget:budget});console.log(JSON.stringify(result,null,2));if(result.reviewStatus!=='facet_evidence_ready')process.exitCode=2;
+  const result=await runInvestigation(input,call,{advanceBudget:budget,readbackParallelism});console.log(JSON.stringify(result,null,2));if(result.reviewStatus!=='facet_evidence_ready')process.exitCode=2;
  }
 }

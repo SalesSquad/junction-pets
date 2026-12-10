@@ -46,13 +46,14 @@ async function exportRound(result,call){
 /** Explicit per-invocation budget. The same config reconstructs stable round
  * task IDs after interruption. Unknown jobs are never automatically resumed.
  */
-export async function runAuditRuntime(input,taskCall,{advanceBudget=0}={}){
+export async function runAuditRuntime(input,taskCall,{advanceBudget=0,readbackParallelism=1}={}){
  const plan=compileAuditRuntime(input),{config}=plan;
  need(typeof taskCall==='function'&&int(advanceBudget,0,6+(config.maxRounds-1)*config.maxFollowups),'invalid runtime attempt budget');
+ need(int(readbackParallelism,1,6),'invalid runtime readback parallelism');
  const hosts=new Set(config.allowedHosts),scheduled=new Set([config.target]),frontier=new Set(),versions=new Map(),rounds=[],observedFollowups=new Set();
  let used=0,reason='round_limit',manifest=plan.initial.manifest,roundUrls=[];
  for(let round=0;round<config.maxRounds;round++){
-  const result=await runInvestigation(manifest,taskCall,{advanceBudget:Math.min(advanceBudget-used,manifest.facets.length),maxSources:16,maxBytes:262144});
+  const result=await runInvestigation(manifest,taskCall,{advanceBudget:Math.min(advanceBudget-used,manifest.facets.length),maxSources:16,maxBytes:262144,readbackParallelism});
   used+=result.advanceAttempts;const refs=[];let excluded=0;
   for(const entry of result.observedSourceRefs){
    const url=scopedUrl(entry.url,hosts);if(!url||!hex(entry.sourceSha256)){excluded++;continue;}
@@ -75,5 +76,5 @@ export async function runAuditRuntime(input,taskCall,{advanceBudget=0}={}){
   const urls=sorted(frontier).slice(0,config.maxFollowups);for(const url of urls){frontier.delete(url);scheduled.add(url);}
   roundUrls=urls;manifest=followup(plan,urls,round+1);
  }
- return {schema:'butler.audit-runtime-result/v1',runtimeId:plan.runtimeId,stopReason:reason,rounds,...projectRuntimeCoverage(plan,rounds),frontier:sorted(frontier),scheduled:sorted(scheduled),observedFollowups:sorted(observedFollowups),pendingFollowups:sorted([...scheduled].filter(u=>u!==config.target&&!observedFollowups.has(u))),advanceBudget,advanceAttempts:used,authority:'advisory-only',humanReviewRequired:true,exhaustiveCoverageVerified:false,sourceTruthVerified:false,trainingEligible:false,publicationEligible:false,externalActionExecuted:false};
+ return {schema:'butler.audit-runtime-result/v1',runtimeId:plan.runtimeId,stopReason:reason,rounds,...projectRuntimeCoverage(plan,rounds),frontier:sorted(frontier),scheduled:sorted(scheduled),observedFollowups:sorted(observedFollowups),pendingFollowups:sorted([...scheduled].filter(u=>u!==config.target&&!observedFollowups.has(u))),advanceBudget,advanceAttempts:used,...(readbackParallelism===1?{}:{readbackParallelism}),authority:'advisory-only',humanReviewRequired:true,exhaustiveCoverageVerified:false,sourceTruthVerified:false,trainingEligible:false,publicationEligible:false,externalActionExecuted:false};
 }

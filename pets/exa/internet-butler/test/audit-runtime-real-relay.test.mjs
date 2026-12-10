@@ -12,14 +12,15 @@ import {restoreDataset} from '../../../../services/evidence-kit/src/dataset.mjs'
 const token='synthetic-tasks-test-token-000000000000';
 const target='https://example.com/',a=target+'a',b=target+'b';
 const cli=fileURLToPath(new URL('../scripts/investigate.mjs',import.meta.url));
-function fixture(){
- let searches=0,judges=0,unavailable=false;
+function fixture({delayMs=0}={}){
+ let searches=0,judges=0,unavailable=false,active=0,peak=0;
  const research=createPublicResearch({token,health:{exa:true,typesafe:true,writer:false},fetchRelay:async(path,init)=>{
   const body=JSON.parse(init.body);
   if(path==='/api/exa/search'){
-   searches++;if(unavailable)return new Response('',{status:503});
+   searches++;active++;peak=Math.max(peak,active);
+   try{if(delayMs)await new Promise(r=>setTimeout(r,delayMs));if(unavailable)return new Response('',{status:503});
    const q=body.query,url=q.includes('about this URL: '+a+'.')?b:q.includes('about this URL: '+b+'.')?target:a;
-   return Response.json({results:[{id:'fixture',url,title:'Museum hours',highlights:['The museum opens at 10 AM every weekday.']}]});
+   return Response.json({results:[{id:'fixture',url,title:'Museum hours',highlights:['The museum opens at 10 AM every weekday.']}]});}finally{active--;}
   }
   assert.equal(path,'/api/typesafe/judge');judges++;
   const answers={};
@@ -32,24 +33,25 @@ function fixture(){
   }
   return Response.json({answers});
  }});
- return {research,counts:()=>({searches,judges}),fail:()=>{unavailable=true;}};
+ return {research,counts:()=>({searches,judges}),peak:()=>peak,fail:()=>{unavailable=true;}};
 }
-async function open(path,f){
+async function open(path,f,{delayReads=false}={}){
+ let activeReads=0,readPeak=0;
  const task=createResearchTasks({research:f.research,path,clock:()=>Date.parse('2026-12-03T08:00:00Z'),leaseMs:1000});
  // Test-only HTTP adapter; all task transitions and evidence use product code.
  const server=createServer(async(req,res)=>{
   const send=(status,body)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(body));};
   if(req.method!=='POST'||req.url!=='/api/agent/tasks')return send(404,{});
   const denied=task.admit(req);if(denied)return send(denied.status,denied.body);
-  try{let raw='';for await(const chunk of req)raw+=chunk;const r=await task.run(req,JSON.parse(raw));send(r.status,r.body);}catch(e){send(500,{error:String(e)});}
+  try{let raw='';for await(const chunk of req)raw+=chunk;const input=JSON.parse(raw),reading=input.op==='get'||input.op==='verify';if(reading){activeReads++;readPeak=Math.max(readPeak,activeReads);}try{if(reading&&delayReads)await new Promise(r=>setTimeout(r,15));const r=await task.run(req,input);send(r.status,r.body);}finally{if(reading)activeReads--;}}catch(e){send(500,{error:String(e)});}
  });
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const port=server.address().port;
  const call=async input=>{const r=await fetch('http://127.0.0.1:'+port+'/api/agent/tasks',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(input)});const body=await r.json();assert.equal(r.status,200,JSON.stringify(body));return body;};
- return {port,call,close:async()=>{await new Promise(resolve=>server.close(resolve));task.close();}};
+ return {port,call,readPeak:()=>readPeak,close:async()=>{await new Promise(resolve=>server.close(resolve));task.close();}};
 }
-function run(port,config,budget){return new Promise((resolve,reject)=>{
- const p=spawn(process.execPath,[cli,'--audit-runtime='+config,'--data-scope=public',...(budget===0?['--prepare']:['--execute='+budget])],{env:{...process.env,BUTLER_PUBLIC_RESEARCH_TOKEN:token,RELAY_PORT:String(port)},stdio:['ignore','pipe','pipe']});let out='',err='';p.stdout.on('data',x=>out+=x);p.stderr.on('data',x=>err+=x);p.on('error',reject);p.on('close',code=>{try{assert.equal(code,2,err);resolve(JSON.parse(out));}catch(e){reject(e);}});
+function run(port,config,budget,parallel=1){return new Promise((resolve,reject)=>{
+ const p=spawn(process.execPath,[cli,'--audit-runtime='+config,'--data-scope=public',...(budget===0?['--prepare']:['--execute='+budget]),'--readback-parallel='+parallel],{env:{...process.env,BUTLER_PUBLIC_RESEARCH_TOKEN:token,RELAY_PORT:String(port)},stdio:['ignore','pipe','pipe']});let out='',err='';p.stdout.on('data',x=>out+=x);p.stderr.on('data',x=>err+=x);p.on('error',reject);p.on('close',code=>{try{assert.equal(code,2,err);resolve(JSON.parse(out));}catch(e){reject(e);}});
 });}
 const config={schema:'butler.audit-runtime/v1',dataScope:'public',target,cycle:'real-fixture-v1',allowedHosts:['example.com'],maxRounds:3,maxFollowups:2,ttlMinutes:60};
 test('actual durable tasks, Council and Evidence Kit across CLI restarts; injected provider only',async()=>{
@@ -76,5 +78,15 @@ test('actual task service stops failed provider attempt and does not auto-resume
   writeFileSync(file,JSON.stringify(config));f.fail();service=await open(db,f);
   const first=await run(service.port,file,6);assert.equal(first.advanceAttempts,1);assert.equal(first.stopReason,'uncertain_or_review_required');const counts=f.counts();assert.equal(counts.searches,1);await service.close();service=null;
   service=await open(db,f);const second=await run(service.port,file,6);assert.equal(second.advanceAttempts,0);assert.equal(second.stopReason,first.stopReason);assert.deepEqual(f.counts(),counts);assert.equal(second.rounds.flatMap(r=>r.exports).length,0);
+ }finally{if(service)await service.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('actual durable tasks parallelize readback and preserve the single-provider guard across restart',async()=>{
+ const dir=mkdtempSync(join(realpathSync(tmpdir()),'butler-real-parallel-')),db=join(dir,'tasks.sqlite'),file=join(dir,'config.json'),f=fixture({delayMs:35});let service;
+ try{
+  writeFileSync(file,JSON.stringify(config));service=await open(db,f,{delayReads:true});const first=await run(service.port,file,3,3);assert.equal(first.advanceAttempts,3);assert.equal(first.readbackParallelism,3);assert.equal(service.readPeak(),3);assert.equal(f.peak(),1);assert.equal(f.counts().searches,3);await service.close();service=null;
+  service=await open(db,f,{delayReads:true});const second=await run(service.port,file,7,3);assert.equal(second.advanceAttempts,5);assert.equal(second.stopReason,'observed_frontier_exhausted');assert.equal(f.counts().searches,8);assert.equal(f.peak(),1);assert.equal(service.readPeak(),3);const jobs=await service.call({op:'list',after:null,limit:50});assert.equal(jobs.jobs.length,8);for(const j of jobs.jobs){const v=await service.call({op:'get',id:j.id});assert.equal(v.attempts,1);assert.equal(v.state,'completed');}
+  const counts=f.counts();await service.close();service=null;
+  service=await open(db,f);const third=await run(service.port,file,0,2);assert.equal(third.advanceAttempts,0);assert.deepEqual(f.counts(),counts);assert.deepEqual(third.auditCapture,second.auditCapture);assert.deepEqual(third.rounds.map(r=>r.exports),second.rounds.map(r=>r.exports));
  }finally{if(service)await service.close();rmSync(dir,{recursive:true,force:true});}
 });
