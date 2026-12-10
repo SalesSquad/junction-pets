@@ -101,3 +101,13 @@ test('exhaustive receipt-state delta oracle: 81920 comparisons over all four-nod
   }
  }assert.equal(cases,81920);
 });
+
+test('budget boundary prepares next round without dispatch; zero budget reconstructs pending tasks',async()=>{
+ const a='https://docs.example.com/a',b='https://docs.example.com/b';
+ const f=fixture({answer:q=>urlIn(q)?[[urlIn(q),h]]:[[a,h],[b,h]]});
+ const r=await runAuditRuntime(config,f.call,{advanceBudget:6});
+ assert.equal(r.stopReason,'budget_exhausted');assert.equal(r.advanceAttempts,6);assert.equal(r.rounds.length,2);assert.equal(f.db.size,8);assert.deepEqual(r.pendingFollowups,[a,b]);assert.deepEqual(r.observedFollowups,[]);assert.equal(f.advances(),6);
+ const replay=await runAuditRuntime(config,f.call,{advanceBudget:0});
+ assert.equal(replay.advanceAttempts,0);assert.equal(f.advances(),6);assert.equal(f.db.size,8);assert.deepEqual(replay.pendingFollowups,r.pendingFollowups);assert.equal(replay.coverage.captureSha256,r.coverage.captureSha256);
+ const done=await runAuditRuntime(config,f.call,{advanceBudget:2});assert.equal(done.advanceAttempts,2);assert.deepEqual(done.observedFollowups,[a,b]);assert.equal(done.stopReason,'observed_frontier_exhausted');
+});

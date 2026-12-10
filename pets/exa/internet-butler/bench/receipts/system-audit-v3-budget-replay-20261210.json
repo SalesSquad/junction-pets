@@ -1,0 +1,36 @@
+{
+  "schema": "butler.system-audit-v3-budget-replay-qualification/v1",
+  "base": "332200a59986ad9cfa58dcc43539eeca70be61c3",
+  "sourceBlobs": {
+    "src/research/auditRuntime.mjs": "cd54035d326700aa6ad2e19da723b0acee7dca71",
+    "test/audit-runtime-oracle.test.mjs": "f9bee9bef2ec4d83c0ae99cc4e39e891aa1d6154",
+    "test/audit-runtime-persistence.test.mjs": "034e97a220aad9f5753760123c5eb06dc97e2016",
+    "test/audit-runtime.test.mjs": "587fa580f247fb3aadd61e642fe9627f24f30c3e"
+  },
+  "baseline": {
+    "failed": 2,
+    "passed": 0,
+    "logSha256": "de94ea73d1042dd59dfbfcb5b265cca4c81aa1ddf1dd63bbec7ac41a2f7382a7"
+  },
+  "candidate": {
+    "command": "node --test test/*.test.mjs",
+    "scope": "focused scratch source and ten existing/new test files, not entire monorepo",
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "6b26193624b02f9c839f8b7d47d7a242227a5b88a4975835032d0f3357139c86",
+    "runtimeReplayGraphs": 1024,
+    "providerCalls": 0,
+    "persistenceFixture": "actual local HTTP/SQLite protocol fixture; not product relay"
+  },
+  "toolchain": {
+    "node": "22.16.0",
+    "rust": "1.100.1 restored separately from Nexus original artifact",
+    "rustArchiveSha256": "95f28ed580d4aa686625eb5813276f71e1c2f32e1a1a449c11f3dcb51260495b"
+  },
+  "limitations": [
+    "UpCloud execution connector not available; isolated Chat Linux used.",
+    "No live provider, production relay, deployment or full product tests.",
+    "Rust restored but not used by this existing Node runtime regression."
+  ]
+}

@@ -69,7 +69,9 @@ export async function runAuditRuntime(input,taskCall,{advanceBudget=0}={}){
   for(const url of roundUrls)observedFollowups.add(url);
   if(!frontier.size){reason='observed_frontier_exhausted';break;}
   if(round+1===config.maxRounds){reason='round_limit';break;}
-  if(used===advanceBudget){reason='budget_exhausted';break;}
+  // Advance budget limits provider attempts, not idempotent task readback.
+  // Reconstruct already completed rounds even at zero budget; any new
+  // queued tasks remain unadvanced and the next iteration stops safely.
   const urls=sorted(frontier).slice(0,config.maxFollowups);for(const url of urls){frontier.delete(url);scheduled.add(url);}
   roundUrls=urls;manifest=followup(plan,urls,round+1);
  }

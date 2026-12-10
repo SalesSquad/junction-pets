@@ -45,7 +45,7 @@ async function open(path){
  return {port:server.address().port,count:()=>db.prepare('SELECT count(*) AS n FROM attempts').get().n,close:async()=>{await new Promise(resolve=>server.close(resolve));db.close();}};
 }
 function run(port,config,budget){return new Promise((resolve,reject)=>{
- const p=spawn(process.execPath,[cli,'--audit-runtime='+config,'--data-scope=public','--execute='+budget],{env:{...process.env,BUTLER_PUBLIC_RESEARCH_TOKEN:token,RELAY_PORT:String(port)},stdio:['ignore','pipe','pipe']});let out='',err='';p.stdout.on('data',x=>out+=x);p.stderr.on('data',x=>err+=x);p.on('error',reject);p.on('close',code=>{try{assert.equal(code,2,err);resolve(JSON.parse(out));}catch(e){reject(e);}});
+ const p=spawn(process.execPath,[cli,'--audit-runtime='+config,'--data-scope=public',...(budget===0?['--prepare']:['--execute='+budget])],{env:{...process.env,BUTLER_PUBLIC_RESEARCH_TOKEN:token,RELAY_PORT:String(port)},stdio:['ignore','pipe','pipe']});let out='',err='';p.stdout.on('data',x=>out+=x);p.stderr.on('data',x=>err+=x);p.on('error',reject);p.on('close',code=>{try{assert.equal(code,2,err);resolve(JSON.parse(out));}catch(e){reject(e);}});
 });}
 test('real loopback HTTP and SQLite fixture across three separate CLI processes',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'butler-runtime-sqlite-')),path=join(dir,'fixture.sqlite'),config=join(dir,'config.json');let service;
@@ -53,6 +53,6 @@ test('real loopback HTTP and SQLite fixture across three separate CLI processes'
   writeFileSync(config,JSON.stringify({schema:'butler.audit-runtime/v1',dataScope:'public',target,cycle:'fixture-v1',allowedHosts:['example.com'],maxRounds:3,maxFollowups:2,ttlMinutes:60}));
   service=await open(path);const first=await run(service.port,config,3);assert.equal(first.advanceAttempts,3);assert.equal(service.count(),3);await service.close();service=null;
   service=await open(path);const second=await run(service.port,config,7);assert.equal(second.advanceAttempts,5);assert.equal(service.count(),8);assert.equal(second.runtimeId,first.runtimeId);assert.deepEqual(second.observedFollowups,[a,b]);assert.equal(second.stopReason,'observed_frontier_exhausted');await service.close();service=null;
-  service=await open(path);const third=await run(service.port,config,10);assert.equal(third.advanceAttempts,0);assert.equal(service.count(),8);assert.deepEqual(third.rounds.map(x=>x.missionId),second.rounds.map(x=>x.missionId));assert.equal(third.trainingEligible,false);
+  service=await open(path);const third=await run(service.port,config,0);assert.equal(third.advanceAttempts,0);assert.equal(service.count(),8);assert.equal(third.stopReason,second.stopReason);assert.deepEqual(third.observedFollowups,second.observedFollowups);assert.deepEqual(third.rounds.map(x=>x.missionId),second.rounds.map(x=>x.missionId));assert.equal(third.trainingEligible,false);
  }finally{if(service)await service.close();rmSync(dir,{recursive:true,force:true});}
 });

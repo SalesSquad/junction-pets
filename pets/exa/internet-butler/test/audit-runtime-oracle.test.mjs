@@ -29,7 +29,7 @@ test('1024 exhaustive recursive discovery cases and graph projection match indep
    return structuredClone(j);
   };
   const r=await runAuditRuntime(config,call,{advanceBudget:9});assert.equal(r.stopReason,'observed_frontier_exhausted');assert.deepEqual(r.observedFollowups,[...reach].sort().map(i=>urls[i]));assert.equal(advances,6+reach.size);assert.equal(r.coverage.frontier.length,0);assert.equal(r.coverage.unreachable.length,0);assert.equal(r.coverage.reportedFacetMask,0);assert.equal(r.exhaustiveCoverageVerified,false);assert.equal(r.auditCapture.nodes.filter(n=>n.scope==='sources').length,reach.size);
-  const rerun=await runAuditRuntime(config,call,{advanceBudget:9});assert.equal(rerun.advanceAttempts,0);assert.equal(rerun.coverage.captureSha256,r.coverage.captureSha256);assert.deepEqual(auditDelta(r.auditCapture,rerun.auditCapture).impacted,[]);comparisons++;
+  const rerun=await runAuditRuntime(config,call,{advanceBudget:0});assert.equal(rerun.advanceAttempts,0);assert.equal(rerun.stopReason,r.stopReason);assert.deepEqual(rerun.observedFollowups,r.observedFollowups);assert.equal(rerun.coverage.captureSha256,r.coverage.captureSha256);assert.deepEqual(auditDelta(r.auditCapture,rerun.auditCapture).impacted,[]);comparisons++;
  }
  assert.equal(comparisons,1024);
 });
