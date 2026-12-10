@@ -3,8 +3,9 @@ import { readFileSync,statSync,openSync,fstatSync,readSync,closeSync,constants }
 import {compileInvestigation,normalizeInvestigation,runInvestigation} from '../src/research/investigation.mjs';
 import {importOpenAISearchCapture,MAX_CAPTURE_BYTES} from '../src/research/openai-discovery.mjs';
 import {compareSearchCaptures} from '../src/research/search-comparison.mjs';
+import {auditCoverage,auditDelta,importGitInventory,importOpenApi,planAudit} from '../src/research/auditCoverage.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
 if(flags.has('profile')&&(!flags.has('compile')||[...flags.keys()].some(k=>!['compile','language','profile'].includes(k))))throw Error('profile requires offline compile');
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
@@ -19,7 +20,19 @@ function readCapture(path){
   return bytes;
  } finally { closeSync(fd); }
 }
-if(flags.has('conflict-dossier')){
+if(flags.has('audit-source')||flags.has('source-identity')){
+ if(flags.get('data-scope')!=='public'||flags.size!==3||!flags.has('audit-source')||!flags.has('source-identity'))throw Error('source structure requires explicit public offline inputs');
+ const {inspectTypeScriptSource}=await import('../src/research/sourceStructure.mjs');const imported=await import('typescript');
+ const result=inspectTypeScriptSource(readCapture(flags.get('audit-source')),JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(flags.get('source-identity')))),imported.default??imported);
+ console.log(JSON.stringify(result,null,2));if(result.status!=='parsed')process.exitCode=2;
+}else if(['audit-capture','git-inventory','openapi-inventory','audit-target','audit-before','audit-assumptions'].some(k=>flags.has(k))){
+ const keys=['audit-capture','git-inventory','openapi-inventory','audit-target','audit-before','audit-assumptions','data-scope'];
+ if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!keys.includes(k))||['audit-capture','git-inventory','openapi-inventory'].filter(k=>flags.has(k)).length!==1||(!flags.has('audit-capture'))!==flags.has('audit-target'))throw Error('audit requires explicit public offline inputs');
+ const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
+ const input=flags.has('git-inventory')?importGitInventory(parse(flags.get('git-inventory')),flags.get('audit-target')):flags.has('openapi-inventory')?importOpenApi(parse(flags.get('openapi-inventory')),flags.get('audit-target')):parse(flags.get('audit-capture'));
+ const result={coverage:auditCoverage(input),delta:flags.has('audit-before')?auditDelta(parse(flags.get('audit-before')),input):null,plan:flags.has('audit-assumptions')?planAudit(input,parse(flags.get('audit-assumptions'))):null};
+ console.log(JSON.stringify(result,null,2));if(!result.coverage.declaredReviewComplete)process.exitCode=2;
+}else if(flags.has('conflict-dossier')){
  if(flags.size!==(flags.has('official-version-capture')?4:3)+(flags.has('provision-review')?1:0)||flags.has('provision-review')&&!flags.has('official-version-capture')||!flags.has('reviewed-applicability')||flags.get('data-scope')!=='public')throw Error('conflict classification requires public offline inputs');
  const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
  const dossier=parse(flags.get('conflict-dossier')),review=parse(flags.get('reviewed-applicability'));
