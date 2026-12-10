@@ -43,7 +43,7 @@ export function auditDelta(before,after){
  const old=new Map(a.nodes.map(n=>[n.id,n])),next=new Map(b.nodes.map(n=>[n.id,n]));
  const shape=n=>JSON.stringify([n.scope,n.digest,n.links]);
  const added=b.nodes.filter(n=>!old.has(n.id)).map(n=>n.id),removed=a.nodes.filter(n=>!next.has(n.id)).map(n=>n.id),changed=b.nodes.filter(n=>old.has(n.id)&&shape(n)!==shape(old.get(n.id))).map(n=>n.id);
- const reviewChanged=b.nodes.filter(n=>old.has(n.id)&&n.review!==null&&JSON.stringify(n.review)!==JSON.stringify(old.get(n.id).review)).map(n=>n.id);
+ const reviewChanged=b.nodes.filter(n=>old.has(n.id)&&JSON.stringify(n.review)!==JSON.stringify(old.get(n.id).review)).map(n=>n.id);
  const oldScopes=new Map(a.scopes.map(s=>[s.id,JSON.stringify([s.facet,s.kind,s.expected])])),newScopes=new Map(b.scopes.map(s=>[s.id,JSON.stringify([s.facet,s.kind,s.expected])]));
  const scopeChanged=sorted(new Set([...oldScopes.keys(),...newScopes.keys()].filter(k=>oldScopes.get(k)!==newScopes.get(k))));
  const reverse=new Map();for(const n of [...a.nodes,...b.nodes])for(const x of n.links){const v=reverse.get(x)||new Set();v.add(n.id);reverse.set(x,v);}
@@ -51,7 +51,7 @@ export function auditDelta(before,after){
  for(let i=0;i<queue.length;i++)for(const p of reverse.get(queue[i])||[])if(!impact.has(p)){impact.add(p);queue.push(p);}
  const impacted=b.nodes.filter(n=>impact.has(n.id)).map(n=>n.id),unchanged=b.nodes.filter(n=>old.has(n.id)&&!impact.has(n.id)).map(n=>n.id);
  const priorUnreachable=new Set(auditCoverage(a).unreachable),newUnreachable=new Set(auditCoverage(b).unreachable);
- const reuseCandidates=unchanged.filter(id=>old.get(id).review?.status==='reviewed'&&!priorUnreachable.has(id)&&!newUnreachable.has(id)&&(next.get(id).review===null||JSON.stringify(next.get(id).review)===JSON.stringify(old.get(id).review)));
+ const reuseCandidates=unchanged.filter(id=>old.get(id).review?.status==='reviewed'&&!priorUnreachable.has(id)&&!newUnreachable.has(id)&&JSON.stringify(next.get(id).review)===JSON.stringify(old.get(id).review));
  return {schema:'butler.audit-delta/v2',target:b.target,beforeSha256:digest(a),afterSha256:digest(b),added,removed,changed,reviewChanged,scopeChanged,impacted,unchanged,reuseCandidates,reviewReuseAuthorized:false,externalActionExecuted:false};
 }
 /** Import the existing Knowledge Ledger Git-tree inventory without promoting metadata to content evidence. */

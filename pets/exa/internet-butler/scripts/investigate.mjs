@@ -4,8 +4,9 @@ import {compileInvestigation,normalizeInvestigation,runInvestigation} from '../s
 import {importOpenAISearchCapture,MAX_CAPTURE_BYTES} from '../src/research/openai-discovery.mjs';
 import {compareSearchCaptures} from '../src/research/search-comparison.mjs';
 import {auditCoverage,auditDelta,importGitInventory,importOpenApi,planAudit} from '../src/research/auditCoverage.mjs';
+import {compileAuditRuntime,runAuditRuntime} from '../src/research/auditRuntime.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(audit-runtime|audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
 if(flags.has('profile')&&(!flags.has('compile')||[...flags.keys()].some(k=>!['compile','language','profile'].includes(k))))throw Error('profile requires offline compile');
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
@@ -20,7 +21,22 @@ function readCapture(path){
   return bytes;
  } finally { closeSync(fd); }
 }
-if(flags.has('audit-source')||flags.has('source-identity')){
+function taskClient(){
+ const token=process.env.BUTLER_PUBLIC_RESEARCH_TOKEN,port=Number(process.env.RELAY_PORT??8787);
+ if(typeof token!=='string'||!/^[A-Za-z0-9_.~-]{32,256}$/.test(token)||!Number.isInteger(port)||port<1||port>65535)throw Error('existing authorized local task-service configuration required');
+ return async b=>{const r=await fetch('http://127.0.0.1:'+port+'/api/agent/tasks',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(b),redirect:'error',signal:AbortSignal.timeout(b.op==='advance'?540000:10000)});if(!r.ok)throw Error('task service HTTP '+r.status);return r.json();};
+}
+if(flags.has('audit-runtime')){
+ if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['audit-runtime','data-scope','prepare','execute'].includes(k))||flags.has('prepare')&&flags.has('execute')||flags.has('prepare')&&flags.get('prepare')!==true)throw Error('runtime requires explicit public scope and one execution mode');
+ const input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(flags.get('audit-runtime')))),plan=compileAuditRuntime(input);
+ if(!flags.has('prepare')&&!flags.has('execute'))console.log(JSON.stringify({...plan,providerCalls:0},null,2));
+ else{
+  const value=flags.get('execute'),budget=value===undefined?0:typeof value==='string'&&/^(?:[1-9]|1[0-9]|2[0-4])$/.test(value)?Number(value):NaN;
+  if(!Number.isInteger(budget)||budget>6+(plan.config.maxRounds-1)*plan.config.maxFollowups)throw Error('explicit bounded runtime advance budget required');
+  const result=await runAuditRuntime(input,taskClient(),{advanceBudget:budget});console.log(JSON.stringify(result,null,2));
+  process.exitCode=2;
+ }
+}else if(flags.has('audit-source')||flags.has('source-identity')){
  if(flags.get('data-scope')!=='public'||flags.size!==3||!flags.has('audit-source')||!flags.has('source-identity'))throw Error('source structure requires explicit public offline inputs');
  const {inspectTypeScriptSource}=await import('../src/research/sourceStructure.mjs');const imported=await import('typescript');
  const result=inspectTypeScriptSource(readCapture(flags.get('audit-source')),JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(flags.get('source-identity')))),imported.default??imported);
@@ -62,9 +78,7 @@ else if(flags.has('compile')){
   if(flags.has('prepare')&&flags.has('execute')||flags.has('prepare')&&flags.get('prepare')!==true)throw Error('choose prepare or explicit execute budget');
   const value=flags.get('execute'),budget=value===undefined?0:typeof value==='string'&&/^[1-6]$/.test(value)?Number(value):NaN;
   if(!Number.isInteger(budget)||budget>plan.tasks.length)throw Error('explicit --execute=1..6 bounded by facets required');
-  const token=process.env.BUTLER_PUBLIC_RESEARCH_TOKEN,port=Number(process.env.RELAY_PORT??8787);
-  if(typeof token!=='string'||!/^[A-Za-z0-9_.~-]{32,256}$/.test(token)||!Number.isInteger(port)||port<1||port>65535)throw Error('existing authorized local task-service configuration required');
-  const call=async b=>{const r=await fetch('http://127.0.0.1:'+port+'/api/agent/tasks',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(b),redirect:'error',signal:AbortSignal.timeout(b.op==='advance'?540000:10000)});if(!r.ok)throw Error('task service HTTP '+r.status);return r.json();};
+  const call=taskClient();
   const result=await runInvestigation(input,call,{advanceBudget:budget});console.log(JSON.stringify(result,null,2));if(result.reviewStatus!=='facet_evidence_ready')process.exitCode=2;
  }
 }

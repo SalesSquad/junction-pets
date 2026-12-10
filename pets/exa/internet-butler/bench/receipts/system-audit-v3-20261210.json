@@ -1,0 +1,67 @@
+{
+  "schema": "butler.system-audit-v3-qualification/v1",
+  "base": "fa41f56374bf5bfb881afadace85cd7e8f97d834",
+  "executor": {
+    "kind": "isolated Chat Linux",
+    "node": "22.16.0",
+    "typescript": "5.8.3",
+    "declaredToolchainQualified": false
+  },
+  "sourceBlobs": {
+    "src/research/auditRuntime.mjs": "44979275d29d0a61526bedb0b19459b378b4f17c",
+    "src/research/investigation.mjs": "2cca044858b3fa5498b65ec891d793eabd8eda4b",
+    "src/research/auditCoverage.mjs": "369449269b79a755a9c3c06c258931dd6f1fb632",
+    "scripts/investigate.mjs": "0caf032146394db739c0afce1146e2d9810816b3",
+    "test/audit-runtime.test.mjs": "8c6bb91cb2f629d5b3c87b4ae55361271ba08350",
+    "test/system-audit.test.mjs": "4439b3ca8a81e7d1c413610a1d4cf6ad8c54c209",
+    "test/audit-coverage.test.mjs": "9c1b89fbf93abac5dec5bcd113b6ccb5c798d929",
+    "test/source-structure.test.mjs": "701ee9effafe148cb2a66e8e071a00d085a881ea"
+  },
+  "tests": {
+    "command": "node --test test/audit-runtime.test.mjs test/system-audit.test.mjs test/audit-coverage.test.mjs test/source-structure.test.mjs",
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 13,
+    "logSha256": "0663651012db9b9798bf64e07e80ac7858e12d53a3c8c8e2899e7ef94b488682",
+    "priorGraphComparisons": 20480,
+    "newReceiptStateComparisons": 81920,
+    "totalComparisons": 102400,
+    "oracleDifferences": 0,
+    "fixtureRestart": {
+      "initialAdvances": 3,
+      "postRestartAdvances": 4,
+      "replayAdvances": 0,
+      "tasks": 7,
+      "exports": 7,
+      "transport": "real loopback HTTP; synthetic persisted JSON fixture, not actual SQLite service"
+    }
+  },
+  "differential": {
+    "baselineBlob": "3f0aa7aa5ff3d445d6f245fbd5283b64b610009a",
+    "cases": 16384,
+    "oldWrong": 16384,
+    "newWrong": 0,
+    "oldUnsafeReuseCandidates": 43618,
+    "newUnsafeReuseCandidates": 0,
+    "outputSha256": "4d7b210f68c3ae543829329d53f0bdd02dddef3708f7f97c0cd5b6d62e794726",
+    "note": "Separate actual baseline/candidate run; withdrawal cases overlap the 81,920 test matrix; not added to distinct comparison total."
+  },
+  "partlyOfflinePlan": {
+    "target": "https://www.partly.com/us",
+    "runtimeId": "3e1010866d96c85cb54c6452679efba27f29126572d121d64f0361401d587f80",
+    "facets": 6,
+    "providerCalls": 0,
+    "executionAuthorized": false
+  },
+  "limitations": [
+    "Conductor UpCloud plugin not discovered; existing local Node runtime used. No new Rust/JS toolchain qualification.",
+    "A concurrently modified scratch directory was not used for final source; verified base copied into a uniquely named isolated directory.",
+    "Actual production research service/Evidence Kit/SQLite and provider execution not tested. No browser actions or parallel workers.",
+    "No new real external research corpus, model training, Factory, Genome, SAMPO or live Knowledge OS integration. Existing V2 functionality retained.",
+    "Open PR #418 owns overlapping CHECKPOINT.md; existing checkpoint left unchanged; evidence recorded in existing bench/receipts."
+  ],
+  "providerCalls": 0,
+  "externalActionExecuted": false,
+  "productionQualified": false
+}

@@ -60,7 +60,7 @@ export function normalizeInvestigation(input){
  const missionId=sha(json(manifest));
  return {manifest,missionId,tasks:facets.map(f=>({facet:f.id,create:{op:'create',requestKey:'inv_'+sha(json([missionId,f.id])).slice(0,60),input:{dataScope:'public',question:f.question},maxRuns:1,intervalMinutes:0,ttlMinutes:manifest.ttlMinutes}}))};
 }
-function validJob(j,s){return obj(j)&&j.schema==='butler.research-task/v1'&&typeof j.id==='string'&&int(j.rev,1,Number.MAX_SAFE_INTEGER)&&j.requestKey===s.requestKey&&j.spec?.input?.dataScope==='public'&&j.spec?.input?.question===s.input.question&&j.spec?.maxRuns===1&&j.spec?.intervalMinutes===0&&j.spec?.ttlMinutes===s.ttlMinutes&&j.externalActionExecuted===false;}
+function validJob(j,s){return obj(j)&&j.schema==='butler.research-task/v1'&&str(j.id,1,128)&&['queued','waiting','running','completed','cancelled','expired','unknown','review_required'].includes(j.state)&&typeof j.expired==='boolean'&&int(j.rev,1,Number.MAX_SAFE_INTEGER)&&j.requestKey===s.requestKey&&j.spec?.input?.dataScope==='public'&&j.spec?.input?.question===s.input.question&&j.spec?.maxRuns===1&&j.spec?.intervalMinutes===0&&j.spec?.ttlMinutes===s.ttlMinutes&&j.externalActionExecuted===false;}
 /** Caller is the existing authenticated local task client. It must throw on
  * transport/HTTP errors. Budget counts explicit advance attempts, not provider
  * calls or dollars; all downstream calls retain the existing Council checks.
@@ -76,21 +76,23 @@ export async function runInvestigation(input,taskCall,{advanceBudget=0,maxSource
   try{
    const created=await taskCall(t.create);if(!validJob(created,t.create))throw Error('task identity mismatch');
    row.taskId=created.id;
-   let j=await taskCall({op:'get',id:created.id});if(!validJob(j,t.create)||j.id!==created.id)throw Error('task readback mismatch');
+   let j=await taskCall({op:'get',id:created.id});if(!validJob(j,t.create)||j.id!==created.id||j.rev<created.rev)throw Error('task readback mismatch');
    if(j.state==='queued'&&!j.expired&&used<advanceBudget){
-    used++;j=await taskCall({op:'advance',id:j.id,expectedRevision:j.rev});if(!validJob(j,t.create)||j.id!==created.id)throw Error('task advance mismatch');
+    const priorRevision=j.rev;used++;j=await taskCall({op:'advance',id:j.id,expectedRevision:priorRevision});if(!validJob(j,t.create)||j.id!==created.id||j.rev<=priorRevision)throw Error('task advance mismatch');
    }
    row.revision=j.rev;row.status=j.expired?'expired':j.state;
-   if(j.state==='unknown'||j.state==='running'){halt=true;continue;}
+   if(['unknown','running','review_required'].includes(j.state)){halt=true;continue;}
    if(j.expired)continue;
-   if(j.state!=='completed'||!j.observation)continue;
+   if(j.state!=='completed')continue;
+   if(!j.observation)throw Error('completed task missing observation');
    const v=await taskCall({op:'verify',id:j.id});
    if(v.id!==j.id||v.revision!==j.rev||v.observationPresent!==true||v.observationIntegrity!=='verified')throw Error('observation verification mismatch');
    const b=j.observation.body;
-   if(!hex(j.observation.resultDigest)||!hex(j.observation.evidenceDigest)||b?.schema!=='butler.public-research/v1'||b.status!=='research_ready'||b.externalActionExecuted!==false||b.authority!=='advisory-only'||!Array.isArray(b.claims)||!b.claims.length||!Array.isArray(b.sources)||b.sources.length>16)throw Error('invalid verified advisory packet');
-   const found=new Map(b.sources.map(s=>[s.id,s]));const pending=[];
+   if(!hex(j.observation.resultDigest)||!hex(j.observation.evidenceDigest)||b?.schema!=='butler.public-research/v1'||b.status!=='research_ready'||b.externalActionExecuted!==false||b.authority!=='advisory-only'||!Array.isArray(b.claims)||!b.claims.length||b.claims.length>16||!Array.isArray(b.sources)||b.sources.length>16)throw Error('invalid verified advisory packet');
+   if(b.sources.some(s=>!obj(s)||!str(s.id,1,256)||!str(s.url,1,2048)||!hex(s.sourceSha256)))throw Error('invalid source descriptor');
+   const found=new Map(b.sources.map(s=>[s.id,s]));if(found.size!==b.sources.length)throw Error('duplicate source identity');const pending=[];
    for(const [claimIndex,c] of b.claims.entries()){
-    const s=found.get(c.sourceId);if(!s||c.verdict!=='supported'||c.needsReview!==false||!hex(s.sourceSha256)||c.evidence?.sourceSha256!==s.sourceSha256||typeof s.url!=='string')throw Error('unbound claim');
+    const s=found.get(c?.sourceId);if(!s||c.verdict!=='supported'||c.needsReview!==false||!hex(s.sourceSha256)||c.evidence?.sourceSha256!==s.sourceSha256||typeof s.url!=='string')throw Error('unbound claim');
     const key=json([s.url,s.sourceSha256]);pending.push({key,s,ref:{facet:t.facet,taskId:j.id,revision:j.rev,claimIndex,resultDigest:j.observation.resultDigest}});
    }
    for(const {key,s,ref} of pending){const old=sources.get(key)??{id:key,mask:0,source:s,refs:[]};old.mask|=1<<i;old.refs.push(ref);sources.set(key,old);}
@@ -101,5 +103,5 @@ export async function runInvestigation(input,taskCall,{advanceBudget=0,maxSource
  const cover=selectEvidenceCover((1<<plan.tasks.length)-1,items,{maxSources,maxBytes});
  const versions=new Map();for(const s of sources.values()){const u=s.source.url;const set=versions.get(u)??new Set();set.add(s.source.sourceSha256);versions.set(u,set);}
  const captureDrift=[...versions].filter(([,v])=>v.size>1).map(([url,v])=>({url,sourceDigests:[...v].sort()}));
- return {schema:'butler.investigation-result/v1',missionId:plan.missionId,authority:'advisory-only',externalActionExecuted:false,advanceAttempts:used,advanceBudget,facets,reviewStatus:cover.complete&&!captureDrift.length?'facet_evidence_ready':'review_required',coverage:{...cover,meaning:'at least one verified advisory claim per covered facet, not proof of answer completeness or truth'},selectedSources:cover.ids.map(id=>sources.get(id)),captureDrift,unresolved:facets.filter(x=>x.status!=='observed_advisory').map(x=>x.facet)};
+ return {schema:'butler.investigation-result/v1',missionId:plan.missionId,authority:'advisory-only',externalActionExecuted:false,advanceAttempts:used,advanceBudget,facets,reviewStatus:cover.complete&&!captureDrift.length?'facet_evidence_ready':'review_required',coverage:{...cover,meaning:'at least one verified advisory claim per covered facet, not proof of answer completeness or truth'},selectedSources:cover.ids.map(id=>sources.get(id)),observedSourceRefs:[...sources.values()].map(s=>({url:s.source.url,sourceSha256:s.source.sourceSha256,refs:s.refs})),captureDrift,unresolved:facets.filter(x=>x.status!=='observed_advisory').map(x=>x.facet)};
 }
