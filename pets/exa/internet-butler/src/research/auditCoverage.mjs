@@ -73,10 +73,18 @@ export function planAudit(input,assumptions){
  const report=auditCoverage(input);need(object(assumptions)&&assumptions.requiredMask===63&&assumptions.observedMask===report.reportedFacetMask,'planning assumptions do not bind to audit coverage');
  return {...planResearch(assumptions),captureSha256:report.captureSha256,reviewReceiptsAttested:false,executionAuthorized:false};
 }
-/** Inventory JSON OpenAPI 3.0/3.1 paths and component schemas; refs are never fetched. */
+/** Inventory supported OpenAPI 3.0/3.1 components and dependencies; refs are never fetched. */
 export function importOpenApi(spec,target){
  need(object(spec)&&/^3\.[01]\.\d+$/.test(spec.openapi)&&object(spec.paths)&&text(target),'unsupported OpenAPI capture');
- const schemas=spec.components?.schemas??{};need(object(schemas)&&Object.keys(schemas).length<=30000);
+ const groups=['schemas','parameters','requestBodies','responses','headers','securitySchemes'];
+ const declared=spec.components??{};need(object(declared),'invalid OpenAPI components');
+ const components=new Map(groups.map(group=>{
+  const table=Object.hasOwn(declared,group)?declared[group]:{};
+  need(object(table)&&Object.keys(table).length<=30000,'invalid OpenAPI component table');
+  return [group,table];
+ }));
+ const schemas=components.get('schemas');
+ const componentId=(group,name)=>group==='schemas'?'schema:'+name:'component:'+group+':'+name;
  let visited=0;
  function canonical(v,depth=0){
   need(depth<=64&&++visited<=300000,'OpenAPI structure bound');
@@ -86,15 +94,31 @@ export function importOpenApi(spec,target){
  }
  const stable=v=>digest(canonical(v));
  function links(v){
-  const found=new Set(),stack=[v];
-  while(stack.length){const a=stack.pop();if(!a||typeof a!=='object')continue;
-   if(Object.hasOwn(a,'$ref')){const ref=a.$ref;need(text(ref),'invalid OpenAPI reference');const m=ref.match(/^#\/components\/schemas\/([^/]+)$/);const name=m?.[1].replace(/~1/g,'/').replace(/~0/g,'~');found.add(m&&!/~(?![01])/u.test(m[1])&&Object.hasOwn(schemas,name)?'schema:'+name:'unresolved-ref:'+ref);}
+  const found=new Set(),stack=[[v,false]];
+  while(stack.length){const [a,parentResource]=stack.pop();if(!a||typeof a!=='object')continue;
+   const nestedResource=parentResource||(/^3\.1\./.test(spec.openapi)&&Object.hasOwn(a,'$id'));
+   if(Object.hasOwn(a,'$ref')){const ref=a.$ref;need(text(ref),'invalid OpenAPI reference');const m=ref.match(/^#\/components\/([^/]+)\/([^/]+)$/);const name=m?.[2].replace(/~1/g,'/').replace(/~0/g,'~');found.add(!nestedResource&&m&&!/~(?![01])/u.test(m[2])&&components.has(m[1])&&Object.hasOwn(components.get(m[1]),name)?componentId(m[1],name):'unresolved-ref:'+ref);}
    for(const key of ['$dynamicRef','$recursiveRef'])if(Object.hasOwn(a,key)){need(text(a[key]),'invalid dynamic reference');found.add('unresolved-ref:'+a[key]);}
-   for(const v of Object.values(a))if(v&&typeof v==='object')stack.push(v);
+   for(const v of Object.values(a))if(v&&typeof v==='object')stack.push([v,nestedResource]);
   }return sorted(found);
  }
  const root='openapi',nodes=[],rootLinks=[],methods=new Set(['get','put','post','delete','options','head','patch','trace']);let partial=Object.keys(spec.webhooks??{}).length>0;
- for(const [name,value] of Object.entries(schemas)){need(text(name)&&(object(value)||typeof value==='boolean'));const id='schema:'+name;rootLinks.push(id);nodes.push({id,scope:'schemas',digest:stable({version:spec.openapi,dialect:spec.jsonSchemaDialect??null,schema:value}),links:links(value),review:null});}
+ for(const [group,entries] of components)for(const [name,value] of Object.entries(entries)){
+  need(text(name)&&(object(value)||(group==='schemas'&&typeof value==='boolean')),'invalid OpenAPI component');
+  const id=componentId(group,name);rootLinks.push(id);
+  const scope=group==='schemas'?'schemas':'components';
+  const content=group==='schemas'?{version:spec.openapi,dialect:spec.jsonSchemaDialect??null,schema:value}:{version:spec.openapi,group,value};
+  nodes.push({id,scope,digest:stable(content),links:links(value),review:null});
+ }
+ function securityLinks(effective){
+  if(effective===undefined)return [];
+  need(bounded(effective,1000)&&effective.every(object),'invalid OpenAPI security requirements');
+  const schemes=components.get('securitySchemes');
+  return effective.flatMap(requirements=>Object.keys(requirements).map(name=>{
+   need(text(name),'invalid OpenAPI security requirement name');
+   return Object.hasOwn(schemes,name)?componentId('securitySchemes',name):'unresolved-security-scheme:'+name;
+  }));
+ }
  for(const [path,item] of Object.entries(spec.paths)){
   if(path.startsWith('x-'))continue;
   need(path.startsWith('/')&&text(path)&&object(item),'invalid OpenAPI path item');
@@ -102,12 +126,15 @@ export function importOpenApi(spec,target){
   if(Object.hasOwn(item,'$ref')){partial=true;rootLinks.push(...links({$ref:item.$ref}));}
   for(const [method,op] of Object.entries(item))if(methods.has(method)){
    need(object(op),'invalid OpenAPI operation');if(Object.hasOwn(op,'$ref')||Object.keys(op.callbacks??{}).length)partial=true;
-   const id=method.toUpperCase()+' '+path,body={version:spec.openapi,security:spec.security??null,servers:spec.servers??null,shared,operation:op};rootLinks.push(id);nodes.push({id,scope:'operations',digest:stable(body),links:links(body),review:null});
+   const security=Object.hasOwn(op,'security')?op.security:spec.security;
+   const id=method.toUpperCase()+' '+path,body={version:spec.openapi,security:security??null,servers:spec.servers??null,shared,operation:op};
+   rootLinks.push(id);nodes.push({id,scope:'operations',digest:stable(body),links:sorted(new Set([...links(body),...securityLinks(security)])),review:null});
   }
  }
  if(partial)rootLinks.push('unexpanded-openapi-paths-callbacks-or-webhooks');
- for(const name of Object.keys(spec.components??{}))if(name!=='schemas'&&!name.startsWith('x-'))rootLinks.push('unexpanded-component:'+name);
+ for(const name of Object.keys(declared))if(!components.has(name)&&!name.startsWith('x-'))rootLinks.push('unexpanded-component:'+name);
+ const componentCount=nodes.filter(n=>n.scope==='components').length;
  const operationCount=nodes.filter(n=>n.scope==='operations').length;
  nodes.push({id:root,scope:'contract',digest:stable(spec),links:sorted(new Set(rootLinks)),review:null});
- return normalizeAudit({schema:'butler.audit-capture/v2',target,roots:[root],scopes:[{id:'contract',facet:'contracts',kind:'api',expected:1},{id:'operations',facet:'contracts',kind:'api',expected:partial?null:operationCount},{id:'schemas',facet:'contracts',kind:'model',expected:Object.keys(schemas).length}],nodes});
+ return normalizeAudit({schema:'butler.audit-capture/v2',target,roots:[root],scopes:[{id:'contract',facet:'contracts',kind:'api',expected:1},{id:'operations',facet:'contracts',kind:'api',expected:partial?null:operationCount},{id:'schemas',facet:'contracts',kind:'model',expected:Object.keys(schemas).length},...(componentCount?[{id:'components',facet:'contracts',kind:'model',expected:componentCount}]:[])],nodes});
 }
