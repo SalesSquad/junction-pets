@@ -1,0 +1,37 @@
+{
+  "elapsed_s": 12.734,
+  "feature_comparisons": 2816308,
+  "feature_mismatches": 0,
+  "greedy_mismatches": 0,
+  "max_delta_error": 1.4210854715202004e-14,
+  "max_q_error": 1.4210854715202004e-14,
+  "negative_rewards": 26453,
+  "non_tie_mismatches": 0,
+  "schema": "junction.rokoko.native-expected-sarsa-parity/v1",
+  "scope": "original training worlds only; locked dev/cal/test/OOD not evaluated; synthetic 2D; no physical claim",
+  "source_arena_blob": "3f64453144ef38008b42af1e3c10f02022cded74",
+  "source_td_blob": "2a89f5a697acf7d1b4b011bbd236a14154b38665",
+  "source_transport": "verified_training_prefix_fnv32",
+  "stale_successor_observations": 1752,
+  "summary": {
+    "alpha_initial": 0.24,
+    "epsilon_start": 0.36,
+    "gamma": 0.976,
+    "learned_nonzero_weights": 3719,
+    "mean_return": 14.2134,
+    "random_seed": 20261114,
+    "teacher_actions_seen": 0,
+    "train_seed_range": [
+      122000,
+      123023
+    ],
+    "training_method": "reward-driven tile-coded Expected SARSA with potential shaping",
+    "world_success": 463,
+    "world_unsafe": 156,
+    "worlds": 1024
+  },
+  "terminal": 1024,
+  "transitions": 64007,
+  "value_comparisons": 1024112,
+  "weight_count_mismatches": 0
+}
