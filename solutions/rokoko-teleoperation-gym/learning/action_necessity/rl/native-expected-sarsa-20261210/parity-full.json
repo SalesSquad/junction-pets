@@ -1,0 +1,49 @@
+{
+  "elapsed_s": 72.374,
+  "feature_comparisons": 15597604,
+  "feature_mismatches": 0,
+  "greedy_mismatches": 0,
+  "max_delta_error": 2.4868995751603507e-14,
+  "max_q_error": 2.4868995751603507e-14,
+  "negative_rewards": 133498,
+  "non_tie_mismatches": 0,
+  "normal_rust_tests": {
+    "passed": 7,
+    "total": 7
+  },
+  "optimized_rust_tests": {
+    "passed": 7,
+    "total": 7
+  },
+  "original_full_source_git_blob_verified_after_replay": true,
+  "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+  "schema": "junction.rokoko.native-expected-sarsa-parity/v1",
+  "scope": "original training worlds only; locked dev/cal/test/OOD not evaluated; synthetic 2D; no physical claim",
+  "source_arena_blob": "3f64453144ef38008b42af1e3c10f02022cded74",
+  "source_td_blob": "2a89f5a697acf7d1b4b011bbd236a14154b38665",
+  "source_transport": "verified_training_prefix_fnv32",
+  "stale_successor_observations": 10216,
+  "summary": {
+    "alpha_initial": 0.24,
+    "epsilon_start": 0.36,
+    "gamma": 0.976,
+    "learned_nonzero_weights": 3734,
+    "mean_return": 19.5538,
+    "random_seed": 20261114,
+    "teacher_actions_seen": 0,
+    "train_seed_range": [
+      122000,
+      127999
+    ],
+    "training_method": "reward-driven tile-coded Expected SARSA with potential shaping",
+    "world_success": 3516,
+    "world_unsafe": 823,
+    "worlds": 6000
+  },
+  "terminal": 6000,
+  "training_prefix_exact_byte_match_to_full_blob": true,
+  "transitions": 354491,
+  "value_comparisons": 5671856,
+  "wasm_compile": "passed",
+  "weight_count_mismatches": 0
+}
