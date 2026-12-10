@@ -58,3 +58,58 @@ test('OpenAPI inventory retains schema relationships and unresolved references, 
 test('review reuse candidates exclude unreachable or newly blocked observations',()=>{
  const a=capture([node('a',['b'],review),node('b',[],review),node('c',[],review)],['a']);const b=structuredClone(a);b.nodes[1].review={...review,status:'blocked'};assert.deepEqual(auditDelta(a,b).reuseCandidates,[]);assert.deepEqual(auditDelta(a,b).reviewChanged,['b']);b.nodes[0].links=[];assert.deepEqual(auditDelta(a,b).reuseCandidates,[]);
 });
+
+test('OpenAPI component changes invalidate only dependent operations',()=>{
+ const target='public-contract';
+ const before={openapi:'3.1.0',security:[{token:[]}],paths:{
+  '/thing':{get:{parameters:[{$ref:'#/components/parameters/Id'}],responses:{200:{$ref:'#/components/responses/Thing'}}}},
+  '/health':{get:{security:[],responses:{200:{description:'ok'}}}},
+ },components:{
+  schemas:{Thing:{type:'string'}},
+  parameters:{Id:{name:'id',in:'query',schema:{type:'string'}}},
+  headers:{Rate:{schema:{type:'integer'}}},
+  responses:{Thing:{description:'ok',headers:{Rate:{$ref:'#/components/headers/Rate'}},content:{'application/json':{schema:{$ref:'#/components/schemas/Thing'}}}}},
+  securitySchemes:{token:{type:'http',scheme:'bearer'}},
+ }};
+ const initial=importOpenApi(before,target);
+ assert.deepEqual(initial.nodes.find(n=>n.id==='GET /thing').links,['component:parameters:Id','component:responses:Thing','component:securitySchemes:token']);
+ assert.deepEqual(initial.nodes.find(n=>n.id==='GET /health').links,[]);
+ assert.deepEqual(auditCoverage(initial).frontier,[]);
+ for(const [group,name,field,newValue] of [['schemas','Thing','type','number'],['parameters','Id','required',true],['headers','Rate','description','new'],['securitySchemes','token','bearerFormat','JWT']]){
+  const after=structuredClone(before);after.components[group][name][field]=newValue;
+  const delta=auditDelta(initial,importOpenApi(after,target));
+  assert.ok(delta.impacted.includes('GET /thing'),JSON.stringify(delta));
+  assert.ok(delta.unchanged.includes('GET /health'),JSON.stringify(delta));
+  assert.equal(delta.reviewReuseAuthorized,false);
+ }
+});
+test('OpenAPI missing or external components remain unresolved, explicit public operation inherits no auth',()=>{
+ const input={openapi:'3.1.0',security:[{missing:[]}],paths:{
+  '/x':{post:{requestBody:{$ref:'#/components/requestBodies/x~1y~0z'},responses:{200:{$ref:'https://example.com/remote.json'}}}},
+  '/public':{get:{security:[]}},
+ },components:{requestBodies:{'x/y~z':{content:{'application/json':{schema:{$ref:'#/components/schemas/Missing'}}}}}}};
+ const capture=importOpenApi(input,'public-contract');
+ assert.deepEqual(capture.nodes.find(n=>n.id==='GET /public').links,[]);
+ assert.ok(capture.nodes.find(n=>n.id==='POST /x').links.includes('component:requestBodies:x/y~z'));
+ assert.deepEqual(auditCoverage(capture).frontier,[
+  'unresolved-ref:#/components/schemas/Missing',
+  'unresolved-ref:https://example.com/remote.json','unresolved-security-scheme:missing',
+ ]);
+});
+
+test('a change to global auth does not invalidate operations with an explicit override',()=>{
+ const spec={openapi:'3.1.0',security:[{a:[]}],components:{securitySchemes:{a:{type:'http',scheme:'bearer'},b:{type:'http',scheme:'basic'}}},paths:{'/inherits':{get:{}},'/override':{get:{security:[]}}}};
+ const before=importOpenApi(spec,'https://api.example.test');
+ spec.security=[{b:[]}];
+ const after=importOpenApi(spec,'https://api.example.test');
+ const node=(capture,id)=>capture.nodes.find(candidate=>candidate.id===id);
+ assert.notEqual(node(before,'GET /inherits').digest,node(after,'GET /inherits').digest);
+ assert.deepEqual(node(before,'GET /override'),node(after,'GET /override'));
+});
+
+test('schema resource-relative references remain unresolved rather than using document components',()=>{
+ const spec={openapi:'3.1.0',paths:{},components:{schemas:{Target:{},OwnResource:{$id:'own.json',properties:{child:{$ref:'#/components/schemas/Target'}}}}}};
+ const capture=importOpenApi(spec,'https://api.example.test');
+ const nested=capture.nodes.find(node=>node.id==='schema:OwnResource');
+ assert.deepEqual(nested.links,['unresolved-ref:#/components/schemas/Target']);
+});
