@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {compileInvestigation,normalizeInvestigation,runInvestigation} from './investigation.mjs';
 import {candidateUrl} from './openai-discovery.mjs';
+import {projectRuntimeCoverage} from './auditRuntimeCoverage.mjs';
 const exact=(x,k)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===k.split(',').sort().join(',');
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -72,5 +73,5 @@ export async function runAuditRuntime(input,taskCall,{advanceBudget=0}={}){
   const urls=sorted(frontier).slice(0,config.maxFollowups);for(const url of urls){frontier.delete(url);scheduled.add(url);}
   roundUrls=urls;manifest=followup(plan,urls,round+1);
  }
- return {schema:'butler.audit-runtime-result/v1',runtimeId:plan.runtimeId,stopReason:reason,rounds,frontier:sorted(frontier),scheduled:sorted(scheduled),observedFollowups:sorted(observedFollowups),pendingFollowups:sorted([...scheduled].filter(u=>u!==config.target&&!observedFollowups.has(u))),advanceBudget,advanceAttempts:used,authority:'advisory-only',humanReviewRequired:true,exhaustiveCoverageVerified:false,sourceTruthVerified:false,trainingEligible:false,publicationEligible:false,externalActionExecuted:false};
+ return {schema:'butler.audit-runtime-result/v1',runtimeId:plan.runtimeId,stopReason:reason,rounds,...projectRuntimeCoverage(plan,rounds),frontier:sorted(frontier),scheduled:sorted(scheduled),observedFollowups:sorted(observedFollowups),pendingFollowups:sorted([...scheduled].filter(u=>u!==config.target&&!observedFollowups.has(u))),advanceBudget,advanceAttempts:used,authority:'advisory-only',humanReviewRequired:true,exhaustiveCoverageVerified:false,sourceTruthVerified:false,trainingEligible:false,publicationEligible:false,externalActionExecuted:false};
 }

@@ -1,0 +1,62 @@
+{
+  "schema": "butler.system-audit-v3-coverage-qualification/v1",
+  "base": "488be03fa55e68a0f886959d2f1f0c7a98dbf1b0",
+  "executor": {
+    "kind": "isolated Chat Linux",
+    "node": "22.16.0",
+    "typescript": "5.8.3",
+    "declaredToolchainQualified": false
+  },
+  "sourceBlobs": {
+    "src/research/auditRuntime.mjs": "27b7e7ae0489003c21f860f7307a15e86092455c",
+    "src/research/auditRuntimeCoverage.mjs": "d1918a063f605446966c3e697c8701479b4c78b5",
+    "test/audit-runtime-oracle.test.mjs": "52d2240ce9ab01903cf5821c97fef2ba70e25f6b",
+    "test/audit-runtime-sqlite.test.mjs": "99c16877b908ad2d996f14f0ea05a90a565e5b29",
+    "src/research/investigation.mjs": "2cca044858b3fa5498b65ec891d793eabd8eda4b",
+    "src/research/auditCoverage.mjs": "369449269b79a755a9c3c06c258931dd6f1fb632",
+    "src/research/sourceStructure.mjs": "bb96f92b4bed2915bc539d00c1d1aed8023b25ab",
+    "src/research/stochasticPlanner.mjs": "3e7d9a00902e156813ee7e2ce68a737e285c967e",
+    "src/research/openai-discovery.mjs": "0f1b42605206be140f47eb7c7f68fbc0c3ea1326",
+    "src/research/search-comparison.mjs": "afa1505701a7f634406140f5383cf8a828254259",
+    "scripts/investigate.mjs": "0caf032146394db739c0afce1146e2d9810816b3",
+    "test/audit-runtime.test.mjs": "8c6bb91cb2f629d5b3c87b4ae55361271ba08350",
+    "test/system-audit.test.mjs": "4439b3ca8a81e7d1c413610a1d4cf6ad8c54c209",
+    "test/audit-coverage.test.mjs": "9c1b89fbf93abac5dec5bcd113b6ccb5c798d929",
+    "test/source-structure.test.mjs": "701ee9effafe148cb2a66e8e071a00d085a881ea"
+  },
+  "tests": {
+    "command": "node --test test/audit-runtime.test.mjs test/audit-runtime-oracle.test.mjs test/audit-runtime-sqlite.test.mjs test/system-audit.test.mjs test/audit-coverage.test.mjs test/source-structure.test.mjs",
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "logSha256": "5d108ded0f9113cb747ed30754b0219567b2388a17ec3b6508577732e6b2bfac",
+    "existingGraphCoverageCases": 20480,
+    "existingReceiptStateCases": 81920,
+    "newRecursiveCases": 1024,
+    "distinctTotalSyntheticComparisons": 103424,
+    "oracleDifferences": 0,
+    "sqliteFixture": true,
+    "loopbackHttpFixture": true,
+    "cliInvocations": 3,
+    "advanceAttempts": [
+      3,
+      5,
+      0
+    ],
+    "databaseReopens": 2,
+    "finalTaskCount": 8,
+    "finalExports": 8,
+    "finalReplayImpactedNodes": 0
+  },
+  "concurrentIntegration": "Rebased additive graph projection and new tests onto the independently landed 488be03fa55e68a0f886959d2f1f0c7a98dbf1b0 runtime. Preserves stricter URL/host scope, no public internal transfer prompts, receipt withdrawal and revision safeguards; original parallel implementation not landed.",
+  "limitations": [
+    "UpCloud/Nexus execution route unavailable in current session; no Mac fallback.",
+    "The real HTTP/SQLite fixture implements the task contract; actual production research task service, Evidence Kit and live provider path not exercised.",
+    "No new live external corpus, browser execution, new protocol parsers, native Rust compiler, training, direct Factory/Genome/SAMPO/Conductor execution or full product build. No production qualification.",
+    "No independent semantic truth or exhaustive internet coverage; all graph nodes remain unreviewed. Checkpoint shared with PR #418 left untouched."
+  ],
+  "providerCalls": 0,
+  "externalActionExecuted": false,
+  "productionQualified": false
+}
