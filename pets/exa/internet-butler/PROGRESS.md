@@ -32,3 +32,7 @@ Portable advisory planner tested at `4c36e1243f8212479b58116687553bbc6ae717c1`; 
 ## 10 December 2026 — System Audit V3 protocol and persistence follow-up
 
 Preserve canonical recursive runtime and coverage at `2f268471714e96abca62c5dcca4584a8ff4c2982`. Add offline GraphQL, protobuf/gRPC and MCP inventory/delta adapters and an actual loopback HTTP/SQLite fixture with separate CLI processes. Focused 38/38; eight unique fixture attempts, no replay attempts. See [System Audit](docs/SYSTEM-AUDIT.md) and [qualification](bench/receipts/system-audit-v3-protocol-20261210.json). No product relay, external providers, production deployment, model promotion or owned-engine runtime bridge qualified. #418 checkpoint untouched.
+
+## 10 December 2026 — System Audit repository structure follow-up
+
+Parent `b7dba0bda0a1b6b620b9b316b93a9d1b613d4458`. Added source-bound multi-file JS/TS inventory, exact-path dependency edges, missing-source frontier and existing audit delta reuse. Focused 42/42. Actual canonical research subtree: 15 metadata entries, nine exact source blobs parsed, 453 symbols, 16 syntactic dependencies. See [method](docs/SYSTEM-AUDIT.md) and [receipt](bench/receipts/system-audit-v3-repository-20261210.json). No semantic completeness, Rust parser, actual product relay, live providers or production qualification. #418 remains separate.

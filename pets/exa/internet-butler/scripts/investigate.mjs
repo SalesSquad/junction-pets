@@ -7,7 +7,7 @@ import {auditCoverage,auditDelta,importGitInventory,importOpenApi,planAudit} fro
 import {compileAuditRuntime,runAuditRuntime} from '../src/research/auditRuntime.mjs';
 import {importProtocolInventory} from '../src/research/protocolInventory.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(protocol-inventory|protocol|audit-runtime|audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(repository-structure|protocol-inventory|protocol|audit-runtime|audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
 if(flags.has('profile')&&(!flags.has('compile')||[...flags.keys()].some(k=>!['compile','language','profile'].includes(k))))throw Error('profile requires offline compile');
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
@@ -27,7 +27,13 @@ function taskClient(){
  if(typeof token!=='string'||!/^[A-Za-z0-9_.~-]{32,256}$/.test(token)||!Number.isInteger(port)||port<1||port>65535)throw Error('existing authorized local task-service configuration required');
  return async b=>{const r=await fetch('http://127.0.0.1:'+port+'/api/agent/tasks',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(b),redirect:'error',signal:AbortSignal.timeout(b.op==='advance'?540000:10000)});if(!r.ok)throw Error('task service HTTP '+r.status);return r.json();};
 }
-if(flags.has('protocol-inventory')||flags.has('protocol')){
+if(flags.has('repository-structure')){
+ if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['repository-structure','data-scope','audit-before'].includes(k)))throw Error('repository structure requires explicit public offline inputs');
+ const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
+ const {inspectRepositoryStructure}=await import('../src/research/repositoryStructure.mjs');const imported=await import('typescript');
+ const result=inspectRepositoryStructure(parse(flags.get('repository-structure')),imported.default??imported);
+ console.log(JSON.stringify({...result,delta:flags.has('audit-before')?auditDelta(parse(flags.get('audit-before')),result.capture):null},null,2));process.exitCode=2;
+}else if(flags.has('protocol-inventory')||flags.has('protocol')){
  const keys=['protocol-inventory','protocol','audit-target','audit-before','data-scope'];
  if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!keys.includes(k))||!flags.has('protocol-inventory')||!flags.has('protocol')||!flags.has('audit-target'))throw Error('protocol inventory requires explicit public offline inputs');
  const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
