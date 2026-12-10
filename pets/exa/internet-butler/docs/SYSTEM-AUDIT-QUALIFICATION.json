@@ -1,0 +1,35 @@
+{
+  "schema": "butler.system-audit-qualification/v1",
+  "base": "a64ba0d62e2e640c52489ebbad6f2298647de435",
+  "executor": "isolated Chat Linux, Node 22.16.0 (host; Nexus pin unavailable)",
+  "command": "node --test test/system-audit.test.mjs",
+  "exitCode": 0,
+  "tests": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline": {
+    "tests": 3,
+    "passed": 0,
+    "failed": 3,
+    "exitCode": 1,
+    "note": "original investigation compiler substituted into initial three-test candidate"
+  },
+  "sourceBlobs": {
+    "src/research/investigation.mjs": "7b6acd3c3b21322fc595d88918168a92efa7b1fc",
+    "scripts/investigate.mjs": "e379f6b27e565d4c8227ec8de5d3e054d3d47523",
+    "test/system-audit.test.mjs": "4439b3ca8a81e7d1c413610a1d4cf6ad8c54c209",
+    "src/research/openai-discovery.mjs": "0f1b42605206be140f47eb7c7f68fbc0c3ea1326",
+    "src/research/search-comparison.mjs": "afa1505701a7f634406140f5383cf8a828254259"
+  },
+  "testLogSha256": "27643b79b32d007c8f071258b291a4ecc53e3e27169db543ef4cb7321a1bda21",
+  "providerCalls": 0,
+  "externalActions": 0,
+  "limitations": [
+    "No live research-provider or deployed Butler execution.",
+    "No full product suite or model training.",
+    "UpCloud connector unavailable; Nexus portable archive not available in file search.",
+    "Open PR #418 overlaps checkpoint, not changed source; checkpoint left untouched."
+  ]
+}

@@ -4,7 +4,8 @@ import {compileInvestigation,normalizeInvestigation,runInvestigation} from '../s
 import {importOpenAISearchCapture,MAX_CAPTURE_BYTES} from '../src/research/openai-discovery.mjs';
 import {compareSearchCaptures} from '../src/research/search-comparison.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(compile|language|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+if(flags.has('profile')&&(!flags.has('compile')||[...flags.keys()].some(k=>!['compile','language','profile'].includes(k))))throw Error('profile requires offline compile');
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
  const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
@@ -39,7 +40,7 @@ else if(flags.has('search-capture')){
 }else if(['data-scope','exa-capture','encoder-ranking'].some(k=>flags.has(k)))throw Error('capture flags require search capture');
 else if(flags.has('compile')){
  if(flags.has('manifest')||flags.has('prepare')||flags.has('execute'))throw Error('compile is offline only');
- console.log(JSON.stringify(compileInvestigation(flags.get('compile'),flags.get('language')??'en'),null,2));
+ console.log(JSON.stringify(compileInvestigation(flags.get('compile'),flags.get('language')??'en',flags.get('profile')??'general'),null,2));
 }else{
  const path=flags.get('manifest');if(typeof path!=='string'||flags.has('language')||!statSync(path).isFile()||statSync(path).size>32768)throw Error('bounded manifest file required');
  const input=JSON.parse(readFileSync(path,'utf8'));const plan=normalizeInvestigation(input);

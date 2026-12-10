@@ -13,6 +13,10 @@ Built for Junction 2026: Exa's *Internet Butler* challenge. The same project can
 
 The first verified-execution wave is described in [V2 implementation and evidence](docs/BUTLER-V2-WAVE1.md): conservative temporal authority and an opt-in, authenticated public-research agent interface. The live EU metadata path and real provider execution are not yet qualified. This candidate does not send or execute external actions.
 
+## System audit recipe
+
+For public black-box/white-box competitor and technology audits, use the existing investigation compiler with `--profile=system-audit`. See [System Audit](docs/SYSTEM-AUDIT.md) for all six facets, evidence rules, coverage accounting, and the Partly V4 reference. Compile/plan remain offline; no new provider or action authority.
+
 ## V3 research missions (development candidate)
 
 Use the existing durable task API to compose a bounded public research mission. `node scripts/investigate.mjs --compile="public question" --language=en` emits a four-facet manifest (en, fi, de); `--manifest=mission.json` only plans. With the existing authorized loopback task relay, `--prepare` creates local tasks and `--execute=2` explicitly advances at most two queued facets. Re-running the identical manifest reuses its task IDs. Uncertain delivery, expired observations and multiple captures require review. The evidence-cover optimizer selects a bounded subset of observed advisory sources, not proof of completeness. No external actions or automatic provider retries.

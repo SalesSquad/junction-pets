@@ -15,3 +15,7 @@ Read [CHECKPOINT.md](docs/CHECKPOINT.md), then [PROGRESS.md](PROGRESS.md), [READ
 - Land one coherent exact-tree commit with current main as parent, non-force expected-head update. Respect GitHub protections. If main moves, reread and reconcile rather than overwrite; never force-push. Do not mark draft/live/research gates passed without evidence.
 - Update the existing checkpoint with exact source and evidence, unresolved gates, and next runnable work. Source landing is not model promotion, deployment, live-provider qualification or a permission grant.
 - Preserve historical receipts and negative results. Store bulky generated outputs, model weights and private cassettes in the existing approved private artifact stores with hashes and references; don't rewrite Git history or delete evidence.
+
+## Public system audit requests
+
+For black-box/white-box research, competitor analysis, capability parity or exhaustive public-system inventory, follow [System Audit](docs/SYSTEM-AUDIT.md) and compile the existing investigation with `--profile=system-audit`. This is a public-read planning recipe, not permission to execute providers or a claim of exhaustive coverage. Use existing research/task and Knowledge OS paths; distinguish source enumeration, semantic review, synthetic tests and live validation.
