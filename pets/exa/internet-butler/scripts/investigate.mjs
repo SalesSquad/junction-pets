@@ -5,8 +5,9 @@ import {importOpenAISearchCapture,MAX_CAPTURE_BYTES} from '../src/research/opena
 import {compareSearchCaptures} from '../src/research/search-comparison.mjs';
 import {auditCoverage,auditDelta,importGitInventory,importOpenApi,planAudit} from '../src/research/auditCoverage.mjs';
 import {compileAuditRuntime,runAuditRuntime} from '../src/research/auditRuntime.mjs';
+import {importProtocolInventory} from '../src/research/protocolInventory.mjs';
 const args=process.argv.slice(2), flags=new Map();
-for(const a of args){const m=a.match(/^--(audit-runtime|audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
+for(const a of args){const m=a.match(/^--(protocol-inventory|protocol|audit-runtime|audit-source|source-identity|audit-capture|git-inventory|openapi-inventory|audit-target|audit-before|audit-assumptions|compile|language|profile|manifest|prepare|execute|search-capture|exa-capture|encoder-ranking|conflict-dossier|reviewed-applicability|official-version-capture|provision-review|data-scope)(?:=(.*))?$/);if(!m||flags.has(m[1]))throw Error('invalid or duplicate argument');flags.set(m[1],m[2]??true);}
 if(flags.has('profile')&&(!flags.has('compile')||[...flags.keys()].some(k=>!['compile','language','profile'].includes(k))))throw Error('profile requires offline compile');
 function readCapture(path){
  if(typeof path!=='string'||!path)throw Error('capture file required');
@@ -26,7 +27,13 @@ function taskClient(){
  if(typeof token!=='string'||!/^[A-Za-z0-9_.~-]{32,256}$/.test(token)||!Number.isInteger(port)||port<1||port>65535)throw Error('existing authorized local task-service configuration required');
  return async b=>{const r=await fetch('http://127.0.0.1:'+port+'/api/agent/tasks',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(b),redirect:'error',signal:AbortSignal.timeout(b.op==='advance'?540000:10000)});if(!r.ok)throw Error('task service HTTP '+r.status);return r.json();};
 }
-if(flags.has('audit-runtime')){
+if(flags.has('protocol-inventory')||flags.has('protocol')){
+ const keys=['protocol-inventory','protocol','audit-target','audit-before','data-scope'];
+ if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!keys.includes(k))||!flags.has('protocol-inventory')||!flags.has('protocol')||!flags.has('audit-target'))throw Error('protocol inventory requires explicit public offline inputs');
+ const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
+ const capture=importProtocolInventory(flags.get('protocol'),parse(flags.get('protocol-inventory')),flags.get('audit-target'));
+ console.log(JSON.stringify({capture,coverage:auditCoverage(capture),delta:flags.has('audit-before')?auditDelta(parse(flags.get('audit-before')),capture):null},null,2));process.exitCode=2;
+}else if(flags.has('audit-runtime')){
  if(flags.get('data-scope')!=='public'||[...flags.keys()].some(k=>!['audit-runtime','data-scope','prepare','execute'].includes(k))||flags.has('prepare')&&flags.has('execute')||flags.has('prepare')&&flags.get('prepare')!==true)throw Error('runtime requires explicit public scope and one execution mode');
  const input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(flags.get('audit-runtime')))),plan=compileAuditRuntime(input);
  if(!flags.has('prepare')&&!flags.has('execute'))console.log(JSON.stringify({...plan,providerCalls:0},null,2));

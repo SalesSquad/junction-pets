@@ -93,3 +93,21 @@ The runtime result now includes an additive V2 `auditCapture`, `coverage` and `s
 Use the existing V2 audit delta on two runtime captures. A same-input replay with unchanged durable observations has identical normalized graph digest and empty impact set. A stopped/incomplete runtime remains incomplete even if all known nodes are reachable. The current runtime still returns exit 2 for an advisory execution and retains existing Council, scope, attempt budget and no-automatic-resume behavior.
 
 Qualification on the new main base `488be03fa55e68a0f886959d2f1f0c7a98dbf1b0`: 31/31 focused tests; the existing 102,400 V2 and receipt-state comparisons plus 1,024 exhaustive recursive discovery cases. The new SQLite/HTTP contract fixture exercised 3, 5 and 0 advance attempts in three CLI processes with two database reopens; identical final graph digest and zero changed nodes on replay. The actual production task relay, provider, browser and Factory/Genome/SAMPO execution remain unqualified. See [coverage qualification receipt](../bench/receipts/system-audit-v3-coverage-20261210.json). No parallel provider requests or production activation.
+
+### W15 extension — offline protocol inventories and delta
+
+The same audit graph now accepts three additional bounded public JSON capture formats:
+
+```sh
+node scripts/investigate.mjs --protocol-inventory=graphql.json --protocol=graphql --audit-target=https://example.com/ --data-scope=public
+node scripts/investigate.mjs --protocol-inventory=descriptor.json --protocol=grpc --audit-target=https://example.com/ --data-scope=public
+node scripts/investigate.mjs --protocol-inventory=tools.json --protocol=mcp --audit-target=https://example.com/ --data-scope=public
+```
+
+- GraphQL: an introspection response with `data.__schema.types` and root descriptors. Root fields become operations; type declarations, return/argument types, interfaces and possible types form explicit links. Truncated wrappers, unobserved roots and missing references remain unresolved.
+- gRPC/protobuf: a JSON-form FileDescriptorSet with `file`, package, messages, nested definitions, enums, services and methods. Absolute type references and file dependencies become graph links. Binary descriptors, raw .proto compilation, extensions outside messages and full descriptor semantics are not implemented.
+- MCP: an authorized captured JSON-RPC `tools/list` response, not a live invocation. Tools and input/output schemas are separate nodes. A next cursor marks incomplete pagination; its value is not exported. JSON Schema references are conservatively unresolved, with hashed locators. Resources/prompts and WebMCP runtime are not implemented here.
+
+The result includes the normalized capture; save that object as the previous capture for `--audit-before=previous.json` in a later run. Stable JSON structural hashes and reverse-dependency delta analysis reuse V2 coverage. Counts describe the supplied capture, not a publisher's full contract. No complete OpenAPI/GraphQL/protobuf/JSON Schema validation, duplicate raw JSON key detection, remote attestation, network fetch, tool execution, model promotion or permission grant. Exit 2 is expected: all imported nodes remain unreviewed. Preserve the existing source-native review and authority gates.
+
+The actual canonical V3 source (parent `2f268471714e96abca62c5dcca4584a8ff4c2982`) was independently re-run with the new protocol and HTTP/SQLite **fixture** persistence tests: 38/38 focused tests. The additional fixture runs three separate CLI processes with persistent SQLite; 3 + 5 + 0 advances, eight unique attempts. This is not the production SQLite relay or an external provider test. See [follow-up qualification](../bench/receipts/system-audit-v3-protocol-20261210.json).

@@ -1,0 +1,56 @@
+{
+  "schema": "butler.system-audit-v3-protocol-qualification/v1",
+  "base": "2f268471714e96abca62c5dcca4584a8ff4c2982",
+  "executor": {
+    "kind": "isolated Chat Linux",
+    "node": "22.16.0",
+    "typescript": "5.8.3 host",
+    "declaredToolchainQualified": false
+  },
+  "sourceBlobs": {
+    "src/research/protocolInventory.mjs": "7d87f8bf31c9f82b123b7d2b087af3ded447fbc6",
+    "scripts/investigate.mjs": "9550780df54f66852ca093d3a608e437e7992788",
+    "test/protocol-inventory.test.mjs": "13939af06de453e0ac830f396d5c1b36ef0c0d22",
+    "test/audit-runtime-persistence.test.mjs": "bbf0485674efc628707c4f3c7c8fa6597a622193",
+    "src/research/auditRuntime.mjs": "27b7e7ae0489003c21f860f7307a15e86092455c",
+    "src/research/auditRuntimeCoverage.mjs": "d1918a063f605446966c3e697c8701479b4c78b5",
+    "src/research/investigation.mjs": "2cca044858b3fa5498b65ec891d793eabd8eda4b",
+    "src/research/auditCoverage.mjs": "369449269b79a755a9c3c06c258931dd6f1fb632"
+  },
+  "baseRerun": {
+    "base": "488be03fa55e68a0f886959d2f1f0c7a98dbf1b0",
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "6fb9448d589b3cf88a44a6114e7d83ef60e2ec35204e5c7c992279022ac03510"
+  },
+  "tests": {
+    "command": "node --test test/audit-runtime.test.mjs test/system-audit.test.mjs test/audit-coverage.test.mjs test/source-structure.test.mjs test/audit-runtime-persistence.test.mjs test/protocol-inventory.test.mjs test/audit-runtime-oracle.test.mjs test/audit-runtime-sqlite.test.mjs",
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "a58779f5dd65b5ad4181b878c937608185ddb8f328760ecdedd6cdb1db0550c7",
+    "protocolTests": 6,
+    "persistence": {
+      "cliProcesses": 3,
+      "attempts": [
+        3,
+        5,
+        0
+      ],
+      "uniqueAttempts": 8,
+      "duplicateAttempts": 0,
+      "transport": "real loopback HTTP and SQLite fixture",
+      "productionRelay": false
+    }
+  },
+  "limitations": [
+    "Only supplied public JSON captures; no complete protocol validation or WebMCP, binary protobuf, or live introspection.",
+    "Conductor UpCloud plugin not discovered, Nexus portable archive not visible; no Mac fallback.",
+    "Full product/monorepo tests, actual provider and production relay, live research, browser, independent model training and direct Genome/SAMPO/Conductor/Nexus/Factory/Knowledge OS runtime integration not tested.",
+    "Concurrent main changed twice; both canonical runtime and coverage changes preserved. Existing #418 checkpoint not modified."
+  ],
+  "providerCalls": 0,
+  "externalActions": 0,
+  "productionQualified": false
+}
