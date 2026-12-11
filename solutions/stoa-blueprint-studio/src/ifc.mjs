@@ -14,6 +14,12 @@ const KEEP = new Set([
   'IFCCOLUMN', 'IFCCOLUMNSTANDARDCASE', 'IFCSTAIR', 'IFCSTAIRFLIGHT', 'IFCSLAB', 'IFCSLABSTANDARDCASE', 'IFCBEAM', 'IFCROOF',
   'IFCSANITARYTERMINAL', 'IFCFLOWTERMINAL', 'IFCLIGHTFIXTURE', 'IFCBEAMSTANDARDCASE', 'IFCRELDEFINESBYTYPE', 'IFCRELFILLSELEMENT', 'IFCRELVOIDSELEMENT', 'IFCOPENINGELEMENT', 'IFCELEMENTASSEMBLY', 'IFCRAILING', 'IFCCOVERING', 'IFCFURNISHINGELEMENT', 'IFCPLATE', 'IFCMEMBER',
 ]);
+// Opt-in source record retention only. No new quantity methods or geometry inference.
+const INDUSTRIAL_PRODUCTS = new Set([
+  'IFCTANK','IFCPUMP','IFCVALVE','IFCPIPESEGMENT','IFCPIPEFITTING','IFCCABLECARRIERSEGMENT',
+  'IFCELECTRICDISTRIBUTIONBOARD','IFCBUILDINGELEMENTPROXY','IFCFILTER','IFCFAN','IFCHEATEXCHANGER',
+  'IFCFIRESUPPRESSIONTERMINAL','IFCFURNITURE','IFCJUNCTIONBOX',
+]);
 // Geometry needed for plan areas of spaces; parsed lazily because files hold many of these.
 const GEOMETRY = new Set([
   'IFCPRODUCTDEFINITIONSHAPE', 'IFCSHAPEREPRESENTATION', 'IFCEXTRUDEDAREASOLID', 'IFCARBITRARYCLOSEDPROFILEDEF',
@@ -97,7 +103,8 @@ export function parseArgs(src) {
 export const IFC_LIMITS = Object.freeze({ bytes: 16 * 1024 * 1024, entities: 100000, record: 512 * 1024 });
 
 /** Bounded upload parser. Semicolons in quoted STEP strings are data, not record delimiters. */
-export function parseIfc(input) {
+export function parseIfc(input, { retainIndustrialProducts = false } = {}) {
+  if (typeof retainIndustrialProducts !== 'boolean') throw new Error('Invalid IFC industrial retention option.');
   if (typeof input !== 'string' || Buffer.byteLength(input, 'latin1') > IFC_LIMITS.bytes || !input.startsWith('ISO-10303-21;')) throw new Error('Use an IFC STEP file up to 16 MiB.');
   input = input.replace(/'(?:[^']|'')*'|\/\*[\s\S]*?\*\//g, part => part.startsWith("'") ? part : ' ');
   const entities = new Map(), seen = new Set();
@@ -118,7 +125,7 @@ export function parseIfc(input) {
     if (seen.has(id)) throw new Error('Duplicate IFC entity ID.');
     seen.add(id);
     if (!record.endsWith(')')) throw new Error('Malformed IFC entity.');
-    if (KEEP.has(m[2]) || GEOMETRY.has(m[2]) || m[2].endsWith('TYPE')) {
+    if (KEEP.has(m[2]) || GEOMETRY.has(m[2]) || m[2].endsWith('TYPE') || (retainIndustrialProducts && INDUSTRIAL_PRODUCTS.has(m[2]))) {
       const args = parseArgs(record.slice(m[0].length, -1));
       entities.set(id, { id, type: m[2], args, sourceRecord: record + ';' });
     }
