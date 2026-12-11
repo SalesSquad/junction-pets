@@ -1,0 +1,85 @@
+{
+  "schema": "butler.independent-qualification-oracle-check/v1",
+  "date": "2026-12-11",
+  "base": "7eb668b68ee5f294363f7d2ab2f0f7ad801db2f4",
+  "sourceMain": "c9b70e324144a13ed9805c82c5a1af27e6aa2577",
+  "auditedPrHead": "e135d2c4cae9e8c2a5705fd41aee921353e9d7c4",
+  "environment": {
+    "host": "isolated Chat Linux x86_64",
+    "rustc": "1.100.1 (20ddd01716a87c0fcf06ae4752d85a4abc15bcdf)",
+    "cargo": "1.100.1",
+    "scipy": "1.17.0",
+    "bootstrapRevision": "9d2344923d90324e75ce5345a7263a97b74e8406",
+    "bootstrapSha256": "89da0b633cf19728a39e2c11cadb9140978d02916fc4ed037c996ffbb2c8615a",
+    "nativeArchiveSha256": "95f28ed580d4aa686625eb5813276f71e1c2f32e1a1a449c11f3dcb51260495b",
+    "wasmStdSha256": "8021de8ffd8f11cd1f745fc9ea3cb3f48f6f4de453684aea7fd6e6d75c37a1f1",
+    "conductorDirectDiscovered": false,
+    "macUsed": false
+  },
+  "blobs": {
+    "gpu/decision_qualification.py": "6cf8680ffee1ea2c43bfcf021685323e5975f3ce",
+    "gpu/portfolio_qualification.py": "d1786a5088021adf60e5441110ea4f8e2c89b85f",
+    "bench/qualification_oracle.rs": "de3f212017b8f4748a171da79b96dda4e74a3e06",
+    "bench/run_qualification_oracle.py": "3e4d61d6074908eaa71ad751f73d4b9138f31fec",
+    "bench/test_qualification_oracle_adapter.py": "40cc49866b8a479cfd2bce682145155028beade7",
+    "bench/crosscheck_qualification_oracle.py": "832ec717599a83114844cf63023e8d7cbcf79e28"
+  },
+  "evidenceSha256": {
+    "rustSource": "e50f532ca1559848af08e988667eb4311e072e5b8a059fc971025a677a9bc628",
+    "oracleBinary": "d404b469987a5e8068e6a5189415aeacf8395a4a366944ea6ad98f5b00bfad1c",
+    "debugLog": "b4f10185b4fb8138308182b741d8b5b42c522044bad040b5c3e95eb9ea19f903",
+    "optimizedLog": "def7591b0c8236022fa6dad3b99370c2f04d33dcf74183452fe2447d81963e4d",
+    "adapterLog": "27209b903e2f485164fcf16a7ddb6fff9edd1b98a53ef657fe46df3f4670ff70",
+    "scipyReport": "173b28df1d65d6d9587c08d82493fb2e179e7c29f28907358b7a5ca2b6e837f2"
+  },
+  "tests": {
+    "debug": 6,
+    "optimized": 6,
+    "adapter": 4,
+    "binomialComparisonsPerBuild": 25760,
+    "workers": 12,
+    "pairedCliRuns": 96,
+    "syntheticRows": 198936,
+    "summaryComparisons": 768,
+    "syntheticScreenPasses": 12,
+    "syntheticScreenFailures": 84,
+    "invalidInputsRejected": 96,
+    "differences": 0,
+    "fixtureWithRustPassButV4FailRemainsJointFalse": true
+  },
+  "existingV4": {
+    "retained": true,
+    "minimumCases": 10000,
+    "knownCoverage": 0.9,
+    "decisionCoverage": 0.9,
+    "familyAccuracyLower95": 0.95,
+    "unknownRecall": 0.98,
+    "minimumPerfectFamiliesForHoeffding": 600
+  },
+  "newScreen": {
+    "calAndTestSeparate": true,
+    "minZeroErrorAcceptedFamiliesPerPredictedClassPerSplit": 72,
+    "minZeroErrorUnknownFamiliesPerSplit": 299,
+    "knownCoverage": 0.9,
+    "classwiseItemPrecision": 0.95,
+    "classwiseFamilyRiskMax": 0.05,
+    "unknownItemAndFamilyRiskMax": 0.01,
+    "classwiseAlpha": 0.025,
+    "unknownAlpha": 0.05,
+    "authority": false
+  },
+  "historicalPrFinding": {
+    "calibrationFamilies": 23,
+    "certifiedAccepted": 0,
+    "factorizedRawAccuracy": 0.8372093023255814,
+    "currentMainHistoricalAccuracyReported": 0.8085,
+    "notMatchedToCurrentMain": true
+  },
+  "boundaries": [
+    "Synthetic and source-bound software tests, not independent human labels or real model inference.",
+    "Existing V4 and authority gates are not weakened. No production wiring, activation, paid provider calls, signing or external dispatch.",
+    "No real Factory runner receipt, second host, independent holdout, training, or full product suite. Do not equate this evidence with model qualification.",
+    "Logs are local observations; scripts are reproducible, log hashes do not claim remote custody."
+  ],
+  "activation": false
+}
