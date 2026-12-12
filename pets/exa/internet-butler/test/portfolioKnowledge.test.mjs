@@ -146,20 +146,35 @@ test("legacy custom portfolio rank receives the exact original id/text shape",()
  assert.equal(searchPortfolio(p,{query:"geometry"},rank).hits[0].repo,"SalesSquad/Solver");assert.equal(calls,2);
 });
 
-test("portfolio keeps per repository observation clocks and catalog clock distinct",()=>{
+test("portfolio keeps repository and review observation clocks distinct",()=>{
  const a=fixture();
  a[1].observed_at="2026-12-04T23:19:05.983Z";
  a[1].repositories[0].observed_at="2026-12-12T10:00:00.000Z";
  a[1].repositories[1].observed_at="not-a-date";
+ a[2].rows[0].observedDate="2026-12-03";
+ a[2].rows.push({repo:"SalesSquad/Solver",repoId:1,disposition:"merged",revision:sha,observedDefault:sha,implementation:{path:"src/reviewed.rs",blob:sha},capabilityId:"source-reviewed",capability:"source review navigation",evidence:"source-reviewed row",observedDate:"2026-12-12",reviewKind:"source_review"});
  const p=buildPortfolio(...a);
  assert.equal(p.records.find(x=>x.repo==="SalesSquad/Solver").observedAt,"2026-12-12T10:00:00.000Z");
  assert.equal(p.catalogObservedAt,"2026-12-04T23:19:05.983Z");
  assert.equal(p.records.find(x=>x.repo==="SalesSquad/Old").observedAt,"2026-12-04T23:19:05.983Z");
- const result=searchPortfolio(p,{repo:"SalesSquad/Solver"});
+ assert.equal(p.reviewObservedAt,"2026-12-05");
+ const reviewRows=p.records.find(x=>x.repo==="SalesSquad/Solver").reviews;
+ assert.equal(reviewRows[0].observedDate,"2026-12-03");
+ assert.equal(reviewRows[1].observedDate,"2026-12-12");
+ assert.equal(reviewRows[1].reviewKind,"source_review");
+ assert.equal(reviewRows[1].revision,sha);assert.equal(reviewRows[1].path,"src/reviewed.rs");assert.equal(reviewRows[1].blob,sha);
+ const result=searchPortfolio(p,{repo:"SalesSquad/Solver",includeCandidates:true});
  assert.equal(result.catalogObservedAt,"2026-12-04T23:19:05.983Z");
+ assert.equal(result.reviewObservedAt,"2026-12-05");
  assert.equal(result.hits[0].observedAt,"2026-12-12T10:00:00.000Z");
+ assert.deepEqual(result.hits[0].reviews.map(x=>x.capabilityId),["draft","source-reviewed"]);
+ assert.equal(result.advisoryOnly,true);assert.equal(result.productionEligible,false);assert.equal(result.currentStateVerified,false);
  delete a[1].repositories[0].observed_at;
+ delete a[2].rows[0].observedDate;
  const absent=buildPortfolio(...a);
  assert.equal(absent.records.find(x=>x.repo==="SalesSquad/Solver").observedAt,"2026-12-04T23:19:05.983Z");
  assert.equal(absent.records.find(x=>x.repo==="SalesSquad/Solver").revision,sha);
+ assert.equal(absent.records.find(x=>x.repo==="SalesSquad/Solver").reviews[0].observedDate,"2026-12-05");
+ for(const value of ["2026-02-30","yesterday",42,null]){const bad=fixture();bad[2].rows[0].observedDate=value;assert.throws(()=>buildPortfolio(...bad),/invalid review observation/);}
+ const badKind=fixture();badKind[2].rows[0].reviewKind="unknown";assert.throws(()=>buildPortfolio(...badKind),/invalid review kind/);
 });

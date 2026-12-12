@@ -12,11 +12,18 @@ function index(rows,key,label){const m=new Map();for(const r of rows){const k=ke
 
 function observation(value){return typeof value==="string"&&value.length<=64&&Number.isFinite(Date.parse(value))?value:null;}
 
+function reviewObservation(value){
+  if(value===undefined)return null;
+  check(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value,"invalid review observation");
+  return value;
+}
+
 function buildPortfolio(reg,cap,review){
   check(reg?.schema_version===1&&Array.isArray(reg.projects)&&Array.isArray(reg.github_inventory),"invalid project registry");
   check(cap?.schema==="sales-squad.github-capability-source/v1"&&Array.isArray(cap.repositories),"invalid source projection");
   check(review?.schema==="knowledge-os.repository-capability-review/v1"&&Array.isArray(review.rows),"invalid capability review");
   check(observation(cap.observed_at)&&observation(review.observedDate),"missing observation clock");
+  const reviewObservedAt=observation(review.observedDate);
   check(cap.repositories.length<=4096&&reg.projects.length<=4096&&reg.github_inventory.length<=8192&&review.rows.length<=16384,"portfolio limit");
   const projects=index(reg.projects,x=>x.id,"project");
   const members=index(reg.github_inventory.filter(x=>name(x.name)),x=>String(x.provider_repository_id),"repository identity");
@@ -29,9 +36,11 @@ function buildPortfolio(reg,cap,review){
     const owner=members.get(String(r.repoId));
     check(owner&&name(r.repo)&&owner.name.toLowerCase()===r.repo.toLowerCase(),"review identity mismatch");
     check(["merged","candidate_only"].includes(r.disposition)&&sha(r.revision)&&sha(r.observedDefault)&&path(r.implementation?.path)&&sha(r.implementation?.blob)&&str(r.capabilityId,256)&&str(r.capability)&&str(r.evidence),"invalid review");
+    if(r.reviewKind!==undefined)check(r.reviewKind==="source_review","invalid review kind");
+    const rowObservedDate=reviewObservation(r.observedDate)??reviewObservedAt;
     if(r.disposition==="merged")check(r.revision===r.observedDefault,"merged review revision mismatch");
     const rows=byReview.get(String(r.repoId))??[];
-    rows.push({capabilityId:r.capabilityId,description:r.capability,disposition:r.disposition,revision:r.revision,path:r.implementation.path,blob:r.implementation.blob,evidence:r.evidence,observedDate:review.observedDate,qualificationRevision:sha(r.qualificationRevision)?r.qualificationRevision:null});
+    rows.push({capabilityId:r.capabilityId,description:r.capability,disposition:r.disposition,revision:r.revision,path:r.implementation.path,blob:r.implementation.blob,evidence:r.evidence,observedDate:rowObservedDate,...(r.reviewKind===undefined?{}:{reviewKind:r.reviewKind}),qualificationRevision:sha(r.qualificationRevision)?r.qualificationRevision:null});
     byReview.set(String(r.repoId),rows);
   }
   let sourcePointers=0,declaredIds=0;
@@ -51,7 +60,7 @@ function buildPortfolio(reg,cap,review){
     });
     records.push({repositoryId:id,repo:r.repo,branch:r.default_branch,archived:r.archived,revision:r.head,tree:r.tree_sha,observedAt:observation(r.observed_at)??observation(cap.observed_at)??observation(review.observedDate),project:{id:p.id,name:p.name,summary:p.summary??"",mappingStatus:m.mapping_status??"unknown"},sources,reviews:byReview.get(id)??[]});
   }
-  return {records,catalogObservedAt:observation(cap.observed_at),coverage:{repositories:records.length,projects:projects.size,mappedProjects:new Set(records.map(x=>x.project.id)).size,sourcePointers,declaredIds,reviews:review.rows.length,archived:records.filter(x=>x.archived).length}};
+  return {records,catalogObservedAt:observation(cap.observed_at),reviewObservedAt,coverage:{repositories:records.length,projects:projects.size,mappedProjects:new Set(records.map(x=>x.project.id)).size,sourcePointers,declaredIds,reviews:review.rows.length,archived:records.filter(x=>x.archived).length}};
 }
 
 // Treat a future learned ranker as advisory: it may only reorder a subset of
@@ -82,7 +91,7 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
   const rankDocs=rank?.portfolioFields===true?docs:docs.map(({id,text})=>({id,text}));
   const ids=query.trim()?checkedRank(rank,query,rankDocs):pool.map(x=>x.repositoryId);
-  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
+  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
     const row=byId.get(id);
     // Show matching source pointers ahead of generic README/AGENTS pointers.
     // Stable fallback preserves all metadata in the in-memory projection.
