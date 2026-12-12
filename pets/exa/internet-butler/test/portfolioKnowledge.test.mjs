@@ -145,3 +145,21 @@ test("legacy custom portfolio rank receives the exact original id/text shape",()
  const rank=(q,docs)=>{calls++;assert.ok(docs.every(d=>Object.keys(d).sort().join(",")==="id,text"));return lexicalRank(q,docs);};
  assert.equal(searchPortfolio(p,{query:"geometry"},rank).hits[0].repo,"SalesSquad/Solver");assert.equal(calls,2);
 });
+
+test("portfolio keeps per repository observation clocks and catalog clock distinct",()=>{
+ const a=fixture();
+ a[1].observed_at="2026-12-04T23:19:05.983Z";
+ a[1].repositories[0].observed_at="2026-12-12T10:00:00.000Z";
+ a[1].repositories[1].observed_at="not-a-date";
+ const p=buildPortfolio(...a);
+ assert.equal(p.records.find(x=>x.repo==="SalesSquad/Solver").observedAt,"2026-12-12T10:00:00.000Z");
+ assert.equal(p.catalogObservedAt,"2026-12-04T23:19:05.983Z");
+ assert.equal(p.records.find(x=>x.repo==="SalesSquad/Old").observedAt,"2026-12-04T23:19:05.983Z");
+ const result=searchPortfolio(p,{repo:"SalesSquad/Solver"});
+ assert.equal(result.catalogObservedAt,"2026-12-04T23:19:05.983Z");
+ assert.equal(result.hits[0].observedAt,"2026-12-12T10:00:00.000Z");
+ delete a[1].repositories[0].observed_at;
+ const absent=buildPortfolio(...a);
+ assert.equal(absent.records.find(x=>x.repo==="SalesSquad/Solver").observedAt,"2026-12-04T23:19:05.983Z");
+ assert.equal(absent.records.find(x=>x.repo==="SalesSquad/Solver").revision,sha);
+});
