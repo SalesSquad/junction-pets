@@ -162,6 +162,7 @@ test("portfolio keeps repository and review observation clocks distinct",()=>{
  assert.equal(reviewRows[0].observedDate,"2026-12-03");
  assert.equal(reviewRows[1].observedDate,"2026-12-12");
  assert.equal(reviewRows[1].reviewKind,"source_review");
+ assert.equal(reviewRows[1].revision,sha);assert.equal(reviewRows[1].path,"src/reviewed.rs");assert.equal(reviewRows[1].blob,sha);
  const result=searchPortfolio(p,{repo:"SalesSquad/Solver",includeCandidates:true});
  assert.equal(result.catalogObservedAt,"2026-12-04T23:19:05.983Z");
  assert.equal(result.reviewObservedAt,"2026-12-05");
