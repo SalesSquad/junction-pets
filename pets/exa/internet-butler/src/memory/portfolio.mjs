@@ -82,7 +82,7 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
   const rankDocs=rank?.portfolioFields===true?docs:docs.map(({id,text})=>({id,text}));
   const ids=query.trim()?checkedRank(rank,query,rankDocs):pool.map(x=>x.repositoryId);
-  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
+  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
     const row=byId.get(id);
     // Show matching source pointers ahead of generic README/AGENTS pointers.
     // Stable fallback preserves all metadata in the in-memory projection.

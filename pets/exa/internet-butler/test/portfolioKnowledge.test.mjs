@@ -155,6 +155,9 @@ test("portfolio keeps per repository observation clocks and catalog clock distin
  assert.equal(p.records.find(x=>x.repo==="SalesSquad/Solver").observedAt,"2026-12-12T10:00:00.000Z");
  assert.equal(p.catalogObservedAt,"2026-12-04T23:19:05.983Z");
  assert.equal(p.records.find(x=>x.repo==="SalesSquad/Old").observedAt,"2026-12-04T23:19:05.983Z");
+ const result=searchPortfolio(p,{repo:"SalesSquad/Solver"});
+ assert.equal(result.catalogObservedAt,"2026-12-04T23:19:05.983Z");
+ assert.equal(result.hits[0].observedAt,"2026-12-12T10:00:00.000Z");
  delete a[1].repositories[0].observed_at;
  const absent=buildPortfolio(...a);
  assert.equal(absent.records.find(x=>x.repo==="SalesSquad/Solver").observedAt,"2026-12-04T23:19:05.983Z");
