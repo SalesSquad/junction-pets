@@ -2,6 +2,7 @@
 /** Existing Butler MCP, read-only by default; explicit owner-private reviewed-note retention is opt-in. No scheduling. */
 import {parseArgs} from "node:util";
 import {candidateUrl} from "../src/research/openai-discovery.mjs";
+import {freezeProductExperiment,reviewProductExperiment,updateProductExperimentHandoff} from "../src/research/productExperiment.mjs";
 import {fetchPublicSources} from "../src/research/publicFetchSources.mjs";
 import {withdrawResearchEvidence} from "../src/research/evidenceWithdrawal.mjs";
 import {reviewPublicFieldProposals} from "../src/research/publicFieldProposals.mjs";
@@ -18,7 +19,7 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
@@ -35,6 +36,11 @@ add("butler_public_brief","Local lexical research brief over explicitly supplied
 add("butler_public_delta","Compare exact retained public provider capture pairs for same query, separate observed content and selection differences. No real-world time or change proof.",schema({before:obj,after:obj},["before","after"]),comparePublicCaptureBriefs);
 add("butler_withdraw_evidence","Inspect dependence on selected retained citations or captured tasks without asserting causality.",schema({collection:obj,plan:obj,withdrawal:obj},["collection","plan","withdrawal"]),a=>{permit(exact(a,"collection,plan,withdrawal"));return withdrawResearchEvidence(a.collection,a.plan,a.withdrawal);});
 add("butler_public_fields","Evaluate explicit typed selections from retained public provider capture; preserve conflicting and missing values.",schema({captureInput:obj,fields:{type:"array",minItems:1,maxItems:16,items:obj}},["captureInput","fields"]),reviewPublicFieldProposals);
+if(args["product-experiments"]===true){
+add("butler_freeze_product_experiment","Pre-register paired user journeys under an existing Work and exact Factory plan. Source identity only, no execution.",schema({spec:obj},["spec"]),a=>{permit(exact(a,"spec"));return freezeProductExperiment(a.spec);});
+add("butler_review_product_experiment","Compare matched journey receipts, retain regressions and advisory outcome. No source authentication, dispatch or release.",schema({spec:obj,baseline:obj,candidate:obj,prior:obj},["spec","baseline","candidate","prior"]),reviewProductExperiment);
+add("butler_project_factory_experiment","Project a paired experiment decision into the existing Factory handoff contract. No changes to test evidence, files or Work.",schema({experiment:obj,handoff:obj},["experiment","handoff"]),updateProductExperimentHandoff);
+}
 if(args["local-source-audit"]===true){
  const {auditLocalSources,replayLocalSourceAudit}=await import("../src/research/localSourceAudit.mjs");
  add("butler_local_source_audit","Audit explicitly supplied pinned local document bytes and caller-selected literal spans; return advisory EN/FI source choices, conflict and unknown. No file access, provider calls or inference.",schema({input:obj},["input"]),a=>{permit(exact(a,"input"));return auditLocalSources(a.input);});

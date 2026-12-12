@@ -718,3 +718,10 @@ the app typechecker. The 7.0.2 compiler package does not expose
 `createSourceFile`; the previous single dependency broke repository and
 per-file inventory after the compiler update. The two versions have distinct
 entry points; no source is executed by the inventory parser.
+
+## 2026-12-12 — paired product experiments
+
+See [paired product experiments](PRODUCT-EXPERIMENTS.md). Three opt-in
+stdio entry points freeze controlled user journeys, review paired receipts,
+and project a no-go/defer result into the original Factory handoff. No
+launcher, production model, queue, Work or Factory decision gate was added.
