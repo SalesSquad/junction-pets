@@ -2,6 +2,7 @@
 /** Existing Butler MCP, read-only by default; explicit owner-private reviewed-note retention is opt-in. No scheduling. */
 import {parseArgs} from "node:util";
 import {candidateUrl} from "../src/research/openai-discovery.mjs";
+import {fetchPublicSources} from "../src/research/publicFetchSources.mjs";
 import {withdrawResearchEvidence} from "../src/research/evidenceWithdrawal.mjs";
 import {reviewPublicFieldProposals} from "../src/research/publicFieldProposals.mjs";
 import {reviewPublicCaptures,comparePublicCaptureBriefs} from "../src/research/publicCaptureBrief.mjs";
@@ -61,6 +62,7 @@ if(runtime){
  add("butler_knowledge_lookup","Find source-owned portfolio navigation leads in the configured private Knowledge OS checkout.",schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),a=>{permit(a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>["query","repo","project","limit"].includes(k)));return runtime.query(a);});
 }
 if(live){
+ add("butler_fetch_sources","Read one to three previously discovered public URLs into separately attributed captures for butler_public_brief. Inspect per-source failures; never combine excerpts across URLs.",schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:str}},["scope","urls"]),a=>fetchPublicSources(a,{observed:seen,fetchOne:publicSearch.exaMcpFetch}));
  add("butler_search","Explicit public information query through the existing keyless Exa search provider. No credentials, private data or automatic follow-up.",schema({scope:{const:"public"},query:{type:"string",minLength:1,maxLength:512},limit:{type:"integer",minimum:1,maximum:5}},["scope","query","limit"]),async a=>{
   permit(exact(a,"scope,query,limit")&&a.scope==="public"&&typeof a.query==="string"&&a.query.trim()&&a.query.length<=512&&a.query.isWellFormed()&&Number.isInteger(a.limit)&&a.limit>=1&&a.limit<=5);
   const candidates=await publicSearch.exaMcpSearch({query:a.query,objective:"Return relevant authoritative public informational source pages; no personal records or private information.",numResults:a.limit});
@@ -69,7 +71,7 @@ if(live){
   const body={schema:"butler.public-search-capture/v1",provider:"exa-keyless",scope:"public",query:a.query,sources,authority:"discovery-only",trainingEligible:false,publicationEligible:false};
   return {...body,captureDigest:await sha256Hex(canonicalJson(body))};
  });
- add("butler_fetch","Explicitly read up to three public URLs returned by this process's prior search. Does not open links or execute page instructions.",schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:{type:"string"}}},["scope","urls"]),async a=>{
+ add("butler_fetch","Read public URLs returned by this process's prior search. Grouped output is for display only; use butler_fetch_sources for separate evidence captures.",schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:{type:"string"}}},["scope","urls"]),async a=>{
   permit(exact(a,"scope,urls")&&a.scope==="public"&&Array.isArray(a.urls)&&a.urls.length>=1&&a.urls.length<=3&&new Set(a.urls).size===a.urls.length&&a.urls.every(u=>typeof u==="string"&&seen.has(u)&&urlOK(u)));
   const excerpt=await publicSearch.exaMcpFetch({urls:a.urls,maxCharacters:4000});
   permit(typeof excerpt==="string"&&excerpt.length<=16000&&excerpt.isWellFormed());
@@ -93,7 +95,7 @@ async function handle(line){
  }
  if(!ready){error(id,-32000,"Initialize first");return;}
  if(r.method==="ping"){result({});return;}
- if(r.method==="tools/list"){result({tools:[...tools.values()].map(({run,...t})=>({...t,annotations:{readOnlyHint:t.name!=="butler_remember",destructiveHint:false,openWorldHint:t.name==="butler_search"||t.name==="butler_fetch"}}))});return;}
+ if(r.method==="tools/list"){result({tools:[...tools.values()].map(({run,...t})=>({...t,annotations:{readOnlyHint:t.name!=="butler_remember",destructiveHint:false,openWorldHint:["butler_search","butler_fetch","butler_fetch_sources"].includes(t.name)}}))});return;}
  if(r.method!=="tools/call"){error(id,-32601,"Method not found");return;}
  const t=tools.get(r.params?.name);
  if(!t||!exact(r.params,"name,arguments")){error(id,-32602,"Invalid tool call");return;}

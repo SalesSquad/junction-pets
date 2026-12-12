@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const imported=await import('typescript').catch(()=>null);
+const imported=await import('typescript-ast').catch(()=>null);
 const ts=imported?.default??imported;
 const skip=typeof ts?.createSourceFile!=='function'?'Compiler AST API unavailable; source-structure qualification not run':false;
 import {inspectTypeScriptSource} from '../src/research/sourceStructure.mjs';

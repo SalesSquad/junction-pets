@@ -693,3 +693,28 @@ Landed main exact `75fc315b8c2c5bdccd5bee612c870e8315921beb`, tree `c989ecae9346
 
 
 Actual existing Evidence Kit recipient replay added as a focused integration test (not a second engine). Exact landed test-only successor `609f7c728adec39a3da1d70278b1b6dc5b7cb999`, tree `2378d7ae9a3cc17435dd8c6331fc44553853bf9c`, test blob `2c4ab94dae791e72212bfa1b69942e14c60cd63a` read back on main. It restores historical dataset from actual loopback HTTP after the relay restart, resolves the original record reference, rejects that reference in the newer generation and rejects a tampered snapshot. UpCloud fleet-index job 7b5134f3e0d06b72: 16/16 task tests, 323/3 declared skips full standalone; log digests 7e9ccc1a7c336386cd969235f71526d44c889062f9a3eac077dd32bbac3d8c5a and f54d56b1ce0a7a5dede9774777facd64d27414bf6afadbe3b035ed7ea32ca30c. The recipient is actual Evidence Kit source in the same checkout, fixture observations only; no Knowledge OS ingestion, live provider or deployment claimed.
+
+## 2026-12-12 — source-isolated public research handoff
+
+The opt-in stdio `butler_fetch_sources` takes one to three previously
+discovered public URLs. Each successful result contains a single-URL capture
+that can be passed to the existing `butler_public_brief` or typed field review.
+A failed source cannot become evidence or suppress a successful other source;
+a rate limit stops the rest of the batch. The older grouped fetch remains
+compatible for display, not source attribution. MCP application-level errors
+from Exa do not produce captures. Capture hashes identify provider output and
+do not establish publisher authenticity, truth or task authority.
+
+See [the BM25 calibration and falsification](../bench/discovery-scope-calibration/README.md).
+The fitted gate was rejected; no model, default policy or scheduler changed.
+The free provider canary must be qualified on an authorized egress route;
+local fixture success is not a provider, Knowledge OS ingestion or production
+receipt. Reuse the existing Notes metadata-only handoff, never store the raw
+provider body as organizational memory.
+
+Repository source inventory now loads the separately locked
+`typescript-ast` 5.9.3 library; the existing TypeScript 7.0.2 CLI remains
+the app typechecker. The 7.0.2 compiler package does not expose
+`createSourceFile`; the previous single dependency broke repository and
+per-file inventory after the compiler update. The two versions have distinct
+entry points; no source is executed by the inventory parser.

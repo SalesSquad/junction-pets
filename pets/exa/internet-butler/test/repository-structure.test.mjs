@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import ts from 'typescript';
+import ts from 'typescript-ast';
 import {inspectRepositoryStructure} from '../src/research/repositoryStructure.mjs';
 import {auditDelta} from '../src/research/auditCoverage.mjs';
 const sha=x=>createHash('sha1').update(x).digest('hex');

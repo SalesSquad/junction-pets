@@ -32,7 +32,7 @@ function taskClient(){
 if(flags.has('repository-structure')||['rust-parser','rust-parser-sha256','rust-root'].some(k=>flags.has(k))){
  if(!['public','private'].includes(flags.get('data-scope'))||[...flags.keys()].some(k=>!['repository-structure','data-scope','audit-before','rust-parser','rust-parser-sha256','rust-root'].includes(k)))throw Error('repository structure requires explicit offline data scope');
  const parse=path=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(path)));
- const {inspectRepositoryStructure}=await import('../src/research/repositoryStructure.mjs');const imported=await import('typescript');
+ const {inspectRepositoryStructure}=await import('../src/research/repositoryStructure.mjs');const imported=await import('typescript-ast');
  const rustKeys=['rust-parser','rust-parser-sha256','rust-root'],count=rustKeys.filter(k=>flags.has(k)).length;
  if(count!==0&&count!==3)throw Error('Rust parser, SHA-256 and root must be supplied together');
  const input=parse(flags.get('repository-structure'));const result=count? (await import('../src/research/rustSurface.mjs')).withRustSurface(flags.get('rust-parser'),flags.get('rust-parser-sha256'),rustSurface=>inspectRepositoryStructure(input,imported.default??imported,{rustSurface,rustRoot:flags.get('rust-root')})):inspectRepositoryStructure(input,imported.default??imported);
@@ -55,7 +55,7 @@ if(flags.has('repository-structure')||['rust-parser','rust-parser-sha256','rust-
  }
 }else if(flags.has('audit-source')||flags.has('source-identity')){
  if(flags.get('data-scope')!=='public'||flags.size!==3||!flags.has('audit-source')||!flags.has('source-identity'))throw Error('source structure requires explicit public offline inputs');
- const {inspectTypeScriptSource}=await import('../src/research/sourceStructure.mjs');const imported=await import('typescript');
+ const {inspectTypeScriptSource}=await import('../src/research/sourceStructure.mjs');const imported=await import('typescript-ast');
  const result=inspectTypeScriptSource(readCapture(flags.get('audit-source')),JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readCapture(flags.get('source-identity')))),imported.default??imported);
  console.log(JSON.stringify(result,null,2));if(result.status!=='parsed')process.exitCode=2;
 }else if(['audit-capture','git-inventory','openapi-inventory','audit-target','audit-before','audit-assumptions'].some(k=>flags.has(k))){

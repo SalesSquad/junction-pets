@@ -6,7 +6,7 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import ts from 'typescript';
+import ts from 'typescript-ast';
 import {withRustSurface} from '../src/research/rustSurface.mjs';
 import {inspectRepositoryStructure} from '../src/research/repositoryStructure.mjs';
 import {auditDelta} from '../src/research/auditCoverage.mjs';

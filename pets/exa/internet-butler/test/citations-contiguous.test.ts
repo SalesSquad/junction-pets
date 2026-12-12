@@ -31,7 +31,7 @@ for(const split of ["development","holdout"])test(split+" contiguous quote prese
       assert.equal(result.needsReview,true,c.id);
       // Even an independently supplied high-scoring synthetic judgment cannot
       // override an already failed source-presence check.
-      const judged=applyCitationJudgments([result],{c0:{type:"choice",choice:"supports",probabilities:{supports:1,contradicts:0,says_nothing:0}}})[0]!;
+      const judged=applyCitationJudgments([result],{c0:{type:"choice",choice:"supports",confidence:1,probabilities:{supports:1,contradicts:0,says_nothing:0}}})[0]!;
       assert.equal(judged.verdict,"fabricated",c.id);
       assert.equal(judged.needsReview,true,c.id);
       assert.equal(bindStrictQuotes([result],evidence)[0]!.verdict,"fabricated",c.id);
