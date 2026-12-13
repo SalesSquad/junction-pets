@@ -138,3 +138,11 @@ with CSRF. The last runs one existing browser journey including the new
 observation round, when an approved Playwright/Chromium executor is available.
 Do not reinterpret a browser startup failure as product behavior or bypass OS
 restrictions. No new workflow, CI matrix or scheduler is installed here.
+
+## Resume SAM/DINO gate
+
+`resume-sam-dino.mjs` adds the missing DINO similarity gate on the existing observation contract: SAM track crop plus a prior reference crop go to an injected comparator (server-side DINOv3 weights, receipted 2026-12-13; synthetic evidence must use the labelled mock fixture). High similarity only proposes the question "Is this the same object as earlier?" for explicit user confirmation; low similarity abstains. Binding, 30-second freshness and revoke are checked before and after comparison. It never auto-confirms identity, mints `subjectId`, or authorises task completion. UI wiring waits for indoor-image qualification of the sat493m weights.
+
+```sh
+node --test services/meta-spatial/resume-sam-dino.test.mjs
+```
