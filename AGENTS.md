@@ -13,6 +13,9 @@ Read the [project agent guide](docs/agent/README.md) for ownership, implementati
 > `CRACI_CREDIT_WINDOW_OPEN=false` and GitHub Actions is disabled for this repository. Do not
 > use, re-enable or plan around CRACI or GitHub Actions. Run checks in your own agent environment
 > before opening or landing a PR: `npm ci --ignore-scripts`, `npm run validate`, `npm test`
+> (root lane) plus `npm run test:nested` for nested packages (own `package-lock.json`;
+> the nested lane installs each from its lockfile and runs the tests the root lane
+> partitions out — `npm run test:all` runs both)
 > (parallel runner, about 40 s on 4 vCPU; files marked `// test:serial` run alone afterwards;
 > `npm run test:serial` is the old one-at-a-time run, about 100 s)
 > (plus the lane's own focused tests), and state the commands and results in the PR. All work

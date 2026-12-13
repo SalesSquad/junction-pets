@@ -14,6 +14,8 @@
     "source-sync:check": "node scripts/check-space-source-index.mjs",
     "test": "node scripts/run-tests.mjs",
     "test:serial": "node --test --test-concurrency=1",
+    "test:nested": "node scripts/run-nested-tests.mjs",
+    "test:all": "npm test && npm run test:nested",
     "land": "node scripts/land.mjs",
     "lanes": "node scripts/lanes/run.mjs",
     "test:wave2": "node --test contracts/pet-collaboration/v1/*.test.mjs services/*/*.test.mjs apps/mission-control/*.test.mjs",
@@ -39,7 +41,7 @@
     "demo:nvidia": "node services/nemotron-vl/cli.mjs",
     "agents:check": "node scripts/check-agent-composition.mjs",
     "demo:stoa-nvidia": "node services/stoa-nvidia/cli.mjs",
-    "verify:source": "npm run plugins:check && npm run validate && npm test && npm run build && npm run ops:status && git diff --check"
+    "verify:source": "npm run plugins:check && npm run validate && npm run test:all && npm run build && npm run ops:status && git diff --check"
   },
   "dependencies": {
     "ajv": "8.20.0"

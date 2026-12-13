@@ -80,8 +80,18 @@ Requires Node.js 22+, npm and access to this repository:
 npm ci --ignore-scripts
 npm run validate
 npm test
+npm run test:nested
 npm run build
 ```
+
+`npm test` is the root lane. Directories with their own `package-lock.json`
+are nested packages whose dependencies the root `npm ci` does not install;
+their tests run in the explicit nested lane, `npm run test:nested`, which
+installs each such package from its own lockfile (`--ignore-scripts`) and
+runs exactly the test files the root lane partitions out
+(`node scripts/run-tests.mjs --list` shows the partition). `npm run test:all`
+runs both lanes. A single nested package can be run by root path, e.g.
+`npm run test:nested -- templates/eve-chibi-agent`.
 
 `npm run dev` starts the catalog development UI. `npm run test:wave2` runs the focused contract/service/owner UI suites. `npm run ops:status` derives a **private, dated snapshot** from source manifests and receipts. `npm run ops:developers` prints the source-bound, **planning-only** 34-developer/102-role continuity roster from a clean Git checkout. The separate [durable development queue](docs/DEVELOPMENT_QUEUE.md) preserves actual-versus-planned company slices. `npm run ops:preview` builds the separate owner-only Mission Control and synthetic Council previews. No command above starts the queued tasks, deploys Chibi, grants user access or executes the 204 model cases.
 
