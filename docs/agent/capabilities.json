@@ -1,0 +1,38 @@
+{
+  "schema": "agents.capabilities/v1",
+  "capabilities": [
+    {
+      "id": "junction-pets.butler-claim-citation-completeness",
+      "summary": "Verify the Junction-owned Butler claim/citation projection against frozen source fixtures; no live search or standalone model promotion.",
+      "module": "pets/exa/internet-butler/src/memory/researchReport.mjs",
+      "operation": "Local source check: node --experimental-strip-types --test pets/exa/internet-butler/test/claim-citation-completeness.test.mjs. Use only local synthetic fixtures or disposable state; not a production or deployment gate.",
+      "evidence": [
+        "pets/exa/internet-butler/test/claim-citation-completeness.test.mjs"
+      ],
+      "accepts": [],
+      "produces": []
+    },
+    {
+      "id": "junction-pets.butler-evidence-withdrawal",
+      "summary": "Verify bounded invalidation of dependent research claims when admitted evidence is withdrawn in the Junction-owned implementation.",
+      "module": "pets/exa/internet-butler/src/research/evidenceWithdrawal.mjs",
+      "operation": "Local source check: node --experimental-strip-types --test pets/exa/internet-butler/test/evidenceWithdrawal.test.mjs. Use only local synthetic fixtures or disposable state; not a production or deployment gate.",
+      "evidence": [
+        "pets/exa/internet-butler/test/evidenceWithdrawal.test.mjs"
+      ],
+      "accepts": [],
+      "produces": []
+    },
+    {
+      "id": "junction-pets.butler-conflict-dossier",
+      "summary": "Validate explicit ambiguity and conflict projection with local synthetic sources; no external retrieval or runtime dispatch.",
+      "module": "pets/exa/internet-butler/relay/conflict-dossier.mjs",
+      "operation": "Local source check: node --experimental-strip-types --test pets/exa/internet-butler/test/conflictDossier.test.mjs. Use only local synthetic fixtures or disposable state; not a production or deployment gate.",
+      "evidence": [
+        "pets/exa/internet-butler/test/conflictDossier.test.mjs"
+      ],
+      "accepts": [],
+      "produces": []
+    }
+  ]
+}
