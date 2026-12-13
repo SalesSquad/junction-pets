@@ -43,28 +43,53 @@ const ok = (answer, explanation, evidence, metric) => ({ evidenceLevel: 'source_
 const no = reason => ({ evidenceLevel: 'unavailable', method: 'ifc.typed-entities-and-quantities/v1', status: 'abstained', answer: null, explanation: reason, evidence: [], metric: null, inference: 'deterministic; no external model' });
 const round = (v, d = 3) => Math.round(v * 10 ** d) / 10 ** d;
 
+// Keep the quantity's optional unit through selection. Only a missing unit
+// permits the project default. Invalid or ambiguous measurements must abstain.
+const dimensions = new Map([
+  ['Length', ['IFCQUANTITYLENGTH', 'LENGTHUNIT', 'METRE']],
+  ['NetSideArea', ['IFCQUANTITYAREA', 'AREAUNIT', 'SQUARE_METRE']],
+  ['NetFloorArea', ['IFCQUANTITYAREA', 'AREAUNIT', 'SQUARE_METRE']],
+  ['NetVolume', ['IFCQUANTITYVOLUME', 'VOLUMEUNIT', 'CUBIC_METRE']],
+]);
 function quantity(m, e, names) {
   const qs = m.quantities.get(e.id) ?? [];
-  for (const n of names) {
-    const hit = qs.find(q => q.name === n && typeof q.value === 'number');
-    if (hit) return { value: hit.value, kind: hit.kind, source: `${hit.set}/${hit.name}` };
+  for (const name of names) {
+    const matches = qs.filter(q => q.name === name);
+    if (!matches.length) continue;
+    if (matches.length !== 1) return { value: null };
+    const [hit] = matches;
+    return { ...hit, source: hit.set + '/' + hit.name };
   }
   return null;
 }
-const toSI = (m, q) => {
-  const kind = { IFCQUANTITYLENGTH: 'LENGTHUNIT', IFCQUANTITYAREA: 'AREAUNIT', IFCQUANTITYVOLUME: 'VOLUMEUNIT' }[q.kind];
+function toSI(m, q) {
+  const dimension = dimensions.get(q.name);
+  if (!dimension || q.kind !== dimension[0] || !Number.isFinite(q.value) || q.value < 0) return null;
+  const [, kind, name] = dimension;
   const unit = q.unitDeclared ? siUnit(q.unit) : m.units[kind];
-  return unit?.kind === kind && Number.isFinite(unit?.factor) && Number.isFinite(q.value) && q.value >= 0 ? q.value * unit.factor : null;
-};
+  if (unit?.kind !== kind || unit.name !== name) return null;
+  const value = q.value * unit.factor;
+  return Number.isFinite(value) ? value : null;
+}
 
 function spaceArea(m, s) {
   const q = quantity(m, s, ['NetFloorArea']);
   if (q) { const value = toSI(m, q); if (value != null) return { value, source: q.source }; return null; }
   const g = m.planArea(s);
   if (g != null && g > 0) return { value: g, source: 'measured plan area of the space body geometry', measured: true };
-  const p = (m.props.get(s.id) ?? []).find(x => /pindala|net.?area|nettoareal|^area$/i.test(String(x.name).replace(/^\d+_/, '')));
-  const v = p ? Number(String(p.value).replace(',', '.')) : NaN;
-  return Number.isFinite(v) && v > 0 && m.units.AREAUNIT?.factor ? { value: v * m.units.AREAUNIT.factor, source: `${p.set}/${p.name} (property)` } : null;
+  const properties = (m.props.get(s.id) ?? []).filter(x =>
+    /^(?:pindala|net.?area|nettoareal|area)$/i.test(String(x.name).replace(/^\d+_/, '')));
+  if (properties.length !== 1) return null;
+  const [p] = properties;
+  if (p.nominalType !== 'IFCAREAMEASURE' || !Number.isFinite(p.value) || p.value <= 0) return null;
+  const unit = p.unitDeclared ? siUnit(p.unit) : m.units.AREAUNIT;
+  if (unit?.kind !== 'AREAUNIT') return null;
+  const value = p.value * unit.factor;
+  if (!Number.isFinite(value)) return null;
+  return { value, source: p.set + '/' + p.name + ' (property)', citations: [
+    ev(m, m.entities.get(p.entityId), 'Stored area property'),
+    ev(m, m.entities.get(unit.entityId), 'Effective area unit'),
+  ] };
 }
 
 /** IFC2X3 exports sanitary and light fixtures as IfcFlowTerminal; their type object tells which. */
@@ -114,8 +139,9 @@ export function answerIfc(m, question) {
     });
     if (cands.length !== 1) return no(`Room ${first} on ${second} is ${cands.length ? 'ambiguous' : 'absent'}.`);
     const a = spaceArea(m, cands[0]);
-    if (!a) return no('The space carries no stored net floor area.');
+    if (!a || !Number.isFinite(round(a.value, 2))) return no('No unambiguous supported room area.');
     const result = ok(`${round(a.value, 2)} m²`, `Space ${first}: ${a.source}.`, [ev(m, cands[0], `IfcSpace ${first}`)], { type: 'area', value: round(a.value, 2), unit: 'm²' });
+    if (a.citations) result.evidence.push(...a.citations);
     if (a.measured) { result.evidenceLevel = 'geometry_measured'; result.method = 'ifc.space-plan-area/v1'; }
     return result;
   }
@@ -137,16 +163,21 @@ export function answerIfc(m, question) {
   if (!COUNT.test(q)) for (const [rx, kind, names, unit, also] of totals) {
     if (!rx.test(q) || (also && !also.test(q))) continue;
     const items = elems(kind, storey);
-    let sum = 0; const used = [];
+    let sum = 0; const used = [], extra = new Map();
     for (const e of items) {
       const v = kind === 'space' ? spaceArea(m, e) : (x => x && { value: toSI(m, x), source: x.source })(quantity(m, e, names));
-      if (v && Number.isFinite(v.value)) { sum += v.value; used.push(e); }
+      if (v && Number.isFinite(v.value)) {
+        sum += v.value;
+        used.push(e);
+        for (const cite of v.citations ?? []) extra.set(cite.entityId, cite);
+      }
     }
     if (!used.length) return no(`No stored ${names.join('/')} quantities ${scope}.`);
     if (used.length !== items.length) return no(`Incomplete ${names.join('/')} coverage: ${used.length} of ${items.length} elements have valid quantities and units.`);
     const v = round(sum, 3);
+    if (!Number.isFinite(v)) return no('Aggregate outside the supported numeric range.');
     const result = ok(`${v} ${unit}`, `Sum of ${names.join('/')} over ${used.length} of ${items.length} ${kind} elements ${scope}.`,
-      used.map(e => ev(m, e, kind)), { type: unit === 'm' ? 'length' : unit === 'm³' ? 'volume' : 'area', value: v, unit });
+      [...used.map(e => ev(m, e, kind)), ...extra.values()], { type: unit === 'm' ? 'length' : unit === 'm³' ? 'volume' : 'area', value: v, unit });
     result.evidenceLevel = 'derived'; result.method = 'ifc.complete-quantity-aggregate/v1';
     return result;
   }
