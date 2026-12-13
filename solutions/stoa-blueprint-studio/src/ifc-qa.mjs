@@ -118,10 +118,11 @@ export function answerIfc(m, question) {
   const [first, second] = quoted(question);
   const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
   const storeyOf = name => m.storeys.find(s => norm(s.name) === norm(name))?.e;
+  const topLevel = kind => m.of(...TYPES[kind]).filter(e => !m.isPart?.has(e.id));
   // Whole-model counts use elements placed in the spatial structure; parts nested inside an
   // aggregate (e.g. stair components exported as IfcStair) are not separate objects.
   const elems = (kind, storey) => {
-    let all = m.of(...TYPES[kind]).filter(e => !m.isPart?.has(e.id));
+    let all = topLevel(kind);
     if (kind === 'sanitary' || kind === 'light') all = all.filter(e => terminalKind(m, e) === kind);
     if (storey) return all.filter(e => m.storeyOf.get(e.id) === storey);
     const placed = all.filter(e => m.storeyOf.has(e.id));
@@ -162,7 +163,9 @@ export function answerIfc(m, question) {
   ];
   if (!COUNT.test(q)) for (const [rx, kind, names, unit, also] of totals) {
     if (!rx.test(q) || (also && !also.test(q))) continue;
-    const items = elems(kind, storey);
+    // A missing storey must not hide an element from model-wide quantity
+    // coverage. Every top-level candidate must contribute or the total abstains.
+    const items = storey ? elems(kind, storey) : topLevel(kind);
     let sum = 0; const used = [], extra = new Map();
     for (const e of items) {
       const v = kind === 'space' ? spaceArea(m, e) : (x => x && { value: toSI(m, x), source: x.source })(quantity(m, e, names));
