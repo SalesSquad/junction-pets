@@ -17,7 +17,7 @@ Read the [project agent guide](docs/agent/README.md) for ownership, implementati
 > the nested lane installs each from its lockfile and runs the tests the root lane
 > partitions out — `npm run test:all` runs both)
 > (parallel runner, about 40 s on 4 vCPU; files marked `// test:serial` run alone afterwards;
-> `npm run test:serial` is the old one-at-a-time run, about 100 s)
+> `npm run test:serial` is the root lane one file at a time, about 100 s)
 > (plus the lane's own focused tests), and state the commands and results in the PR. All work
 > goes through the `SalesSquad` account; the older CRACI notes below are historical.
 

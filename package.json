@@ -13,7 +13,7 @@
     "validate": "node scripts/validate.mjs && node scripts/check-space-source-index.mjs",
     "source-sync:check": "node scripts/check-space-source-index.mjs",
     "test": "node scripts/run-tests.mjs",
-    "test:serial": "node --test --test-concurrency=1",
+    "test:serial": "TEST_CONCURRENCY=1 node scripts/run-tests.mjs",
     "test:nested": "node scripts/run-nested-tests.mjs",
     "test:all": "npm test && npm run test:nested",
     "land": "node scripts/land.mjs",
