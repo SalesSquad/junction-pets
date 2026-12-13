@@ -192,3 +192,48 @@ test('preserve physical volume across project and explicit units', () => {
     }
   }
 });
+
+for (const [product, kind] of [['IFCWALL','walls'], ['IFCSLAB','slabs']]) {
+  test('whole-model volume includes unassigned ' + kind + ' and preserves storey scope', () => {
+    const source = STEP.replace('IFCWALL(', product + '(').replace('ENDSEC;END-ISO', [
+      '#70=IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.);',
+      "#71=" + product + "('extra',$,'Annex',$,$,$,$,$);",
+      "#72=IFCQUANTITYVOLUME('NetVolume',$,#70,3.75);",
+      "#73=IFCELEMENTQUANTITY('q3',$,'BaseQuantities',$,$,(#72));",
+      "#74=IFCRELDEFINESBYPROPERTIES('p3',$,$,$,(#71),#73);",
+      'ENDSEC;END-ISO',
+    ].join('\n'));
+    const ask = (input, scope) => answerIfc(parseIfc(input), 'What is the net volume of ' + kind + ' ' + scope + '?');
+    const all = ask(source, 'in the model');
+    assert.equal(all.answer, '5.75 m³');
+    assert.deepEqual(all.evidence.map(e => e.entityId), ['#22','#71']);
+    assert.deepEqual(all.evidence.flatMap(e => e.quantitySources.map(q => q.entityId)), ['#50','#72']);
+    const ground = ask(source, "on 'Ground'");
+    assert.equal(ground.answer, '2 m³');
+    assert.deepEqual(ground.evidence.map(e => e.entityId), ['#22']);
+    const unmeasured = source.replace('(#71),#73', '(#21),#73');
+    for (const bad of [unmeasured, source.replace('#70,3.75', '#2,3.75')]) {
+      const result = ask(bad, 'in the model');
+      assert.equal(result.status, 'abstained');
+      assert.match(result.explanation, /Incomplete NetVolume coverage/);
+      assert.equal(ask(bad, "on 'Ground'").answer, '2 m³');
+    }
+    const nested = source.replace('ENDSEC;END-ISO', "#75=IFCRELAGGREGATES('a',$,$,$,#22,(#71));\nENDSEC;END-ISO");
+    assert.equal(ask(nested, 'in the model').answer, '2 m³');
+  });
+}
+
+test('do not silently discard a competing non-SI volume unit in the project assignment', () => {
+  const net = src => answerIfc(parseIfc(src), 'What is the net volume of walls in the model?');
+  const units = STEP.replace('#4=IFCUNITASSIGNMENT((#1,#2,#3));', [
+    "#5=IFCCONVERSIONBASEDUNIT(#6,.VOLUMEUNIT.,'Cubic Foot',#7);",
+    '#6=IFCDIMENSIONALEXPONENTS(3,0,0,0,0,0,0);',
+    '#7=IFCMEASUREWITHUNIT(IFCVOLUMEMEASURE(28316846.592),#3);',
+    '#4=IFCUNITASSIGNMENT((#1,#2,#3,#5));',
+  ].join('\n'));
+  assert.equal(net(units).status, 'abstained');
+  assert.equal(net(units.replace('#3,#5', '#5,#3')).status, 'abstained');
+  assert.equal(net(units.replace('$,$,2000000000.', '$,#3,2000000000.')).answer, '2 m³');
+  assert.equal(net(units.replace('#3,#5', '#3').replace('$,$,2000000000.', '$,#5,2000000000.')).status, 'abstained');
+  assert.equal(net(units.replace('#3,#5', '#3')).answer, '2 m³');
+});
