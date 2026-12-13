@@ -39,7 +39,7 @@ export function decodeStepString(s) {
 }
 
 /** Parse a STEP argument list "a,'b',(#1,#2),$,.X.,IFCLABEL('y')" into JS values. */
-export function parseArgs(src) {
+export function parseArgs(src, onTypedArgument) {
   let i = 0;
   const ws = () => { while (/\s/.test(src[i] ?? '') && i < src.length) i++; };
   const value = (depth = 0) => {
@@ -78,6 +78,7 @@ export function parseArgs(src) {
     }
     const typed = /^([A-Z][A-Z0-9_]*)\(/.exec(src.slice(i));
     if (typed) {
+      if (depth === 0 && typeof onTypedArgument === 'function') onTypedArgument(out.length, typed[1]);
       i += typed[0].length; const v = value(depth + 1); ws();
       if (src[i++] !== ')') throw new Error('Unterminated STEP typed value.');
       return v;
@@ -98,6 +99,15 @@ export function parseArgs(src) {
     ws(); if (i === src.length) throw new Error('Missing STEP argument.');
   }
   return out;
+}
+
+// A numeric literal alone cannot distinguish area from another measure.
+// Remember the declared type without changing the existing scalar property API.
+function entityArgs(type, body) {
+  if (type !== 'IFCPROPERTYSINGLEVALUE') return { args: parseArgs(body) };
+  let nominalType = null;
+  const args = parseArgs(body, (index, kind) => { if (index === 2) nominalType = kind; });
+  return { args, nominalType };
 }
 
 export const IFC_LIMITS = Object.freeze({ bytes: 16 * 1024 * 1024, entities: 100000, record: 512 * 1024 });
@@ -126,8 +136,8 @@ export function parseIfc(input, { retainIndustrialProducts = false } = {}) {
     seen.add(id);
     if (!record.endsWith(')')) throw new Error('Malformed IFC entity.');
     if (KEEP.has(m[2]) || GEOMETRY.has(m[2]) || m[2].endsWith('TYPE') || (retainIndustrialProducts && INDUSTRIAL_PRODUCTS.has(m[2]))) {
-      const args = parseArgs(record.slice(m[0].length, -1));
-      entities.set(id, { id, type: m[2], args, sourceRecord: record + ';' });
+      const parsed = entityArgs(m[2], record.slice(m[0].length, -1));
+      entities.set(id, { id, type: m[2], ...parsed, sourceRecord: record + ';' });
     }
   }
   if (quoted || input.slice(start).trim() || !schema || !entities.size || !input.trimEnd().endsWith('END-ISO-10303-21;')) throw new Error('Incomplete IFC STEP file.');
@@ -145,7 +155,7 @@ export async function readIfc(path) {
     const m = /^#(\d+)\s*=\s*([A-Z0-9_]+)\s*\(/.exec(buf);
     if (m && (KEEP.has(m[2]) || GEOMETRY.has(m[2]) || m[2].endsWith('TYPE'))) {
       const body = buf.slice(m[0].length, buf.lastIndexOf(')'));
-      entities.set(Number(m[1]), GEOMETRY.has(m[2]) ? lazyEntity(Number(m[1]), m[2], body) : { id: Number(m[1]), type: m[2], args: parseArgs(body) });
+      entities.set(Number(m[1]), GEOMETRY.has(m[2]) ? lazyEntity(Number(m[1]), m[2], body) : { id: Number(m[1]), type: m[2], ...entityArgs(m[2], body) });
     }
     buf = '';
   }
@@ -157,8 +167,10 @@ export function siUnit(u) {
   if (u?.type !== 'IFCSIUNIT') return null;
   const prefix = { MILLI: 1e-3, CENTI: 1e-2, DECI: 1e-1, KILO: 1e3 };
   const exponent = { METRE: 1, SQUARE_METRE: 2, CUBIC_METRE: 3 }[u.args[3]];
+  const expectedKind = { METRE: 'LENGTHUNIT', SQUARE_METRE: 'AREAUNIT', CUBIC_METRE: 'VOLUMEUNIT' }[u.args[3]];
+  if (u.args[1] !== expectedKind) return null;
   const factor = u.args[2] == null ? 1 : prefix[u.args[2]];
-  return exponent && factor ? { kind: u.args[1], prefix: u.args[2], name: u.args[3], factor: factor ** exponent } : null;
+  return exponent && factor ? { entityId: u.id, kind: u.args[1], prefix: u.args[2], name: u.args[3], factor: factor ** exponent } : null;
 }
 
 /** Build spatial and quantity indexes over the kept entities. */
@@ -198,13 +210,27 @@ function model(E, schema) {
       for (const q of (def.args[5] ?? []).map(get).filter(Boolean)) rows.push({ set: def.args[2], name: q.args[0], value: q.args[3], kind: q.type, entityId: q.id, unitDeclared: q.args[2] != null, unit: get(q.args[2]) });
       for (const r of rel.args[4] ?? []) quantities.set(r.ref, [...(quantities.get(r.ref) ?? []), ...rows]);
     } else if (def.type === 'IFCPROPERTYSET') {
-      for (const p of (def.args[4] ?? []).map(get).filter(Boolean)) if (p.type === 'IFCPROPERTYSINGLEVALUE') rows.push({ set: def.args[2], name: p.args[0], value: p.args[2], entityId: p.id });
+      for (const p of (def.args[4] ?? []).map(get).filter(Boolean)) {
+        if (p.type !== 'IFCPROPERTYSINGLEVALUE') continue;
+        rows.push({ set: def.args[2], name: p.args[0], value: p.args[2], entityId: p.id,
+          nominalType: p.nominalType, unitDeclared: p.args[3] != null, unit: get(p.args[3]) });
+      }
       for (const r of rel.args[4] ?? []) props.set(r.ref, [...(props.get(r.ref) ?? []), ...rows]);
     }
   }
-  // Project units come from the IfcUnitAssignment (a file may define several SI units of one kind).
-  const assigned = (of('IFCUNITASSIGNMENT')[0]?.args[0] ?? []).map(get).filter(u => u?.type === 'IFCSIUNIT');
-  const units = Object.fromEntries(assigned.map(u => [u.args[1], siUnit(u)]));
+  // A file can contain multiple assignments. Use the project's UnitsInContext
+  // link, or a single unambiguous standalone assignment in a fragment.
+  const projects = of('IFCPROJECT'), assignments = of('IFCUNITASSIGNMENT');
+  const assignment = projects.length === 1 ? get(projects[0].args[8])
+    : !projects.length && assignments.length === 1 ? assignments[0] : null;
+  const units = Object.create(null);
+  if (assignment?.type === 'IFCUNITASSIGNMENT' && Array.isArray(assignment.args[0])) {
+    for (const u of assignment.args[0].map(get)) {
+      if (u?.type !== 'IFCSIUNIT') continue;
+      const kind = u.args[1];
+      units[kind] = Object.hasOwn(units, kind) ? null : siUnit(u);
+    }
+  }
   // Element id -> its type object (IfcRelDefinesByType), e.g. IfcSanitaryTerminalType.
   const typeOf = new Map();
   for (const rel of of('IFCRELDEFINESBYTYPE')) { const t = get(rel.args[5]); for (const r of rel.args[4] ?? []) if (t) typeOf.set(r.ref, t); }
