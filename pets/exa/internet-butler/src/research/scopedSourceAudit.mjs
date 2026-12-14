@@ -283,3 +283,49 @@ export async function replayScopedNegativeKnowledge(input,audit,options={}){
   independentReplication:false,maySuppressDiscovery:false,providerCalls:0,receipts};
  return {...body,projectionDigest:digest(body)};
 }
+
+/** Plan local re-review of explicit, validated source dependencies. This is
+ * not an audit of the next input, an inherited review, or fresh permission. */
+export async function planScopedAuditRefresh(request){
+ need(exact(request,"before,audit,after,beforeReviewScopeSha256,afterReviewScopeSha256")&&
+      hex(request.beforeReviewScopeSha256,64)&&hex(request.afterReviewScopeSha256,64));
+ const {before,audit,after,beforeReviewScopeSha256,afterReviewScopeSha256}=structuredClone(request);
+ const replay=await replayScopedLocalAudit(before,audit,{
+  e5Receipt:audit?.discoveryReceipt??null,e5Unavailable:audit?.discoveryUnavailable??false
+ });
+ const current=normalize(after),priorFields=new Map(before.fields.map(x=>[x.id,x]));
+ const priorSources=new Map(before.sources.map(s=>[s.id,s]));
+ const liveIds=new Set(after.fields.map(x=>x.id));
+ const policyChanged=beforeReviewScopeSha256!==afterReviewScopeSha256, actions=[];
+ for(const f of after.fields){
+  for(const scope of f.scopes)if(f.selector.kind==="record-block")pinnedSpan(current.get(scope.sourceId).b,scope.recordSpan,4096);
+  const old=priorFields.get(f.id);
+  let disposition="full_review",reason="new_field";
+  if(old){
+   if(policyChanged)reason="declared_review_scope_changed";
+   else if(canonicalJson(old)!==canonicalJson(f))reason="field_or_dependency_scope_changed";
+   else{
+    disposition="unchanged_dependencies";reason="exact_dependencies_match";
+    for(const scope of f.scopes){
+     const oldSource=priorSources.get(scope.sourceId),fresh=current.get(scope.sourceId).s;
+     if(oldSource.repository!==fresh.repository||oldSource.path!==fresh.path||
+        oldSource.sha256!==fresh.sha256||oldSource.blobSha!==fresh.blobSha||
+        canonicalJson(oldSource.discoverySpan)!==canonicalJson(fresh.discoverySpan)){
+      disposition="full_review";reason="source_identity_bytes_or_span_changed";break;
+     }
+     if(oldSource.revision!==fresh.revision){
+      disposition="recheck_provenance";reason="revision_changed_bytes_match";
+     }
+    }
+   }
+  }
+  actions.push({fieldId:f.id,disposition,reason});
+ }
+ for(const f of before.fields)if(!liveIds.has(f.id))actions.push({fieldId:f.id,disposition:"withdraw",reason:"field_removed"});
+ actions.sort((a,b)=>a.fieldId<b.fieldId?-1:a.fieldId>b.fieldId?1:0);
+ const body={schema:"butler.scoped-audit-refresh-plan/v1",priorAuditDigest:replay.auditDigest,
+  priorReplayDigest:replay.replayDigest,nextInputSha256:digest(after),beforeReviewScopeSha256,afterReviewScopeSha256,
+  authority:"advisory-only",nextAuditPerformed:false,sourceCurrentStateVerified:false,
+  currentAuthorizationVerified:false,approvalCarriedForward:false,providerCalls:0,actions};
+ return {...body,planDigest:digest(body)};
+}

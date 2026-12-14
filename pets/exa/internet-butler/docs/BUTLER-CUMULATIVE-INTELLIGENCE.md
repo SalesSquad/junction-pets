@@ -35,6 +35,63 @@ identical bytes; projection digest
 `c6d022531be95a101ab66b58cd44073f23a8e23dfc62056a219f8737ac279f46`.
 This demonstrates one pinned source shape, not live portfolio adoption.
 
+## Selective refresh after a source change
+
+Use the same local scoped audit CLI, with no model flags. Write the following
+request as JSON to stdin (placeholders denote the original parsed objects):
+
+```text
+{
+  "mode": "plan-refresh",
+  "input": {
+    "before": ORIGINAL_AUDIT_INPUT,
+    "audit": ORIGINAL_AUDIT_OUTPUT,
+    "after": NEXT_AUDIT_INPUT,
+    "beforeReviewScopeSha256": OLD_CALLER_SCOPE_DIGEST,
+    "afterReviewScopeSha256": NEW_CALLER_SCOPE_DIGEST
+  }
+}
+```
+
+The previous audit must replay exactly using Evidence Kit. The next input is
+checked for exact byte and Git-blob pins, schemas and explicit dependency
+references. Per field, changed question, selector, scope, source identity,
+bytes, or discovery span requires full review. New fields require full review.
+A different revision with otherwise identical dependencies still needs
+provenance recheck. Removed fields are withdrawn from the proposed view. A
+changed declared review scope reopens all retained fields. Malformed or
+tampered inputs fail rather than yielding a partial plan.
+
+A plan is **not** a new audit, renewed permission, authoritative freshness
+check, or a transferred decision. Revalidate access independently before any
+reuse, including access to the prior input and source bytes. The two caller
+scope digests are planning inputs, not authority. The affected-field count is
+bounded to explicitly declared dependencies; it cannot detect missing
+external sources, undeclared discovery, changed law, or a new interpretation.
+An unchanged recommendation is not permission to hide or suppress discovery.
+The output contains field identifiers and hashes, not source text or claims;
+keep it within the original authorized audience.
+
+Qualification on Junction main
+`2e568e1ad66600b00c49969f029c2220be0e2472`, Node 24.24: 96 generated
+fixture pairs cover no change, changed bytes, revision-only drift, selector
+change, withdrawal, addition, review scope change, and source path change.
+Independent expected actions matched across the corpus. Complete extraction
+on the after inputs agreed for every unchanged/provenance-only field. Out of
+768 fields in the full-refresh reference, 144 required full review, 12
+required provenance recheck, and 612 had unchanged declared dependencies.
+Another 12 fields removed from the previous view were marked withdrawn.
+No training or model evaluation was done; these are synthetic routing counts,
+not time, model quality, or commercial performance.
+
+In fresh CLI processes, actual historical Git revisions `a566364d…` and
+`cd3f6849…` gave all three outcomes: Exa's version declaration (0.1.3 →
+0.1.2) reopened; Aalto's same bytes at a different revision required provenance
+recheck; a separately unchanged Atech pin did not reopen. Two plan calls
+produced identical bytes, digest
+`526f51b9677b83ab6d64d97c51f74a95fd7f6cf2c71fa7dffc4f37de06540392`.
+No provider, training, live Work handoff or portfolio activation.
+
 ## Existing owners: no second memory, execution plane or registry
 
 - [Context OS integration](https://github.com/SalesSquad/screenshot-context/blob/78e2d58f4145a673390fdaa17441b830d54f0db0/docs/CONTEXT-OS-INTEGRATION.md):
