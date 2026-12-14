@@ -251,3 +251,35 @@ export async function replayScopedLocalAudit(input,audit,options={}){
  const body={schema:"butler.scoped-local-source-audit-replay/v1",auditDigest:b.audit.auditDigest,sourceAuditReplayDigest:replay.replayDigest,sourceBytesMatched:true,extractionReplayed:true,humanReviewPerformed:false,providerCalls:0,externalActionExecuted:false,results:replay.results};
  return {...body,replayDigest:digest(body)};
 }
+
+/** A reusable observation about exact caller-pinned bytes, never about current
+ * product state. Derive only after the incumbent replay validates the audit. */
+export async function replayScopedNegativeKnowledge(input,audit,options={}){
+ input=structuredClone(input);audit=structuredClone(audit);
+ const replay=await replayScopedLocalAudit(input,audit,options);
+ const receipts=[];
+ const sources=new Map(input.sources.map(x=>[x.id,x]));
+ for(const [i,row] of audit.rows.entries()){
+  const field=input.fields[i];
+  // Nested paths can fail at an intermediate node; a record block is not
+  // exhaustive even for one entity. Only a direct key in each exact object
+  // can be proved missing, and only when every requested scope agrees.
+  if(row.answerState!=="unknown"||row.unresolvedScope||
+     field.selector.kind!=="json-object-field"||field.selector.fieldPath.length!==1||
+     !row.scopeObservations.length||
+     row.scopeObservations.some(x=>x.status!=="field_missing"||!x.objectAnchor||!x.entityAnchor))continue;
+  const bindings=row.scopeObservations.map(x=>{
+   const {repository,revision,path,blobSha,sha256}=sources.get(x.sourceId);
+   return digest({repository,revision,path,blobSha,sha256,objectPath:x.objectPath,
+    objectAnchor:x.objectAnchor,entityAnchor:x.entityAnchor});
+  }).sort();
+  receipts.push({kind:"direct_key_missing_in_declared_objects",
+   selectorSha256:digest({selector:field.selector,type:field.type}),
+   scopeSha256:digest(bindings),objectCount:bindings.length});
+ }
+ const body={schema:"butler.scoped-negative-knowledge-replay/v1",authority:"advisory-only",
+  auditDigest:replay.auditDigest,replayDigest:replay.replayDigest,sourceInputSha256:audit.sourceInputSha256,
+  sourceCurrentStateVerified:false,publisherIdentityAuthenticated:false,
+  independentReplication:false,maySuppressDiscovery:false,providerCalls:0,receipts};
+ return {...body,projectionDigest:digest(body)};
+}

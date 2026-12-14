@@ -12,6 +12,11 @@
 | Qualification | V4 strict source-bound gate and 31/31 requirement mutations; calibration threshold 1.01, zero authorized coverage. No live model replacement. |
 | Portfolio knowledge | Existing Knowledge OS projection adapter and exact scope ranker validation; no separate registry. |
 
+### 14 December: Butler cumulative intelligence
+
+See [scoped negative-knowledge replay and memory ownership](BUTLER-CUMULATIVE-INTELLIGENCE.md).
+This is a local evidence projection, not live knowledge promotion or work authority.
+
 ### Typed literal evidence boundaries — source-grounded report regression (9 December 2026)
 
 Canonical parent `63eba8ce350b18cb2eed4ab33d136a4b33561755` after #428.
