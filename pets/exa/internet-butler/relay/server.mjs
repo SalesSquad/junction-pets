@@ -2,6 +2,7 @@
 // Thin, stateless relay. It holds the API keys so the browser never sees them, forwards
 // only the endpoints the app needs, stores nothing and logs no request bodies.
 import { createServer } from "node:http";
+import { inspectPinnedButlerLiveDonorFile } from "./butler-live-donor-file.mjs";
 import { appendFileSync, readFileSync, existsSync } from "node:fs";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { exaMcpSearch } from "./exa-mcp.mjs";
@@ -132,7 +133,25 @@ let monitorSecret = "";
 /** Server-sent events for monitor webhooks (Exa Monitors -> relay -> open browser tabs). */
 const sseClients = new Set();
 
+const donorLoopback = new Set(["127.0.0.1", "::1"]);
+const donorProxyHeaders = ["forwarded", "x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "x-real-ip"];
+
 export function createRelay(options = {}) {
+  const donorPath = options.butlerLiveDonorReceiptPath ?? process.env.BUTLER_LIVE_DONOR_RECEIPT_PATH;
+  let donorStatus;
+  function donorHealth(server, req) {
+    if (!donorPath || !donorLoopback.has(server.address()?.address) ||
+      !donorLoopback.has(req.socket.localAddress) || !donorLoopback.has(req.socket.remoteAddress) ||
+      !/^(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]{1,5})?$/.test(req.headers.host ?? "") ||
+      donorProxyHeaders.some(key => req.headers[key] !== undefined)) return {};
+    // A fixed operator-selected regular file, never an HTTP parameter. One snapshot per relay lifetime.
+    if (donorStatus === undefined) {
+      const receipt = inspectPinnedButlerLiveDonorFile(donorPath);
+      donorStatus = { scope: "donor_test_evidence", status: receipt.status === "donor_evidence_consumed" ? "verified" : "held",
+        recipient_verified: false, replay_authorized: false };
+    }
+    return { butlerLiveDonorReceipt: donorStatus };
+  }
   const research = createPublicResearch({
     token: process.env.BUTLER_PUBLIC_RESEARCH_TOKEN,
     enabledHost: ["127.0.0.1","::1","localhost"].includes(HOST),
@@ -172,7 +191,7 @@ export function createRelay(options = {}) {
         });
       }
       if (req.method === "GET" && url.pathname === "/api/health") {
-        return send(res, 200, { exa: !!EXA_MODE, exaMode: EXA_MODE, typesafe: !!typesafe, model: typesafe ? TS_MODEL : undefined, decisions: Object.keys(DECIDERS).filter((k) => DECIDERS[k]), panel: [DECIDERS.typesafe, DECIDERS.openai, NEMOTRON, LOCAL_JUDGE_ROLE === "panel" ? LOCAL_JUDGE : null].filter(Boolean).map((j) => j.id), ...(LOCAL_JUDGE ? { onDevice: { id: LOCAL_JUDGE.id, role: LOCAL_JUDGE_ROLE } } : {}), ...(CATALOG_OK ? { catalog: true } : {}), ...(NEMOTRON_KEY ? { writer: true } : {}), monitor: !!monitorSecret });
+        return send(res, 200, { exa: !!EXA_MODE, exaMode: EXA_MODE, typesafe: !!typesafe, model: typesafe ? TS_MODEL : undefined, decisions: Object.keys(DECIDERS).filter((k) => DECIDERS[k]), panel: [DECIDERS.typesafe, DECIDERS.openai, NEMOTRON, LOCAL_JUDGE_ROLE === "panel" ? LOCAL_JUDGE : null].filter(Boolean).map((j) => j.id), ...(LOCAL_JUDGE ? { onDevice: { id: LOCAL_JUDGE.id, role: LOCAL_JUDGE_ROLE } } : {}), ...(CATALOG_OK ? { catalog: true } : {}), ...(NEMOTRON_KEY ? { writer: true } : {}), monitor: !!monitorSecret, ...donorHealth(server, req) });
       }
       if (req.method === "GET" && url.pathname === "/api/events") {
         res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "keep-alive" });
