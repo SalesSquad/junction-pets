@@ -730,3 +730,10 @@ See [paired product experiments](PRODUCT-EXPERIMENTS.md). Three opt-in
 stdio entry points freeze controlled user journeys, review paired receipts,
 and project a no-go/defer result into the original Factory handoff. No
 launcher, production model, queue, Work or Factory decision gate was added.
+
+
+### 15 December: Butler Live donor receipt readback
+
+The historical standalone Internet Butler checkout `aac4fb9376e52d999281397088bc22673b2f1a6e` and public donor Freefall `e0b2f1be2f5f8684e308940f31b69a8c8b5a5550` were bound by the original CI04 audit `61b072fe78eb1120`. The external donor Rust job `f197cb762784c579` returned terminal exit 0. Its exact returned output-tail SHA-256 was `e04032dfcfa41ede2bd56c738f6e07d8ad3e133645818bf92e6aac02680b048e`. This is not a full log digest, product integration, native Windows execution, or an authorization to replay. Original Conductor response remains `VERIFY_REQUIRED_GATE_AND_RECEIVER` with both `recipient_verified=false` and `replay_authorized=false`.
+
+Canonical Butler added an offline-only receipt consumer for externally authenticated original observations and independently bound source/output pins. CI04 candidate `3f88cb16eab6f977` exercised the canonical source and a fresh authenticated read of the original terminal result; three positive/refusal tests ran. Malformed input, source mismatch, changed bytes, nonterminal/failed work, or an elevated authority flag are rejected. The result is only `donor_evidence_consumed`, not a product receiver pass. Next gate: resolve an existing admitted original Conductor Work/attempt and a separately qualified canonical Butler receiving workflow. No device input, screen/audio capture, provider submission, production activation or automatic continuation is enabled.
