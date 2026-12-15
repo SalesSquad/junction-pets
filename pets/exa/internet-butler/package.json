@@ -13,6 +13,7 @@
     "dev:relay": "node relay/server.mjs",
     "build": "vite build",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "qualify:butler-live-donor": "node scripts/qualify-butler-live-donor.mjs",
     "test": "node --test \"test/*.test.ts\" \"test/*.test.mjs\"",
     "bench:decisions": "node bench/eval_decisions.mjs",
     "bench:live": "sh scripts/with-exa-key.sh sh -c 'node bench/run3.mjs && node bench/warrant-demo.mjs'",
