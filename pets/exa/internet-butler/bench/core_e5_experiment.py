@@ -210,8 +210,9 @@ def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('phase',choices=('fit','test')); a.add_argument('--protocol',required=True); a.add_argument('--protocol-sha',required=True)
     for k in ('e5-source','typed-source','model-dir','nano','scratch','out'): a.add_argument('--'+k,required=True)
-    for k in ('train','dev','test','lock','lock-sha'): a.add_argument('--'+k)
+    for k in ('train','dev','test','lock','lock-sha','native-bin','native-bin-sha'): a.add_argument('--'+k)
     x=a.parse_args(); p=protocol(pinned(x.protocol,x.protocol_sha))
+    need(bool(x.native_bin)==bool(x.native_bin_sha) and (not x.native_bin or x.phase=='test'), 'native parity requires pinned test binary')
     need((x.phase=='fit' and x.train and x.dev and not (x.test or x.lock or x.lock_sha)) or (x.phase=='test' and x.test and x.lock and x.lock_sha and not (x.train or x.dev)), 'separate phases')
     def read(split,path): return corpus(pinned(path,p['splits'][split]['sha256']),split,p['splits'][split])
     if x.phase=='fit':
@@ -230,7 +231,13 @@ def main():
     else:
         need(lock['experimentSha256']==common['experimentSha256'] and lock['encoder']==common['encoder'] and lock['baselinePins']==common['baselinePins'] and lock['donorPins']==common['donorPins'], 'runtime/weight drift')
         xs=embed_rows(test,encoder); pred=head_predictions(lock['head'],lock['threshold'],xs)
-        write(x.out,{'schema':'butler.e5-core-test/v1',**common,'lockSha256':x.lock_sha,'candidate':metrics(test,pred),'baselines':compare(test),'testIdentity':ei})
+        native=None
+        if x.native_bin:
+            from core_native_replay import native_replay
+            native=native_replay(x.native_bin,x.native_bin_sha,lock['head'],lock['threshold'],xs)
+            need(native['labels']==pred,'native decision mismatch')
+            native={k:v for k,v in native.items() if k!='labels'}
+        write(x.out,{'schema':'butler.e5-core-test/v1',**common,'lockSha256':x.lock_sha,'candidate':metrics(test,pred),'baselines':compare(test),'testIdentity':ei,'nativeParity':native})
 
 
 if __name__ == '__main__':
