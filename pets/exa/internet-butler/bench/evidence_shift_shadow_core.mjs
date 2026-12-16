@@ -38,8 +38,8 @@ export function summarize(cases,predictions){
 
 export function diagnosticPrediction(c,result,pin){
  const fail={id:c.id,label:"error",abstain:true};
- if(result?.productionEligible!==false||result?.advisoryOnly!==true||result.answers?.length!==1||result.answers[0].refused!==true||result.answers[0].name!=="verdict"||result.answers[0].kind!=="choice"||result.reports?.length!==1)return fail;
- const r=result.reports[0],x=r.diagnostics?.[0];
+ if(result?.productionEligible!==false||result?.advisoryOnly!==true||result.answers?.length!==1||result.answers[0]?.refused!==true||result.answers[0].name!=="verdict"||result.answers[0].kind!=="choice"||result.reports?.length!==1)return fail;
+ const r=result.reports[0],x=r?.diagnostics?.[0];
  if(!r||r.modelSha256!==pin||r.error||r.diagnostics?.length!==1||x?.name!=="verdict"||x.kind!=="choice"||typeof x.wouldAbstain!=="boolean")return fail;
  const names=["supported","refuted","conflict","unknown"],p=[...names.slice(0,3).map(k=>x.probabilities?.[k]),x.unknownProbability];
  if(p.some(v=>typeof v!=="number"||!Number.isFinite(v)||v<0||v>1)||Math.abs(p.reduce((a,b)=>a+b,0)-1)>1e-6||typeof x.confidence!=="number"||!Number.isFinite(x.confidence)||Math.abs(Math.max(...p)-x.confidence)>1e-6)return fail;
