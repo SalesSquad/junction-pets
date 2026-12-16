@@ -34,7 +34,7 @@ test("reject malformed diagnostic and preserve unknown",()=>{
  for(const mutation of [
   r=>r.productionEligible=true,r=>r.answers[0].refused=false,r=>r.reports[0].modelSha256="b".repeat(64),
   r=>r.reports[0].diagnostics[0].choice="refuted",r=>r.reports[0].diagnostics[0].confidence=.99,
-  r=>r.reports[0].diagnostics[0].unknownProbability=.2
+  r=>r.reports[0].diagnostics[0].unknownProbability=.2,r=>delete r.reports[0].diagnostics[0].confidence,r=>r.reports[0]=null,r=>r.answers[0]=null
  ]){const r=fixture();mutation(r);assert.equal(diagnosticPrediction(c,r,pin).label,"error");}
 });
 test("existing validator and injected shadow client, aggregate only",async()=>{
@@ -43,7 +43,7 @@ test("existing validator and injected shadow client, aggregate only",async()=>{
  const result=await replay({bytes,datasetSha256:hash,modelSha256:pin,split:"dev",client});
  assert.equal(calls,30);assert.equal(result.cases,30);assert.equal(result.productionEligible,false);assert.equal(result.activation,false);
  const expected=compileCases(data,"dev").filter(c=>["unknown","conflict"].includes(c.gold)).length;
- assert.equal(result.knownFalseAccepts,expected);
+ assert.equal(result.knownFalseAccepts,expected);assert.equal(result.rawKnownErrorsOnUnknownConflict,expected);
  await assert.rejects(replay({bytes,datasetSha256:"b".repeat(64),modelSha256:pin,split:"dev",client}));
  await assert.rejects(replay({bytes,datasetSha256:hash,modelSha256:pin,split:"train",client}));
  assert.equal(calls,30);
