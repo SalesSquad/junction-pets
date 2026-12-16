@@ -1,0 +1,93 @@
+{
+  "schema": "butler.core-fresh-synthetic/v1",
+  "origin": "new authored controlled examples after dev lock; not independent human gold",
+  "lockCommit": "f78e5b949ca4644445884e5deba34104158e6285",
+  "trainingAdmitted": false,
+  "productionEligible": false,
+  "families": [
+    {
+      "family": "access",
+      "claim": "The visitor may enter the laboratory.",
+      "yes": "The visitor has been granted entry to the laboratory.",
+      "no": "The visitor is prohibited from entering the laboratory.",
+      "unknown": "The laboratory has a blue entrance door."
+    },
+    {
+      "family": "delivery",
+      "claim": "The parcel arrived at the depot.",
+      "yes": "The depot recorded receipt of the parcel.",
+      "no": "The carrier confirmed the parcel never reached the depot.",
+      "unknown": "The parcel is wrapped in brown paper."
+    },
+    {
+      "family": "refund",
+      "claim": "The customer is entitled to a refund.",
+      "yes": "The return policy explicitly grants this customer repayment.",
+      "no": "The policy explicitly excludes this customer from repayment.",
+      "unknown": "The customer paid using a debit card."
+    },
+    {
+      "family": "appointment",
+      "claim": "The consultation was cancelled.",
+      "yes": "The clinic withdrew the scheduled consultation.",
+      "no": "The clinic confirmed that the consultation has not been cancelled.",
+      "unknown": "The clinic is located on the second floor."
+    },
+    {
+      "family": "safety",
+      "claim": "The machine passed inspection.",
+      "yes": "The inspector certified the machine as compliant.",
+      "no": "The inspector found that the machine failed the inspection.",
+      "unknown": "The machine has a stainless steel housing."
+    },
+    {
+      "family": "membership",
+      "claim": "The applicant is a member of the association.",
+      "yes": "The association admitted the applicant as a member.",
+      "no": "The association rejected the application and confirmed nonmembership.",
+      "unknown": "The association publishes a quarterly newsletter."
+    },
+    {
+      "family": "inventory",
+      "claim": "The warehouse has spare batteries in stock.",
+      "yes": "The inventory confirms spare batteries are available in the warehouse.",
+      "no": "The inventory confirms there are no spare batteries in the warehouse.",
+      "unknown": "The warehouse closes at six."
+    },
+    {
+      "family": "permission",
+      "claim": "The tenant is permitted to keep a cat.",
+      "yes": "The lease expressly allows the tenant to keep a cat.",
+      "no": "The lease expressly forbids the tenant from keeping a cat.",
+      "unknown": "The tenant pays rent monthly."
+    },
+    {
+      "family": "payment",
+      "claim": "The invoice has been paid.",
+      "yes": "The accounts ledger confirms full settlement of the invoice.",
+      "no": "The accounts ledger confirms the entire invoice remains unpaid.",
+      "unknown": "The invoice was issued on Tuesday."
+    },
+    {
+      "family": "weather",
+      "claim": "The outdoor event will take place indoors instead.",
+      "yes": "The organizer moved the event into the indoor hall.",
+      "no": "The organizer confirmed the event will remain outside rather than move indoors.",
+      "unknown": "The organizer published the ticket price."
+    },
+    {
+      "family": "school",
+      "claim": "The student submitted the assignment before the deadline.",
+      "yes": "The teacher received the work before submissions closed.",
+      "no": "The teacher received the work only after submissions closed.",
+      "unknown": "The assignment concerns ancient history."
+    },
+    {
+      "family": "warranty",
+      "claim": "The repair is covered by the warranty.",
+      "yes": "The warranty provider confirmed this repair is covered.",
+      "no": "The warranty provider confirmed this repair is excluded.",
+      "unknown": "The repair requires a replacement screw."
+    }
+  ]
+}
