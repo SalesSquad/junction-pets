@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--prompts", required=True, help="comma-separated text prompts")
     ap.add_argument("--reference", default=None, help="optional second image for DINO similarity")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--device", default=os.environ.get("META_SPATIAL_DEVICE", "cpu"),
+                    help="compute device: cpu (default) or mps; env META_SPATIAL_DEVICE")
     args = ap.parse_args()
 
     prompts = [p.strip() for p in args.prompts.split(",") if p.strip()]
@@ -61,7 +63,13 @@ def main():
 
     import torch
     from PIL import Image
-    torch.set_num_threads(max(1, os.cpu_count() or 1))
+    if args.device not in ("cpu", "mps"):
+        fail("device-unsupported")
+    if args.device == "mps" and not torch.backends.mps.is_available():
+        fail("device-unavailable")
+    device = torch.device(args.device)
+    if args.device == "cpu":
+        torch.set_num_threads(max(1, os.cpu_count() or 1))
 
     image = Image.open(args.image).convert("RGB")
     if image.width * image.height > MAX_PIXELS:
@@ -72,7 +80,7 @@ def main():
 
     t0 = time.perf_counter()
     from transformers import Sam3Model, Sam3Processor
-    sam = Sam3Model.from_pretrained(args.sam_dir, local_files_only=True).eval()
+    sam = Sam3Model.from_pretrained(args.sam_dir, local_files_only=True).eval().to(device)
     proc = Sam3Processor.from_pretrained(args.sam_dir, local_files_only=True)
     timings["samLoadMs"] = round((time.perf_counter() - t0) * 1000)
 
@@ -81,13 +89,18 @@ def main():
         for pi, prompt in enumerate(prompts):
             t1 = time.perf_counter()
             inputs = proc(images=image, text=prompt, return_tensors="pt")
+            inputs = {k: (v.to(device) if hasattr(v, "to") else v)
+                      for k, v in inputs.items()}
             outputs = sam(**inputs)
+            if args.device != "cpu":
+                torch.mps.synchronize()
             results = proc.post_process_instance_segmentation(
-                outputs, threshold=0.5, mask_threshold=0.5,
+                outputs.to("cpu") if hasattr(outputs, "to") else outputs,
+                threshold=0.5, mask_threshold=0.5,
                 target_sizes=[(H, W)])[0]
             per_prompt.append(round((time.perf_counter() - t1) * 1000))
             for ii in range(len(results["scores"])):
-                mask = results["masks"][ii].numpy()
+                mask = results["masks"][ii].cpu().numpy()
                 box = [float(v) for v in results["boxes"][ii].tolist()]  # xyxy px
                 slug = "".join(c if c.isalnum() else "-" for c in prompt.lower()).strip("-")
                 tid = f"sam3-{slug}-{ii}"
@@ -115,10 +128,12 @@ def main():
     t2 = time.perf_counter()
     from transformers import AutoImageProcessor, DINOv3ViTModel
     dproc = AutoImageProcessor.from_pretrained(args.dino_dir, local_files_only=True)
-    dmodel = DINOv3ViTModel.from_pretrained(args.dino_dir, local_files_only=True).eval()
+    dmodel = DINOv3ViTModel.from_pretrained(args.dino_dir, local_files_only=True).eval().to(device)
 
     def embed(img):
         ins = dproc(images=img, return_tensors="pt")
+        ins = {k: (v.to(device) if hasattr(v, "to") else v)
+               for k, v in ins.items()}
         with torch.no_grad():
             out = dmodel(**ins)
         v = out.pooler_output[0].float()
@@ -130,7 +145,10 @@ def main():
         ref = Image.open(args.reference).convert("RGB")
         dino["similarity"] = round(float(emb @ embed(ref)), 4)
     timings["dinoMs"] = round((time.perf_counter() - t2) * 1000)
+    if args.device != "cpu":
+        torch.mps.synchronize()
     timings["totalMs"] = round((time.perf_counter() - t0) * 1000)
+    timings["device"] = args.device
 
     result = {
         "schemaVersion": 1, "inference": "server-inference",
