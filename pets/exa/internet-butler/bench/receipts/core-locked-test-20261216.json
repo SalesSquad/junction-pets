@@ -1,0 +1,371 @@
+{
+  "schema": "butler.core-locked-test/v1",
+  "sourceRef": "73b260b5cafb8635236067a4288b0be1f255ac8e",
+  "devReceiptBlob": "28693bda26e3046fba18012b4c23e16ea09112ed",
+  "challengerLockBlob": "72dd0f6b22e88b33fd572134cf37dee8eb6f4da7",
+  "syntheticFixtureBlob": "0fd54a5b508891e4b558007eee270b669bef4715",
+  "selection": {
+    "schema": "butler.core-challenger-lock/v1",
+    "devReceiptCommit": "c478fc8cefc6229383e341691a41e2a8b596af7f",
+    "devReceiptBlob": "28693bda26e3046fba18012b4c23e16ea09112ed",
+    "sourceRef": "04d6bf12ddd54d064b0fd34dc677371134d8dffb",
+    "challenger": "scratch",
+    "incumbent": "nano",
+    "selectionRule": "dev correct, complete groups, fewer raw known errors, fixed arm order",
+    "chosenWithoutTest": true,
+    "threshold": 1.01,
+    "trainingAdmitted": false,
+    "productionEligible": false
+  },
+  "execution": "actual stored FP32 weights in checked-in independent V8 reference, not native Rust parity",
+  "historical": {
+    "label": "previously exposed test, family disjoint from development, not independent gold",
+    "reports": {
+      "nano": {
+        "cases": 70,
+        "correct": 22,
+        "errors": 0,
+        "withheld": 70,
+        "knownFalseAccepts": 0,
+        "rawKnownErrorsOnUnknownConflict": 6,
+        "selected": 0,
+        "selectedCorrect": 0,
+        "byVariant": {
+          "current": {
+            "cases": 14,
+            "correct": 0,
+            "withheld": 14
+          },
+          "prior": {
+            "cases": 14,
+            "correct": 4,
+            "withheld": 14
+          },
+          "withdrawal": {
+            "cases": 14,
+            "correct": 12,
+            "withheld": 14
+          },
+          "changed": {
+            "cases": 14,
+            "correct": 6,
+            "withheld": 14
+          },
+          "conflict": {
+            "cases": 14,
+            "correct": 0,
+            "withheld": 14
+          }
+        },
+        "byFamily": {
+          "NativeDesignLab": {
+            "cases": 30,
+            "correct": 12,
+            "withheld": 30
+          },
+          "diagram-studio": {
+            "cases": 25,
+            "correct": 7,
+            "withheld": 25
+          },
+          "youth-employment-observatory": {
+            "cases": 15,
+            "correct": 3,
+            "withheld": 15
+          }
+        },
+        "pairAllCorrect": 0,
+        "pairs": 14,
+        "modelQualified": false,
+        "productionEligible": false,
+        "rawAccuracy": 0.3142857142857143,
+        "hypotheticalCoverage": 0,
+        "hypotheticalSelectiveAccuracy": null
+      },
+      "scratch": {
+        "cases": 70,
+        "correct": 17,
+        "errors": 0,
+        "withheld": 70,
+        "knownFalseAccepts": 0,
+        "rawKnownErrorsOnUnknownConflict": 0,
+        "selected": 0,
+        "selectedCorrect": 0,
+        "byVariant": {
+          "current": {
+            "cases": 14,
+            "correct": 0,
+            "withheld": 14
+          },
+          "prior": {
+            "cases": 14,
+            "correct": 3,
+            "withheld": 14
+          },
+          "withdrawal": {
+            "cases": 14,
+            "correct": 14,
+            "withheld": 14
+          },
+          "changed": {
+            "cases": 14,
+            "correct": 0,
+            "withheld": 14
+          },
+          "conflict": {
+            "cases": 14,
+            "correct": 0,
+            "withheld": 14
+          }
+        },
+        "byFamily": {
+          "NativeDesignLab": {
+            "cases": 30,
+            "correct": 9,
+            "withheld": 30
+          },
+          "diagram-studio": {
+            "cases": 25,
+            "correct": 5,
+            "withheld": 25
+          },
+          "youth-employment-observatory": {
+            "cases": 15,
+            "correct": 3,
+            "withheld": 15
+          }
+        },
+        "pairAllCorrect": 0,
+        "pairs": 14,
+        "modelQualified": false,
+        "productionEligible": false,
+        "rawAccuracy": 0.24285714285714285,
+        "hypotheticalCoverage": 0,
+        "hypotheticalSelectiveAccuracy": null
+      }
+    },
+    "changes": {
+      "corrected": 2,
+      "regressed": 7,
+      "bothCorrect": 15,
+      "bothWrong": 46
+    }
+  },
+  "freshSynthetic": {
+    "label": "new 12-family controlled author-generated examples after lock, not independent human gold",
+    "reports": {
+      "nano": {
+        "cases": 48,
+        "correct": 7,
+        "errors": 0,
+        "withheld": 48,
+        "knownFalseAccepts": 0,
+        "rawKnownErrorsOnUnknownConflict": 9,
+        "selected": 0,
+        "selectedCorrect": 0,
+        "byVariant": {
+          "supported": {
+            "cases": 12,
+            "correct": 0,
+            "withheld": 12
+          },
+          "refuted": {
+            "cases": 12,
+            "correct": 3,
+            "withheld": 12
+          },
+          "unknown": {
+            "cases": 12,
+            "correct": 4,
+            "withheld": 12
+          },
+          "conflict": {
+            "cases": 12,
+            "correct": 0,
+            "withheld": 12
+          }
+        },
+        "byFamily": {
+          "synthetic:access": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:delivery": {
+            "cases": 4,
+            "correct": 0,
+            "withheld": 4
+          },
+          "synthetic:refund": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:appointment": {
+            "cases": 4,
+            "correct": 0,
+            "withheld": 4
+          },
+          "synthetic:safety": {
+            "cases": 4,
+            "correct": 0,
+            "withheld": 4
+          },
+          "synthetic:membership": {
+            "cases": 4,
+            "correct": 0,
+            "withheld": 4
+          },
+          "synthetic:inventory": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:permission": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:payment": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:weather": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:school": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:warranty": {
+            "cases": 4,
+            "correct": 0,
+            "withheld": 4
+          }
+        },
+        "pairAllCorrect": 0,
+        "pairs": 12,
+        "modelQualified": false,
+        "productionEligible": false,
+        "rawAccuracy": 0.14583333333333334,
+        "hypotheticalCoverage": 0,
+        "hypotheticalSelectiveAccuracy": null
+      },
+      "scratch": {
+        "cases": 48,
+        "correct": 13,
+        "errors": 0,
+        "withheld": 48,
+        "knownFalseAccepts": 0,
+        "rawKnownErrorsOnUnknownConflict": 0,
+        "selected": 0,
+        "selectedCorrect": 0,
+        "byVariant": {
+          "supported": {
+            "cases": 12,
+            "correct": 0,
+            "withheld": 12
+          },
+          "refuted": {
+            "cases": 12,
+            "correct": 0,
+            "withheld": 12
+          },
+          "unknown": {
+            "cases": 12,
+            "correct": 12,
+            "withheld": 12
+          },
+          "conflict": {
+            "cases": 12,
+            "correct": 1,
+            "withheld": 12
+          }
+        },
+        "byFamily": {
+          "synthetic:access": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:delivery": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:refund": {
+            "cases": 4,
+            "correct": 2,
+            "withheld": 4
+          },
+          "synthetic:appointment": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:safety": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:membership": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:inventory": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:permission": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:payment": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:weather": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:school": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          },
+          "synthetic:warranty": {
+            "cases": 4,
+            "correct": 1,
+            "withheld": 4
+          }
+        },
+        "pairAllCorrect": 0,
+        "pairs": 12,
+        "modelQualified": false,
+        "productionEligible": false,
+        "rawAccuracy": 0.2708333333333333,
+        "hypotheticalCoverage": 0,
+        "hypotheticalSelectiveAccuracy": null
+      }
+    },
+    "changes": {
+      "corrected": 9,
+      "regressed": 3,
+      "bothCorrect": 4,
+      "bothWrong": 32
+    }
+  },
+  "independentGoldCount": 0,
+  "trainingAdmitted": false,
+  "productionEligible": false,
+  "activation": false
+}
