@@ -45,10 +45,13 @@ function decode(raw,cases,cal){
 }
 const quantile=(xs,q)=>[...xs].sort((a,b)=>a-b)[Math.ceil(xs.length*q)-1];
 const [binary,binarySha,modelPath,modelSha,datasetPath,datasetSha,...extra]=process.argv.slice(2);
-if(extra.length||!datasetSha)throw Error("usage: binary binarySha model modelSha dataset datasetSha");
+if((extra.length!==0&&!(extra.length===1&&extra[0]==="--cross-task-raw"))||!datasetSha)throw Error("usage: binary binarySha model modelSha dataset datasetSha [--cross-task-raw]");
+const crossTaskRaw=extra.length===1;
 const bin=pin(binary,binarySha,16*1024*1024),model=JSON.parse(pin(modelPath,modelSha,4*1024*1024)),bytes=pin(datasetPath,datasetSha,2*1024*1024);
 const validation=validateEvidenceDatasets([{schema:"butler.evidence-shift/v1",bytes,expectedSha256:datasetSha}]);
 if(validation.structuralValidation!=="passed"||validation.trainingAdmitted!==false||validation.productionEligible!==false)throw Error("dataset validation");
+const cal=crossTaskRaw?{temperature:1,threshold:1.01}:model.calibration?.choice;
+if(!cal||!crossTaskRaw&&!model.trainedKinds?.includes("choice"))throw Error("explicit cross-task diagnostic required");
 const data=JSON.parse(bytes),[embedding,head]=tensors(model),root=mkdtempSync(join(tmpdir(),"butler-native-replay-"));
 try {
  const exe=join(root,"runner"),emb=join(root,"embedding"),headPath=join(root,"head");
@@ -63,7 +66,7 @@ try {
   if(raw.length!==cases.length*16)throw Error("native score shape");
   return {raw,ms};
  }
- const result={schema:"butler.evidence-shift-native-replay/v1",modelSha256:modelSha,datasetSha256:datasetSha,binarySha256:binarySha,trainingAdmitted:false,productionEligible:false,independentGoldCount:0,activation:false,results:{}};
+ const result={schema:"butler.evidence-shift-native-replay/v1",modelSha256:modelSha,datasetSha256:datasetSha,binarySha256:binarySha,trainingAdmitted:false,productionEligible:false,independentGoldCount:0,activation:false,crossTaskRaw,trainedKinds:model.trainedKinds,results:{}};
  for(const split of ["dev","test"]){
   const cases=compileCases(data,split),original=run(cases),reverse=run(cases,true);
   let permutationMaxDelta=0;
@@ -73,7 +76,7 @@ try {
   const seq=[];let seqMs=0;for(const c of cases){const r=run([c]);seq.push(r.raw);seqMs+=r.ms;}
   if(!Buffer.concat(seq).equals(original.raw))throw Error("single vs batch drift");
   if(permutationMaxDelta!==0)throw Error("option permutation drift");
-  result.results[split]={...summarize(cases,decode(original.raw,cases,model.calibration.choice)),scoreSha256:hash(original.raw),batchRepeats:20,exactBatchSingleParity:true,permutationMaxDelta,batchP50Ms:quantile(timing,.5),batchP95Ms:quantile(timing,.95),sequentialProcessMs:seqMs,notes:"Process wall time includes binary startup; no original Python parity claim."};
+  result.results[split]={...summarize(cases,decode(original.raw,cases,cal)),scoreSha256:hash(original.raw),batchRepeats:20,exactBatchSingleParity:true,permutationMaxDelta,batchP50Ms:quantile(timing,.5),batchP95Ms:quantile(timing,.95),sequentialProcessMs:seqMs,notes:"Process wall time includes binary startup; no original Python parity claim."};
  }
  process.stdout.write(JSON.stringify(result,null,2)+"\n");
 }finally{rmSync(root,{recursive:true,force:true});}
