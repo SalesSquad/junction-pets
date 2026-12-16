@@ -18,19 +18,21 @@ export function compileCases(dataset,split){
 export function summarize(cases,predictions){
  const labels=["supported","refuted","conflict","unknown","tie","error"];
  if(!Array.isArray(predictions)||predictions.length!==cases.length)throw Error("incomplete predictions");
- const counts={cases:cases.length,correct:0,errors:0,withheld:0,knownFalseAccepts:0,byVariant:{},byFamily:{},pairAllCorrect:0,pairs:0,modelQualified:false,productionEligible:false};
+ const counts={cases:cases.length,correct:0,errors:0,withheld:0,knownFalseAccepts:0,rawKnownErrorsOnUnknownConflict:0,selected:0,selectedCorrect:0,byVariant:Object.create(null),byFamily:Object.create(null),pairAllCorrect:0,pairs:0,modelQualified:false,productionEligible:false};
  const groups=new Map();
  for(let i=0;i<cases.length;i++){
   const c=cases[i],p=predictions[i];
   if(!p||p.id!==c.id||!labels.includes(p.label)||typeof p.abstain!=="boolean")throw Error("invalid prediction identity");
   const correct=p.label===c.gold;counts.correct+=Number(correct);counts.errors+=Number(p.label==="error");counts.withheld+=Number(p.abstain);
-  if(["unknown","conflict"].includes(c.gold)&&["supported","refuted"].includes(p.label)&&!p.abstain)counts.knownFalseAccepts++;
+  if(!p.abstain){counts.selected++;counts.selectedCorrect+=Number(correct);}
+  if(["unknown","conflict"].includes(c.gold)&&["supported","refuted"].includes(p.label)){counts.rawKnownErrorsOnUnknownConflict++;if(!p.abstain)counts.knownFalseAccepts++;}
   for(const [key,store] of [[c.variant,counts.byVariant],[c.family,counts.byFamily]]){
    const item=store[key]??={cases:0,correct:0,withheld:0};store[key]=item;item.cases++;item.correct+=Number(correct);item.withheld+=Number(p.abstain);
   }
   groups.set(c.pair,(groups.get(c.pair)??true)&&correct);
  }
  counts.pairs=groups.size;counts.pairAllCorrect=[...groups.values()].filter(Boolean).length;
+ counts.rawAccuracy=counts.correct/counts.cases;counts.hypotheticalCoverage=counts.selected/counts.cases;counts.hypotheticalSelectiveAccuracy=counts.selected?counts.selectedCorrect/counts.selected:null;
  return counts;
 }
 
@@ -38,9 +40,9 @@ export function diagnosticPrediction(c,result,pin){
  const fail={id:c.id,label:"error",abstain:true};
  if(result?.productionEligible!==false||result?.advisoryOnly!==true||result.answers?.length!==1||result.answers[0].refused!==true||result.answers[0].name!=="verdict"||result.answers[0].kind!=="choice"||result.reports?.length!==1)return fail;
  const r=result.reports[0],x=r.diagnostics?.[0];
- if(r.modelSha256!==pin||r.error||r.diagnostics?.length!==1||x?.name!=="verdict"||x.kind!=="choice"||typeof x.wouldAbstain!=="boolean")return fail;
+ if(!r||r.modelSha256!==pin||r.error||r.diagnostics?.length!==1||x?.name!=="verdict"||x.kind!=="choice"||typeof x.wouldAbstain!=="boolean")return fail;
  const names=["supported","refuted","conflict","unknown"],p=[...names.slice(0,3).map(k=>x.probabilities?.[k]),x.unknownProbability];
- if(p.some(v=>typeof v!=="number"||!Number.isFinite(v)||v<0||v>1)||Math.abs(p.reduce((a,b)=>a+b,0)-1)>1e-6||Math.abs(Math.max(...p)-x.confidence)>1e-6)return fail;
+ if(p.some(v=>typeof v!=="number"||!Number.isFinite(v)||v<0||v>1)||Math.abs(p.reduce((a,b)=>a+b,0)-1)>1e-6||typeof x.confidence!=="number"||!Number.isFinite(x.confidence)||Math.abs(Math.max(...p)-x.confidence)>1e-6)return fail;
  const max=Math.max(...p), tops=names.filter((_,i)=>p[i]===max);
  if(tops.length!==1)return {id:c.id,label:"tie",abstain:true};
  const label=tops[0];if(label==="unknown"&&x.wouldAbstain!==true)return fail;
