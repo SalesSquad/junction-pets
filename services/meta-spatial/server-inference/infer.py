@@ -84,7 +84,7 @@ def main():
             outputs = sam(**inputs)
             results = proc.post_process_instance_segmentation(
                 outputs, threshold=0.5, mask_threshold=0.5,
-                target_sizes=inputs.get("original_sizes", [[H, W]]))[0]
+                target_sizes=[(H, W)])[0]
             per_prompt.append(round((time.perf_counter() - t1) * 1000))
             for ii in range(len(results["scores"])):
                 mask = results["masks"][ii].numpy()
