@@ -146,3 +146,15 @@ restrictions. No new workflow, CI matrix or scheduler is installed here.
 ```sh
 node --test services/meta-spatial/resume-sam-dino.test.mjs
 ```
+
+## Lens L0 — real server inference (SAM3 + DINOv3)
+
+ wires the SAM3 + DINOv3 weights held on CI03 into
+meta-spatial through the transformers route proven on 2026-12-13: one
+call takes an image and text prompts and returns validated SAM3 tracks
+and a DINOv3 embedding/similarity from the real checkpoints (SHA-pinned
+inside the worker). This is SAM 3, not the SAM 3.1 multiplex checkpoint
+pinned above — that checkpoint is not held, so L0 results carry their
+true model identity and are not fed into the SAM 3.1 bundle contract.
+Propose-only semantics are unchanged. See
+.
