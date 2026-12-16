@@ -23,7 +23,7 @@ function canned() {
 }
 const base = { imagePath: '/x/a.png', prompts: ['red circle'], pythonPath: '/x/python', samDir: '/x/sam', dinoDir: '/x/dino' };
 
-async function fakeRunner(result) {
+function fakeRunner(result) {
   return async (_cmd, args) => {
     const out = args[args.indexOf('--out') + 1];
     await writeFile(join(out, 'result.json'), JSON.stringify(result));
