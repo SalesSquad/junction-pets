@@ -38,7 +38,7 @@
       "id": "junction-pets.butler-portfolio-search",
       "summary": "Butler portfolio knowledge search over the SalesSquad capability catalog: advisory-only lookup by repository, project or free text. The search corpus covers repository/project metadata, source paths, declared capability IDs and, since 2026-12-17, the declared manifest text (declared_texts: summary/operation/scope), so names and terms that live only in manifest text are findable.",
       "module": "pets/exa/internet-butler/src/memory/portfolio.mjs",
-      "operation": "Owner-local CLI: butler --query <term> (scripts/portfolio-knowledge.mjs against the pinned catalog generation). Gate: node --test test/portfolioKnowledge.test.mjs in pets/exa/internet-butler.",
+      "operation": "Owner-local CLI: butler --query <term> [--summary] (scripts/portfolio-knowledge.mjs against the pinned catalog generation). --summary returns the same hits with per-hit capability IDs aggregated once, source paths with declared ID/text counts, project summary text and hit counts, omitting the full declaredIds/declaredTexts lists and blob/revision/tree metadata; the full mode remains the default. Gate: node --test test/portfolioKnowledge.test.mjs in pets/exa/internet-butler.",
       "evidence": [
         "pets/exa/internet-butler/test/portfolioKnowledge.test.mjs",
         "pets/exa/internet-butler/src/memory/portfolio.mjs"

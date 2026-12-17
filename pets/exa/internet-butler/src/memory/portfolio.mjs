@@ -79,8 +79,20 @@ function checkedRank(rank,query,docs){
   return result;
 }
 
-function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false}={},rank){
-  check(str(query,1000)&&str(repo,256)&&str(project,256)&&Number.isInteger(limit)&&limit>=1&&limit<=20&&typeof includeArchived==="boolean"&&typeof includeCandidates==="boolean","invalid query");
+// Summary projection of one full hit: identity, repo, project summary text,
+// the capability IDs declared by the shown sources/reviews (aggregated once
+// at hit level instead of repeated per source), source pointers as paths
+// with per-source declared ID/text counts, slim review rows and the hit
+// counts. Drops the heavy payload: full declaredIds/declaredTexts lists per
+// source, blob/revision/tree hashes and observation timestamps. The hit set,
+// ordering and counts are exactly the full mode's.
+function summarizeHit(hit){
+  const capabilityIds=[...new Set([...hit.sources.flatMap(s=>s.declaredIds),...hit.reviews.map(r=>r.capabilityId)])];
+  return {repositoryId:hit.repositoryId,repo:hit.repo,branch:hit.branch,archived:hit.archived,project:hit.project,capabilityIds,sources:hit.sources.map(s=>({path:s.path,declaredIdCount:s.declaredIds.length,declaredTextCount:s.declaredTexts.length})),sourceCount:hit.sourceCount,matchingSourceCount:hit.matchingSourceCount,omittedSourceCount:hit.omittedSourceCount,reviews:hit.reviews.map(r=>({capabilityId:r.capabilityId,description:r.description,disposition:r.disposition,path:r.path})),reviewCount:hit.reviewCount};
+}
+
+function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false,summary=false}={},rank){
+  check(str(query,1000)&&str(repo,256)&&str(project,256)&&Number.isInteger(limit)&&limit>=1&&limit<=20&&typeof includeArchived==="boolean"&&typeof includeCandidates==="boolean"&&typeof summary==="boolean","invalid query");
   check(query.trim()||repo||project,"explicit query or scope required");check(!repo||name(repo),"invalid repository scope");
   const pool=portfolio.records.filter(x=>(includeArchived||!x.archived)&&(!repo||x.repo.toLowerCase()===repo.toLowerCase())&&(!project||x.project.id===project));
   const reviewsFor=x=>x.reviews.filter(y=>includeCandidates||y.disposition==="merged");
@@ -93,7 +105,7 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
   const rankDocs=rank?.portfolioFields===true?docs:docs.map(({id,text})=>({id,text}));
   const ids=query.trim()?checkedRank(rank,query,rankDocs):pool.map(x=>x.repositoryId);
-  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,hits:ids.slice(0,limit).map(id=>{
+  const hits=ids.slice(0,limit).map(id=>{
     const row=byId.get(id);
     // Show matching source pointers ahead of generic README/AGENTS pointers.
     // Stable fallback preserves all metadata in the in-memory projection.
@@ -101,7 +113,8 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
     const matched=query.trim()?checkedRank(rank,query,pointerDocs).map(Number):[];
     const ordered=[...new Set([...matched,...row.sources.map((_,i)=>i)])].map(i=>row.sources[i]);
     return {...row,sources:ordered.slice(0,24),sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:reviewsFor(row).slice(0,16),reviewCount:reviewsFor(row).length};
-  })};
+  });
+  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(summarizeHit):hits};
 }
 
 export { buildPortfolio, searchPortfolio };

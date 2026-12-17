@@ -191,3 +191,52 @@ test("portfolio keeps repository and review observation clocks distinct",()=>{
  for(const value of ["2026-02-30","yesterday",42,null]){const bad=fixture();bad[2].rows[0].observedDate=value;assert.throws(()=>buildPortfolio(...bad),/invalid review observation/);}
  const badKind=fixture();badKind[2].rows[0].reviewKind="unknown";assert.throws(()=>buildPortfolio(...badKind),/invalid review kind/);
 });
+
+test("summary mode returns the same hits and capability IDs without the heavy source payload",()=>{
+ const a=fixture();
+ a[1].repositories[0].source_refs[0].declared_texts=["tuike.companion-sade: Säde valon ja varjon kumppani"];
+ const p=buildPortfolio(...a);
+ const full=searchPortfolio(p,{query:"Säde"},lexicalRank);
+ const slim=searchPortfolio(p,{query:"Säde",summary:true},lexicalRank);
+ assert.equal(slim.summary,true);
+ assert.equal(Object.hasOwn(full,"summary"),false);
+ assert.deepEqual(slim.hits.map(h=>h.repo),full.hits.map(h=>h.repo));
+ assert.deepEqual(slim.hits.map(h=>h.repositoryId),full.hits.map(h=>h.repositoryId));
+ const fh=full.hits[0],sh=slim.hits[0];
+ const fullIds=[...new Set([...fh.sources.flatMap(s=>s.declaredIds),...fh.reviews.map(r=>r.capabilityId)])];
+ assert.deepEqual(sh.capabilityIds,fullIds);
+ assert.ok(sh.capabilityIds.includes("exact-geometry"));
+ assert.equal(sh.project.summary,"Rust solver");
+ assert.equal(sh.sourceCount,fh.sourceCount);
+ assert.equal(sh.matchingSourceCount,fh.matchingSourceCount);
+ assert.equal(sh.reviewCount,fh.reviewCount);
+ assert.deepEqual(sh.sources.map(s=>s.path),fh.sources.map(s=>s.path));
+ assert.equal(sh.sources[0].declaredIdCount,fh.sources[0].declaredIds.length);
+ assert.equal(sh.sources[0].declaredTextCount,fh.sources[0].declaredTexts.length);
+ const slimJson=JSON.stringify(slim.hits);
+ for(const banned of ["declaredTexts","declaredIds","blob","tree","observedAt","revision"])assert.equal(slimJson.includes('"'+banned+'"'),false,"summary leaks "+banned);
+ assert.ok(Buffer.byteLength(JSON.stringify(slim))<Buffer.byteLength(JSON.stringify(full)));
+ assert.throws(()=>searchPortfolio(p,{query:"Säde",summary:"yes"},lexicalRank),/invalid query/);
+});
+
+test("summary mode is reachable through the runtime and the CLI flag",t=>{
+ const f=ownerFixture(t);f.publish();const runtime=createPortfolioRuntime(f.root);
+ const slim=runtime.query({repo:"SalesSquad/Solver",summary:true});
+ assert.equal(slim.summary,true);
+ assert.equal(slim.hits[0].repo,"SalesSquad/Solver");
+ assert.deepEqual(slim.hits[0].capabilityIds,["exact-geometry"]);
+ assert.equal(Object.hasOwn(slim.hits[0],"sources"),true);
+ assert.equal(Object.hasOwn(slim.hits[0].sources[0],"declaredIds"),false);
+ assert.throws(()=>runtime.query({repo:"SalesSquad/Solver",summary:"yes"}),/invalid query/);
+ const script=new URL("../scripts/portfolio-knowledge.mjs",import.meta.url);
+ const run=(tail)=>spawnSync(process.execPath,["--experimental-strip-types",script.pathname,"--notes-root",f.root,...tail],{encoding:"utf8"});
+ const cli=run(["--query","geometry","--summary"]);
+ assert.equal(cli.status,0,cli.stderr);
+ const parsed=JSON.parse(cli.stdout);
+ assert.equal(parsed.summary,true);
+ assert.equal(parsed.hits[0].repo,"SalesSquad/Solver");
+ assert.equal(JSON.stringify(parsed).includes("declaredTexts"),false);
+ const cliFull=run(["--query","geometry"]);
+ assert.equal(JSON.parse(cliFull.stdout).hits[0].sources[0].declaredIds[0],"exact-geometry");
+ assert.notEqual(run(["--check-generation","--summary"]).status,0);
+});
