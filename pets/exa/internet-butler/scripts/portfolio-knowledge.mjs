@@ -28,18 +28,18 @@ async function stdio(runtime){
  if(pending.length)reply(pending);
 }
 try{
- const {values:v}=parseArgs({options:{registry:{type:"string"},"registry-blob":{type:"string"},catalog:{type:"string"},"catalog-blob":{type:"string"},reviews:{type:"string"},"reviews-blob":{type:"string"},query:{type:"string"},repo:{type:"string"},project:{type:"string"},limit:{type:"string"},archived:{type:"boolean"},candidates:{type:"boolean"},"notes-root":{type:"string"},stdio:{type:"boolean"},"check-generation":{type:"boolean"}}});
+ const {values:v}=parseArgs({options:{registry:{type:"string"},"registry-blob":{type:"string"},catalog:{type:"string"},"catalog-blob":{type:"string"},reviews:{type:"string"},"reviews-blob":{type:"string"},query:{type:"string"},repo:{type:"string"},project:{type:"string"},limit:{type:"string"},archived:{type:"boolean"},candidates:{type:"boolean"},summary:{type:"boolean"},"notes-root":{type:"string"},stdio:{type:"boolean"},"check-generation":{type:"boolean"}}});
  checkGeneration=v["check-generation"]===true;
- const input={query:v.query,repo:v.repo,project:v.project,limit:v.limit===undefined?8:Number(v.limit),includeArchived:v.archived,includeCandidates:v.candidates};
+ const input={query:v.query,repo:v.repo,project:v.project,limit:v.limit===undefined?8:Number(v.limit),includeArchived:v.archived,includeCandidates:v.candidates,summary:v.summary};
  const manual=["registry","registry-blob","catalog","catalog-blob","reviews","reviews-blob"];
  if(v["notes-root"]!==undefined){
   if(manual.some(k=>v[k]!==undefined))throw Error("choose owner pointer or explicit input pins");
   const runtime=createPortfolioRuntime(v["notes-root"]);
   if(checkGeneration){
-   if(v.stdio||["query","repo","project","limit","archived","candidates"].some(k=>v[k]!==undefined))throw Error("generation check accepts no query or stdio options");
+   if(v.stdio||["query","repo","project","limit","archived","candidates","summary"].some(k=>v[k]!==undefined))throw Error("generation check accepts no query or stdio options");
    console.log(JSON.stringify(runtime.check(),null,2));
   }else if(v.stdio){
-   if(["query","repo","project","limit","archived","candidates"].some(k=>v[k]!==undefined))throw Error("stdio accepts request options only on stdin");
+   if(["query","repo","project","limit","archived","candidates","summary"].some(k=>v[k]!==undefined))throw Error("stdio accepts request options only on stdin");
    await stdio(runtime);
   }else console.log(JSON.stringify(runtime.query(input),null,2));
  }else{
