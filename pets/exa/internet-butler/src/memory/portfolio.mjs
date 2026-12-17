@@ -55,8 +55,10 @@ function buildPortfolio(reg,cap,review){
       check(path(s.path)&&sha(s.blob_sha)&&(s.bytes===undefined||(Number.isSafeInteger(s.bytes)&&s.bytes>=0)),"invalid source pointer");
       const ids=s.declared_ids??[];
       check(Array.isArray(ids)&&ids.length<=4096&&ids.every(x=>str(x,512)&&x.length>0),"invalid capability identifiers");
+      const texts=s.declared_texts??[];
+      check(Array.isArray(texts)&&texts.length<=4096&&texts.every(x=>str(x,1024)&&x.length>0),"invalid declared texts");
       sourcePointers++;declaredIds+=ids.length;
-      return {path:s.path,blob:s.blob_sha,revision:r.head,declaredIds:[...ids]};
+      return {path:s.path,blob:s.blob_sha,revision:r.head,declaredIds:[...ids],declaredTexts:[...texts]};
     });
     records.push({repositoryId:id,repo:r.repo,branch:r.default_branch,archived:r.archived,revision:r.head,tree:r.tree_sha,observedAt:observation(r.observed_at)??observation(cap.observed_at)??observation(review.observedDate),project:{id:p.id,name:p.name,summary:p.summary??"",mappingStatus:m.mapping_status??"unknown"},sources,reviews:byReview.get(id)??[]});
   }
@@ -85,7 +87,7 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
   const docs=pool.map(x=>{
     const metadata=[x.repo,x.project.id,x.project.name,x.project.summary].join(" ");
     const declared=[...x.sources.flatMap(s=>s.declaredIds),...reviewsFor(x).map(y=>y.capabilityId)];
-    const evidence=[...x.sources.flatMap(s=>[s.path,...s.declaredIds]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ");
+    const evidence=[...x.sources.flatMap(s=>[s.path,...s.declaredIds,...s.declaredTexts]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ");
     return {id:x.repositoryId,text:[metadata,evidence].join(" "),portfolioFields:{repoAliases:[x.repo,x.repo.split("/")[1]],projectAliases:[x.project.id,x.project.name],declared,metadata,evidence}};
   });
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
@@ -95,7 +97,7 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
     const row=byId.get(id);
     // Show matching source pointers ahead of generic README/AGENTS pointers.
     // Stable fallback preserves all metadata in the in-memory projection.
-    const pointerDocs=row.sources.map((v,i)=>({id:String(i),text:[v.path,...v.declaredIds].join(" ")}));
+    const pointerDocs=row.sources.map((v,i)=>({id:String(i),text:[v.path,...v.declaredIds,...v.declaredTexts].join(" ")}));
     const matched=query.trim()?checkedRank(rank,query,pointerDocs).map(Number):[];
     const ordered=[...new Set([...matched,...row.sources.map((_,i)=>i)])].map(i=>row.sources[i]);
     return {...row,sources:ordered.slice(0,24),sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:reviewsFor(row).slice(0,16),reviewCount:reviewsFor(row).length};
