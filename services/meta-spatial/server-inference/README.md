@@ -58,3 +58,11 @@ scores, boxes or propose-only flags drift from the contract.
 node --test services/meta-spatial/server-inference/server-inference.test.mjs
 python3 services/meta-spatial/server-inference/make-oracle.py /tmp/lens-oracle
 ```
+
+## First caller
+
+`../perception-caller/` is the first production caller of this route
+(package J8, 2026-12-18): the Perception synthetic check feeds the
+oracle scene through `runServerInference`, scores tracks against the
+known ground truth and emits a caller receipt. See
+`../perception-caller/README.md`.
