@@ -6,9 +6,9 @@ repository commit, not the Knowledge OS generation commit):
 
 ```sh
 node scripts/portfolio-knowledge.mjs --notes-root "$NOTES_ROOT" \
-  --repo SalesSquad/agents \
-  --capability-id agents.kb-autonomous-harness-healing-reuse.healing-incident-binding \
-  --expected-revision "$AGENTS_REVISION"
+  --repo SalesSquad/Example \
+  --capability-id example.evidence-reader \
+  --expected-revision "$OWNER_REVISION"
 ```
 
 Stdio callers send `repo`, `capabilityId`, and `expectedRevision`. An exact
