@@ -101,11 +101,16 @@ def call_gradio(token, meta):
         # gradio_client 2.x renamed hf_token -> token; accept both so
         # the caller does not break on the venv's resolved version
         # (fourth live attempt, receipt sam31-caller-20261219T160529Z,
-        # died on exactly this TypeError).
+        # died on exactly this TypeError). verbose=False is
+        # load-bearing for the same reason as print_info=False
+        # above: with the default verbose=True the Client prints a
+        # "Loaded as API: ..." line to stdout on load, and stdout is
+        # the driver's result channel (run 2026-12-19T164414Z was
+        # rejected by the scorer for exactly that one line).
         try:
-            return Client(SPACE_URL, token=token)
+            return Client(SPACE_URL, token=token, verbose=False)
         except TypeError:
-            return Client(SPACE_URL, hf_token=token)
+            return Client(SPACE_URL, hf_token=token, verbose=False)
 
     def resolve_api_name(client):
         # Exactly one named endpoint -> use it; anything else ->
