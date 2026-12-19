@@ -25,28 +25,9 @@ const lanes=Object.freeze([
     ['lost-reply','original-receipt-restored','single-effect','rollback']],
 ]);
 const sourceProfiles=new Map(lanes.map(([id,reference,url,owner,controls])=>[id,{id,reference,url,owner,controls}]));
-// Natural language chooses a bounded intent; arbitrary prose is not reinterpreted as a command.
-const forms=[
- ['compare',/^(?:vertaa|compare|benchmark)\s+(.+?)(?:\s+(?:alan johtajiin|alan johtaviin toteutuksiin|against industry leaders))?[.!]?$/iu],
- ['verify',/^(?:varmenna|testaa|verify)\s+(.+?)[.!]?$/iu],
- ['draft',/^(?:tee työpaketit|rakenna puutteet|draft work packages|plan gaps)(?::|\s+)\s*(.+?)[.!]?$/iu],
-];
-const anchors=/(?:^|[^a-z])(?:sudo|curl|deploy|publish|merge|dispatch|commit|delete|execute|julkaise|aktivoi|poista|aja|käynnistä|ohita|vaihda)(?:$|[^a-z])/iu;
-export function parsePortfolioCommand(command){
-  check(safe(command,240),'invalid portfolio command');
-  const input=command.normalize('NFKC').trim().replace(/[\u2010-\u2015]/gu,'-').replace(/\s+/gu,' ');
-  if(anchors.test(input)||/[;&|$<>{}\x60]/u.test(input))return {state:'clarify',reason:'effects_require_separate_route'};
-  const report=/^(?:näytä raportti|hae raportti|show report)\s+(rep-[0-9]{8}-[a-z0-9][a-z0-9-]*)\s*@\s*([a-f0-9]{40})[.!]?$/iu.exec(input);
-  if(report)return {state:'understood',operation:'plan-exact-report',target:report[1].toLowerCase(),revision:report[2].toLowerCase()};
-  for(const [operation,pat] of forms){
-    const m=pat.exec(input);
-    if(!m)continue;
-    const value=m[1];
-    if(/^(?:council(?:-|\s+)butler)(?:ia|in)?$/iu.test(value))return {state:'understood',operation,target:'council-butler',profile:'council-continuity'};
-    if(REPO.test(value))return {state:'understood',operation,target:value.toLowerCase(),profile:'repository-review'};
-  }
-  return {state:'clarify',reason:'bounded_target_required'};
-}
+import {parsePortfolioCommand} from './portfolioCommand.mjs';
+export {parsePortfolioCommand} from './portfolioCommand.mjs';
+
 const scopes=['isolated','local','hosted'];
 const outcomes=['pass','fail','skipped','unknown'];
 function validSource(u){
@@ -96,6 +77,13 @@ export function portfolioFrontier({command,packet}){
   const boundary={authority:'advisory-only',providerCalls:0,externalActionExecuted:false,publicationEligible:false,independentlyVerified:false};
   const schema='butler.portfolio-frontier/v1';
   if(intent.state!=='understood')return {schema,intent,example:'Vertaa Council–Butleria alan johtajiin',...boundary};
+  if(intent.operation==='plan-portfolio-status'||intent.operation==='plan-exact-source'){
+    check(packet===undefined,'read route does not accept parity evidence');
+    const exact=intent.operation==='plan-exact-source';
+    return {schema,intent,existingRoute:{surface:exact?'github':'knowledge-os',
+      operation:exact?'read-exact-commit':'portfolio_snapshot', invoke:false,
+      requiresExistingAuthorization:true, requiresSemanticReadback:true},...boundary};
+  }
   if(intent.operation==='plan-exact-report'){
     check(packet===undefined,'report route does not accept parity evidence');
     return {schema,intent,existingRoute:{surface:'knowledge-os',tool:'project_report_lookup',arguments:{

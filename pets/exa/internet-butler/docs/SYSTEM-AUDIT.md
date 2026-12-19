@@ -204,3 +204,14 @@ Run the changed lane and adjacent inherited suites:
 node --test test/portfolioFrontier.test.mjs test/investigation.test.mjs \
   test/publicFieldProposals.test.mjs test/searchComparison.test.mjs
 ```
+
+### WebMCP command preview
+
+Butler's existing page offers manual preview and an explicit, per-tab opt-in
+`butler_plan_portfolio_command`. Both use the same command grammar as the
+existing stdio MCP. The tool has no credential, provider, or dispatch path.
+The preview is not a read receipt and cannot qualify a hosted route. Separate
+browser contexts must each opt in; page hide or switch-off retires the tool.
+Use the actual GitHub or Knowledge OS connector for authorized reads and the
+original Conductor status route for a previously accepted job. Page source
+alone is not evidence that these tools are exposed to any ChatGPT session.

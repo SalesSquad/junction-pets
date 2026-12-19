@@ -764,3 +764,11 @@ The existing canonical package now exposes `npm run -s qualify:butler-live-donor
 The canonical relay at `d0261f4e79dd3038c2b560209cb3092a33cb4f0b` now exposes an opt-in `butlerLiveDonorReceipt` status on the existing loopback `/api/health`. The operator may select a local, authenticated receipt snapshot with `BUTLER_LIVE_DONOR_RECEIPT_PATH`. Default health is unchanged. The route never lets the HTTP caller select a file; non-loopback listener/sockets, foreign Host, and forwarded requests omit the field. Only scoped status and explicit negative authority flags are returned; no receipt values or path.
 
 CI04 `8ddd4178bd565ff0` terminal exit 0, four tests, real loopback receiving the original pinned terminal donor evidence and holding a changed-output control. Exact default reading and a fresh real loopback check independently confirmed. This is one product evidence-view path, not live Freefall or Conductor Work acceptance. Original `recipient_verified=false` and `replay_authorized=false` remain intact.
+
+
+### Portfolio command browser adapter
+
+The shared parser has a bounded browser preview and the existing stdio consumer.
+Sandbox acceptance is the focused Node suite. Native Chromium registration,
+private UpCloud activation and readback from two actual enrolled agents remain
+separate evidence; source landing never changes their permissions.
