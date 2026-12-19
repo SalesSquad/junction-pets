@@ -69,45 +69,72 @@ def wait_running(api, repo, timeout=RUNNING_TIMEOUT_S):
     return False
 
 
+def _http_body(exc):
+    try:
+        return exc.read().decode("utf-8", "replace")[:300]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def call_gradio(token):
+    """Invoke the Space's single function via the Gradio 5 call API.
+
+    The endpoint is the named `/predict` (verified live 2026-12-19:
+    /gradio_api/info -> named_endpoints {"/predict"}, Gradio 5.49.1).
+    The raw queue/join route is NOT usable here: it answers 400
+    "Session hash not found" for this app configuration — that was
+    the first version's failure (mac-dispatch receipt
+    sam31-caller-20261219T153537Z). The call API manages the session
+    itself: POST returns an event_id, GET on the same path streams
+    SSE until `event: complete` with data [result_json_string].
+    """
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
     }
+    call_url = SPACE_URL + "/gradio_api/call/predict"
     join = urllib.request.Request(
-        SPACE_URL + "/gradio_api/queue/join",
+        call_url,
         data=json.dumps({"data": []}).encode(),
         headers=headers,
         method="POST",
     )
-    with urllib.request.urlopen(join, timeout=60) as resp:
-        event_id = json.load(resp)["event_id"]
+    try:
+        with urllib.request.urlopen(join, timeout=60) as resp:
+            event_id = json.load(resp)["event_id"]
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"gradio call POST {_http_status(exc)}: {_http_body(exc)}") from exc
     log("gradio event:", event_id)
     deadline = time.time() + RUN_TIMEOUT_S
+    event = None
     while time.time() < deadline:
         poll = urllib.request.Request(
-            SPACE_URL + f"/gradio_api/queue/data?event_id={event_id}",
+            f"{call_url}/{event_id}",
             headers={"Authorization": f"Bearer {token}"},
         )
         try:
             with urllib.request.urlopen(poll, timeout=180) as resp:
                 for raw in resp:
                     line = raw.decode("utf-8", "replace").strip()
+                    if line.startswith("event:"):
+                        event = line[6:].strip()
+                        continue
                     if not line.startswith("data:"):
                         continue
-                    msg = json.loads(line[5:].strip())
-                    kind = msg.get("msg")
-                    if kind == "process_completed":
-                        data = msg["output"]["data"][0]
+                    payload = line[5:].strip()
+                    if event == "complete":
+                        data = json.loads(payload)[0]
                         return json.loads(data) if isinstance(data, str) else data
-                    if kind == "process_failed":
-                        raise RuntimeError(f"gradio process_failed: {msg}")
-                    if kind == "process_starts":
-                        log("gradio process started")
+                    if event == "error":
+                        raise RuntimeError(f"gradio error event: {payload[:300]}")
         except (urllib.error.URLError, ConnectionError) as exc:
             log("gradio poll retry after:", exc)
             time.sleep(5)
     raise TimeoutError("gradio run did not complete in time")
+
+
+def _http_status(exc):
+    return getattr(exc, "code", "?")
 
 
 def main():
