@@ -1,5 +1,24 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
+## 19 December: portfolio frontier comparison and Finnish/English commands
+
+The existing `butler-mcp` now exposes read-only `butler_portfolio_frontier`.
+It compiles bounded natural language into a portable review packet for four
+controls groups: source, permission, MCP and durable recovery. It also maps a
+pinned report command to the **existing** Knowledge OS route, without calling it.
+Do not start a parallel index or scheduler.
+
+Validated in Linux Node 24.24.0: 26/26 in the new and affected research suites.
+The real Council–Butler packet references Notes #1683 and Mail Engine #119/#118:
+12 local/isolated controls, 2 not observed, no hosted proof; 4 owner drafts,
+zero calls to providers, identical after MCP restart. Comparison digest
+`3dd96b707fe5b2831327d8eb3c7a38ced6fd9b97f6fd495994924d2299fb6ba3`.
+Missing explicit controls are source permission revocation surviving restart
+and rollback of the complete original Work chain. The Council original named
+release gate, Dot identity binding and same-scope hosted readback remain open.
+This is tool source and local qualification, not a hosted rollout or permission grant.
+See [System Audit](SYSTEM-AUDIT.md#portfolio-frontier-natural-language-commands).
+
 **Resume from this section.** Canonical owner: `SalesSquad/junction-pets/main/pets/exa/internet-butler`. One implementation, no duplicate product or release lane. This checkpoint consolidates source, research receipts and decisions; it is **not production or 95% qualification**.
 
 | Lane | Retained evidence / decision |

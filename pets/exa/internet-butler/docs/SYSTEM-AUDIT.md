@@ -161,3 +161,46 @@ node scripts/investigate.mjs --audit-runtime=config.json --data-scope=public --e
 The optional explicit width 1..6 bounds concurrent preparation (idempotent create, get, verify), not provider calls. Width 1 retains the original serial interleaving. Width >1 preflights the mission before any new advance; a failed/uncertain read blocks new advances, including for previously queued facets. Preparation can create queued durable jobs, so it is not read-only storage access. Then advance queued jobs in deterministic facet order, strictly one at a time under the explicit original budget. Hold remaining queued/unstarted facets after an uncertain result. Verify and merge evidence in original facet order, independent of readback completion order. Runtime identity and task keys are unchanged. No new scheduler or service authority. This is a local preparation/readback improvement; distributed Conductor dispatch still needs a qualified authorized route.
 
 Qualification: 15 synthetic width/budget combinations, negative preflight/restart cases, actual product SQLite task service and Council through test-only HTTP adapter, injected provider responses. Three overlapping reads, one maximum active search, eight unique tasks with 3 + 5 + 0 advances across CLI processes, identical replay graph and exports. Combined focused suite 69 passed, 0 failed, 1 pre-existing router test skipped. See [receipt](../bench/receipts/system-audit-v3-readback-20261210.json). No real providers, distributed workers, full standalone router or production qualification.
+
+## Portfolio frontier natural-language commands
+
+Call the existing `node scripts/butler-mcp.mjs` MCP entry point, then
+`butler_portfolio_frontier`. Examples for `command`:
+
+- `Vertaa Council–Butleria alan johtajiin` / `Compare Council-Butler against industry leaders`
+- `Varmenna SalesSquad/Agents` / `Verify SalesSquad/agents`
+- `Tee työpaketit: SalesSquad/Factory` / `Draft work packages: SalesSquad/Factory`
+- `Näytä raportti rep-20261219-cross-surface-work-continuity @ bfc12ed8d6acc932d20218b21b228591889ea348`
+
+Use an explicit `SalesSquad/Repository` for another target. The last example
+returns the existing Knowledge MCP selector without invoking it. Unrecognized or
+action-bearing commands ask for clarification; no natural-language phrase
+confers launch, publication, resource or write authority.
+
+Optionally pass `packet` with `target`, `owners`, `observations`, `references`,
+and `replicateReceipts`. Owners bind a lane to a repository and exact SHA.
+Each observation binds one control to that revision, environment, outcome,
+receipt ID and digest. References bind a control to a public HTTPS source and
+capture digest. An incompatible, stale or failed observation never fills a gap.
+Reported hosted evidence is not independent attestation. One gap packet drafts
+work for existing owners only and deliberately cannot dispatch itself.
+
+The tool reuses the existing System Audit question compiler and retained public
+capture routes. Never send private repo details to the public provider. The
+field-level trace is informed by [Exa Deep](https://exa.ai/blog/exa-deep).
+The evidence-contract method uses the owner's existing
+[REA audit](https://github.com/SalesSquad/factory/blob/1cea98606f1d539ef4a374c81c114c7089240cfa/docs/research/apple-local-ux-20261015/rea-audit.md)
+and [Genome Replica clean-room workflow](https://github.com/SalesSquad/factory/blob/1cea98606f1d539ef4a374c81c114c7089240cfa/docs/replica/REPLICA_LANE.md).
+The tool does not run REA or a third-party target, does not reimplement the
+Factory compiler, and does not infer a licence to reuse implementations.
+[Replicate](https://replicate.com/docs/reference/how-does-replicate-work)
+model runs can be recorded only with a prediction ID, exact version, and
+input/output digests. Recording one never starts a prediction or counts as a
+pass on a platform control.
+
+Run the changed lane and adjacent inherited suites:
+
+```sh
+node --test test/portfolioFrontier.test.mjs test/investigation.test.mjs \
+  test/publicFieldProposals.test.mjs test/searchComparison.test.mjs
+```

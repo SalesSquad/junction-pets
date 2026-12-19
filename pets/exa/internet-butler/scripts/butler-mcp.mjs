@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Existing Butler MCP, read-only by default; explicit owner-private reviewed-note retention is opt-in. No scheduling. */
 import {parseArgs} from "node:util";
+import {portfolioFrontier} from "../src/research/portfolioFrontier.mjs";
 import {candidateUrl} from "../src/research/openai-discovery.mjs";
 import {freezeProductExperiment,reviewProductExperiment,updateProductExperimentHandoff} from "../src/research/productExperiment.mjs";
 import {fetchPublicSources} from "../src/research/publicFetchSources.mjs";
@@ -28,6 +29,7 @@ const seen=new Set();
 const publicSearch=live?await import("../relay/exa-mcp.mjs"):null;
 const tools=new Map();
 const add=(name,description,inputSchema,run)=>tools.set(name,{name,description,inputSchema,run});
+add("butler_portfolio_frontier","Compile a bounded Finnish or English comparison, verification or work-package command into a source-bound advisory parity packet. Does not search, dispatch, spend or approve.",schema({command:{type:"string",minLength:1,maxLength:240},packet:obj},["command"]),a=>{permit(exact(a,"command")||exact(a,"command,packet"));return portfolioFrontier(a);});
 add("butler_report","Verify a retained research collection and explicit literal table plan; return cited advisory report.",schema({collection:obj,plan:obj},["collection","plan"]),async a=>{permit(exact(a,"collection,plan"));return projectResearchReport(a.collection,a.plan);});
 add("butler_bundle","Produce lossless JSON and safe spreadsheet evidence export from retained research captures.",schema({collection:obj,plan:obj},["collection","plan"]),async a=>{permit(exact(a,"collection,plan"));return projectResearchBundle(a.collection,a.plan);});
 add("butler_compare","Compare two explicit retained reports; distinguish changed, unchanged, changed selection, unknown and conflict. Not real-world change proof.",schema({before:obj,after:obj},["before","after"]),async a=>{permit(exact(a,"before,after"));return compareResearchReports(a.before,a.after);});
