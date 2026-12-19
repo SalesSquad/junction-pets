@@ -111,8 +111,13 @@ def call_gradio(token, meta):
         # Exactly one named endpoint -> use it; anything else ->
         # None, i.e. submit() defaults to the first endpoint. Any
         # failure reading the API info also falls back to None.
+        # print_info=False is load-bearing: view_api otherwise
+        # prints a usage banner to stdout, which is the driver's
+        # result channel (first clean run 2026-12-19 polluted
+        # result.json exactly that way; the run itself had passed
+        # and its result was recovered and scored separately).
         try:
-            info = client.view_api(return_format="dict") or {}
+            info = client.view_api(print_info=False, return_format="dict") or {}
         except Exception:  # noqa: BLE001 — fall back to default endpoint
             return None
         named = list((info.get("named_endpoints") or {}).keys())
