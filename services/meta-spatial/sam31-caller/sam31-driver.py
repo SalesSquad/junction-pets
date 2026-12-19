@@ -129,13 +129,16 @@ def main():
         meta["hardwareBefore"] = before
         log(SPACE, "hardware:", before)
         if before != ZERO_HW:
-            donor_hw = hardware_of(api, DONOR)
-            log(DONOR, "hardware:", donor_hw)
-            if donor_hw == ZERO_HW:
-                api.request_space_hardware(DONOR, PARK_HW)
-                swapped.append((DONOR, ZERO_HW))
-                log(DONOR, "-> cpu-basic (donor swap)")
-                time.sleep(5)
+            # The ZeroGPU limit counts *configured* spaces, and a
+            # sleeping donor reports hardware=None while still holding
+            # its slot (first live run, 2026-12-19: probe request was
+            # rejected with "already 10 Spaces running on ZeroGPU").
+            # Park the donor unconditionally — its documented resting
+            # state is zero-a10g, which the finally block restores.
+            api.request_space_hardware(DONOR, PARK_HW)
+            swapped.append((DONOR, ZERO_HW))
+            log(DONOR, "-> cpu-basic (donor swap)")
+            time.sleep(5)
             api.request_space_hardware(SPACE, ZERO_HW)
             swapped.append((SPACE, PARK_HW))
             meta["swapped"] = True
