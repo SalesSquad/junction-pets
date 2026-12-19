@@ -35,8 +35,6 @@ is the .mjs caller's job); 3 = no HF token / transport failure;
 import json
 import sys
 import time
-import urllib.error
-import urllib.request
 
 SPACE = "aighz1991/portfolio-gpu-probe"
 SPACE_URL = "https://aighz1991-portfolio-gpu-probe.hf.space"
@@ -69,72 +67,39 @@ def wait_running(api, repo, timeout=RUNNING_TIMEOUT_S):
     return False
 
 
-def _http_body(exc):
-    try:
-        return exc.read().decode("utf-8", "replace")[:300]
-    except Exception:  # noqa: BLE001
-        return ""
+def call_gradio(token, meta):
+    """Invoke the Space's single function with gradio_client.
 
-
-def call_gradio(token):
-    """Invoke the Space's single function via the Gradio 5 call API.
-
-    The endpoint is the named `/predict` (verified live 2026-12-19:
-    /gradio_api/info -> named_endpoints {"/predict"}, Gradio 5.49.1).
-    The raw queue/join route is NOT usable here: it answers 400
-    "Session hash not found" for this app configuration — that was
-    the first version's failure (mac-dispatch receipt
-    sam31-caller-20261219T153537Z). The call API manages the session
-    itself: POST returns an event_id, GET on the same path streams
-    SSE until `event: complete` with data [result_json_string].
+    Two raw-HTTP attempts failed live (2026-12-19): queue/join ->
+    400 "Session hash not found"; /gradio_api/call/predict -> 500
+    (receipts sam31-caller-20261219T153537Z / ...T154413Z). The
+    endpoint itself is verified (named `/predict`, Gradio 5.49.1);
+    the session/queue protocol for this @spaces.GPU app is what the
+    raw calls got wrong. gradio_client negotiates that protocol
+    against the app's own /info + /config, which is why the caller
+    uses it (run-via-mbp.sh provides the venv). One retry after a
+    30 s pause: the Space's startup flapped through RUNTIME_ERROR
+    cycles before RUNNING in both live attempts, and a first call
+    can land while the app is still settling.
     """
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json",
-    }
-    call_url = SPACE_URL + "/gradio_api/call/predict"
-    join = urllib.request.Request(
-        call_url,
-        data=json.dumps({"data": []}).encode(),
-        headers=headers,
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(join, timeout=60) as resp:
-            event_id = json.load(resp)["event_id"]
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"gradio call POST {_http_status(exc)}: {_http_body(exc)}") from exc
-    log("gradio event:", event_id)
-    deadline = time.time() + RUN_TIMEOUT_S
-    event = None
-    while time.time() < deadline:
-        poll = urllib.request.Request(
-            f"{call_url}/{event_id}",
-            headers={"Authorization": f"Bearer {token}"},
-        )
+    from gradio_client import Client
+
+    last_exc = None
+    for attempt in (1, 2):
+        meta["gradioAttempts"] = attempt
         try:
-            with urllib.request.urlopen(poll, timeout=180) as resp:
-                for raw in resp:
-                    line = raw.decode("utf-8", "replace").strip()
-                    if line.startswith("event:"):
-                        event = line[6:].strip()
-                        continue
-                    if not line.startswith("data:"):
-                        continue
-                    payload = line[5:].strip()
-                    if event == "complete":
-                        data = json.loads(payload)[0]
-                        return json.loads(data) if isinstance(data, str) else data
-                    if event == "error":
-                        raise RuntimeError(f"gradio error event: {payload[:300]}")
-        except (urllib.error.URLError, ConnectionError) as exc:
-            log("gradio poll retry after:", exc)
-            time.sleep(5)
-    raise TimeoutError("gradio run did not complete in time")
-
-
-def _http_status(exc):
-    return getattr(exc, "code", "?")
+            client = Client(SPACE_URL, hf_token=token)
+            job = client.submit(api_name="/predict")
+            data = job.result(timeout=RUN_TIMEOUT_S)
+            if isinstance(data, (list, tuple)):
+                data = data[0]
+            return json.loads(data) if isinstance(data, str) else data
+        except Exception as exc:  # noqa: BLE001 — one retry, then honest failure
+            last_exc = exc
+            log(f"gradio attempt {attempt} failed:", repr(exc)[:300])
+            if attempt == 1:
+                time.sleep(30)
+    raise RuntimeError(f"gradio predict failed twice: {last_exc!r}")
 
 
 def main():
@@ -174,7 +139,7 @@ def main():
             log(SPACE, "did not reach RUNNING")
             return 4
         started = time.time()
-        result = call_gradio(token)
+        result = call_gradio(token, meta)
         result["driver"] = {**meta, "callWallSeconds": round(time.time() - started, 2)}
         print(json.dumps(result))
         return 0
