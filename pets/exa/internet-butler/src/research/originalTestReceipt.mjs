@@ -46,7 +46,10 @@ export function planOriginalTestReceipt(r,p,discussion){
 
 function directReceipt(r,p,d,locator){
  require(d?.host===locator.host&&d.job===locator.job&&d.terminal===true&&
-   d.job_state==="terminal"&&d.execution_next?.source_binding==="original_dispatch","missing original terminal binding");
+   d.job_state==="terminal"&&Number.isInteger(d.job_exit_code)&&
+   ["original_dispatch","caller_must_match_original_dispatch"].includes(d.execution_next?.source_binding)&&
+   d.execution_next.host===locator.host&&d.execution_next.job===locator.job&&
+   d.execution_next.workload_exit_code===d.job_exit_code,"missing original terminal binding");
  const stdout=d.output_tail;
  require(typeof stdout==="string"&&stdout.isWellFormed()&&Buffer.byteLength(stdout)<256*1024,"terminal output limit");
  const lines=stdout.split(/\r?\n/u);
