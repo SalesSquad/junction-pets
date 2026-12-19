@@ -102,7 +102,7 @@ function exactCapability(portfolio,{capabilityId,repo,expectedRevision}){
   if(row.revision!==expectedRevision)return {...base,state:"revision_mismatch"};
   const pointers=row.sources.filter(s=>s.declaredIds.includes(capabilityId));
   if(!pointers.length)return {...base,state:"not_found"};
-  return {...base,state:"declared_at_revision",repo:row.repo,repositoryId:row.repositoryId,observedAt:row.observedAt,sourcePointers:pointers.slice(0,24).map(({path,blob,revision})=>({path,blob,revision})),moreSourcePointers:Math.max(0,pointers.length-24)};
+  return {...base,state:"declared_at_revision",repo:row.repo,repositoryId:row.repositoryId,observedAt:row.observedAt,sourcePointers:pointers.slice(0,24).map(({path,blob,revision,declaredTexts})=>({path,blob,revision,declaredTexts:declaredTexts.filter(text=>text.startsWith(capabilityId+": ")).slice(0,4)})),moreSourcePointers:Math.max(0,pointers.length-24)};
 }
 
 function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false,summary=false,capabilityId,expectedRevision}={},rank){

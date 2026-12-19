@@ -14,7 +14,9 @@ node scripts/portfolio-knowledge.mjs --notes-root "$NOTES_ROOT" \
 Stdio callers send `repo`, `capabilityId`, and `expectedRevision`. An exact
 request is not a lexical search: it emits only matching declaration pointers
 (path, Git blob, owner revision) from an active owner repository. It does not
-include nearby or unassociated manifest text. `revision_mismatch` and
+include nearby or unassociated manifest text. Text is included only when the
+producer prefixes it with the requested ID followed by `: ` (up to four
+entries per pointer); otherwise verify the source blob directly. `revision_mismatch` and
 `not_found` return no pointers and must not be reinterpreted as a successful
 lookup. For exploratory questions, use the existing search separately.
 `declared_at_revision` means a declaration in that pinned catalog snapshot,

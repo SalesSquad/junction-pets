@@ -242,13 +242,13 @@ test("summary mode is reachable through the runtime and the CLI flag",t=>{
 });
 
 test("exact lookup returns pinned declaration evidence without leaking neighboring text",t=>{
- const f=ownerFixture(t);f.data[1].repositories[0].source_refs.push({path:"docs/second.json",blob_sha:other,declared_ids:["exact-geometry-extra"],declared_texts:["exact-geometry"]});f.publish();
+ const f=ownerFixture(t);f.data[1].repositories[0].source_refs[0].declared_texts=["exact-geometry: First action: Read the original proof.","exact-geometry-extra: unrelated"];f.data[1].repositories[0].source_refs.push({path:"docs/second.json",blob_sha:other,declared_ids:["exact-geometry-extra"],declared_texts:["exact-geometry"]});f.publish();
  const runtime=createPortfolioRuntime(f.root);
  const opts={repo:"salesSquad/solver",capabilityId:"exact-geometry",expectedRevision:sha};
  const result=runtime.query(opts);
  assert.equal(result.state,"declared_at_revision");
  assert.equal(result.sourceRevision,sha);
- assert.deepEqual(result.sourcePointers,[{path:"src/lib.rs",blob:sha,revision:sha}]);
+ assert.deepEqual(result.sourcePointers,[{path:"src/lib.rs",blob:sha,revision:sha,declaredTexts:["exact-geometry: First action: Read the original proof."]}]);
  assert.equal(result.currentStateVerified,false);
  assert.equal(result.productionEligible,false);
  for(const capabilityId of ["exact-geometr","draft","non-existent"]){
