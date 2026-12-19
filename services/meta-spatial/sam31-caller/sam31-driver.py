@@ -84,11 +84,28 @@ def call_gradio(token, meta):
     """
     from gradio_client import Client
 
+    try:
+        import importlib.metadata
+
+        meta["gradioClientVersion"] = importlib.metadata.version("gradio_client")
+    except Exception:  # noqa: BLE001
+        pass
+
+    def make_client():
+        # gradio_client 2.x renamed hf_token -> token; accept both so
+        # the caller does not break on the venv's resolved version
+        # (fourth live attempt, receipt sam31-caller-20261219T160529Z,
+        # died on exactly this TypeError).
+        try:
+            return Client(SPACE_URL, token=token)
+        except TypeError:
+            return Client(SPACE_URL, hf_token=token)
+
     last_exc = None
     for attempt in (1, 2):
         meta["gradioAttempts"] = attempt
         try:
-            client = Client(SPACE_URL, hf_token=token)
+            client = make_client()
             job = client.submit(api_name="/predict")
             data = job.result(timeout=RUN_TIMEOUT_S)
             if isinstance(data, (list, tuple)):
