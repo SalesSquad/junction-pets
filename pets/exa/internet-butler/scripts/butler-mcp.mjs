@@ -20,7 +20,7 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
@@ -60,6 +60,10 @@ if(args["scoped-source-audit"]===true){
  };
  add("butler_scoped_source_audit","Evaluate explicitly supplied pinned local technical source bytes and caller-bound structured scopes; optional input-bound local E5 discovery receipt is unauthenticated and advisory only. No provider, model process, filesystem, semantic inference or action.",schema({input:obj,...optionalDiscovery},["input"]),a=>{const options=scopedOptions(a,["input"]);return auditScopedLocalSources(a.input,options);});
  add("butler_scoped_source_replay","Replay one scoped local source audit against the same supplied bytes, explicit scopes and optional discovery receipt. No provider, model process, persistence or authorization.",schema({input:obj,audit:obj,...optionalDiscovery},["input","audit"]),a=>{const options=scopedOptions(a,["input","audit"]);return replayScopedLocalAudit(a.input,a.audit,options);});
+}
+if(args["source-test-evidence"]===true){
+ const {inspectSourceTestEvidence}=await import("../src/research/sourceTestEvidence.mjs");
+ add("butler_source_test_evidence","Match separately pinned implementation and test excerpts to one original named test receipt. Advisory only; no provider authentication, execution, or semantic claim.",schema({selection:obj,expectedSelectionSha256:str,implementation:obj,test:obj,terminal:{anyOf:[obj,{type:"null"}]}},["selection","expectedSelectionSha256","implementation","test"]),a=>{permit(exact(a,"selection,expectedSelectionSha256,implementation,test")||exact(a,"selection,expectedSelectionSha256,implementation,test,terminal"));return inspectSourceTestEvidence(a);});
 }
 if(noteMemory){
  add("butler_remember","Explicitly retain reviewed owner-private research note and source hashes in configured existing task DB. No provider body retained.",schema({captureInput:obj,expectedBriefDigest:str,note:{type:"string",maxLength:2000},retention:{const:"reviewed-public-metadata-and-owner-note"}},["captureInput","expectedBriefDigest","note","retention"]),noteMemory.retain);
