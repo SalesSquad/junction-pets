@@ -73,14 +73,20 @@ def call_gradio(token, meta):
     Two raw-HTTP attempts failed live (2026-12-19): queue/join ->
     400 "Session hash not found"; /gradio_api/call/predict -> 500
     (receipts sam31-caller-20261219T153537Z / ...T154413Z). The
-    endpoint itself is verified (named `/predict`, Gradio 5.49.1);
-    the session/queue protocol for this @spaces.GPU app is what the
+    session/queue protocol for this @spaces.GPU app is what the
     raw calls got wrong. gradio_client negotiates that protocol
     against the app's own /info + /config, which is why the caller
-    uses it (run-via-mbp.sh provides the venv). One retry after a
-    30 s pause: the Space's startup flapped through RUNTIME_ERROR
-    cycles before RUNNING in both live attempts, and a first call
-    can land while the app is still settling.
+    uses it (run-via-mbp.sh provides the venv). The endpoint name
+    is NOT hardcoded: the app exposes its single function under
+    its own name (`/run_worker` per /gradio_api/info, verified live
+    2026-12-19 after the SAM app was restored to the Space), and
+    gradio_client 2.x does not resolve the legacy `/predict` alias
+    (live attempt sam31-caller-20261219T163301Z died on exactly
+    that ValueError) — the driver resolves the endpoint from the
+    app's own API info instead. One retry after a 30 s pause: the
+    Space's startup flapped through RUNTIME_ERROR cycles before
+    RUNNING in earlier live attempts, and a first call can land
+    while the app is still settling.
     """
     from gradio_client import Client
 
@@ -101,12 +107,25 @@ def call_gradio(token, meta):
         except TypeError:
             return Client(SPACE_URL, hf_token=token)
 
+    def resolve_api_name(client):
+        # Exactly one named endpoint -> use it; anything else ->
+        # None, i.e. submit() defaults to the first endpoint. Any
+        # failure reading the API info also falls back to None.
+        try:
+            info = client.view_api(return_format="dict") or {}
+        except Exception:  # noqa: BLE001 — fall back to default endpoint
+            return None
+        named = list((info.get("named_endpoints") or {}).keys())
+        return named[0] if len(named) == 1 else None
+
     last_exc = None
     for attempt in (1, 2):
         meta["gradioAttempts"] = attempt
         try:
             client = make_client()
-            job = client.submit(api_name="/predict")
+            api_name = resolve_api_name(client)
+            meta["apiName"] = api_name
+            job = client.submit(api_name=api_name) if api_name else client.submit()
             data = job.result(timeout=RUN_TIMEOUT_S)
             if isinstance(data, (list, tuple)):
                 data = data[0]
@@ -116,7 +135,7 @@ def call_gradio(token, meta):
             log(f"gradio attempt {attempt} failed:", repr(exc)[:300])
             if attempt == 1:
                 time.sleep(30)
-    raise RuntimeError(f"gradio predict failed twice: {last_exc!r}")
+    raise RuntimeError(f"gradio call failed twice: {last_exc!r}")
 
 
 def main():
