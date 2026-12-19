@@ -61,7 +61,7 @@ function confined(root,path){
 }
 function exactKeys(v,w){return v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===w.length&&w.every(k=>Object.hasOwn(v,k));}
 function validateOptions(input){
- const allowed=["query","repo","project","limit","includeArchived","includeCandidates","summary"];
+ const allowed=["query","repo","project","limit","includeArchived","includeCandidates","summary","capabilityId","expectedRevision"];
  if(!input||typeof input!=="object"||Array.isArray(input)||Object.keys(input).some(k=>!allowed.includes(k)))throw Error("invalid portfolio query");
  return input;
 }

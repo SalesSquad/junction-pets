@@ -91,8 +91,26 @@ function summarizeHit(hit){
   return {repositoryId:hit.repositoryId,repo:hit.repo,branch:hit.branch,archived:hit.archived,project:hit.project,capabilityIds,sources:hit.sources.map(s=>({path:s.path,declaredIdCount:s.declaredIds.length,declaredTextCount:s.declaredTexts.length})),sourceCount:hit.sourceCount,matchingSourceCount:hit.matchingSourceCount,omittedSourceCount:hit.omittedSourceCount,reviews:hit.reviews.map(r=>({capabilityId:r.capabilityId,description:r.description,disposition:r.disposition,path:r.path})),reviewCount:hit.reviewCount};
 }
 
-function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false,summary=false}={},rank){
+// Exact capability IDs are declarations, not permission or runtime evidence.
+// Never borrow another revision, neighboring route, candidate review or ranker
+// result to fill a missing declaration.
+function exactCapability(portfolio,{capabilityId,repo,expectedRevision}){
+  check(typeof capabilityId==="string"&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$/.test(capabilityId)&&name(repo)&&sha(expectedRevision),"exact lookup needs capability ID, owner repository and exact revision");
+  const row=portfolio.records.find(x=>x.repo.toLowerCase()===repo.toLowerCase()&&!x.archived);
+  const base={capabilityId,expectedRevision,observedRevision:row?.revision??null,advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,sourcePointers:[]};
+  if(!row)return {...base,state:"not_found"};
+  if(row.revision!==expectedRevision)return {...base,state:"revision_mismatch"};
+  const pointers=row.sources.filter(s=>s.declaredIds.includes(capabilityId));
+  if(!pointers.length)return {...base,state:"not_found"};
+  return {...base,state:"declared_at_revision",repo:row.repo,repositoryId:row.repositoryId,observedAt:row.observedAt,sourcePointers:pointers.slice(0,24).map(({path,blob,revision})=>({path,blob,revision})),moreSourcePointers:Math.max(0,pointers.length-24)};
+}
+
+function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false,summary=false,capabilityId,expectedRevision}={},rank){
   check(str(query,1000)&&str(repo,256)&&str(project,256)&&Number.isInteger(limit)&&limit>=1&&limit<=20&&typeof includeArchived==="boolean"&&typeof includeCandidates==="boolean"&&typeof summary==="boolean","invalid query");
+  if(capabilityId!==undefined||expectedRevision!==undefined){
+    check(!query&&!project&&!includeArchived&&!includeCandidates&&!summary&&limit===8,"exact lookup cannot combine search options");
+    return exactCapability(portfolio,{capabilityId,repo,expectedRevision});
+  }
   check(query.trim()||repo||project,"explicit query or scope required");check(!repo||name(repo),"invalid repository scope");
   const pool=portfolio.records.filter(x=>(includeArchived||!x.archived)&&(!repo||x.repo.toLowerCase()===repo.toLowerCase())&&(!project||x.project.id===project));
   const reviewsFor=x=>x.reviews.filter(y=>includeCandidates||y.disposition==="merged");
