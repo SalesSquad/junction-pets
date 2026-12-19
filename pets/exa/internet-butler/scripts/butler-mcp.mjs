@@ -20,7 +20,7 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"original-test-receipt":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
@@ -64,6 +64,11 @@ if(args["scoped-source-audit"]===true){
 if(args["source-test-evidence"]===true){
  const {inspectSourceTestEvidence}=await import("../src/research/sourceTestEvidence.mjs");
  add("butler_source_test_evidence","Match separately pinned implementation and test excerpts to one original named test receipt. Advisory only; no provider authentication, execution, or semantic claim.",schema({selection:obj,expectedSelectionSha256:str,implementation:obj,test:obj,terminal:{anyOf:[obj,{type:"null"}]}},["selection","expectedSelectionSha256","implementation","test"]),a=>{permit(exact(a,"selection,expectedSelectionSha256,implementation,test")||exact(a,"selection,expectedSelectionSha256,implementation,test,terminal"));return inspectSourceTestEvidence(a);});
+}
+if(args["original-test-receipt"]===true){
+ const {planOriginalTestReceipt,reviewOriginalTestReceipt}=await import("../src/research/originalTestReceipt.mjs");
+ add("butler_locate_original_test","Find bounded readback locators, not commands or verified outcomes, from independently acquired owner PR discussion tied to exact source.",schema({request:obj,pr:obj,discussion:obj},["request","pr","discussion"]),a=>{permit(exact(a,"request,pr,discussion"));return planOriginalTestReceipt(a.request,a.pr,a.discussion);});
+ add("butler_review_original_test","Check separately read original terminal receipts for the named case and identical tested/merged trees; no execution, provider authentication, ownership or production claim.",schema({request:obj,pr:obj,discussion:obj,testedCommit:obj,mergedCommit:obj,receipts:{type:"array",maxItems:8,items:obj}},["request","pr","discussion","testedCommit","mergedCommit","receipts"]),a=>{permit(exact(a,"request,pr,discussion,testedCommit,mergedCommit,receipts"));return reviewOriginalTestReceipt(a);});
 }
 if(noteMemory){
  add("butler_remember","Explicitly retain reviewed owner-private research note and source hashes in configured existing task DB. No provider body retained.",schema({captureInput:obj,expectedBriefDigest:str,note:{type:"string",maxLength:2000},retention:{const:"reviewed-public-metadata-and-owner-note"}},["captureInput","expectedBriefDigest","note","retention"]),noteMemory.retain);
