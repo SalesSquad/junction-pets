@@ -41,14 +41,26 @@ if [ -z "$HF_BIN" ]; then
   echo "hf CLI not found on this host; the HF session lives with it" >&2
   exit 3
 fi
-# The interpreter whose environment holds the HF session: the hf
-# entry point's shebang. Fall back to python3 if it is a shell shim.
+# Base interpreter: the hf entry point's shebang (its environment is
+# a modern Python with huggingface_hub). Fall back to python3 if it
+# is a shell shim.
 HF_PY="$(head -n 1 "$HF_BIN" | sed 's/^#!//' | awk '{print $1}')"
 case "$HF_PY" in
   *python*) : ;;
   *) HF_PY=python3 ;;
 esac
 
-"$HF_PY" sam31-driver.py > "$WORK/result.json"
+# The driver talks to the Space with gradio_client (the raw HTTP
+# queue/call routes fail against this @spaces.GPU app — see driver
+# docstring). It runs in a dedicated venv so the hf CLI's own
+# environment is never mutated; the venv's huggingface_hub reads
+# the same saved token file, so the session is shared, not copied.
+VENV="$HOME/sam31-caller-venv"
+if [ ! -x "$VENV/bin/python" ]; then
+  "$HF_PY" -m venv "$VENV"
+  "$VENV/bin/pip" install -q gradio_client huggingface_hub
+fi
+
+"$VENV/bin/python" sam31-driver.py > "$WORK/result.json"
 node sam31-caller.mjs --result "$WORK/result.json" --receipt "$WORK/receipt.json"
 echo "SAM31_CALLER_RECEIPT $WORK/receipt.json"
