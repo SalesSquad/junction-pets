@@ -10,6 +10,18 @@ account's HF session; the MBP is the only host holding that session
 of the caller — scoring and the receipt live in sam31-caller.mjs.
 
 What it does, mirroring the cascade run's documented procedure:
+  0. Books the shared Spaces in the reservation registry
+     (~/zg-batch/reservations.json on this host; practice:
+     compute-vayla/RESERVATIONS.md) BEFORE touching any hardware.
+     The probe Space is a single-app shared resource and the donor's
+     slot is swapped by every probe run, so the reservation covers
+     both. If another lane holds an unexpired reservation, the run
+     aborts with exit 6 and a booking_blocked JSON on stdout — no
+     hardware request is made. If the compute väylä pre-booked as
+     owner `compute-vayla` (it dispatches this caller as its
+     sam31-infer payload), the driver defers to that parent booking
+     and does not release it. A booking the driver takes itself is
+     released in the finally block, whatever the outcome.
   1. Reads the saved HF token (never prints it).
   2. If the probe Space is parked on cpu-basic, performs the
      reversible ZeroGPU swap: the donor Space
@@ -29,12 +41,15 @@ caller's receipt records it as zerogpuSeconds.
 
 Exit codes: 0 = run completed and result printed (pass/fail scoring
 is the .mjs caller's job); 3 = no HF token / transport failure;
-4 = Space did not reach RUNNING; 5 = Gradio run failed or timed out.
+4 = Space did not reach RUNNING; 5 = Gradio run failed or timed out;
+6 = blocked by another lane's unexpired reservation (registry).
 """
 
 import json
+import os
 import sys
 import time
+from pathlib import Path
 
 SPACE = "aighz1991/portfolio-gpu-probe"
 SPACE_URL = "https://aighz1991-portfolio-gpu-probe.hf.space"
@@ -43,6 +58,90 @@ ZERO_HW = "zero-a10g"
 PARK_HW = "cpu-basic"
 RUNNING_TIMEOUT_S = 1200
 RUN_TIMEOUT_S = 1500
+
+# --- shared-resource reservation (registry on this host) ---
+# Format contract: compute-vayla/RESERVATIONS.md; the registry tool
+# is compute-vayla/zerogpu_guard.py (reservations.sh on the VM).
+REGISTRY_F = Path.home() / "zg-batch" / "reservations.json"
+REGISTRY_LOCK = Path.home() / "zg-batch" / "reservations.lock"
+BOOKING_RESOURCES = ["hf-space:portfolio-gpu-probe",
+                     "hf-space:r-ml-specialist-zerogpu"]
+BOOKING_TTL_S = 90 * 60
+PARENT_OWNER = "compute-vayla"
+
+
+class BookingBlocked(Exception):
+    def __init__(self, reservation):
+        super().__init__("booking blocked")
+        self.reservation = reservation
+
+
+def _registry_load():
+    try:
+        reg = json.loads(REGISTRY_F.read_text())
+        if isinstance(reg.get("reservations"), list):
+            return reg
+    except Exception:  # noqa: BLE001 — absent/corrupt = empty registry
+        pass
+    return {"version": 1, "reservations": []}
+
+
+def _registry_save(reg):
+    REGISTRY_F.parent.mkdir(parents=True, exist_ok=True)
+    tmp = REGISTRY_F.with_suffix(".tmp")
+    tmp.write_text(json.dumps(reg, indent=1))
+    tmp.replace(REGISTRY_F)
+
+
+def acquire_booking(owner, task):
+    """Take this run's reservation. Returns (mode, record): mode is
+    "acquired" (we hold it; release in finally), "parent" (the
+    compute väylä pre-booked and owns the lifecycle) or "held" (the
+    same owner already holds a covering reservation — proceed, do
+    not release). Raises BookingBlocked for another lane's hold."""
+    import fcntl
+
+    REGISTRY_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with open(REGISTRY_LOCK, "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        reg = _registry_load()
+        now = time.time()
+        for r in reg["reservations"]:
+            if r.get("status") != "active":
+                continue
+            if float(r.get("expires_at", 0)) <= now:
+                continue
+            if not [x for x in BOOKING_RESOURCES
+                    if x in r.get("resources", [])]:
+                continue
+            holder = r.get("owner")
+            if holder == owner:
+                return "held", r
+            if holder == PARENT_OWNER:
+                return "parent", r
+            raise BookingBlocked(r)
+        rec = {"id": f"res-{int(now)}-{owner}",
+               "resources": list(BOOKING_RESOURCES),
+               "owner": owner, "task": task,
+               "acquired_at": now, "expires_at": now + BOOKING_TTL_S,
+               "released_at": None, "status": "active"}
+        reg["reservations"].append(rec)
+        _registry_save(reg)
+        return "acquired", rec
+
+
+def release_booking(owner, booking_id):
+    import fcntl
+
+    with open(REGISTRY_LOCK, "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        reg = _registry_load()
+        for r in reg["reservations"]:
+            if (r.get("id") == booking_id and r.get("owner") == owner
+                    and r.get("status") == "active"):
+                r["status"] = "released"
+                r["released_at"] = time.time()
+        _registry_save(reg)
 
 
 def log(*args):
@@ -160,7 +259,24 @@ def main():
         return 3
     api = HfApi(token=token)
 
-    meta = {"host": "mbp", "swapped": False}
+    # Book the shared Spaces before any hardware request (step 0).
+    owner = os.environ.get("SAM31_BOOKING_OWNER", "sam31-caller")
+    try:
+        booking_mode, booking = acquire_booking(owner, "sam31-caller run")
+    except BookingBlocked as blocked:
+        r = blocked.reservation
+        print(json.dumps({"error": "booking_blocked",
+                          "held_by": r.get("owner"),
+                          "task": r.get("task"),
+                          "reservation": r.get("id"),
+                          "expires_at": r.get("expires_at")}))
+        return 6
+    log("booking:", booking_mode, booking.get("id"),
+        "owner:", booking.get("owner"))
+
+    meta = {"host": "mbp", "swapped": False,
+            "booking": {"mode": booking_mode, "id": booking.get("id"),
+                        "owner": booking.get("owner")}}
     swapped = []
     try:
         before = hardware_of(api, SPACE)
@@ -199,6 +315,12 @@ def main():
                 log(repo, "restored ->", hw)
             except Exception as exc:  # noqa: BLE001
                 log("RESTORE FAILED for", repo, repr(exc))
+        if booking_mode == "acquired":
+            try:
+                release_booking(owner, booking.get("id"))
+                log("booking released:", booking.get("id"))
+            except Exception as exc:  # noqa: BLE001
+                log("BOOKING RELEASE FAILED:", repr(exc))
 
 
 if __name__ == "__main__":

@@ -34,6 +34,29 @@ run, scoring against ground truth, fail-closed machine receipt.
    records the billed ZeroGPU time (`zerogpuSeconds` = the GPU
    function's wallSeconds).
 
+## Shared-Space reservation (required)
+
+The probe Space is a single-app shared resource, and the donor
+Space's ZeroGPU slot is swapped by every probe run. On 2026-12-19
+two lanes collided on it in one evening (ZeroGPU cadence batch #1
+and this caller's own run) because nothing booked the resource.
+The driver therefore books **both** Spaces in the shared
+reservation registry (`~/zg-batch/reservations.json` on the MBP;
+practice: `compute-vayla/RESERVATIONS.md`, tool:
+`reservations.sh`) before any hardware request:
+
+- Another lane's unexpired reservation → the run aborts with
+  exit 6 and a `booking_blocked` JSON naming the holder — no
+  hardware is touched.
+- The compute väylä pre-books as owner `compute-vayla` when it
+  dispatches this caller as its `sam31-infer` payload; the driver
+  defers to that parent booking and does not release it.
+- A booking the driver takes itself (owner `sam31-caller`, or
+  `$SAM31_BOOKING_OWNER`) is released in the driver's finally
+  block, whatever the run's outcome; the release is recorded in
+  the registry, and the doctor check `resource-reservations`
+  watches for reservations that expire unreleased.
+
 ## Run it
 
 Unit/contract checks (no Space, no token, fake results only):
