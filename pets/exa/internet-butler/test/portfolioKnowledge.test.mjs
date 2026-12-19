@@ -240,3 +240,30 @@ test("summary mode is reachable through the runtime and the CLI flag",t=>{
  assert.equal(JSON.parse(cliFull.stdout).hits[0].sources[0].declaredIds[0],"exact-geometry");
  assert.notEqual(run(["--check-generation","--summary"]).status,0);
 });
+
+test("exact lookup returns pinned declaration evidence without leaking neighboring text",t=>{
+ const f=ownerFixture(t);f.data[1].repositories[0].source_refs[0].declared_texts=["exact-geometry: First action: Read the original proof.","exact-geometry-extra: unrelated"];f.data[1].repositories[0].source_refs.push({path:"docs/second.json",blob_sha:other,declared_ids:["exact-geometry-extra"],declared_texts:["exact-geometry"]});f.publish();
+ const runtime=createPortfolioRuntime(f.root);
+ const opts={repo:"salesSquad/solver",capabilityId:"exact-geometry",expectedRevision:sha};
+ const result=runtime.query(opts);
+ assert.equal(result.state,"declared_at_revision");
+ assert.equal(result.sourceRevision,sha);
+ assert.deepEqual(result.sourcePointers,[{path:"src/lib.rs",blob:sha,revision:sha,declaredTexts:["exact-geometry: First action: Read the original proof."]}]);
+ assert.equal(result.currentStateVerified,false);
+ assert.equal(result.productionEligible,false);
+ for(const capabilityId of ["exact-geometr","draft","non-existent"]){
+  const miss=runtime.query({...opts,capabilityId});
+  assert.equal(miss.state,"not_found");
+  assert.deepEqual(miss.sourcePointers,[]);
+ }
+ const stale=runtime.query({...opts,expectedRevision:other});
+ assert.equal(stale.state,"revision_mismatch");
+ assert.deepEqual(stale.sourcePointers,[]);
+ for(const patch of [{repo:""},{query:"geometry"},{summary:true},{expectedRevision:"main"}])assert.throws(()=>runtime.query({...opts,...patch}));
+ const cli=spawnSync(process.execPath,["scripts/portfolio-knowledge.mjs","--notes-root",f.root,"--repo","SalesSquad/Solver","--capability-id","exact-geometry","--expected-revision",sha],{cwd:new URL("../",import.meta.url),encoding:"utf8"});
+ assert.equal(cli.status,0,cli.stderr);
+ assert.deepEqual(JSON.parse(cli.stdout),result);
+ const stdio=spawnSync(process.execPath,["scripts/portfolio-knowledge.mjs","--notes-root",f.root,"--stdio"],{cwd:new URL("../",import.meta.url),encoding:"utf8",input:JSON.stringify(opts)+"\n"});
+ assert.equal(stdio.status,0,stdio.stderr);
+ assert.deepEqual(JSON.parse(stdio.stdout),{ok:true,result});
+});
