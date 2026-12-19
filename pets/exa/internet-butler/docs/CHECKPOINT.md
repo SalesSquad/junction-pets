@@ -1,5 +1,17 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
+## 19 December: provider-independent scoped public briefs
+
+The existing read-only `butler_public_brief` accepts optional retained public
+source excerpts with a caller-provided integrity digest, without an Exa or model
+call. Match exact domain boundaries before ranking; exclude wins. The optional
+inclusive publication date range keeps only attributed dates in that range and
+refuses undated candidates rather than substituting crawl time. Exact excerpt
+spans and source digest remain attached. This is source-scoped ranking, not
+crawl/index/freshness authority, provider authenticity or web-scale parity.
+Original capture mode and paired comparison keep their prior contracts. There
+is no network fetch in this path. See `test/publicCaptureBrief.test.mjs`.
+
 ## 19 December: portfolio frontier comparison and Finnish/English commands
 
 The existing `butler-mcp` now exposes read-only `butler_portfolio_frontier`.

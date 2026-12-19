@@ -67,3 +67,46 @@ test("offline capture delta distinguishes provider content, missing observations
  const p=spawnSync(process.execPath,[fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url))],{input:msgs.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",env:{PATH:process.env.PATH??""}});
  assert.equal(p.status,0,p.stderr);const reply=JSON.parse(p.stdout.trim().split("\n")[1]);assert.equal(reply.result.isError,false);assert.deepEqual(JSON.parse(reply.result.content[0].text),changed);
 });
+
+const ownExcerpt=(url,publishedDate,excerpt="Ceramic tools for careful research.")=>seal({
+ schema:"butler.public-source-excerpt/v1",scope:"public",url,title:"Reference",excerpt,publishedDate
+});
+test("provider-independent MCP search brief filters exact domains and observed dates before ranking", async()=>{
+ const sources=[ownExcerpt("https://docs.example.org/okay","2026-01-02"),
+ ownExcerpt("https://preview.example.org/old","2026-01-02"),
+ ownExcerpt("https://example.org.other.org/wrong","2026-01-02"),
+ ownExcerpt("https://example.org/unknown",null),ownExcerpt("https://example.org/ancient","2025-01-01")];
+ const input={query:"ceramic research",searchCaptures:[],fetchCaptures:[],publicSources:sources,limit:8,
+  filters:{includeDomains:["example.org"],excludeDomains:["preview.example.org"],
+   publishedFrom:"2026-01-01",publishedThrough:"2026-01-02"}};
+ const r=await reviewPublicCaptures(input);
+ assert.equal(r.providerIndependent,true);
+ assert.equal(r.publisherBytesAuthenticated,false);
+ assert.equal(r.providerCalls,0);
+ assert.deepEqual(r.rows.map(x=>x.url),["https://docs.example.org/okay"]);
+ assert.deepEqual(r.filterCoverage,{domainExcluded:2,publicationDateUnknown:1,outsidePublicationRange:1,
+  publicationDateAuthority:"attributed_capture_metadata_only"});
+ assert.equal(r.rows[0].pins[0].sourceType,"public-source-excerpt");
+ assert.doesNotMatch(JSON.stringify(r),/preview\.example|other\.org|\/unknown|\/ancient/);
+ const rpc=spawnSync(process.execPath,[fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url))],{
+  input:[{jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"holdout",version:"1"}}},
+   {jsonrpc:"2.0",method:"notifications/initialized"},
+   {jsonrpc:"2.0",id:12,method:"tools/call",params:{name:"butler_public_brief",arguments:input}}].map(e=>JSON.stringify(e)).join("\n")+"\n",
+  encoding:"utf8",env:{PATH:process.env.PATH??""},timeout:10000});
+ assert.equal(rpc.status,0,rpc.stderr);
+ const msg=rpc.stdout.trim().split("\n").map(line=>JSON.parse(line)).find(x=>x.id===12);
+ assert.ok(msg.result,JSON.stringify(msg));
+ assert.match(JSON.stringify(msg.result),new RegExp(r.briefDigest));
+});
+test("provider-independent input refuses mixed scope, changed bytes, false dates and URL outliers",async()=>{
+ const good=ownExcerpt("https://docs.example.org/public","2026-01-02"), input={query:"ceramic",searchCaptures:[],fetchCaptures:[],publicSources:[good],limit:1};
+ for(const changes of [{publicSources:null},{filters:null},{filters:{publishedFrom:"2026-02-29"}},
+  {filters:{includeDomains:["https://example.org"]}},{filters:{publishedFrom:"2026-02-01",publishedThrough:"2026-01-01"}},
+  {publicSources:[{...good,excerpt:"changed"}]},{publicSources:[ownExcerpt("https://127.0.0.1/x","2026-01-02")]},
+  {publicSources:[seal({...Object.fromEntries(Object.entries(good).filter(([k])=>k!=="captureDigest")),scope:"private"})]}]){
+   await assert.rejects(reviewPublicCaptures({...input,...changes}),/invalid public capture review/);
+ }
+ const legacy=fixture(),r=await reviewPublicCaptures({...legacy,filters:{publishedFrom:"2020-01-01"}});
+ assert.deepEqual(r.rows,[]);
+ assert.equal(r.filterCoverage.publicationDateUnknown,4);
+});
