@@ -20,10 +20,13 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"original-test-receipt":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"owned-corpus":{type:"string"},"owned-corpus-sha256":{type:"string"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"original-test-receipt":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
+const ownedPath=args["owned-corpus"],ownedPin=args["owned-corpus-sha256"];
+if((ownedPath===undefined)!==(ownedPin===undefined)||live&&ownedPath!==undefined)throw Error("choose exactly one pinned owned corpus or explicit legacy public-search");
+const owned=ownedPath!==undefined?await (async()=>{const {readOwnedPublicCorpus,createOwnedPublicSearch}=await import("../src/research/ownedPublicCorpus.mjs");return createOwnedPublicSearch(await readOwnedPublicCorpus(ownedPath,ownedPin));})():null;
 if(live&&(process.env.EXA_API_KEY||process.env.EXA_MCP_URL))throw Error("public-search requires the existing keyless fixed provider");
 const seen=new Set();
 const publicSearch=live?await import("../relay/exa-mcp.mjs"):null;
@@ -78,6 +81,14 @@ if(runtime){
  add("butler_knowledge_status","Read exact source-bound owner Knowledge OS generation status.",schema({},[]),a=>{permit(exact(a,""));return runtime.check();});
  add("butler_knowledge_lookup","Find source-owned portfolio navigation leads in the configured private Knowledge OS checkout.",schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),a=>{permit(a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>["query","repo","project","limit"].includes(k)));return runtime.query(a);});
 }
+if(owned){
+ add("butler_owned_search_status","Read the admitted snapshot scope and source count. No network or live-web coverage claim.",schema({},[]),a=>{permit(exact(a,""));return owned.status();});
+ const searchSchema=schema({scope:{const:"public"},query:{type:"string",minLength:1,maxLength:512},limit:{type:"integer",minimum:1,maximum:5}},["scope","query","limit"]);
+ const fetchSchema=schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:str}},["scope","urls"]);
+ add("butler_search","Search the pinned owner-admitted public excerpt snapshot with existing local BM25. No Exa, network, or live-web claim.",searchSchema,owned.search);
+ add("butler_fetch_sources","Read source-attributed excerpts from this session's discovered snapshot URLs. Pass publicSources directly to butler_public_brief with empty searchCaptures/fetchCaptures.",fetchSchema,owned.fetchSources);
+ add("butler_fetch","Read previously discovered admitted public excerpts; no live fetch or network.",fetchSchema,owned.fetchSources);
+}
 if(live){
  add("butler_fetch_sources","Read one to three previously discovered public URLs into separately attributed captures for butler_public_brief. Inspect per-source failures; never combine excerpts across URLs.",schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:str}},["scope","urls"]),a=>fetchPublicSources(a,{observed:seen,fetchOne:publicSearch.exaMcpFetch}));
  add("butler_search","Explicit public information query through the existing keyless Exa search provider. No credentials, private data or automatic follow-up.",schema({scope:{const:"public"},query:{type:"string",minLength:1,maxLength:512},limit:{type:"integer",minimum:1,maximum:5}},["scope","query","limit"]),async a=>{
@@ -112,7 +123,7 @@ async function handle(line){
  }
  if(!ready){error(id,-32000,"Initialize first");return;}
  if(r.method==="ping"){result({});return;}
- if(r.method==="tools/list"){result({tools:[...tools.values()].map(({run,...t})=>({...t,annotations:{readOnlyHint:t.name!=="butler_remember",destructiveHint:false,openWorldHint:["butler_search","butler_fetch","butler_fetch_sources"].includes(t.name)}}))});return;}
+ if(r.method==="tools/list"){result({tools:[...tools.values()].map(({run,...t})=>({...t,annotations:{readOnlyHint:t.name!=="butler_remember",destructiveHint:false,openWorldHint:live&&["butler_search","butler_fetch","butler_fetch_sources"].includes(t.name)}}))});return;}
  if(r.method!=="tools/call"){error(id,-32601,"Method not found");return;}
  const t=tools.get(r.params?.name);
  if(!t||!exact(r.params,"name,arguments")){error(id,-32602,"Invalid tool call");return;}
