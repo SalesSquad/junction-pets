@@ -28,7 +28,7 @@ test("zero-hit Finnish compounds use the curated synonym lane", () => {
   assert.deepEqual(portfolioEvidenceRank("raporttirekisteri", docs), []);
   assert.equal(expandPortfolioQuery("raporttirekisteri", docs), "report registry");
   assert.deepEqual(portfolioSearchRank("raporttirekisteri", docs), ["SalesSquad/agents"]);
-  assert.equal(expandPortfolioQuery("laskentaväylä", docs), "compute");
+  assert.equal(expandPortfolioQuery("laskentaväylä", docs), "compute lane");
   assert.deepEqual(portfolioSearchRank("laskentaväylä", docs), ["SalesSquad/agents"]);
 });
 

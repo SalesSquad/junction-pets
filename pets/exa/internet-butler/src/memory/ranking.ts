@@ -91,7 +91,7 @@ Object.defineProperty(portfolioEvidenceRank,"portfolioFields",{value:true});
  */
 const portfolioQuerySynonyms: Record<string, string> = {
   raporttirekisteri: "report registry",
-  laskentaväylä: "compute",
+  laskentaväylä: "compute lane",
   hoivareititin: "care router",
   hoiva: "care",
   inventaario: "inventory",
