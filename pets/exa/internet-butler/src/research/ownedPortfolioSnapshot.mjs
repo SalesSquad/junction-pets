@@ -125,3 +125,6 @@ export async function projectOwnedRadar(before,after,rules){
   authority:"advisory_observed_snapshot_difference_only",chronologyVerified:false,realWorldChangeEstablished:false,externalActionExecuted:false,providerCalls:0,networkCalls:0};
  return {...body,reportDigest:await hash(body)};
 }
+
+// Same scope/rule admission for the existing external scheduler's one-shot monitor adapter.
+export {planOf as normalizeOwnedPortfolioPlan,rulesOf as normalizeOwnedRadarRules};
