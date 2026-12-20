@@ -81,6 +81,96 @@ export function portfolioEvidenceRank(query:string,docs:PortfolioDoc[]):string[]
 
 // Explicit opt-in preserves the original custom ranking callback input shape.
 Object.defineProperty(portfolioEvidenceRank,"portfolioFields",{value:true});
+/**
+ * Curated Finnish-to-English portfolio terminology for the zero-hit
+ * fallback lane only. Butler's corpus is declared in English while
+ * Finnish-speaking agents query with Finnish compounds
+ * (raporttirekisteri, laskentaväylä) that no tokenizer or inflection
+ * rule can bridge. Keys are single corpus tokens; values are corpus
+ * phrases. Extend only with measured zero-hit failures.
+ */
+const portfolioQuerySynonyms: Record<string, string> = {
+  raporttirekisteri: "report registry",
+  laskentaväylä: "compute",
+  hoivareititin: "care router",
+  hoiva: "care",
+  inventaario: "inventory",
+  aineisto: "dataset",
+  aineistot: "dataset",
+  datasetti: "dataset",
+  kanava: "channel",
+  istunto: "session",
+  istunnot: "sessions",
+  avain: "key",
+  reititin: "router",
+  puhe: "speech",
+  koulutus: "training",
+};
+
+/** Split one out-of-vocabulary token into corpus tokens, or return null.
+ *  Deterministic: fewest parts wins; ties prefer the longest first part.
+ *  Parts are corpus tokens (length >= 2, the tokenizer minimum); at most
+ *  4 parts, so "lipsync" -> ["lip", "sync"] but gibberish stays unsplit. */
+function segmentCompound(token: string, vocab: ReadonlySet<string>): string[] | null {
+  if (token.length < 4 || token.length > 32) return null;
+  const memo = new Map<number, string[] | null>();
+  const solve = (at: number): string[] | null => {
+    if (at === token.length) return [];
+    const hit = memo.get(at);
+    if (hit !== undefined) return hit;
+    let best: string[] | null = null;
+    for (let end = token.length; end >= at + 2; end--) {
+      const part = token.slice(at, end);
+      if (!vocab.has(part)) continue;
+      const rest = solve(end);
+      if (rest === null) continue;
+      const candidate = [part, ...rest];
+      if (candidate.length > 4) continue;
+      if (!best || candidate.length < best.length) best = candidate;
+    }
+    memo.set(at, best);
+    return best;
+  };
+  const parts = solve(0);
+  return parts && parts.length >= 2 ? parts : null;
+}
+
+/** Expand a query the exact ranker cannot answer: replace each
+ *  out-of-vocabulary token by its curated synonym phrase or by its
+ *  compound segmentation against the corpus vocabulary. Returns the
+ *  original query unchanged when nothing expands. */
+export function expandPortfolioQuery(query: string, docs: PortfolioDoc[]): string {
+  const vocab = new Set<string>();
+  for (const d of docs) for (const w of tokens(d.text)) vocab.add(w);
+  let changed = false;
+  const out: string[] = [];
+  for (const t of tokens(query)) {
+    if (vocab.has(t)) { out.push(t); continue; }
+    const synonym = portfolioQuerySynonyms[t];
+    if (synonym) { out.push(synonym); changed = true; continue; }
+    const parts = segmentCompound(t, vocab);
+    if (parts) { out.push(...parts); changed = true; continue; }
+    out.push(t);
+  }
+  return changed ? out.join(" ") : query;
+}
+
+/**
+ * Portfolio search ranker with a zero-hit fallback lane: the exact
+ * evidence ranker runs first and its result is returned untouched
+ * whenever it finds anything. Only a zero-hit query is retried once
+ * with compound segmentation plus the curated FI->EN synonym map, so an
+ * expanded hit is candidate discovery, never exact evidence (the same
+ * contract as finnishNominalRank below).
+ */
+export function portfolioSearchRank(query: string, docs: PortfolioDoc[]): string[] {
+  const exact = portfolioEvidenceRank(query, docs);
+  if (exact.length || !docs.length) return exact;
+  const expanded = expandPortfolioQuery(query, docs);
+  return expanded === query ? exact : portfolioEvidenceRank(expanded, docs);
+}
+Object.defineProperty(portfolioSearchRank, "portfolioFields", { value: true });
+
 
 // Experimental, explicitly Finnish, single-token lexical fallback. Exact
 // matches retain their original BM25 ordering; this is candidate discovery,
