@@ -37,9 +37,9 @@ test("local source tools opt-in only; actual stdio audit and repeat with conflic
   {id:"unknown",question:"Mikä on todellinen käyttömäärä?",language:"fi",query:"usage count",type:"integer",selections:[]}
  ]};
  const ordinary=rpc([], [call(3,"butler_local_source_audit",{input})]);
- assert.equal(ordinary[1].result.tools.length,8);assert.equal(ordinary[2].error.code,-32602);
+ assert.equal(ordinary[1].result.tools.length,9);assert.equal(ordinary[2].error.code,-32602);
  const actual=rpc(["--local-source-audit"],[call(3,"butler_local_source_audit",{input}),call(4,"butler_local_source_audit",{input})]);
- assert.equal(actual[1].result.tools.length,10);assert.deepEqual(actual[1].result.tools.slice(-2).map(t=>[t.name,t.annotations.readOnlyHint,t.annotations.openWorldHint]),[["butler_local_source_audit",true,false],["butler_local_source_replay",true,false]]);
+ assert.equal(actual[1].result.tools.length,11);assert.deepEqual(actual[1].result.tools.slice(-2).map(t=>[t.name,t.annotations.readOnlyHint,t.annotations.openWorldHint]),[["butler_local_source_audit",true,false],["butler_local_source_replay",true,false]]);
  const audit=result(actual[2]);assert.deepEqual(result(actual[3]),audit);
  assert.deepEqual(audit.coverage,{captured:1,unknown:1,conflict:1});
  assert.deepEqual(audit.rows.map(x=>[x.status,x.choices.map(c=>c.value)]),[["captured",[44]],["conflict",[44,48]],["unknown",[]]]);
