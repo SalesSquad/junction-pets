@@ -1,0 +1,50 @@
+# Sovereign Search V3 — federated publisher snapshots and Internet Radar
+
+Reuse V1/V2: the existing owner-admitted corpus, BM25, release adapter, two
+technical crawlers, source provenance and corpus delta; no new model, crawler,
+scheduler, database, provider registry or external notification system.
+A complete federated snapshot contains original technical bundles, the
+release metadata corpus, exact source scope and the existing search corpus.
+A selected family failing validation or acquisition refuses the entire
+snapshot. Up to 16 pages per technical family, up to 5 stable release rows per
+registered repo. Execute serially across shared publisher origins.
+Snapshot content and exact local file bytes have independent hashes; neither
+authenticates publisher bytes or an operator. Release metadata is not
+authenticated by the offline verifier. Preserve V2 per-source retention when
+needed; this is a read-only aggregate/export, not a second durable task service.
+
+One owner-authorized manual cycle (private directory, new output filenames;
+do not overwrite previously pinned files). No Exa key or call:
+
+```sh
+umask 077
+plan='{"technical":[{"sourceId":"rust-book","limit":2},{"sourceId":"rust-reference","limit":2}],"releases":["rust-lang/rust"]}'
+node scripts/owned-portfolio-cycle.mjs capture "$plan" > before.json
+sha256sum before.json
+# Later, use exactly the same scope:
+node scripts/owned-portfolio-cycle.mjs capture "$plan" > after.json
+sha256sum after.json
+node scripts/owned-portfolio-cycle.mjs export after.json <after-file-sha> > corpus.json
+sha256sum corpus.json
+node scripts/butler-mcp.mjs --owned-corpus /absolute/corpus.json --owned-corpus-sha256 <corpus-file-sha>
+node scripts/owned-portfolio-cycle.mjs radar before.json <before-file-sha> after.json <after-file-sha> '[{"id":"rust","query":"Rust release"}]'
+```
+
+The radar only ranks new/changed retained excerpt captures, using the existing
+BM25. It reports at most five matches per rule, total candidate count and
+selection truncation. Rules are explicit, bounded and do not generate queries.
+Candidate IDs hash rule, source URL and old/new capture digests for downstream
+idempotency. Raw changes after the excerpt boundary are separate observation
+differences, not synthesized new evidence. A row absent from one bounded
+snapshot does not establish a removal. Pairing is caller-declared, same scope
+only, no verified time, provider authentication, semantic relevance, world
+change, training or publication eligibility, or action authorization.
+
+Use the incumbent Research Tasks/Signal OS only after its owner qualifies an
+advisory-only consumer and deduplication using candidate IDs. The legacy
+provider-bound research task receipt validator currently requires an approved
+Exa search and typed judge; do not disguise this local path as that receipt.
+Current MCP search/fetch tools work with the exported corpus; no hosted
+activation or seamless legacy relay migration. E5 #467 and other model
+experiments remain separate. Nexus Browser and SAMPO/Knowledge OS hosted
+binding still need source-pinned, authorized integration and receiver readback.

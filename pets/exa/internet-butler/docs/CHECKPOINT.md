@@ -1,5 +1,13 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
+## 20 December: Sovereign Search V3 — federation and advisory Internet Radar
+
+Continue #466 and #468 from exact main `da2c347b6e63ee5efde705c82debf2fab81d6c82`. See [V3 runbook](SOVEREIGN-PUBLIC-SEARCH-V3.md). Reuse original licensed Markdown crawl bundles, release metadata capture, owned corpus, BM25 and snapshot delta. No new scheduler or model registry. One explicit multi-family acquisition, complete-or-refuse; pinned file export for existing MCP; deterministic advisory candidate IDs and separate raw-byte-only changes. No authenticated source, chronology, world-change, training, publication or action claim. Exact executable candidate `bda7516699c6bbe9e73f36edb720ba0a9cd1b3a1`, tree `9a0f2f17c1c5d668bf1022d754ecc4fd204a6ef3`.
+
+Conductor owner-direct-shell evidence: CI03 `329fd968a9368fe2` terminal 0 (21/21 focused, including 5 new and genuine incumbent stdio MCP); CI04 `bf4cfd2d24b8ad32` terminal 0 (19 bounded publisher requests, 9 real source rows across Rust Book 2, Reference 2, stable release metadata 5; snapshot `118750d33440ded08fcb273dc805a9c7ade0e0862afb1f5b09f6a2c057a68a5f`; corpus `b047dcc2ac91215dd4224ab028d82de5f8529419c6d4c14868d3387fa3a3c9f6`; 5 local query hits, 0 search network/provider calls, 1 exact brief row, replay 0 radar matches). CI05 `ac230480c9de3b06`: Butler 539 pass, 11 prior skips, typecheck and Vite build exit 0; existing dynamic-import warning. CI06 `a9c42a5da7f8b400`: root validation pass, 2245 + 23 pass, 3 prior skips. Total distinct full-suite passes 2807, no failures. Pilot DB/artifacts remained ephemeral; no production enrollment. Final checkpoint-only change does not modify executable candidate files.
+
+Next: preserve open multilingual encoder #467; qualify existing Research Tasks/Signal OS receiver for advisory-only candidate IDs (legacy receipt requires Exa search and typed judge), then authorized SAMPO/Nexus Browser/Knowledge OS integration and readback. Graphify UpCloud search returned `binding_missing`; do not claim receiver registration. Exa legacy relay still exists. No new spending, hosted activation or paid query.
+
 ## 19 December: provider-independent scoped public briefs
 
 The existing read-only `butler_public_brief` accepts optional retained public
