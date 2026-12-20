@@ -73,3 +73,16 @@ target's `targetApplicability` and `originalState`: a later tree holds at the re
 Matching whole Git trees preserve only the historical evidence for that case,
 not validity of current providers, data, environment, or deployment. Changed
 trees require separately qualified dependency proof or a fresh owner test.
+
+### Cargo integration-test receipts
+
+Set `request.runner` to `cargo-libtest` and provide the repository-relative
+`tests/<file>.rs` path and exact Rust case name. Nested packages include their
+path prefix. This first adapter accepts one complete, unambiguous Cargo
+integration binary section with one executed named case: no ignored,
+measured, filtered-out, or competing sections. It checks the original terminal
+source binding plus a compatible binary path and suite summary. It never
+interprets diagnostic JSON or provides build, deployment, transport, or
+whole-job test coverage; the authenticated caller must verify the exact
+test declaration in GitHub and acquire the actual original CI receipt.
+Unrecognized or truncated sections hold. Default Node behavior is unchanged.

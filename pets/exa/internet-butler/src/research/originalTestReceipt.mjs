@@ -15,6 +15,8 @@ const pathOK=x=>typeof x==="string"&&x.length<320&&/^[\w./-]+$/u.test(x)&&
 function checkRequest(r){
  require(r&&repoOK(r.repository)&&Number.isSafeInteger(r.number)&&r.number>0&&
   idOK(r.sourceOwner)&&label(r.testName)&&pathOK(r.testPath),"invalid receipt selection");
+ require(r.runner===undefined||r.runner==="cargo-libtest","unsupported receipt runner");
+ if(r.runner==="cargo-libtest")require(/^(?:[\w.-]+\/)*tests\/[\w-]+\.rs$/u.test(r.testPath)&&/^[A-Za-z0-9_:]+$/u.test(r.testName),"invalid Cargo integration target");
 }
 function checkPr(r,p){
  require(p&&p.repository===r.repository&&p.number===r.number&&p.author===r.sourceOwner&&
@@ -44,6 +46,46 @@ export function planOriginalTestReceipt(r,p,discussion){
   lookups:[...hits.values()]};
 }
 
+
+function cargoNamedCase(request,lines,exitCode){
+ const marker=request.testPath.lastIndexOf("/tests/");
+ const packageRoot=marker<0?"":request.testPath.slice(0,marker+1);
+ const relative=request.testPath.slice(packageRoot.length);
+ const targetStem=relative.slice("tests/".length,-3).replaceAll("-","_");
+ const expectedStem=relative.slice("tests/".length,-3);
+ const headers=[];
+ for(let i=0;i<lines.length;i++){
+  const m=/^\s*Running (tests\/[\w-]+\.rs)(?: \(([^()\r\n]+)\))?\s*$/u.exec(lines[i]);
+  if(m?.[1]===relative)headers.push({i,binary:m[2]});
+ }
+ if(headers.length!==1)return {state:headers.length?"held_ambiguous_test_target":"held_test_path_unobserved"};
+ const {i,binary}=headers[0];
+ if(!binary||!pathOK(binary.replace(/^\//u,"")))return {state:"held_cargo_target_binding"};
+ const parts=binary.split("/"),leaf=parts.at(-1),suffix=leaf?.match(/^(.*)-([a-f0-9]{16})$/u);
+ // A non-root package must report its exact relative package target. Root
+ // packages can report their relative target or the actual named CI cache.
+ const acceptedRoot=binary.startsWith("target/")||
+  (parts[0]===""&&parts.slice(1,5).join("/")==="mnt/conductor-ci-build/dot/dot-work"&&
+   parts[5]?.startsWith(request.repository.split("/")[1]+"-")&&
+   /^[a-f0-9]{12}-[0-9]+$/u.test(parts[5].slice(request.repository.split("/")[1].length+1))&&parts[6]==="target");
+ if(!suffix||![targetStem,expectedStem].includes(suffix[1])||
+   (packageRoot?!binary.startsWith(packageRoot+"target/"):!acceptedRoot))return {state:"held_cargo_target_binding"};
+ const end=lines.findIndex((x,j)=>j>i&&/^\s*Running\b/u.test(x));
+ const segment=lines.slice(i+1,end<0?undefined:end);
+ const tests=segment.filter(x=>/^test \S+ \.\.\. /u.test(x));
+ if(tests.some(x=>x.startsWith("test "+request.testName+" ... ignored")))return {state:"held_named_test_skipped"};
+ if(exitCode!==0)return {state:"held_test_failed"};
+ const start=segment.flatMap((x,j)=>/^running \d+ tests?$/u.test(x)?[j]:[]);
+ const summary=segment.flatMap((x,j)=>/^test result:/u.test(x)?[j]:[]);
+ if(start.length!==1||summary.length!==1||summary[0]<=start[0]||
+    segment[start[0]]!=="running 1 test"||tests.length!==1||
+    segment.indexOf(tests[0])<=start[0]||segment.indexOf(tests[0])>=summary[0]||
+    tests[0]!=="test "+request.testName+" ... ok"||
+    !/^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in \d+(?:\.\d+)?s$/u.test(segment[summary[0]]))
+  return {state:"held_named_test_unconfirmed"};
+ return {state:"matched_named_case",passed:1,skipped:0,total:1,runner:"cargo-libtest",countsScope:"selected_target_only"};
+}
+
 function directReceipt(r,p,d,locator){
  require(d?.host===locator.host&&d.job===locator.job&&d.terminal===true&&
    d.job_state==="terminal"&&Number.isInteger(d.job_exit_code)&&
@@ -56,6 +98,7 @@ function directReceipt(r,p,d,locator){
  const binds=lines.filter(x=>x.startsWith("[upcloud_run] "));
  require(binds.length===1&&(binds[0]==="[upcloud_run] "+r.repository+"@"+p.head||
   binds[0].startsWith("[upcloud_run] "+r.repository+"@"+p.head+" in ")),"wrong provider source pin");
+ if(r.runner==="cargo-libtest")return cargoNamedCase(r,lines,d.job_exit_code);
  // The existing test process lists its exact test files. Matching title alone
  // does not suffice, since a different suite could contain the same title.
  if(!lines.includes(r.testPath))return {state:"held_test_path_unobserved"};
