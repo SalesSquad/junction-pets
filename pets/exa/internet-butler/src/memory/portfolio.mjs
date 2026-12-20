@@ -101,10 +101,16 @@ function reorderSource(s,rankOf){
 // at hit level instead of repeated per source), source pointers as paths
 // with per-source declared ID/text counts, slim review rows and the hit
 // counts. Drops the heavy payload: full declaredIds/declaredTexts lists per
-// source, blob/revision/tree hashes and observation timestamps. The hit set,
-// ordering and counts are exactly the full mode's.
-function summarizeHit(hit){
+// source, blob/revision/tree hashes and observation timestamps. The hit
+// set, ordering and counts are exactly the full mode's. When a capability
+// order is supplied (query-ranked), the aggregated IDs follow it instead
+// of source/catalog order, so the first ID is the hit's best capability.
+function summarizeHit(hit,order){
   const capabilityIds=[...new Set([...hit.sources.flatMap(s=>s.declaredIds),...hit.reviews.map(r=>r.capabilityId)])];
+  if(order){
+    const pos=new Map(order.map((c,i)=>[c,i]));
+    capabilityIds.sort((a,b)=>(pos.get(a)??Number.MAX_SAFE_INTEGER)-(pos.get(b)??Number.MAX_SAFE_INTEGER));
+  }
   return {repositoryId:hit.repositoryId,repo:hit.repo,branch:hit.branch,archived:hit.archived,project:hit.project,capabilityIds,sources:hit.sources.map(s=>({path:s.path,declaredIdCount:s.declaredIds.length,declaredTextCount:s.declaredTexts.length})),sourceCount:hit.sourceCount,matchingSourceCount:hit.matchingSourceCount,omittedSourceCount:hit.omittedSourceCount,reviews:hit.reviews.map(r=>({capabilityId:r.capabilityId,description:r.description,disposition:r.disposition,path:r.path})),reviewCount:hit.reviewCount};
 }
 
@@ -167,7 +173,7 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
     }
     return {...row,sources:hitSources,sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:hitReviews.slice(0,16),reviewCount:reviewsFor(row).length};
   });
-  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(summarizeHit):hits};
+  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(h=>summarizeHit(h,capOrder?.get(h.repositoryId))):hits};
 }
 
 export { buildPortfolio, searchPortfolio };

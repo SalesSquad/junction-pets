@@ -82,8 +82,12 @@ function fixture() {
       {name: "SalesSquad/Small", provider_repository_id: "2", project_id: "archive", archived: false, default_branch: "main"}]};
   const cap = {schema: "sales-squad.github-capability-source/v1", observed_at: "2026-12-04T23:19:05Z", repositories: [
     {repo: "SalesSquad/Mega", id: 1, default_branch: "main", archived: false, head: sha, tree_sha: sha,
-     source_refs: [{path: "docs/agent/capabilities.json", blob_sha: sha, bytes: 100,
-       declared_ids: megaCaps.map(c => c.id), declared_texts: megaCaps.map(c => c.text)}]},
+     source_refs: [
+       {path: "docs/filler.md", blob_sha: sha, bytes: 100,
+        declared_ids: ["mega.filler-a", "mega.filler-b"],
+        declared_texts: ["mega.filler-a: report registry forms", "mega.filler-b: report registry templates"]},
+       {path: "docs/agent/capabilities.json", blob_sha: sha, bytes: 100,
+        declared_ids: megaCaps.map(c => c.id), declared_texts: megaCaps.map(c => c.text)}]},
     {repo: "SalesSquad/Small", id: 2, default_branch: "main", archived: false, head: other, tree_sha: other,
      source_refs: [{path: "docs/agent/capabilities.json", blob_sha: other, bytes: 100,
        declared_ids: smallCaps.map(c => c.id), declared_texts: smallCaps.map(c => c.text)}]}]};
@@ -95,10 +99,14 @@ test("searchPortfolio surfaces the right capability at the top of the mega-repo 
   const p = buildPortfolio(...fixture());
   const summary = searchPortfolio(p, {query: "report registry", summary: true}, portfolioSearchRank);
   assert.equal(summary.hits[0].repo, "SalesSquad/Mega");
+  // The matching capability is declared in the second source, behind
+  // filler capabilities whose texts also mention both terms: only the
+  // global capability order can put it first in summary mode.
   assert.equal(summary.hits[0].capabilityIds[0], "mega.report-registry");
   const full = searchPortfolio(p, {query: "report registry"}, portfolioSearchRank);
-  assert.equal(full.hits[0].sources[0].declaredIds[0], "mega.report-registry");
-  assert.equal(full.hits[0].sources[0].declaredTexts[0].startsWith("mega.report-registry: "), true);
+  const capSource = full.hits[0].sources.find(s => s.declaredIds.includes("mega.report-registry"));
+  assert.equal(capSource.declaredIds[0], "mega.report-registry");
+  assert.equal(capSource.declaredTexts[0].startsWith("mega.report-registry: "), true);
   // The capability set is unchanged — only the order improved.
   const baseline = searchPortfolio(p, {query: "report registry", summary: true}, lexicalRank);
   const setOf = h => [...h.capabilityIds].sort();
@@ -106,9 +114,9 @@ test("searchPortfolio surfaces the right capability at the top of the mega-repo 
     setOf(baseline.hits.find(h => h.repo === "SalesSquad/Mega")));
 });
 
-test("searchPortfolio without a capability-aware ranker keeps catalog order", () => {
+test("searchPortfolio without a capability-aware ranker keeps source order", () => {
   const p = buildPortfolio(...fixture());
   const h = searchPortfolio(p, {query: "report registry", summary: true}, lexicalRank).hits
     .find(x => x.repo === "SalesSquad/Mega");
-  assert.equal(h.capabilityIds[0], "mega.zeta-tool");
+  assert.notEqual(h.capabilityIds[0], "mega.report-registry");
 });
