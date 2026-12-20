@@ -101,3 +101,32 @@ test("CLI verifies exact pinned bytes, rejects symlink or changed data and emits
   writeFileSync(first,JSON.stringify(b));assert.notEqual(run("export",first,pin).status,0);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test("real stdio MCP loads pinned snapshots once, exposes local search and advisory radar only on explicit pair",async()=>{
+ const dir=mkdtempSync(join(tmpdir(),"owned-radar-mcp-"));
+ try{
+  const a=await take(),b=await take({rev:"b",book:"# Ownership\nNew borrowing rules."});
+  const first=join(dir,"before.json"),second=join(dir,"after.json");
+  writeFileSync(first,JSON.stringify(a));writeFileSync(second,JSON.stringify(b));
+  const pin=hash(readFileSync(first)),next=hash(readFileSync(second));
+  const cli=["scripts/butler-mcp.mjs","--owned-snapshot",second,"--owned-snapshot-sha256",next];
+  const pair=["--owned-previous-snapshot",first,"--owned-previous-snapshot-sha256",pin];
+  const rpc=(id,method,params)=>({jsonrpc:"2.0",id,method,params});
+  const call=(id,name,args)=>rpc(id,"tools/call",{name,arguments:args});
+  const frames=[rpc(1,"initialize",{protocolVersion:"2025-03-26"}),{jsonrpc:"2.0",method:"notifications/initialized"},rpc(2,"tools/list",{}),
+   call(3,"butler_search",{scope:"public",query:"borrowing",limit:5}),
+   call(4,"butler_owned_radar",{rules:[{id:"borrow",query:"borrowing"}]}),
+   call(5,"butler_owned_radar",{rules:[{id:"borrow",query:"borrowing"}],path:first})];
+  const run=args=>spawnSync(process.execPath,args,{input:frames.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",timeout:10000,env:{...process.env,EXA_API_KEY:"must-not-use",EXA_MCP_URL:"https://invalid.invalid"}});
+  const r=run([...cli,...pair]);assert.equal(r.status,0,r.stderr);
+  const data=Object.fromEntries(r.stdout.trim().split("\n").map(x=>JSON.parse(x)).map(x=>[x.id,x.result]));
+  assert.equal(data[2].tools.find(t=>t.name==="butler_owned_radar").annotations.openWorldHint,false);
+  assert.equal(JSON.parse(data[3].content[0].text).networkCalls,0);
+  assert.equal(JSON.parse(data[4].content[0].text).reports[0].matchedCount,1);
+  assert.equal(data[5].isError,true);
+  const solo=run(cli);assert.equal(solo.status,0,solo.stderr);
+  const listed=solo.stdout.trim().split("\n").map(x=>JSON.parse(x)).find(x=>x.id===2).result.tools;
+  assert.ok(!listed.some(t=>t.name==="butler_owned_radar"));
+  for(const args of [[...cli,...pair,"--public-search"],[...cli,"--owned-corpus",second,"--owned-corpus-sha256",next],["scripts/butler-mcp.mjs",...pair],[...cli,"--owned-previous-snapshot",first,"--owned-previous-snapshot-sha256","0".repeat(64)]])assert.notEqual(run(args).status,0);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

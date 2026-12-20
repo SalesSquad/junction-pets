@@ -1,4 +1,6 @@
 /** Federation of existing bounded publisher acquisitions. No second index, task scheduler or authority. */
+import {openSync,fstatSync,readSync,closeSync,constants} from "node:fs";
+import {createHash} from "node:crypto";
 import {canonicalJson,sha256Hex} from "../lib/council.ts";
 import {lexicalRank} from "../memory/ranking.ts";
 import {makeOwnedPublicCorpus,compareOwnedPublicCorpora} from "./ownedPublicCorpus.mjs";
@@ -55,6 +57,22 @@ export async function verifyOwnedPortfolioSnapshot(raw){
  const checked=await composeOwnedPortfolioSnapshot(raw.plan,raw.technical,raw.releases);
  need(canonicalJson(checked)===canonicalJson(raw));
  return checked;
+}
+
+/** Read an explicitly pinned regular local file, not a path supplied by a tool call. */
+export async function readOwnedPortfolioSnapshot(path,pin){
+ need(text(path,4096)&&hex(pin));
+ const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+ let raw;
+ try{
+  const s=fstatSync(fd);
+  need(s.isFile()&&s.size>=1&&s.size<=16*1024*1024);
+  const bytes=Buffer.alloc(s.size+1);let n=0,r;
+  while(n<bytes.length&&(r=readSync(fd,bytes,n,bytes.length-n,null))>0)n+=r;
+  need(n===s.size&&createHash("sha256").update(bytes.subarray(0,n)).digest("hex")===pin);
+  raw=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes.subarray(0,n)));
+ }finally{closeSync(fd);}
+ return verifyOwnedPortfolioSnapshot(raw);
 }
 
 /** One bounded cycle; sequential across sources because they share GitHub origins.

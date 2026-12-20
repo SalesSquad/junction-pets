@@ -48,3 +48,15 @@ Current MCP search/fetch tools work with the exported corpus; no hosted
 activation or seamless legacy relay migration. E5 #467 and other model
 experiments remain separate. Nexus Browser and SAMPO/Knowledge OS hosted
 binding still need source-pinned, authorized integration and receiver readback.
+
+## Direct agent surface
+
+The existing stdio MCP can also open a complete pinned snapshot directly:
+```sh
+node scripts/butler-mcp.mjs --owned-snapshot /absolute/after.json --owned-snapshot-sha256 <after-file-sha> --owned-previous-snapshot /absolute/before.json --owned-previous-snapshot-sha256 <before-file-sha>
+```
+Search/fetch uses the current corpus. Only an explicit compatible prior/current
+pair exposes `butler_owned_radar` with bounded rules. It accepts no paths at
+tool-call time, reads no further files, makes no network requests and emits no
+notifications. One current snapshot alone exposes search/fetch but not radar.
+Conflicting provider flags, failed pins and unequal scope fail startup.
