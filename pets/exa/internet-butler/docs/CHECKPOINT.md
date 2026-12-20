@@ -2,6 +2,15 @@
 
 **Resume from this section.** Canonical owner: `SalesSquad/junction-pets/main/pets/exa/internet-butler`. One implementation, no duplicate product or release lane. This checkpoint consolidates source, research receipts and decisions; it is **not production or 95% qualification**.
 
+### Jev and owned decisions: consolidated research entrypoint
+
+[Paired replay, source map and next qualification](PORTFOLIO-COHORT-QUALIFICATION.md#one-decision-research-spine-replay-jev-and-the-owned-encoder).
+Run the existing typed, compiled and local-shadow path on the same captured
+input and compare without granting authority. Keeps the existing structured
+JSON authority boundary, source-admitted retrieval and separate promotion
+checks. See [the run receipt](../bench/receipts/program-paired-integration-20261205.json)
+for local checks and limits. No live Jev parity, model promotion or deployment.
+
 | Lane | Retained evidence / decision |
 |---|---|
 | Exact metadata and evidence scope | V4 typed scope, byte-span and revision verification; deterministic baseline solves constructed 648-case root benchmark. No semantic parity claim. |

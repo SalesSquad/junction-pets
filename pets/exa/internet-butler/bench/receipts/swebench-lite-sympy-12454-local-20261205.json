@@ -1,0 +1,290 @@
+{
+  "schema": "butler.swebench-lite-local-replay/v1",
+  "instanceId": "sympy__sympy-12454",
+  "baseCommit": "d3fcdb72bfcbb560eb45264ac1c03f359436edef",
+  "baseArchiveSha256": "0b5a4e821eeda1d458988cadab06dae475a04a8aa3f28a077fe8f96234eec02b",
+  "dataset": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite",
+  "officialMethod": "https://www.swebench.com/SWE-bench/guides/evaluation/",
+  "officialTestPatchSha256": "53a2caaaf6eeee5e091fe08b54d88640ed78122e9c1d703b9c4f1457538e6426",
+  "initialCandidateSha256": "5f21f858123191625879b0f780c670fc8986f04752058acc881c3c19ed5110b3",
+  "postFeedbackCandidateSha256": "caa467e6e8e600ec939711119b31e8d308698e25cc93e44298934078ee05162e",
+  "runtime": "Python 3.12.16; collections aliases shim; direct test-function calls",
+  "datasetGoldPatchUsed": false,
+  "officialHarness": false,
+  "officialScore": null,
+  "baseline": {
+    "FAIL_TO_PASS": {
+      "failures": [
+        [
+          "test_is_upper",
+          "IndexError"
+        ],
+        [
+          "test_hessenberg",
+          "IndexError"
+        ]
+      ],
+      "passed": 0
+    },
+    "PASS_TO_PASS": {
+      "failures": [
+        [
+          "test_fancy_index_matrix",
+          "AssertionError"
+        ],
+        [
+          "test_power",
+          "TypeError"
+        ],
+        [
+          "test_expand",
+          "TypeError"
+        ],
+        [
+          "test_LUdecomp",
+          "TypeError"
+        ],
+        [
+          "test_inverse",
+          "TypeError"
+        ],
+        [
+          "test_subs",
+          "TypeError"
+        ],
+        [
+          "test_xreplace",
+          "TypeError"
+        ],
+        [
+          "test_diag",
+          "TypeError"
+        ],
+        [
+          "test_get_diag_blocks2",
+          "TypeError"
+        ],
+        [
+          "test_inv_block",
+          "TypeError"
+        ],
+        [
+          "test_diagonal_symmetrical",
+          "TypeError"
+        ],
+        [
+          "test_diagonalization",
+          "TypeError"
+        ],
+        [
+          "test_jordan_form",
+          "TypeError"
+        ],
+        [
+          "test_jordan_form_complex_issue_9274",
+          "TypeError"
+        ],
+        [
+          "test_exp",
+          "TypeError"
+        ],
+        [
+          "test_zeros_eye",
+          "TypeError"
+        ],
+        [
+          "test_cross",
+          "TypeError"
+        ],
+        [
+          "test_hash",
+          "AttributeError"
+        ],
+        [
+          "test_adjoint",
+          "TypeError"
+        ]
+      ],
+      "passed": 115
+    }
+  },
+  "initial": {
+    "FAIL_TO_PASS": {
+      "failures": [
+        [
+          "test_hessenberg",
+          "IndexError"
+        ]
+      ],
+      "passed": 1
+    },
+    "PASS_TO_PASS": {
+      "failures": [
+        [
+          "test_fancy_index_matrix",
+          "AssertionError"
+        ],
+        [
+          "test_power",
+          "TypeError"
+        ],
+        [
+          "test_expand",
+          "TypeError"
+        ],
+        [
+          "test_LUdecomp",
+          "TypeError"
+        ],
+        [
+          "test_inverse",
+          "TypeError"
+        ],
+        [
+          "test_subs",
+          "TypeError"
+        ],
+        [
+          "test_xreplace",
+          "TypeError"
+        ],
+        [
+          "test_diag",
+          "TypeError"
+        ],
+        [
+          "test_get_diag_blocks2",
+          "TypeError"
+        ],
+        [
+          "test_inv_block",
+          "TypeError"
+        ],
+        [
+          "test_diagonal_symmetrical",
+          "TypeError"
+        ],
+        [
+          "test_diagonalization",
+          "TypeError"
+        ],
+        [
+          "test_jordan_form",
+          "TypeError"
+        ],
+        [
+          "test_jordan_form_complex_issue_9274",
+          "TypeError"
+        ],
+        [
+          "test_exp",
+          "TypeError"
+        ],
+        [
+          "test_zeros_eye",
+          "TypeError"
+        ],
+        [
+          "test_cross",
+          "TypeError"
+        ],
+        [
+          "test_hash",
+          "AttributeError"
+        ],
+        [
+          "test_adjoint",
+          "TypeError"
+        ]
+      ],
+      "passed": 115
+    }
+  },
+  "postFeedback": {
+    "FAIL_TO_PASS": {
+      "failures": [],
+      "passed": 2
+    },
+    "PASS_TO_PASS": {
+      "failures": [
+        [
+          "test_fancy_index_matrix",
+          "AssertionError"
+        ],
+        [
+          "test_power",
+          "TypeError"
+        ],
+        [
+          "test_expand",
+          "TypeError"
+        ],
+        [
+          "test_LUdecomp",
+          "TypeError"
+        ],
+        [
+          "test_inverse",
+          "TypeError"
+        ],
+        [
+          "test_subs",
+          "TypeError"
+        ],
+        [
+          "test_xreplace",
+          "TypeError"
+        ],
+        [
+          "test_diag",
+          "TypeError"
+        ],
+        [
+          "test_get_diag_blocks2",
+          "TypeError"
+        ],
+        [
+          "test_inv_block",
+          "TypeError"
+        ],
+        [
+          "test_diagonal_symmetrical",
+          "TypeError"
+        ],
+        [
+          "test_diagonalization",
+          "TypeError"
+        ],
+        [
+          "test_jordan_form",
+          "TypeError"
+        ],
+        [
+          "test_jordan_form_complex_issue_9274",
+          "TypeError"
+        ],
+        [
+          "test_exp",
+          "TypeError"
+        ],
+        [
+          "test_zeros_eye",
+          "TypeError"
+        ],
+        [
+          "test_cross",
+          "TypeError"
+        ],
+        [
+          "test_hash",
+          "AttributeError"
+        ],
+        [
+          "test_adjoint",
+          "TypeError"
+        ]
+      ],
+      "passed": 115
+    }
+  }
+}
