@@ -19,3 +19,15 @@ Next gated slices (reuse existing owners, no new registry/scheduler):
 - SHARD/SAMPO indexed corpus with incremental generations and independent lexical/dense reranking; compare against current ranker on frozen source-family multilingual holdouts, report recall/MRR/nDCG and cold/warm latency, no synthetic parity claim.
 - Reuse Research Tasks and Evidence Kit for signed durable source-diff observations and signal handoff; automatic action remains outside scope.
 - Adapt relay and portfolio provider routes with honest provider IDs and receipts; migrate existing callers by exact source-bound acceptance. Do not remove the legacy route until independent live acquisition, coverage, failure, cost and security tests pass. No automatic paid fallback.
+
+## First independent source ingestion and captured-change comparison
+
+```sh
+node scripts/acquire-owned-releases.mjs --list
+# Explicit source IDs only; no key, arbitrary URL or hosted search provider.
+node scripts/acquire-owned-releases.mjs rust-lang/rust > new-corpus.json
+sha256sum new-corpus.json
+node scripts/compare-owned-public-corpus.mjs old-corpus.json <old-file-sha> new-corpus.json <new-file-sha>
+```
+
+The acquisition reads fixed public GitHub release metadata endpoints; retain only release title/tag/date and canonical public URL, no personal fields, body, assets or credentials. The all-or-nothing invocation refuses transport/shape failures and never publishes, substitutes a provider, claims complete release history, or automatically changes an existing file. Callers must write to a new temporary path and only promote an independently checked generation. Snapshot diffs distinguish changed captured metadata, unchanged, only-before and only-after; this is not proof of real-world publication/removal. Current feed breadth is limited to Rust, Cargo and Tokio.

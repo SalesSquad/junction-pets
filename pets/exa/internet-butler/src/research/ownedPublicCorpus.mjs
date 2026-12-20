@@ -75,3 +75,22 @@ export async function createOwnedPublicSearch(corpus){
  }
  return Object.freeze({search,fetchSources,status:()=>({...info})});
 }
+
+/** Compare two explicit immutable snapshot observations, not the live world. */
+export async function compareOwnedPublicCorpora(before,after){
+ async function verify(x){
+  need(exact(x,"schema,scope,sources,corpusDigest"));
+  const c=await makeOwnedPublicCorpus(x.sources);
+  need(c.schema===x.schema&&c.scope===x.scope&&c.corpusDigest===x.corpusDigest);
+  return c;
+ }
+ const [a,b]=await Promise.all([verify(before),verify(after)]);
+ const old=new Map(a.sources.map(s=>[s.url,s])),next=new Map(b.sources.map(s=>[s.url,s]));
+ const rows=[...new Set([...old.keys(),...next.keys()])].sort(cmp).map(url=>{
+  const x=old.get(url),y=next.get(url);
+  return {url,status:!x?"only_after_snapshot":!y?"only_before_snapshot":x.captureDigest===y.captureDigest?"unchanged":"capture_changed",beforeDigest:x?.captureDigest??null,afterDigest:y?.captureDigest??null};
+ });
+ const body={schema:"butler.owned-corpus-delta/v1",beforeCorpusDigest:a.corpusDigest,afterCorpusDigest:b.corpusDigest,
+  pairing:"caller_supplied_order_not_verified_time",realWorldChangeEstablished:false,providerCalls:0,networkCalls:0,externalActionExecuted:false,rows};
+ return {...body,deltaDigest:await sha256Hex(canonicalJson(body))};
+}
