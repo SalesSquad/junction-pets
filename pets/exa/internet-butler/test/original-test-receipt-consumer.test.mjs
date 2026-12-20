@@ -167,3 +167,29 @@ test("duplicate locators do not dispatch or permit duplicate provider evidence",
  f.receipts.push(f.receipts.at(-1));
  assert.throws(()=>reviewOriginalTestReceipt(f),/duplicate receipt/);
 });
+
+test("real later Taimi Git tree preserves original evidence but does not inherit the pass",()=>{
+ const f=fixture();
+ f.target={repository:f.request.repository,expectedRevision:"b5aedd475ca810f4d885a24964920ea840f6db48",
+  commit:{sha:"b5aedd475ca810f4d885a24964920ea840f6db48",tree:"e03696a3cdae843c44c7d973ea87dae97cd742e2"}};
+ const response=result(rpc([call(3,"butler_review_original_test",f)]),3);
+ assert.equal(response.isError,false);
+ const r=JSON.parse(response.content[0].text);
+ assert.equal(r.state,"matched_original_named_case");
+ assert.equal(r.targetApplicability.state,"held_target_tree_changed");
+ assert.equal(r.targetApplicability.dependencyReuseAcrossChangedTrees,"not_qualified");
+ assert.deepEqual(r.matches.map(x=>[x.passed,x.skipped]),[[15,2]]);
+ assert.equal(r.productionVerified,false);
+});
+test("target use requires an exact repository and pinned revision; identical trees preserve only the selected evidence",()=>{
+ const f=fixture();
+ f.target={repository:f.request.repository,expectedRevision:f.pr.merge,commit:{...f.mergedCommit}};
+ assert.equal(reviewOriginalTestReceipt(f).targetApplicability.state,"matched_exact_tree");
+ f.target.repository="SalesSquad/chibi";
+ assert.throws(()=>reviewOriginalTestReceipt(f),/exact independent target source/);
+ f.target.repository=f.request.repository;
+ f.target.commit.sha=f.pr.head;
+ assert.throws(()=>reviewOriginalTestReceipt(f),/exact independent target source/);
+ f.target.commit={...f.mergedCommit};f.receipts=[];
+ assert.equal(reviewOriginalTestReceipt(f).targetApplicability.state,"held_no_original_named_case");
+});
