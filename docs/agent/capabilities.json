@@ -45,6 +45,32 @@
       ],
       "accepts": [],
       "produces": []
+    },
+    {
+      "id": "junction-pets.gemma-clause-judge",
+      "summary": "On-device clause judge: Gemma 4 E2B (MLX 4-bit) + LoRA gemma4-e2b-choice picks the applicable tier among lettered options (FI/EN/DE). Qualified 2026-12-20 on MBP: 91.1% on a 90-item stratified independent-test subset; localhost Decisions API ~120 ms/answer. Gemma Terms of Use apply.",
+      "module": "pets/exa/internet-butler/gemma/serve_mlx_decide.py",
+      "operation": "On the MBP install (~/gg-qual): gemma-judge-serve.sh [port] starts POST /v1/decisions + GET /health on 127.0.0.1. Eval: gemma/eval_mlx_choice.py --adapter adapters/gemma4-e2b-choice (artefact in iCloud Junction-2026/Models). Synthetic data only; judge output is a proposal, not a decision of record.",
+      "evidence": [
+        "pets/exa/internet-butler/gemma/TRAINING.md",
+        "pets/exa/internet-butler/gemma/serve_mlx_decide.py",
+        "pets/exa/internet-butler/gemma/eval_mlx_choice.py"
+      ],
+      "accepts": [],
+      "produces": []
+    },
+    {
+      "id": "junction-pets.pet-voice",
+      "summary": "34 companion characters speak and answer each other by voice in 18 locales (16 languages): Gemini TTS voices, per-character bibles, an explicit reply-language rule (measured language-keeping 91% -> 97%) and a heard-accuracy learning loop. Persona/language discipline source for the Taimi talking characters.",
+      "module": "services/pet-voice/pet_voice.py",
+      "operation": "On the owner's MBP: python3 pet_voice.py status|say|talk|relay in services/pet-voice (needs the owner's Gemini key; quota ledger in ssvoice). Offline checks: python3 -m unittest services/pet-voice/test_pet_voice.py.",
+      "evidence": [
+        "services/pet-voice/README.md",
+        "services/pet-voice/voices.json",
+        "services/pet-voice/characters.json"
+      ],
+      "accepts": [],
+      "produces": []
     }
   ]
 }
