@@ -20,6 +20,7 @@ test("refuses unknown origins, drift, malformed and incomplete acquisition",asyn
  await assert.rejects(acquirePublicReleaseCorpus(["rust-lang/rust"],{request:async()=>response([])}));
  await assert.rejects(acquirePublicReleaseCorpus(["rust-lang/rust","rust-lang/rust"],{request:async()=>response([])}));
  await assert.rejects(acquirePublicReleaseCorpus(["rust-lang/rust","tokio-rs/tokio"],{request:async(url)=>url.includes("tokio")?response([],503):response([release("1.2.3","Rust")])}));
+ await assert.rejects(acquirePublicReleaseCorpus(["rust-lang/rust","tokio-rs/tokio"],{request:async(url)=>url.includes("tokio")?response([]):response([release("1.2.3","Rust")])}));
 });
 test("owned observations diff: changed, unchanged, only-in-snapshot and tamper refusal",async()=>{
  const a=await acquirePublicReleaseCorpus(["rust-lang/rust"],{request:async()=>response([release("a","old"),release("b","same"),release("c","removed")])});

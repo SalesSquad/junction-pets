@@ -22,6 +22,7 @@ export async function acquirePublicReleaseCorpus(ids,{request=fetch}={}){
   const response=await request(endpoint,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),headers:{"accept":"application/vnd.github+json","user-agent":"ButlerSovereignResearch/1.0","x-github-api-version":"2022-11-28"}});
   const releases=await boundedJSON(response);
   need(Array.isArray(releases)&&releases.length<=5);
+  const startCount=rows.length;
   for(const item of releases){
    need(item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.draft==="boolean"&&typeof item.prerelease==="boolean");
    // Preserve only public, non-draft, released version metadata. No release notes,
@@ -37,6 +38,7 @@ export async function acquirePublicReleaseCorpus(ids,{request=fetch}={}){
    const body={schema:"butler.public-source-excerpt/v1",scope:"public",url:url.href,title:id+" "+item.tag_name,excerpt,publishedDate:date.toISOString().slice(0,10)};
    rows.push({...body,captureDigest:await sha256Hex(canonicalJson(body))});
   }
+  need(rows.length>startCount); // never silently omit a selected source
  }
  // Atomic output: if any source read fails, throw, never replace a good snapshot
  // with a partially fetched or empty generation.
