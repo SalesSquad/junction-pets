@@ -86,3 +86,17 @@ interprets diagnostic JSON or provides build, deployment, transport, or
 whole-job test coverage; the authenticated caller must verify the exact
 test declaration in GitHub and acquire the actual original CI receipt.
 Unrecognized or truncated sections hold. Default Node behavior is unchanged.
+
+### Bind the existing authenticated host
+
+`src/research/receiveOriginalTestReceipt.mjs` composes the owner PR,
+complete discussion, exact Git blob bytes and test declaration and bounded original CI reads in
+one host call. The request names only the repository, PR, source owner,
+test path/name, runner and optional exact destination revision. The host—not
+the request—supplies the already authorized GitHub/Conductor read callbacks
+and the current actor, repository and permission epoch. The adapter checks
+authority before work, before CI reads and before disclosure; absent, changed
+or incomplete read scope holds. It does not expose a network listener,
+create a credential, start jobs or publish a production tool. For deployment,
+bind it behind the existing owner-admitted authenticated ingress and verify
+two separately admitted clients and revocation without widening source scope.
