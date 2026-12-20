@@ -54,8 +54,35 @@ export function lexicalRank(query: string, docs: Array<{id:string;text:string}>)
 /** Portfolio lookup remains lexical and advisory: preserve exact candidate IDs,
  * prioritize explicit repo/capability identity and distinct matched evidence
  * over coincidental repeated generic terms. No semantic or current-state claim. */
-type PortfolioFields = {repoAliases:string[];projectAliases:string[];declared:string[];metadata:string;evidence:string};
+type PortfolioFields = {repoAliases:string[];projectAliases:string[];declared:string[];metadata:string;evidence:string;capabilities?:Array<{id:string;text:string}>};
 type PortfolioDoc = {id:string;text:string;portfolioFields?:PortfolioFields};
+/** Capability-level scoring for one query over the whole corpus.
+ * Repo-granular coverage cannot separate the ~175 capabilities that share
+ * one mega-repo record: query terms scattered across many capabilities of
+ * a small repo tie with the same terms concentrated in the single right
+ * capability of the mega-repo. This lane scores each capability on its
+ * own fields — identifier tokens first (capability names are curated),
+ * then its own declared text — plus a BM25 score over the capability
+ * corpus. Advisory ordering only; it never adds or removes candidates. */
+type CapabilityScore = {capabilityId:string;idCoverage:number;textCoverage:number;bm25:number};
+function capabilityScores(query:string,docs:PortfolioDoc[],weights:Map<string,number>):Map<string,CapabilityScore[]> {
+  const q=[...new Set(tokens(query))];
+  const flat:Array<{id:string;text:string}>=[];
+  for (const d of docs) (d.portfolioFields?.capabilities??[]).forEach((c,ci)=>flat.push({id:d.id+"\0"+ci,text:c.id+" "+c.text}));
+  const bm=bm25(query,flat);
+  const out=new Map<string,CapabilityScore[]>();
+  for (const d of docs) {
+    out.set(d.id,(d.portfolioFields?.capabilities??[]).map((c,ci)=>{
+      const idTokens=new Set(tokens(c.id)),allTokens=new Set([...idTokens,...tokens(c.text)]);
+      return {capabilityId:c.id,
+        idCoverage:q.reduce((v,t)=>v+(idTokens.has(t)?weights.get(t)!:0),0),
+        textCoverage:q.reduce((v,t)=>v+(allTokens.has(t)?weights.get(t)!:0),0),
+        bm25:bm.get(d.id+"\0"+ci)??0};
+    }));
+  }
+  return out;
+}
+
 export function portfolioEvidenceRank(query:string,docs:PortfolioDoc[]):string[] {
   const baseline=lexicalRank(query,docs);
   if (!docs.length || !docs.every(d=>d.portfolioFields)) return baseline;
@@ -71,12 +98,21 @@ export function portfolioEvidenceRank(query:string,docs:PortfolioDoc[]):string[]
   });
   const weights=new Map(q.map(t=>[t,1+Math.log((docs.length+1)/(1+stats.filter(s=>s.combined.has(t)).length))]));
   const index=new Map(baseline.map((id,i)=>[id,i]));
+  const capStats=capabilityScores(query,docs,weights);
   // Coverage counts distinct query terms once, preventing repeated paths or
   // identifiers from creating artificial confidence. Baseline decides ties.
-  const rankable=stats.filter(s=>index.has(s.id)).map(s=>({id:s.id,identity:s.identity,
+  // Capability concentration (best single capability per doc) ranks ahead of
+  // doc-level coverage: the right capability inside a mega-repo must beat
+  // coincidental term spread across another repo's whole record.
+  const rankable=stats.filter(s=>index.has(s.id)).map(s=>{
+    const caps=capStats.get(s.id)??[];
+    return {id:s.id,identity:s.identity,
+    capId:Math.max(0,...caps.map(c=>c.idCoverage)),
+    capText:Math.max(0,...caps.map(c=>c.textCoverage)),
+    capBm25:Math.max(0,...caps.map(c=>c.bm25)),
     coverage:q.reduce((v,t)=>v+(s.combined.has(t)?weights.get(t)!:0),0),
-    sourceCoverage:q.reduce((v,t)=>v+(s.evidence.has(t)?weights.get(t)!:0),0)}));
-  return rankable.sort((a,b)=>b.identity-a.identity||b.coverage-a.coverage||b.sourceCoverage-a.sourceCoverage||index.get(a.id)!-index.get(b.id)!).map(s=>s.id);
+    sourceCoverage:q.reduce((v,t)=>v+(s.evidence.has(t)?weights.get(t)!:0),0)};});
+  return rankable.sort((a,b)=>b.identity-a.identity||b.capId-a.capId||b.capText-a.capText||b.capBm25-a.capBm25||b.coverage-a.coverage||b.sourceCoverage-a.sourceCoverage||index.get(a.id)!-index.get(b.id)!).map(s=>s.id);
 }
 
 // Explicit opt-in preserves the original custom ranking callback input shape.
@@ -170,6 +206,34 @@ export function portfolioSearchRank(query: string, docs: PortfolioDoc[]): string
   return expanded === query ? exact : portfolioEvidenceRank(expanded, docs);
 }
 Object.defineProperty(portfolioSearchRank, "portfolioFields", { value: true });
+
+function capabilityOrderFor(query: string, docs: PortfolioDoc[]): Map<string, string[]> {
+  const q = [...new Set(tokens(query))];
+  const combined = docs.map(d => { const f = d.portfolioFields!; return new Set([...tokens(f.metadata), ...tokens(f.evidence)]); });
+  const weights = new Map(q.map(t => [t, 1 + Math.log((docs.length + 1) / (1 + combined.filter(s => s.has(t)).length))]));
+  const scored = capabilityScores(query, docs, weights);
+  const out = new Map<string, string[]>();
+  for (const d of docs) {
+    const rows = scored.get(d.id) ?? [];
+    out.set(d.id, rows.map((r, i) => ({ ...r, i })).sort((a, b) => b.idCoverage - a.idCoverage || b.textCoverage - a.textCoverage || b.bm25 - a.bm25 || a.i - b.i).map(r => r.capabilityId));
+  }
+  return out;
+}
+
+/** Per-document capability ordering for hit presentation: the capability
+ * whose own fields match the query best comes first, so the top of a
+ * mega-repo hit names the right capability instead of whichever the
+ * catalog happened to declare first. Mirrors portfolioSearchRank's
+ * zero-hit fallback: an exact query with no hits is ordered by its
+ * expanded form. Zero-score capabilities keep catalog order at the end. */
+export function portfolioCapabilityOrder(query: string, docs: PortfolioDoc[]): Map<string, string[]> {
+  if (!docs.length || !docs.every(d => d.portfolioFields)) return new Map();
+  const order = capabilityOrderFor(query, docs);
+  if (portfolioEvidenceRank(query, docs).length) return order;
+  const expanded = expandPortfolioQuery(query, docs);
+  return expanded === query ? order : capabilityOrderFor(expanded, docs);
+}
+Object.defineProperty(portfolioSearchRank, "capabilityOrder", { value: portfolioCapabilityOrder });
 
 
 // Experimental, explicitly Finnish, single-token lexical fallback. Exact

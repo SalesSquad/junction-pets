@@ -79,6 +79,23 @@ function checkedRank(rank,query,docs){
   return result;
 }
 
+// Reorder one shown source's declared IDs (and their declared texts, paired
+// by the "id: " prefix) by query relevance, so a mega-repo source names the
+// matching capability first instead of in catalog order. The ID/text sets
+// are preserved exactly; texts without a declared-ID prefix keep their
+// relative order at the end.
+function reorderSource(s,rankOf){
+  const origin=new Map(s.declaredIds.map((id,i)=>[id,i]));
+  const textsById=new Map(s.declaredIds.map(id=>[id,[]]));
+  const unpaired=[];
+  for(const t of s.declaredTexts){
+    const owner=s.declaredIds.find(id=>t.startsWith(id+": "));
+    if(owner)textsById.get(owner).push(t);else unpaired.push(t);
+  }
+  const ids=[...s.declaredIds].sort((a,b)=>rankOf(a)-rankOf(b)||origin.get(a)-origin.get(b));
+  return {...s,declaredIds:ids,declaredTexts:[...ids.flatMap(id=>textsById.get(id)),...unpaired]};
+}
+
 // Summary projection of one full hit: identity, repo, project summary text,
 // the capability IDs declared by the shown sources/reviews (aggregated once
 // at hit level instead of repeated per source), source pointers as paths
@@ -118,11 +135,20 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
     const metadata=[x.repo,x.project.id,x.project.name,x.project.summary].join(" ");
     const declared=[...x.sources.flatMap(s=>s.declaredIds),...reviewsFor(x).map(y=>y.capabilityId)];
     const evidence=[...x.sources.flatMap(s=>[s.path,...s.declaredIds,...s.declaredTexts]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ");
-    return {id:x.repositoryId,text:[metadata,evidence].join(" "),portfolioFields:{repoAliases:[x.repo,x.repo.split("/")[1]],projectAliases:[x.project.id,x.project.name],declared,metadata,evidence}};
+    // Per-capability fields for source-level ranking: each capability's own
+    // declared texts (paired by the "id: " prefix) plus merged reviews.
+    const capabilities=[];
+    for(const s of x.sources)for(const id of s.declaredIds){
+      const texts=s.declaredTexts.filter(t=>t.startsWith(id+": "));
+      capabilities.push({id,text:texts.length?texts.join(" "):id});
+    }
+    for(const y of reviewsFor(x))capabilities.push({id:y.capabilityId,text:y.capabilityId+" "+y.description});
+    return {id:x.repositoryId,text:[metadata,evidence].join(" "),portfolioFields:{repoAliases:[x.repo,x.repo.split("/")[1]],projectAliases:[x.project.id,x.project.name],declared,metadata,evidence,capabilities}};
   });
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
   const rankDocs=rank?.portfolioFields===true?docs:docs.map(({id,text})=>({id,text}));
   const ids=query.trim()?checkedRank(rank,query,rankDocs):pool.map(x=>x.repositoryId);
+  const capOrder=(query.trim()&&rank?.portfolioFields===true&&typeof rank.capabilityOrder==="function")?rank.capabilityOrder(query,rankDocs):null;
   const hits=ids.slice(0,limit).map(id=>{
     const row=byId.get(id);
     // Show matching source pointers ahead of generic README/AGENTS pointers.
@@ -130,7 +156,16 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
     const pointerDocs=row.sources.map((v,i)=>({id:String(i),text:[v.path,...v.declaredIds,...v.declaredTexts].join(" ")}));
     const matched=query.trim()?checkedRank(rank,query,pointerDocs).map(Number):[];
     const ordered=[...new Set([...matched,...row.sources.map((_,i)=>i)])].map(i=>row.sources[i]);
-    return {...row,sources:ordered.slice(0,24),sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:reviewsFor(row).slice(0,16),reviewCount:reviewsFor(row).length};
+    let hitSources=ordered.slice(0,24);
+    let hitReviews=reviewsFor(row);
+    const order=capOrder?.get(id);
+    if(order){
+      const pos=new Map(order.map((c,i)=>[c,i]));
+      const rankOf=c=>pos.has(c)?pos.get(c):Number.MAX_SAFE_INTEGER;
+      hitSources=hitSources.map(s=>reorderSource(s,rankOf));
+      hitReviews=[...hitReviews].sort((a,b)=>rankOf(a.capabilityId)-rankOf(b.capabilityId));
+    }
+    return {...row,sources:hitSources,sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:hitReviews.slice(0,16),reviewCount:reviewsFor(row).length};
   });
   return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(summarizeHit):hits};
 }
