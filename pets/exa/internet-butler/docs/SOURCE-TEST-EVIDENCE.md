@@ -61,3 +61,15 @@ was established. Keep the missing evidence explicit. Different Git trees hold
 the reuse decision until the owning system can independently establish the full
 relevant dependency set; do not infer unchanged dependencies from matching files
 or a merge comment. No hosted tool activation is implied.
+
+### Check the current destination separately
+
+Pass optional `target: {repository, expectedRevision, commit: {sha, tree}}`
+to `butler_review_original_test` after reading that exact destination from
+the authorized GitHub connector. Pin the expected revision separately; never
+derive it from pasted evidence. Keep the original result separate from the
+target's `targetApplicability` and `originalState`: a later tree holds at the response's top level with
+`held_target_tree_changed` even though the original named case still passed.
+Matching whole Git trees preserve only the historical evidence for that case,
+not validity of current providers, data, environment, or deployment. Changed
+trees require separately qualified dependency proof or a fresh owner test.
