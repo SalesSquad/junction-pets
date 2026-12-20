@@ -7,7 +7,7 @@
     "apps/catalog"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "validate": "node scripts/validate.mjs && node scripts/check-space-source-index.mjs",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "jsqr": "1.4.0",
-    "playwright": "1.65.0",
+    "playwright": "1.66.1",
     "pngjs": "7.0.0",
     "qrcode": "1.5.4"
   }
