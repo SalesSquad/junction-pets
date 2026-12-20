@@ -61,9 +61,9 @@ type PortfolioDoc = {id:string;text:string;portfolioFields?:PortfolioFields};
  * one mega-repo record: query terms scattered across many capabilities of
  * a small repo tie with the same terms concentrated in the single right
  * capability of the mega-repo. This lane scores each capability on its
- * own fields — identifier tokens first (capability names are curated),
- * then its own declared text — plus a BM25 score over the capability
- * corpus. Advisory ordering only; it never adds or removes candidates. */
+ * own fields — its identifier tokens together with its own declared
+ * text — plus a BM25 score over the capability corpus. Advisory
+ * ordering only; it never adds or removes candidates. */
 type CapabilityScore = {capabilityId:string;idCoverage:number;textCoverage:number;bm25:number};
 function capabilityScores(query:string,docs:PortfolioDoc[],weights:Map<string,number>):Map<string,CapabilityScore[]> {
   const q=[...new Set(tokens(query))];
@@ -107,12 +107,12 @@ export function portfolioEvidenceRank(query:string,docs:PortfolioDoc[]):string[]
   const rankable=stats.filter(s=>index.has(s.id)).map(s=>{
     const caps=capStats.get(s.id)??[];
     return {id:s.id,identity:s.identity,
-    capId:Math.max(0,...caps.map(c=>c.idCoverage)),
     capText:Math.max(0,...caps.map(c=>c.textCoverage)),
+    capId:Math.max(0,...caps.map(c=>c.idCoverage)),
     capBm25:Math.max(0,...caps.map(c=>c.bm25)),
     coverage:q.reduce((v,t)=>v+(s.combined.has(t)?weights.get(t)!:0),0),
     sourceCoverage:q.reduce((v,t)=>v+(s.evidence.has(t)?weights.get(t)!:0),0)};});
-  return rankable.sort((a,b)=>b.identity-a.identity||b.capId-a.capId||b.capText-a.capText||b.capBm25-a.capBm25||b.coverage-a.coverage||b.sourceCoverage-a.sourceCoverage||index.get(a.id)!-index.get(b.id)!).map(s=>s.id);
+  return rankable.sort((a,b)=>b.identity-a.identity||b.capText-a.capText||b.capId-a.capId||b.capBm25-a.capBm25||b.coverage-a.coverage||b.sourceCoverage-a.sourceCoverage||index.get(a.id)!-index.get(b.id)!).map(s=>s.id);
 }
 
 // Explicit opt-in preserves the original custom ranking callback input shape.
@@ -215,7 +215,7 @@ function capabilityOrderFor(query: string, docs: PortfolioDoc[]): Map<string, st
   const out = new Map<string, string[]>();
   for (const d of docs) {
     const rows = scored.get(d.id) ?? [];
-    out.set(d.id, rows.map((r, i) => ({ ...r, i })).sort((a, b) => b.idCoverage - a.idCoverage || b.textCoverage - a.textCoverage || b.bm25 - a.bm25 || a.i - b.i).map(r => r.capabilityId));
+    out.set(d.id, rows.map((r, i) => ({ ...r, i })).sort((a, b) => b.textCoverage - a.textCoverage || b.idCoverage - a.idCoverage || b.bm25 - a.bm25 || a.i - b.i).map(r => r.capabilityId));
   }
   return out;
 }

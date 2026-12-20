@@ -37,8 +37,24 @@ test("capability order puts the matching capability first, catalog order last", 
   assert.deepEqual(order.get("mega").slice(1), ["mega.zeta-tool", "mega.alpha-tool"]);
 });
 
-test("capability order follows the zero-hit expansion lane", () => {
-  assert.deepEqual(portfolioEvidenceRank("raporttirekisteri", docs), []);
+test("full text coverage in one capability beats single-term identifier matches", () => {
+  // "apple neural engine": one capability whose declared text covers all
+  // three terms must outrank capabilities that each match a single term
+  // only in their identifier (the kb-apple-*/kb-*-neural failure mode).
+  const texty = doc("texty", [
+    {id: "texty.coreml-ane", text: "texty.coreml-ane: runs ops on the Apple Neural Engine under CPU_AND_NE"},
+  ]);
+  const iddy = doc("iddy", [
+    {id: "iddy.apple-media", text: "iddy.apple-media: media bridge"},
+    {id: "iddy.neural-routes", text: "iddy.neural-routes: reuse routes"},
+    {id: "iddy.engine-intake", text: "iddy.engine-intake: intake"},
+  ]);
+  const pair = [iddy, texty];
+  assert.equal(portfolioEvidenceRank("apple neural engine", pair)[0], "texty");
+  assert.equal(portfolioCapabilityOrder("apple neural engine", pair).get("texty")[0], "texty.coreml-ane");
+});
+
+test("capability order follows the zero-hit expansion lane", () => {  assert.deepEqual(portfolioEvidenceRank("raporttirekisteri", docs), []);
   const order = portfolioCapabilityOrder("raporttirekisteri", docs);
   assert.equal(order.get("mega")[0], "mega.report-registry");
 });
