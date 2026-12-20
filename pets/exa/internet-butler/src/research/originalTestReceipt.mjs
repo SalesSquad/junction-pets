@@ -75,8 +75,10 @@ function directReceipt(r,p,d,locator){
  return {state:"matched_named_case",passed,skipped,total};
 }
 
-export function reviewOriginalTestReceipt({request,pr,discussion,testedCommit,mergedCommit,receipts}){
+export function reviewOriginalTestReceipt({request,pr,discussion,testedCommit,mergedCommit,receipts,target}){
  const plan=planOriginalTestReceipt(request,pr,discussion);
+ if(target!==undefined)require(target&&target.commit?.sha===target.expectedRevision&&
+  target.repository===request.repository&&hex(target.expectedRevision,40)&&hex(target.commit.tree,40),"missing exact independent target source");
  const base={repository:request.repository,testName:request.testName,testPath:request.testPath,
   finderEstablishesProviderAuth:false,semanticSupportEstablished:false,productionVerified:false,actionAuthorized:false};
  if(plan.state!=="authorized_reader_lookup_required")return {...base,state:plan.state};
@@ -97,9 +99,16 @@ export function reviewOriginalTestReceipt({request,pr,discussion,testedCommit,me
   catch{return {...locator,state:"held_provider_binding_or_summary"};}
  });
  const matched=rows.filter(x=>x.state==="matched_named_case");
- return {...base,state:matched.length?"matched_original_named_case":"held_no_verified_named_case",
+ const applicability=target===undefined?undefined:{
+  revision:target.expectedRevision,tree:target.commit.tree,
+  state:!matched.length?"held_no_original_named_case":target.commit.tree===testedCommit.tree?
+   "matched_exact_tree":"held_target_tree_changed",
+  comparison:"whole_git_tree",dependencyReuseAcrossChangedTrees:"not_qualified"
+ };
+ const originalState=matched.length?"matched_original_named_case":"held_no_verified_named_case";
+ return {...base,state:applicability?.state==="held_target_tree_changed"?applicability.state:originalState,
   testedHead:pr.head,mergedHead:pr.merge,tree:testedCommit.tree,
   coverage:{suiteCompletion:"recorded_cases_only",externalPaymentTimeout:"not_established",
   liveCalendar:"not_established",dependencyReuseAcrossChangedTrees:"not_qualified"},
-  matches:matched,observations:rows};
+  ...(applicability?{originalState,targetApplicability:applicability}:{}),matches:matched,observations:rows};
 }

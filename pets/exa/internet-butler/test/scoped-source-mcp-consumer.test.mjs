@@ -53,9 +53,9 @@ test("existing MCP default and local-source audit manifests remain unchanged",()
  const previous=rpc(["--local-source-audit"],[call(3,"butler_scoped_source_audit",{input:{}})]);
  assert.equal(normal.find(r=>r.id===3).error.code,-32602);
  assert.equal(previous.find(r=>r.id===3).error.code,-32602);
- assert.deepEqual(tools(normal).map(x=>x.name),["butler_report","butler_bundle","butler_compare","butler_history","butler_public_brief","butler_public_delta","butler_withdraw_evidence","butler_public_fields"]);
- assert.deepEqual(tools(previous).slice(0,8),tools(normal));
- assert.deepEqual(tools(previous).slice(8).map(x=>x.name),["butler_local_source_audit","butler_local_source_replay"]);
+ assert.deepEqual(tools(normal).map(x=>x.name),["butler_portfolio_frontier","butler_report","butler_bundle","butler_compare","butler_history","butler_public_brief","butler_public_delta","butler_withdraw_evidence","butler_public_fields"]);
+ assert.deepEqual(tools(previous).slice(0,normal.length),tools(normal));
+ assert.deepEqual(tools(previous).slice(normal.length).map(x=>x.name),["butler_local_source_audit","butler_local_source_replay"]);
 });
 
 test("scoped local source opt-in is additive and exposes only two read-only non-open-world tools",()=>{
@@ -63,12 +63,12 @@ test("scoped local source opt-in is additive and exposes only two read-only non-
  const local=tools(rpc(["--local-source-audit"]));
  const scoped=tools(rpc(["--scoped-source-audit"]));
  const combined=tools(rpc(["--local-source-audit","--scoped-source-audit"]));
- assert.deepEqual(scoped.slice(0,8),normal);
- assert.deepEqual(combined.slice(0,10),local);
- assert.deepEqual(combined.slice(10),scoped.slice(8));
- assert.deepEqual(scoped.slice(8).map(t=>[t.name,t.annotations.readOnlyHint,t.annotations.destructiveHint,t.annotations.openWorldHint,t.inputSchema.additionalProperties]),
+ assert.deepEqual(scoped.slice(0,normal.length),normal);
+ assert.deepEqual(combined.slice(0,local.length),local);
+ assert.deepEqual(combined.slice(local.length),scoped.slice(normal.length));
+ assert.deepEqual(scoped.slice(normal.length).map(t=>[t.name,t.annotations.readOnlyHint,t.annotations.destructiveHint,t.annotations.openWorldHint,t.inputSchema.additionalProperties]),
  [["butler_scoped_source_audit",true,false,false,false],["butler_scoped_source_replay",true,false,false,false]]);
- assert.equal(scoped.length,10);assert.equal(combined.length,12);
+ assert.equal(scoped.length,normal.length+2);assert.equal(combined.length,local.length+2);
 });
 
 test("exact source scopes through stdio preserve literal capture, historical ambiguity and runtime unknown",
