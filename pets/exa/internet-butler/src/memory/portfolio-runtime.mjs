@@ -3,7 +3,7 @@
 import {openSync,readSync,closeSync,fstatSync,constants,realpathSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {join,resolve,relative,isAbsolute} from "node:path";
-import {buildPortfolio,searchPortfolio,verificationCoverage} from "./portfolio.mjs";
+import {buildPortfolio,searchPortfolio,verificationCoverage,indexCapabilityObservations} from "./portfolio.mjs";
 import {portfolioSearchRank} from "./ranking.ts";
 
 const MAX=16*1024*1024, POINTER="system/portfolio/source-projections/latest.json";
@@ -103,21 +103,12 @@ export function createPortfolioRuntime(notesRoot){
  // Advisory overlay, deliberately OUTSIDE the pinned generation: the
  // freshness chain's observation records live in the same Notes
  // checkout but are not part of the pointer's blob pins, and their
- // absence must never fail a lookup. Latest record per capability wins.
+ // absence must never fail a lookup. Latest record per repository and capability wins.
  function loadObservations(root){
-  const map=new Map();
   try{
    const raw=readBounded(confined(root,"system/portfolio/observations/capability-observations.jsonl"),MAX);
-   const text=new TextDecoder("utf-8",{fatal:true}).decode(raw);
-   for(const line of text.split("\n")){
-    if(!line.trim())continue;
-    let r;try{r=JSON.parse(line);}catch{continue;}
-    if(typeof r?.capability_id!=="string"||typeof r?.observed_at!=="string"||!Number.isFinite(Date.parse(r.observed_at)))continue;
-    const prev=map.get(r.capability_id);
-    if(!prev||Date.parse(r.observed_at)>=Date.parse(prev.observedAt))map.set(r.capability_id,{observedAt:r.observed_at,sha:typeof r.sha==="string"?r.sha:null,repo:typeof r.repo==="string"?r.repo:null,verified:r.verified===true,exitCode:Number.isSafeInteger(r.exit_code)?r.exit_code:null,evidence:typeof r.evidence==="string"?r.evidence:null});
-   }
-  }catch{/* overlay unavailable: every capability reports unobserved */}
-  return map;
+   return indexCapabilityObservations(new TextDecoder("utf-8",{fatal:true}).decode(raw));
+  }catch{return new Map(); /* overlay unavailable: every capability reports unobserved */}
  }
  return Object.freeze({
   check(){
