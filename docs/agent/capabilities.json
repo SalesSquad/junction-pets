@@ -50,7 +50,7 @@
       "id": "junction-pets.gemma-clause-judge",
       "summary": "On-device clause judge: Gemma 4 E2B (MLX 4-bit) + LoRA gemma4-e2b-choice picks the applicable tier among lettered options (FI/EN/DE). Qualified 2026-12-20 on MBP: 91.1% on a 90-item stratified independent-test subset; localhost Decisions API ~120 ms/answer. Gemma Terms of Use apply.",
       "module": "pets/exa/internet-butler/gemma/serve_mlx_decide.py",
-      "operation": "On the MBP install (~/gg-qual): gemma-judge-serve.sh [port] starts POST /v1/decisions + GET /health on 127.0.0.1. Eval: gemma/eval_mlx_choice.py --adapter adapters/gemma4-e2b-choice (artefact in iCloud Junction-2026/Models). Synthetic data only; judge output is a proposal, not a decision of record.",
+      "operation": "On the MBP install (~/gg-qual): gemma-judge-serve.sh [port] starts POST /v1/decisions + GET /health on 127.0.0.1. Eval: gemma/eval_mlx_choice.py --adapter adapters/gemma4-e2b-choice (artefact in iCloud Junction-2026/Models). Synthetic data only; judge output is a proposal, not a decision of record. Command: python3 -m pytest pets/exa/internet-butler/gemma/eval_mlx_choice.py.",
       "evidence": [
         "pets/exa/internet-butler/gemma/TRAINING.md",
         "pets/exa/internet-butler/gemma/serve_mlx_decide.py",
