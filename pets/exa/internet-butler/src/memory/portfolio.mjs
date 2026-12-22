@@ -18,6 +18,45 @@ function reviewObservation(value){
   return value;
 }
 
+// Per-capability verification overlay. The butler-freshness chain's
+// observation records (Knowledge OS observations store) are Butler's
+// only runtime evidence: an observation states that a capability's own
+// declared check ran at a recorded repo revision, with its exit code.
+// A green observation keeps the capability "verified" for a freshness
+// window; after it, the honest state is "stale" until the chain
+// re-observes. No observation means "unobserved" — a declaration is
+// never promoted to verified by a neighbor's evidence.
+const VERIFICATION_FRESH_MS=7*24*3600*1000;
+function verificationState(obs,now=Date.now()){
+  if(!obs)return {state:"unobserved",currentStateVerified:false};
+  const base={observedAt:obs.observedAt,sha:obs.sha??null,repo:obs.repo??null,exitCode:obs.exitCode??null,evidence:obs.evidence??null};
+  const age=now-Date.parse(obs.observedAt);
+  if(obs.verified===true&&Number.isFinite(age)&&age<=VERIFICATION_FRESH_MS)return {...base,state:"verified",currentStateVerified:true};
+  if(obs.verified===true)return {...base,state:"stale",currentStateVerified:false};
+  return {...base,state:"failed",currentStateVerified:false};
+}
+function verificationCoverage(portfolio,observations,now=Date.now()){
+  const declared=new Set();
+  for(const r of portfolio.records)for(const s of r.sources)for(const id of s.declaredIds)declared.add(id);
+  const counts={declared:declared.size,observed:0,verified:0,stale:0,failed:0,unobserved:0,allVerified:false};
+  for(const id of declared){
+    const st=observations?verificationState(observations.get(id),now).state:"unobserved";
+    counts[st]++;if(st!=="unobserved")counts.observed++;
+  }
+  counts.allVerified=counts.declared>0&&counts.verified===counts.declared;
+  return counts;
+}
+function hitVerification(row,observations,now=Date.now()){
+  if(!observations)return null;
+  const ids=[...new Set([...row.sources.flatMap(s=>s.declaredIds),...row.reviews.map(r=>r.capabilityId)])];
+  const out={verified:[],stale:[],failed:[]};
+  for(const id of ids){
+    const st=verificationState(observations.get(id),now).state;
+    if(st!=="unobserved"&&out[st].length<32)out[st].push(id);
+  }
+  return (out.verified.length||out.stale.length||out.failed.length)?out:null;
+}
+
 function buildPortfolio(reg,cap,review){
   check(reg?.schema_version===1&&Array.isArray(reg.projects)&&Array.isArray(reg.github_inventory),"invalid project registry");
   check(cap?.schema==="sales-squad.github-capability-source/v1"&&Array.isArray(cap.repositories),"invalid source projection");
@@ -111,28 +150,29 @@ function summarizeHit(hit,order){
     const pos=new Map(order.map((c,i)=>[c,i]));
     capabilityIds.sort((a,b)=>(pos.get(a)??Number.MAX_SAFE_INTEGER)-(pos.get(b)??Number.MAX_SAFE_INTEGER));
   }
-  return {repositoryId:hit.repositoryId,repo:hit.repo,branch:hit.branch,archived:hit.archived,project:hit.project,capabilityIds,sources:hit.sources.map(s=>({path:s.path,declaredIdCount:s.declaredIds.length,declaredTextCount:s.declaredTexts.length})),sourceCount:hit.sourceCount,matchingSourceCount:hit.matchingSourceCount,omittedSourceCount:hit.omittedSourceCount,reviews:hit.reviews.map(r=>({capabilityId:r.capabilityId,description:r.description,disposition:r.disposition,path:r.path})),reviewCount:hit.reviewCount};
+  return {repositoryId:hit.repositoryId,repo:hit.repo,branch:hit.branch,archived:hit.archived,project:hit.project,capabilityIds,...(hit.capabilityVerification?{verifiedCapabilityIds:capabilityIds.filter(id=>hit.capabilityVerification.verified.includes(id)),capabilityVerification:hit.capabilityVerification}:{}),sources:hit.sources.map(s=>({path:s.path,declaredIdCount:s.declaredIds.length,declaredTextCount:s.declaredTexts.length})),sourceCount:hit.sourceCount,matchingSourceCount:hit.matchingSourceCount,omittedSourceCount:hit.omittedSourceCount,reviews:hit.reviews.map(r=>({capabilityId:r.capabilityId,description:r.description,disposition:r.disposition,path:r.path})),reviewCount:hit.reviewCount};
 }
 
 // Exact capability IDs are declarations, not permission or runtime evidence.
 // Never borrow another revision, neighboring route, candidate review or ranker
 // result to fill a missing declaration.
-function exactCapability(portfolio,{capabilityId,repo,expectedRevision}){
+function exactCapability(portfolio,{capabilityId,repo,expectedRevision},observations){
   check(typeof capabilityId==="string"&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$/.test(capabilityId)&&name(repo)&&sha(expectedRevision),"exact lookup needs capability ID, owner repository and exact revision");
   const row=portfolio.records.find(x=>x.repo.toLowerCase()===repo.toLowerCase()&&!x.archived);
-  const base={capabilityId,expectedRevision,observedRevision:row?.revision??null,advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,sourcePointers:[]};
+  const verification=verificationState(observations?.get(capabilityId));
+  const base={capabilityId,expectedRevision,observedRevision:row?.revision??null,advisoryOnly:true,productionEligible:false,currentStateVerified:false,verification,catalogObservedAt:portfolio.catalogObservedAt,sourcePointers:[]};
   if(!row)return {...base,state:"not_found"};
   if(row.revision!==expectedRevision)return {...base,state:"revision_mismatch"};
   const pointers=row.sources.filter(s=>s.declaredIds.includes(capabilityId));
   if(!pointers.length)return {...base,state:"not_found"};
-  return {...base,state:"declared_at_revision",repo:row.repo,repositoryId:row.repositoryId,observedAt:row.observedAt,sourcePointers:pointers.slice(0,24).map(({path,blob,revision,declaredTexts})=>({path,blob,revision,declaredTexts:declaredTexts.filter(text=>text.startsWith(capabilityId+": ")).slice(0,4)})),moreSourcePointers:Math.max(0,pointers.length-24)};
+  return {...base,currentStateVerified:verification.currentStateVerified,state:"declared_at_revision",repo:row.repo,repositoryId:row.repositoryId,observedAt:row.observedAt,sourcePointers:pointers.slice(0,24).map(({path,blob,revision,declaredTexts})=>({path,blob,revision,declaredTexts:declaredTexts.filter(text=>text.startsWith(capabilityId+": ")).slice(0,4)})),moreSourcePointers:Math.max(0,pointers.length-24)};
 }
 
-function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false,summary=false,capabilityId,expectedRevision}={},rank){
+function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false,summary=false,capabilityId,expectedRevision}={},rank,observations){
   check(str(query,1000)&&str(repo,256)&&str(project,256)&&Number.isInteger(limit)&&limit>=1&&limit<=20&&typeof includeArchived==="boolean"&&typeof includeCandidates==="boolean"&&typeof summary==="boolean","invalid query");
   if(capabilityId!==undefined||expectedRevision!==undefined){
     check(!query&&!project&&!includeArchived&&!includeCandidates&&!summary&&limit===8,"exact lookup cannot combine search options");
-    return exactCapability(portfolio,{capabilityId,repo,expectedRevision});
+    return exactCapability(portfolio,{capabilityId,repo,expectedRevision},observations);
   }
   check(query.trim()||repo||project,"explicit query or scope required");check(!repo||name(repo),"invalid repository scope");
   const pool=portfolio.records.filter(x=>(includeArchived||!x.archived)&&(!repo||x.repo.toLowerCase()===repo.toLowerCase())&&(!project||x.project.id===project));
@@ -171,9 +211,10 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
       hitSources=hitSources.map(s=>reorderSource(s,rankOf));
       hitReviews=[...hitReviews].sort((a,b)=>rankOf(a.capabilityId)-rankOf(b.capabilityId));
     }
-    return {...row,sources:hitSources,sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:hitReviews.slice(0,16),reviewCount:reviewsFor(row).length};
+    return {...row,sources:hitSources,sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:hitReviews.slice(0,16),reviewCount:reviewsFor(row).length,capabilityVerification:hitVerification(row,observations)};
   });
-  return {advisoryOnly:true,productionEligible:false,currentStateVerified:false,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(h=>summarizeHit(h,capOrder?.get(h.repositoryId))):hits};
+  const vcov=verificationCoverage(portfolio,observations);
+  return {advisoryOnly:true,productionEligible:false,currentStateVerified:vcov.allVerified,verificationCoverage:vcov,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(h=>summarizeHit(h,capOrder?.get(h.repositoryId))):hits};
 }
 
-export { buildPortfolio, searchPortfolio };
+export { buildPortfolio, searchPortfolio, verificationState, verificationCoverage };

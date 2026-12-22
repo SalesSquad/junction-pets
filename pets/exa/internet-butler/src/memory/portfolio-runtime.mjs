@@ -3,7 +3,7 @@
 import {openSync,readSync,closeSync,fstatSync,constants,realpathSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {join,resolve,relative,isAbsolute} from "node:path";
-import {buildPortfolio,searchPortfolio} from "./portfolio.mjs";
+import {buildPortfolio,searchPortfolio,verificationCoverage} from "./portfolio.mjs";
 import {portfolioSearchRank} from "./ranking.ts";
 
 const MAX=16*1024*1024, POINTER="system/portfolio/source-projections/latest.json";
@@ -98,17 +98,37 @@ export function createPortfolioRuntime(notesRoot){
    generationFailure("generation_inconsistent",{component:"generation",sourceRevision});
   }
   const generationSha256=createHash("sha256").update(raw).digest("hex");
-  return {portfolio,sourceBlobs,sourceRevision,generationSha256};
+  return {portfolio,sourceBlobs,sourceRevision,generationSha256,observations:loadObservations(root)};
+ }
+ // Advisory overlay, deliberately OUTSIDE the pinned generation: the
+ // freshness chain's observation records live in the same Notes
+ // checkout but are not part of the pointer's blob pins, and their
+ // absence must never fail a lookup. Latest record per capability wins.
+ function loadObservations(root){
+  const map=new Map();
+  try{
+   const raw=readBounded(confined(root,"system/portfolio/observations/capability-observations.jsonl"),MAX);
+   const text=new TextDecoder("utf-8",{fatal:true}).decode(raw);
+   for(const line of text.split("\n")){
+    if(!line.trim())continue;
+    let r;try{r=JSON.parse(line);}catch{continue;}
+    if(typeof r?.capability_id!=="string"||typeof r?.observed_at!=="string"||!Number.isFinite(Date.parse(r.observed_at)))continue;
+    const prev=map.get(r.capability_id);
+    if(!prev||Date.parse(r.observed_at)>=Date.parse(prev.observedAt))map.set(r.capability_id,{observedAt:r.observed_at,sha:typeof r.sha==="string"?r.sha:null,repo:typeof r.repo==="string"?r.repo:null,verified:r.verified===true,exitCode:Number.isSafeInteger(r.exit_code)?r.exit_code:null,evidence:typeof r.evidence==="string"?r.evidence:null});
+   }
+  }catch{/* overlay unavailable: every capability reports unobserved */}
+  return map;
  }
  return Object.freeze({
   check(){
-   const {portfolio,sourceBlobs,sourceRevision,generationSha256}=loadGeneration();
-   return {schema:DIAGNOSTIC_SCHEMA,state:"ready",coverage:portfolio.coverage,sourceBlobs,sourceRevision,generationSha256,advisoryOnly:true,productionEligible:false,currentStateVerified:false};
+   const {portfolio,sourceBlobs,sourceRevision,generationSha256,observations}=loadGeneration();
+   const vcov=verificationCoverage(portfolio,observations);
+   return {schema:DIAGNOSTIC_SCHEMA,state:"ready",coverage:portfolio.coverage,sourceBlobs,sourceRevision,generationSha256,advisoryOnly:true,productionEligible:false,currentStateVerified:vcov.allVerified,verificationCoverage:vcov};
   },
   query(input){
    validateOptions(input);
-   const {portfolio,sourceBlobs,sourceRevision,generationSha256}=loadGeneration();
-   return {...searchPortfolio(portfolio,input,portfolioSearchRank),sourceBlobs,sourceRevision,generationSha256};
+   const {portfolio,sourceBlobs,sourceRevision,generationSha256,observations}=loadGeneration();
+   return {...searchPortfolio(portfolio,input,portfolioSearchRank,observations),sourceBlobs,sourceRevision,generationSha256};
   }
  });
 }
