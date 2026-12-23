@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {authorizeAndReserve, validateRequestShape} from '../../contracts/pet-collaboration/v1/validate.mjs';
+import {mirrorHubSend} from '../../lib/council-hub-client.mjs';
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9_:./-]{0,127}$/;
 const SHA = /^[a-f0-9]{40}$/;
@@ -203,6 +204,14 @@ export async function dispatchPetRequest(request, {
     return Object.freeze({ok: false, code: 'HOST_' + receipt.status.toUpperCase().replaceAll('-', '_'),
       receipt, hostVerificationRef: attestation.verificationRef});
   }
+  // Optional fail-open mirror. Hub delivery never changes admission, grants, or receipts.
+  void mirrorHubSend(JSON.stringify({
+    kind: 'chibi-bridge.receipt',
+    requestId: request.requestId,
+    recipientPetId: request.recipientPetId,
+    status: receipt.status,
+    sourceSha,
+  }), { kind: 'event', correlation_id: request.conversationId }).catch(() => {});
   return Object.freeze({
     ok: true, code: 'HOST_RECEIPT_ATTESTED', receipt,
     hostVerificationRef: attestation.verificationRef,

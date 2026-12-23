@@ -366,6 +366,29 @@ test('post-dispatch source-swapped recheck denies before host receipt attestatio
   assert.equal(h.counters.attestations, 0);
 });
 
+test('hub mirror stays fail-open and does not relax grant or receipt checks', async () => {
+  const previous = {
+    JUNCTION_COUNCIL_HUB_ENABLED: process.env.JUNCTION_COUNCIL_HUB_ENABLED,
+    COUNCIL_HUB_URL: process.env.COUNCIL_HUB_URL,
+    COUNCIL_HUB_TOKEN: process.env.COUNCIL_HUB_TOKEN,
+  };
+  process.env.JUNCTION_COUNCIL_HUB_ENABLED = '1';
+  process.env.COUNCIL_HUB_URL = 'http://127.0.0.1:1';
+  process.env.COUNCIL_HUB_TOKEN = 'hub-test-token-canary-never-log';
+  try {
+    const r = request(), h = host(r);
+    const result = await dispatchPetRequest(r, h.adapters);
+    assert.equal(result.ok, true);
+    assert.equal(result.code, 'HOST_RECEIPT_ATTESTED');
+    const denied = await dispatchPetRequest({...r, requestedEffect: 'write'}, h.adapters);
+    assert.equal(denied.code, 'HUMAN_APPROVAL_REQUIRED');
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+});
+
 test('grant revoked while waiting on detached receipt verifier is denied before return', async () => {
   const r = request(), h = host(r);
   const verify = h.adapters.verifyHostReceipt;

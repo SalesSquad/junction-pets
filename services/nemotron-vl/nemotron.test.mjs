@@ -161,6 +161,34 @@ test('CLI default is plan-only even with a secret configured; execute fails clos
   assert.equal(execute.status,1);assert.equal(JSON.parse(execute.stderr).error.code,'source-verification-failed');assert.ok(!execute.stderr.includes(KEY));
 });
 
+test('default NVIDIA path ignores council hub unless explicitly opted in',async()=>{
+  const {result,requests}=await execute();
+  assert.equal(result.status,'completed');
+  assert.equal(result.providerEndpoint,ENDPOINT);
+  assert.ok(requests.every(r=>r.url===ENDPOINT));
+});
+test('opt-in hub routing fail-opens to NVIDIA when the hub is unreachable',async()=>{
+  const previous={
+    NEMOTRON_VIA_COUNCIL_HUB:process.env.NEMOTRON_VIA_COUNCIL_HUB,
+    JUNCTION_COUNCIL_HUB_ENABLED:process.env.JUNCTION_COUNCIL_HUB_ENABLED,
+    COUNCIL_HUB_URL:process.env.COUNCIL_HUB_URL,
+    COUNCIL_HUB_TOKEN:process.env.COUNCIL_HUB_TOKEN,
+  };
+  process.env.NEMOTRON_VIA_COUNCIL_HUB='1';
+  process.env.JUNCTION_COUNCIL_HUB_ENABLED='1';
+  process.env.COUNCIL_HUB_URL='http://127.0.0.1:1';
+  process.env.COUNCIL_HUB_TOKEN='hub-test-token-canary-never-log';
+  try {
+    const {result,requests}=await execute();
+    assert.equal(result.status,'completed');
+    assert.ok(requests.every(r=>r.url===ENDPOINT));
+  } finally {
+    for (const [key,value] of Object.entries(previous)) {
+      if (value===undefined) delete process.env[key]; else process.env[key]=value;
+    }
+  }
+});
+
  test('accepts omitted assistant content only for valid tool calls',async()=>{
   const steps=standard();delete steps[1].choices[0].message.content;
   assert.equal((await execute(steps)).result.status,'completed');
