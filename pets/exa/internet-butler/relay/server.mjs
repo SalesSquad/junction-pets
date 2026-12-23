@@ -3,6 +3,7 @@
 // only the endpoints the app needs, stores nothing and logs no request bodies.
 import { createServer } from "node:http";
 import { inspectPinnedButlerLiveDonorFile } from "./butler-live-donor-file.mjs";
+import { mirrorHubSend } from "../../../../lib/council-hub-client.mjs";
 import { appendFileSync, readFileSync, existsSync } from "node:fs";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { exaMcpSearch } from "./exa-mcp.mjs";
@@ -166,7 +167,18 @@ export function createRelay(options = {}) {
     const started = Date.now();
     const url = new URL(req.url ?? "/", "http://relay");
     // Method, path, status and latency only: no bodies, no queries, no keys.
-    res.once("finish", () => console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`));
+    res.once("finish", () => {
+      console.log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`);
+      // Optional fail-open hub mirror: method/path/status only. Never bodies, grants, or permission decisions.
+      if (req.method === "POST" && res.statusCode < 400) {
+        void mirrorHubSend(JSON.stringify({
+          kind: "internet-butler.event",
+          method: req.method,
+          path: url.pathname,
+          status: res.statusCode,
+        }), { kind: "event" }).catch(() => {});
+      }
+    });
     try {
       if (req.method === "GET" && url.pathname === "/api/agent/card") return send(res, 200, { ...AGENT_CARD, ask: { ...AGENT_CARD.ask, readiness: { hostedConfigured: !!(DECIDERS.typesafe || DECIDERS.openai), privateConfigured: !!LOCAL_JUDGE, providerLivenessVerified: false, scope: "configuration-only" } }, alsoOffers: AGENT_CARD.alsoOffers.map(x => x.path === "/api/agent/research" ? { ...x, enabled: research.enabled, dualSearch: research.dualSearch, crossSourceReview: research.crossSourceReview } : x.path === "/api/agent/tasks" ? { ...x, enabled: tasks.enabled } : x) });
       if (req.method === "GET" && url.pathname === "/api/knowledge") {
