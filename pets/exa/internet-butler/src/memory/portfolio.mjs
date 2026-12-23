@@ -27,31 +27,59 @@ function reviewObservation(value){
 // re-observes. No observation means "unobserved" — a declaration is
 // never promoted to verified by a neighbor's evidence.
 const VERIFICATION_FRESH_MS=7*24*3600*1000;
-function verificationState(obs,now=Date.now()){
+function observationKey(repo,id){return JSON.stringify([repo.toLowerCase(),id]);}
+function indexCapabilityObservations(text,now=Date.now()){
+  const map=new Map();
+  for(const line of text.split("\n")){
+    if(!line.trim())continue;
+    let r;try{r=JSON.parse(line);}catch{continue;}
+    if(!name(r?.repo)||!str(r.capability_id,256)||!r.capability_id||!sha(r.sha)||!observation(r.observed_at))continue;
+    const time=Date.parse(r.observed_at);
+    if(time>now)continue;
+    const key=observationKey(r.repo,r.capability_id), prev=map.get(key);
+    const row={observedAt:r.observed_at,sha:r.sha,repo:r.repo,verified:r.verified===true,
+      exitCode:Number.isSafeInteger(r.exit_code)?r.exit_code:null,evidence:typeof r.evidence==="string"?r.evidence:null};
+    const previousTime=prev?Date.parse(prev.observedAt):-Infinity;
+    if(time>previousTime)map.set(key,row);
+    else if(time===previousTime&&(prev.sha!==row.sha||prev.exitCode!==row.exitCode||
+             prev.verified!==row.verified||prev.evidence!==row.evidence))
+      map.set(key,{...prev,verified:false,conflicting:true});
+  }
+  return map;
+}
+function verificationState(obs,now=Date.now(),expected){
   if(!obs)return {state:"unobserved",currentStateVerified:false};
   const base={observedAt:obs.observedAt,sha:obs.sha??null,repo:obs.repo??null,exitCode:obs.exitCode??null,evidence:obs.evidence??null};
   const age=now-Date.parse(obs.observedAt);
-  if(obs.verified===true&&Number.isFinite(age)&&age<=VERIFICATION_FRESH_MS)return {...base,state:"verified",currentStateVerified:true};
-  if(obs.verified===true)return {...base,state:"stale",currentStateVerified:false};
+  if(expected&&(!name(obs.repo)||obs.repo.toLowerCase()!==expected.repo.toLowerCase()))return {state:"unobserved",currentStateVerified:false};
+  if(obs.conflicting)return {...base,state:"failed",reason:"conflicting_observations",currentStateVerified:false};
+  if(!Number.isFinite(age)||age<0)return {...base,state:"failed",reason:"invalid_observation_time",currentStateVerified:false};
+  if(expected&&obs.sha!==expected.revision)return {...base,state:"stale",reason:"revision_mismatch",currentStateVerified:false};
+  if(obs.verified===true&&age>VERIFICATION_FRESH_MS)return {...base,state:"stale",currentStateVerified:false};
+  if(obs.verified===true&&obs.exitCode===0&&sha(obs.sha)&&name(obs.repo)&&str(obs.evidence,2048)&&obs.evidence.trim())return {...base,state:"verified",currentStateVerified:true};
   return {...base,state:"failed",currentStateVerified:false};
 }
+function observedCapability(row,id,observations,now){
+  return verificationState(observations?.get(observationKey(row.repo,id)),now,row);
+}
 function verificationCoverage(portfolio,observations,now=Date.now()){
-  const declared=new Set();
-  for(const r of portfolio.records)for(const s of r.sources)for(const id of s.declaredIds)declared.add(id);
+  const declared=new Map();
+  for(const r of portfolio.records)if(!r.archived)for(const s of r.sources)for(const id of s.declaredIds)
+    declared.set(observationKey(r.repo,id),[r,id]);
   const counts={declared:declared.size,observed:0,verified:0,stale:0,failed:0,unobserved:0,allVerified:false};
-  for(const id of declared){
-    const st=observations?verificationState(observations.get(id),now).state:"unobserved";
+  for(const [row,id] of declared.values()){
+    const st=observedCapability(row,id,observations,now).state;
     counts[st]++;if(st!=="unobserved")counts.observed++;
   }
   counts.allVerified=counts.declared>0&&counts.verified===counts.declared;
   return counts;
 }
 function hitVerification(row,observations,now=Date.now()){
-  if(!observations)return null;
-  const ids=[...new Set([...row.sources.flatMap(s=>s.declaredIds),...row.reviews.map(r=>r.capabilityId)])];
+  if(!observations||row.archived)return null;
+  const ids=[...new Set(row.sources.flatMap(s=>s.declaredIds))];
   const out={verified:[],stale:[],failed:[]};
   for(const id of ids){
-    const st=verificationState(observations.get(id),now).state;
+    const st=observedCapability(row,id,observations,now).state;
     if(st!=="unobserved"&&out[st].length<32)out[st].push(id);
   }
   return (out.verified.length||out.stale.length||out.failed.length)?out:null;
@@ -159,13 +187,13 @@ function summarizeHit(hit,order){
 function exactCapability(portfolio,{capabilityId,repo,expectedRevision},observations){
   check(typeof capabilityId==="string"&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$/.test(capabilityId)&&name(repo)&&sha(expectedRevision),"exact lookup needs capability ID, owner repository and exact revision");
   const row=portfolio.records.find(x=>x.repo.toLowerCase()===repo.toLowerCase()&&!x.archived);
-  const verification=verificationState(observations?.get(capabilityId));
-  const base={capabilityId,expectedRevision,observedRevision:row?.revision??null,advisoryOnly:true,productionEligible:false,currentStateVerified:false,verification,catalogObservedAt:portfolio.catalogObservedAt,sourcePointers:[]};
+  const base={capabilityId,expectedRevision,observedRevision:row?.revision??null,advisoryOnly:true,productionEligible:false,currentStateVerified:false,verification:verificationState(),catalogObservedAt:portfolio.catalogObservedAt,sourcePointers:[]};
   if(!row)return {...base,state:"not_found"};
   if(row.revision!==expectedRevision)return {...base,state:"revision_mismatch"};
   const pointers=row.sources.filter(s=>s.declaredIds.includes(capabilityId));
   if(!pointers.length)return {...base,state:"not_found"};
-  return {...base,currentStateVerified:verification.currentStateVerified,state:"declared_at_revision",repo:row.repo,repositoryId:row.repositoryId,observedAt:row.observedAt,sourcePointers:pointers.slice(0,24).map(({path,blob,revision,declaredTexts})=>({path,blob,revision,declaredTexts:declaredTexts.filter(text=>text.startsWith(capabilityId+": ")).slice(0,4)})),moreSourcePointers:Math.max(0,pointers.length-24)};
+  const verification=observedCapability(row,capabilityId,observations);
+  return {...base,verification,currentStateVerified:verification.currentStateVerified,state:"declared_at_revision",repo:row.repo,repositoryId:row.repositoryId,observedAt:row.observedAt,sourcePointers:pointers.slice(0,24).map(({path,blob,revision,declaredTexts})=>({path,blob,revision,declaredTexts:declaredTexts.filter(text=>text.startsWith(capabilityId+": ")).slice(0,4)})),moreSourcePointers:Math.max(0,pointers.length-24)};
 }
 
 function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeArchived=false,includeCandidates=false,summary=false,capabilityId,expectedRevision}={},rank,observations){
@@ -217,4 +245,4 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
   return {advisoryOnly:true,productionEligible:false,currentStateVerified:vcov.allVerified,verificationCoverage:vcov,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(h=>summarizeHit(h,capOrder?.get(h.repositoryId))):hits};
 }
 
-export { buildPortfolio, searchPortfolio, verificationState, verificationCoverage };
+export { buildPortfolio, searchPortfolio, verificationState, verificationCoverage, indexCapabilityObservations };

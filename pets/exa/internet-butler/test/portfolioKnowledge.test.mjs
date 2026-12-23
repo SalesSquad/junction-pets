@@ -92,6 +92,34 @@ test("stdio runtime accepts bounded requests and refuses unexpected fields",t=>{
  assert.notEqual(oversized.status,0);assert.match(oversized.stderr,/request exceeds byte limit/);
 });
 
+test("owner stdio does not carry a green observation across a source advance",t=>{
+ const f=ownerFixture(t);f.publish();
+ const journal=join(f.root,"system/portfolio/observations/capability-observations.jsonl");
+ mkdirSync(dirname(journal),{recursive:true});
+ const now=Date.now();
+ const old={repo:"SalesSquad/Solver",capability_id:"exact-geometry",sha,
+   observed_at:new Date(now-60000).toISOString(),verified:true,exit_code:0,evidence:"flowd-receipt:fixture-old.json"};
+ writeFileSync(journal,JSON.stringify(old)+"\n");
+ const script=new URL("../scripts/portfolio-knowledge.mjs",import.meta.url);
+ function lookup(expectedRevision){
+  const proc=spawnSync(process.execPath,["--experimental-strip-types",script.pathname,"--notes-root",f.root,"--stdio"],
+   {input:JSON.stringify({repo:old.repo,capabilityId:old.capability_id,expectedRevision})+"\n",encoding:"utf8"});
+  assert.equal(proc.status,0,proc.stderr);return JSON.parse(proc.stdout).result;
+ }
+ assert.equal(lookup(sha).currentStateVerified,true);
+ f.data[1].repositories[0].head=other;
+ f.publish(other);
+ const advanced=lookup(other);
+ assert.equal(advanced.state,"declared_at_revision");
+ assert.equal(advanced.currentStateVerified,false);
+ assert.equal(advanced.verification.reason,"revision_mismatch");
+ writeFileSync(journal,JSON.stringify(old)+"\n"+JSON.stringify({...old,sha:other,
+   observed_at:new Date(now-30000).toISOString(),evidence:"flowd-receipt:fixture-new.json"})+"\n");
+ const fresh=lookup(other);
+ assert.equal(fresh.currentStateVerified,true);
+ assert.equal(fresh.productionEligible,false);
+});
+
 test("generation status reports exact pin drift, recovers only after coherent publication",t=>{
  const f=ownerFixture(t),p=f.publish(),runtime=createPortfolioRuntime(f.root);
  const ready=runtime.check();assert.equal(ready.state,"ready");assert.equal(ready.coverage.repositories,2);
