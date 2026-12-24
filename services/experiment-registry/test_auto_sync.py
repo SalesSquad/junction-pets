@@ -15,7 +15,7 @@ spec.loader.exec_module(api)
 
 class SyncTests(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory(dir="/private/tmp")
+        tmp = tempfile.TemporaryDirectory(dir="/private/tmp" if Path("/private/tmp").is_dir() else None)
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.owner = self.root / "owner"
