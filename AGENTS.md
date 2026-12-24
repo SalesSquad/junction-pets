@@ -138,8 +138,8 @@ Every new commit on `main` or on a new branch is checked on Linux with the steps
 | --- | --- |
 | `node` | `npm run validate`, `npm run plugins:check`, `npm test` (every JavaScript test outside the nested packages, company folders included) and `npm run build` |
 | `nested` | `npm run test:nested`: the packages with their own lock file, Internet Butler first of all |
-| `python` | every `test_*.py` and `*_test.py` with pytest, one process per file, with the packages in [`requirements-tests.txt`](requirements-tests.txt) and those of the Council |
-| `rust` | `cargo test --locked --manifest-path tools/rml1-sim/Cargo.toml` |
+| `python` | every `test_*.py` and `*_test.py`, one process per file: with `unittest`, as a script when the file has no test case, and with pytest for the Council. The packages come from [`requirements-tests.txt`](requirements-tests.txt) and [`services/council/requirements-dev.txt`](services/council/requirements-dev.txt) |
+| `rust` | `cargo test --manifest-path tools/rml1-sim/Cargo.toml` |
 
 **A green check says nothing about these parts:**
 
@@ -147,7 +147,7 @@ Every new commit on `main` or on a new branch is checked on Linux with the steps
 - `solutions/bahn-spreadguard-live`: its tests import the organiser's `spread` package, which is not in this repository.
 - `solutions/intel-physical-ai`, the Python part: it needs OpenCV, PyTorch and model files. Its JavaScript tests do run.
 - `solutions/astrazeneca-care-equity/ml`, which needs PyTorch, and `solutions/astrazeneca-care-equity/serve/tests/test_entrypoint.py`, which is red: it expects the vLLM image v0.29.0 that the recorded runs used, but dependency update #472 moved `serve/Dockerfile` in that folder to v0.35.0. Try that image before you change either side.
-- Shared parts that need a private input or a Mac: `services/lens-learning` (a Factory checkout), `scripts/craci/feedback_loop_v3` and `pets/exa/internet-butler/bench/test_audit_review.py` (private files), `scripts/craci/lens_hb_public_proposal_eval_test.py` (macOS paths), `tools/craci-repo-audit/test_scan.py` (semgrep, ruff and eslint) and `apps/meta-lens-apple` (`swift test --package-path apps/meta-lens-apple`).
+- Shared parts that need a server, a private input or a Mac: `services/council/tests/test_postgres_replay_pg.py` (PostgreSQL), `services/lens-learning` (a Factory checkout), `scripts/craci/feedback_loop_v3` and `pets/exa/internet-butler/bench/test_audit_review.py` (private files), `scripts/craci/lens_hb_public_proposal_eval_test.py` (macOS paths), `tools/craci-repo-audit/test_scan.py` (semgrep, ruff and eslint) and `apps/meta-lens-apple` (`swift test --package-path apps/meta-lens-apple`).
 - The browser tests `npm run test:browser` and `npm run test:page-embed`, and anything that calls a provider.
 - `npm run agents:check`, which is red: `ops/agent-composition-20261113.json` still pins version 0.2.0 of the Aiven companion and four older guidance texts.
 
@@ -157,7 +157,7 @@ The Python step finds the test files itself, so a new one is covered without a c
 
 - A dependency update in `solutions/valio-trusted-trade/browser` leaves the committed export in `dist/` stale, and then `npm test` and `npm run build` fail. Run `npm ci --ignore-scripts && npm run build` in that folder and commit `dist/`.
 - A dependency update in `templates/eve-chibi-agent` needs the new version in its `THIRD_PARTY_LICENSES.md` as well.
-- Two Internet Butler tests read files from two old commits, which a shallow clone lacks. Only in a shallow clone, run `git fetch --depth 1 origin cd3f68492c5fc59cf8403a1f3e879779959766df a566364dc5078e8d6e54e4858dbbffe34d2e037d` first. In a full clone that command would cut the history.
+- Several Internet Butler tests read files from three old commits, which a shallow clone lacks. Only in a shallow clone, run `git fetch --depth 1 origin cd3f68492c5fc59cf8403a1f3e879779959766df a566364dc5078e8d6e54e4858dbbffe34d2e037d f6d265df6f047197dfe46474d1f5c703dd312493` first. In a full clone that command would cut the history.
 
 ## Source-bound quality gates
 
