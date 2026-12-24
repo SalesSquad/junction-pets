@@ -1,3 +1,5 @@
+import {portfolioAnswers} from "./portfolioAnswers.ts";
+
 function check(ok,msg){if(!ok)throw Error(msg);}
 
 function sha(s){return typeof s==="string"&&/^[0-9a-f]{40}$/.test(s);}
@@ -125,7 +127,8 @@ function buildPortfolio(reg,cap,review){
       const texts=s.declared_texts??[];
       check(Array.isArray(texts)&&texts.length<=4096&&texts.every(x=>str(x,1024)&&x.length>0),"invalid declared texts");
       sourcePointers++;declaredIds+=ids.length;
-      return {path:s.path,blob:s.blob_sha,revision:r.head,declaredIds:[...ids],declaredTexts:[...texts]};
+      const levels=Object.entries(s.declared_evidence??{}).filter(([id,level])=>ids.includes(id)&&/^E[0-3]$/.test(level));
+      return {path:s.path,blob:s.blob_sha,revision:r.head,declaredIds:[...ids],declaredTexts:[...texts],...(levels.length?{declaredEvidence:Object.fromEntries(levels)}:{})};
     });
     records.push({repositoryId:id,repo:r.repo,branch:r.default_branch,archived:r.archived,revision:r.head,tree:r.tree_sha,observedAt:observation(r.observed_at)??observation(cap.observed_at)??observation(review.observedDate),project:{id:p.id,name:p.name,summary:p.summary??"",mappingStatus:m.mapping_status??"unknown"},sources,reviews:byReview.get(id)??[]});
   }
@@ -146,6 +149,40 @@ function checkedRank(rank,query,docs){
   return result;
 }
 
+const ROOT_GUIDE=/^(README|AGENTS|CLAUDE)\.md$/;
+const NEAREST=5; // rows shown when nothing answers the question
+const NO_ANSWER="No row covers these words. Read nearest and ask again in other words, manifests are in English, before you build.";
+
+/** Everything in the portfolio that can answer a question: one row per declared
+ * capability, per other source pointer and per repository. */
+function answerRows(records,reviewsFor){
+  const rows=[];
+  for(const x of records){
+    const name=x.repo.split("/")[1],at={repositoryId:x.repositoryId,repo:x.repo},p=x.project;
+    // The bucket for unmapped repositories describes the bucket, not the repository.
+    const mapped=p.mappingStatus!=="unclassified";
+    rows.push({...at,kind:"repository",id:null,path:x.sources.find(s=>ROOT_GUIDE.test(s.path))?.path??null,shown:mapped?p.summary:"",
+      names:[x.repo,name],text:mapped?[p.id,p.name,p.summary].join(" "):""});
+    for(const s of x.sources){
+      const loose=s.declaredTexts.filter(t=>!s.declaredIds.some(id=>t.startsWith(id+": "))).join(" ");
+      if(loose||!s.declaredIds.length&&!ROOT_GUIDE.test(s.path))rows.push({...at,kind:"source",id:null,path:s.path,shown:loose,names:[s.path],text:name+" "+loose});
+      for(const id of s.declaredIds){
+        const shown=s.declaredTexts.filter(t=>t.startsWith(id+": ")).map(t=>t.slice(id.length+2)).join(" ");
+        rows.push({...at,kind:"capability",id,path:s.path,shown,names:[id],text:name+" "+shown,level:s.declaredEvidence?.[id]});
+      }
+    }
+    for(const y of reviewsFor(x))rows.push({...at,kind:"capability",id:y.capabilityId,path:y.path,shown:y.description,names:[y.capabilityId],text:name+" "+y.description});
+  }
+  return rows;
+}
+
+/** What is known to have run, or null. A declaration alone is not evidence. */
+function answerEvidence(row,record,observations){
+  const {state,observedAt,sha:at,reason}=row.id===null?{state:"unobserved"}:observedCapability(record,row.id,observations);
+  if(state==="unobserved")return row.level?{level:row.level}:null;
+  return {...(row.level?{level:row.level}:{}),state,observedAt,sha:at,...(reason?{reason}:{})};
+}
+
 // Reorder one shown source's declared IDs (and their declared texts, paired
 // by the "id: " prefix) by query relevance, so a mega-repo source names the
 // matching capability first instead of in catalog order. The ID/text sets
@@ -164,21 +201,17 @@ function reorderSource(s,rankOf){
 }
 
 // Summary projection of one full hit: identity, repo, project summary text,
-// the capability IDs declared by the shown sources/reviews (aggregated once
-// at hit level instead of repeated per source), source pointers as paths
-// with per-source declared ID/text counts, slim review rows and the hit
-// counts. Drops the heavy payload: full declaredIds/declaredTexts lists per
-// source, blob/revision/tree hashes and observation timestamps. The hit
-// set, ordering and counts are exactly the full mode's. When a capability
-// order is supplied (query-ranked), the aggregated IDs follow it instead
-// of source/catalog order, so the first ID is the hit's best capability.
-function summarizeHit(hit,order){
-  const capabilityIds=[...new Set([...hit.sources.flatMap(s=>s.declaredIds),...hit.reviews.map(r=>r.capabilityId)])];
-  if(order){
-    const pos=new Map(order.map((c,i)=>[c,i]));
-    capabilityIds.sort((a,b)=>(pos.get(a)??Number.MAX_SAFE_INTEGER)-(pos.get(b)??Number.MAX_SAFE_INTEGER));
-  }
-  return {repositoryId:hit.repositoryId,repo:hit.repo,branch:hit.branch,archived:hit.archived,project:hit.project,capabilityIds,...(hit.capabilityVerification?{verifiedCapabilityIds:capabilityIds.filter(id=>hit.capabilityVerification.verified.includes(id)),capabilityVerification:hit.capabilityVerification}:{}),sources:hit.sources.map(s=>({path:s.path,declaredIdCount:s.declaredIds.length,declaredTextCount:s.declaredTexts.length})),sourceCount:hit.sourceCount,matchingSourceCount:hit.matchingSourceCount,omittedSourceCount:hit.omittedSourceCount,reviews:hit.reviews.map(r=>({capabilityId:r.capabilityId,description:r.description,disposition:r.disposition,path:r.path})),reviewCount:hit.reviewCount};
+// capability IDs, source pointers as paths with per-source declared ID/text
+// counts, slim review rows and the hit counts. Drops the heavy payload: full
+// declaredIds/declaredTexts lists per source, blob/revision/tree hashes and
+// observation timestamps. The hit set, ordering and counts are exactly the
+// full mode's. For a question the IDs are the capabilities that answer it,
+// best first: one repository declares over three hundred, and a list of them
+// all does not say which one matched. A listing has them all.
+function summarizeHit(hit,matching){
+  const declared=new Set([...hit.sources.flatMap(s=>s.declaredIds),...hit.reviews.map(r=>r.capabilityId)]);
+  const capabilityIds=matching??[...declared];
+  return {repositoryId:hit.repositoryId,repo:hit.repo,branch:hit.branch,archived:hit.archived,project:hit.project,capabilityIds,capabilityCount:declared.size,...(hit.capabilityVerification?{verifiedCapabilityIds:capabilityIds.filter(id=>hit.capabilityVerification.verified.includes(id)),capabilityVerification:hit.capabilityVerification}:{}),sources:hit.sources.map(s=>({path:s.path,declaredIdCount:s.declaredIds.length,declaredTextCount:s.declaredTexts.length})),sourceCount:hit.sourceCount,matchingSourceCount:hit.matchingSourceCount,omittedSourceCount:hit.omittedSourceCount,reviews:hit.reviews.map(r=>({capabilityId:r.capabilityId,description:r.description,disposition:r.disposition,path:r.path})),reviewCount:hit.reviewCount};
 }
 
 // Exact capability IDs are declarations, not permission or runtime evidence.
@@ -203,46 +236,47 @@ function searchPortfolio(portfolio,{query="",repo="",project="",limit=8,includeA
     return exactCapability(portfolio,{capabilityId,repo,expectedRevision},observations);
   }
   check(query.trim()||repo||project,"explicit query or scope required");check(!repo||name(repo),"invalid repository scope");
-  const pool=portfolio.records.filter(x=>(includeArchived||!x.archived)&&(!repo||x.repo.toLowerCase()===repo.toLowerCase())&&(!project||x.project.id===project));
+  const visible=portfolio.records.filter(x=>includeArchived||!x.archived);
+  const pool=visible.filter(x=>(!repo||x.repo.toLowerCase()===repo.toLowerCase())&&(!project||x.project.id===project));
   const reviewsFor=x=>x.reviews.filter(y=>includeCandidates||y.disposition==="merged");
-  const docs=pool.map(x=>{
-    const metadata=[x.repo,x.project.id,x.project.name,x.project.summary].join(" ");
-    const declared=[...x.sources.flatMap(s=>s.declaredIds),...reviewsFor(x).map(y=>y.capabilityId)];
-    const evidence=[...x.sources.flatMap(s=>[s.path,...s.declaredIds,...s.declaredTexts]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ");
-    // Per-capability fields for source-level ranking: each capability's own
-    // declared texts (paired by the "id: " prefix) plus merged reviews.
-    const capabilities=[];
-    for(const s of x.sources)for(const id of s.declaredIds){
-      const texts=s.declaredTexts.filter(t=>t.startsWith(id+": "));
-      capabilities.push({id,text:texts.length?texts.join(" "):id});
-    }
-    for(const y of reviewsFor(x))capabilities.push({id:y.capabilityId,text:y.capabilityId+" "+y.description});
-    return {id:x.repositoryId,text:[metadata,evidence].join(" "),portfolioFields:{repoAliases:[x.repo,x.repo.split("/")[1]],projectAliases:[x.project.id,x.project.name],declared,metadata,evidence,capabilities}};
-  });
   const byId=new Map(pool.map(x=>[x.repositoryId,x]));
-  const rankDocs=rank?.portfolioFields===true?docs:docs.map(({id,text})=>({id,text}));
-  const ids=query.trim()?checkedRank(rank,query,rankDocs):pool.map(x=>x.repositoryId);
-  const capOrder=(query.trim()&&rank?.portfolioFields===true&&typeof rank.capabilityOrder==="function")?rank.capabilityOrder(query,rankDocs):null;
+  let ids=pool.map(x=>x.repositoryId),answer={};
+  const matching=new Map(); // repository ID to its rows that answer the question, best first
+  if(query.trim()&&rank===portfolioAnswers){
+    const rows=answerRows(visible,reviewsFor),ranked=rank(query,rows,i=>byId.has(rows[i].repositoryId));
+    const show=({row,score,missing})=>{
+      const {repositoryId,kind,id,repo,path,shown}=rows[row];
+      return {kind,id,repo,path,text:shown,evidence:answerEvidence(rows[row],byId.get(repositoryId),observations),score,missing};
+    };
+    const covered=ranked.filter(r=>r.covered);
+    for(const r of covered)matching.set(rows[r.row].repositoryId,[...(matching.get(rows[r.row].repositoryId)??[]),rows[r.row]]);
+    ids=[...matching.keys()];
+    answer=covered.length?{matched:true,answers:covered.slice(0,limit).map(show)}
+      :{matched:false,note:NO_ANSWER,answers:[],nearest:ranked.slice(0,Math.min(limit,NEAREST)).map(show)};
+  }else if(query.trim()){
+    ids=checkedRank(rank,query,pool.map(x=>({id:x.repositoryId,text:[x.repo,x.project.id,x.project.name,x.project.summary,
+      ...x.sources.flatMap(s=>[s.path,...s.declaredIds,...s.declaredTexts]),...reviewsFor(x).flatMap(y=>[y.capabilityId,y.description])].join(" ")})));
+  }
   const hits=ids.slice(0,limit).map(id=>{
-    const row=byId.get(id);
+    const row=byId.get(id),mine=matching.get(id)?.filter(r=>r.kind!=="repository");
     // Show matching source pointers ahead of generic README/AGENTS pointers.
     // Stable fallback preserves all metadata in the in-memory projection.
-    const pointerDocs=row.sources.map((v,i)=>({id:String(i),text:[v.path,...v.declaredIds,...v.declaredTexts].join(" ")}));
-    const matched=query.trim()?checkedRank(rank,query,pointerDocs).map(Number):[];
-    const ordered=[...new Set([...matched,...row.sources.map((_,i)=>i)])].map(i=>row.sources[i]);
-    let hitSources=ordered.slice(0,24);
+    const matched=mine?[...new Set(mine.map(r=>row.sources.findIndex(s=>s.path===r.path)).filter(i=>i>=0))]
+      :query.trim()?checkedRank(rank,query,row.sources.map((v,i)=>({id:String(i),text:[v.path,...v.declaredIds,...v.declaredTexts].join(" ")}))).map(Number):[];
+    let hitSources=[...new Set([...matched,...row.sources.map((_,i)=>i)])].map(i=>row.sources[i]).slice(0,24);
     let hitReviews=reviewsFor(row);
-    const order=capOrder?.get(id);
-    if(order){
-      const pos=new Map(order.map((c,i)=>[c,i]));
-      const rankOf=c=>pos.has(c)?pos.get(c):Number.MAX_SAFE_INTEGER;
+    if(mine){
+      const pos=new Map(mine.map((r,i)=>[r.id,i]).reverse());
+      const rankOf=c=>pos.get(c)??Number.MAX_SAFE_INTEGER;
       hitSources=hitSources.map(s=>reorderSource(s,rankOf));
       hitReviews=[...hitReviews].sort((a,b)=>rankOf(a.capabilityId)-rankOf(b.capabilityId));
     }
-    return {...row,sources:hitSources,sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:hitReviews.slice(0,16),reviewCount:reviewsFor(row).length,capabilityVerification:hitVerification(row,observations)};
+    const hit={...row,sources:hitSources,sourceCount:row.sources.length,matchingSourceCount:matched.length,omittedSourceCount:Math.max(0,row.sources.length-24),reviews:hitReviews.slice(0,16),reviewCount:reviewsFor(row).length,capabilityVerification:hitVerification(row,observations)};
+    return summary?summarizeHit(hit,mine&&[...new Set(mine.flatMap(r=>r.id??[]))]):hit;
   });
   const vcov=verificationCoverage(portfolio,observations);
-  return {advisoryOnly:true,productionEligible:false,currentStateVerified:vcov.allVerified,verificationCoverage:vcov,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits:summary?hits.map(h=>summarizeHit(h,capOrder?.get(h.repositoryId))):hits};
+  // The answer comes first: a reader that cuts long output still gets it.
+  return {...answer,advisoryOnly:true,productionEligible:false,currentStateVerified:vcov.allVerified,verificationCoverage:vcov,catalogObservedAt:portfolio.catalogObservedAt,reviewObservedAt:portfolio.reviewObservedAt,coverage:portfolio.coverage,...(summary?{summary:true}:{}),hits};
 }
 
 export { buildPortfolio, searchPortfolio, verificationState, verificationCoverage, indexCapabilityObservations };
