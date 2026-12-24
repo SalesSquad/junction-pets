@@ -5,7 +5,7 @@ type TextQuestion = Exclude<Question, {kind:"box"}>;
 export type ShadowDiagnostic = {
   name:string;kind:TextQuestion["kind"];probabilities:Record<string,number>;
   unknownProbability:number;confidence:number;wouldAbstain:boolean;
-  abstentionReason:string|null;p?:number;choice?:string|null;score?:number|null;
+  abstentionReason:string|null;p?:number;choice?:string|null;score?:number|null;scoreConditionalOnAnswerable?:boolean;
 };
 export type ShadowReport = {
   backend:string;modelSha256:string;diagnostics:ShadowDiagnostic[];counts?:Record<string,number>;ms:number;error?:string;
@@ -26,8 +26,24 @@ function validDiagnostic(d:ShadowDiagnostic,q:TextQuestion){
   if(Math.abs(keys.reduce((s,k)=>s+d.probabilities[k]!,d.unknownProbability)-1)>1e-6)return false;
   if(Math.abs(Math.max(d.unknownProbability,...keys.map(k=>d.probabilities[k]!))-d.confidence)>1e-6)return false;
   if(q.kind==="yesno"&&(!prob(d.p)||Math.abs(d.p-d.probabilities.yes!)>1e-6))return false;
-  if(q.kind==="choice"&&d.choice!==null&&!keys.includes(d.choice??""))return false;
-  if(q.kind==="score"&&d.score!==null&&(!finite(d.score)||d.score<0||d.score>q.levels.length-1))return false;
+  // Python decode uses the first maximum over known keys followed by unknown.
+  // Never treat a claimed winner or an abstention flag as independently valid.
+  const values=[...keys.map(k=>d.probabilities[k]!),d.unknownProbability];
+  const max=Math.max(...values), winner=values.indexOf(max), unknown=winner===keys.length;
+  const tie=values.filter(p=>p===max).length>1;
+  if(unknown){if(!d.wouldAbstain||d.abstentionReason!=="unknown")return false;}
+  else if(tie){if(!d.wouldAbstain||d.abstentionReason!=="tie")return false;}
+  else if(d.abstentionReason!==(d.wouldAbstain?"low_confidence":null))return false;
+  if(q.kind==="choice"&&d.choice!==(unknown?null:keys[winner]))return false;
+  if(q.kind==="score"){
+    if(d.scoreConditionalOnAnswerable!==true)return false;
+    const mass=1-d.unknownProbability;
+    if(mass===0){if(d.score!==null)return false;}
+    else {
+      const expected=keys.reduce((sum,k,i)=>sum+i*d.probabilities[k]!,0)/mass;
+      if(!finite(d.score)||d.score<0||d.score>q.levels.length-1||Math.abs(d.score-expected)>1e-6)return false;
+    }
+  }
   return true;
 }
 export function localShadowClient(opts:{baseUrl:string;token:string;expectedModels:readonly string[];timeoutMs?:number;fetchImpl?:typeof fetch}){

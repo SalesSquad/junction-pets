@@ -1,0 +1,189 @@
+{
+  "schema": "butler.portfolio-local-shadow-qualification/v1",
+  "date": "2026-12-16",
+  "baseSha": "ef35917d8189cd005a52dbdf38651cbb1f08a5a1",
+  "testedSourceCommit": "aae2533c5981a94c0906a570f7c76a99ef9db4c5",
+  "testedBlobs": {
+    "gpu/portfolio_local_shadow.py": "62c6251942c36ef8f99c638c14b5527941ee2dc7",
+    "gpu/test_portfolio_local_shadow.py": "043cc98152d13b5a74f45c1247c59c6d9c1dafa0",
+    "gpu/portfolio_rag_advice.py": "6e2e502c7a300d689b5b0542e0b78448e46ae5b2",
+    "bench/replay_core_original.mjs": "7da9d51ef1dd588a506c6bc46226905138d772d2",
+    "bench/replay_core_original.py": "bf3a928c4c6b2b62fb20f3352edbd5880d94ad65",
+    "bench/replay_portfolio_local_shadow.py": "ef681b6772b8ea73e68aa90edd51b9a5e221c83a"
+  },
+  "recovery": {
+    "route": "Existing owner-private Nexus Artifact Bridge Google Drive source packets, actual sandbox readback. Original AXIOM-V2 model packet and base64 source packet recovered; one text rendering of typed_encoder.py failed Git identity and was discarded, base64 restored the correct bytes. Four additional task-private source/dataset/test transfer documents staged in existing Artifact Bridge folder, no new registry.",
+    "checkpointBytes": 736157,
+    "modelBlob": "7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4",
+    "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+    "typedEncoderBlob": "bccd40a5f53658076e9aecfdad8da89f935fa8f3",
+    "typedShadowBlob": "4a7bed97cbbeb4de631d9f288b744730439349c9",
+    "parameters": 137888
+  },
+  "execution": {
+    "environment": "Linux Chat sandbox",
+    "python": "3.13.5",
+    "node": "22.16.0",
+    "normal": {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v test_portfolio_local_shadow.LocalShadowTests test_portfolio_rag_advice test_portfolio_decision_verifier test_portfolio_v4",
+      "passed": 35,
+      "failed": 0,
+      "logSha256": "9ed4023be9d592647d6a9edd6747692139f06f96368c1d5382bb7323435c09f6"
+    },
+    "optimized": {
+      "command": "same with python -O",
+      "passed": 35,
+      "failed": 0,
+      "logSha256": "e6491ca23e93dc3c0276641f2163ae7be2972d59ad8f6c852e26b32652008ebf"
+    },
+    "nodeTests": {
+      "command": "node --experimental-strip-types --test test/localShadow.test.mjs bench/test_core_candidate.mjs",
+      "passed": 12,
+      "failed": 0,
+      "logSha256": "9dcfce704d35bb0c6e0d88943b4f21272fe2ff9272bbe199bfd8ce3c698bb11a"
+    },
+    "negativeControl": "Initial incumbent run 26 passed and one missing package.json error; exact package.json was recovered and complete run passed. No source test was removed."
+  },
+  "originalEncoderReplay": {
+    "command": "node bench/replay_core_original.mjs | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python bench/replay_core_original.py",
+    "datasetSha256": "6917d075dcc38bc67a489a9e5b31f3d80d3115342251a19de0e510d8b4aca373",
+    "syntheticFixtureBlob": "0fd54a5b508891e4b558007eee270b669bef4715",
+    "reportSha256": "eb50f957e6b473d2fbd7d08dbd045e8ba83a6919ac3586e1fa8fb5777516619a",
+    "cases": 148,
+    "logitsCompared": 592,
+    "argmaxMismatches": 0,
+    "maxLogitDelta": 0.0000010770878704491338,
+    "results": {
+      "dev": {
+        "cases": 30,
+        "correct": 9,
+        "withheld": 30,
+        "rawKnownErrorsOnUnknownConflict": 1,
+        "p50Ms": 1.310374500008038,
+        "p95Ms": 2.4046350500839226,
+        "byClass": {
+          "supported": [
+            0,
+            12
+          ],
+          "refuted": [
+            3,
+            6
+          ],
+          "conflict": [
+            0,
+            6
+          ],
+          "unknown": [
+            6,
+            6
+          ]
+        }
+      },
+      "test": {
+        "cases": 70,
+        "correct": 22,
+        "withheld": 70,
+        "rawKnownErrorsOnUnknownConflict": 6,
+        "p50Ms": 1.3883469998745568,
+        "p95Ms": 1.9820280500880467,
+        "byClass": {
+          "supported": [
+            0,
+            23
+          ],
+          "refuted": [
+            7,
+            16
+          ],
+          "conflict": [
+            0,
+            14
+          ],
+          "unknown": [
+            15,
+            17
+          ]
+        }
+      },
+      "freshSynthetic": {
+        "cases": 48,
+        "correct": 7,
+        "withheld": 48,
+        "rawKnownErrorsOnUnknownConflict": 9,
+        "p50Ms": 1.3380259999848931,
+        "p95Ms": 1.689565050105557,
+        "byClass": {
+          "supported": [
+            0,
+            12
+          ],
+          "refuted": [
+            3,
+            12
+          ],
+          "conflict": [
+            0,
+            12
+          ],
+          "unknown": [
+            4,
+            12
+          ]
+        }
+      }
+    },
+    "allWithheld": true,
+    "falseAccepted": 0,
+    "limitations": "Actual original Python encoder versus previous JS scorer, not Rust parity. All rows previously exposed, no independent gold. Timing includes score_batch only, excludes model loading and request transport."
+  },
+  "crossProject": {
+    "sourcePins": [
+      {
+        "repository": "SalesSquad/factory",
+        "revision": "9dea2026e95630ee56fe09a8ef1a002c265fbc00",
+        "blob": "c69dc1a71383d607d54df04d6eeb158ec0f437cb",
+        "sha256": "d5fb89c78f9eb61d765fe97bb86072c7e966c7977b59763f319b119640ca1090"
+      },
+      {
+        "repository": "SalesSquad/Taimi-native",
+        "revision": "82cb96e93f363353b0a08867eb6f224b84f6d954",
+        "blob": "1d1014aa2b35dd8bdbeeee711400ab805b80a902",
+        "sha256": "532ad755995788b97ec85fe773ece83f040588aad6eae60110b94ec1c3ba1ca2"
+      }
+    ],
+    "phases": [
+      "before",
+      "during",
+      "after"
+    ],
+    "uniqueClaims": 5,
+    "claimPhaseEvaluations": 15,
+    "exactOwnerMatched": 15,
+    "actualModelPredictions": 9,
+    "modelMatchedKnownExact": 0,
+    "modelUnknown": 9,
+    "sourceHeldWithoutInference": 6,
+    "modelBatches": 9,
+    "withheld": 15,
+    "accepted": 0,
+    "reportSha256": "5683a088a8663817d5a7eba75415b9e0eebe747582df4d3269698c1f12750c0f",
+    "phaseReceiptSha256": [
+      "6b4d7ca04ef7a4c6a17a6571f439944da1cb675640ec30d24b08e819cae70c41",
+      "6a1d250cbee292eab2d69a6e8f559b513c299d8ec31cc08f1cc75fb115e129cd",
+      "5e466cb0f5047cc71c71364e9c111fe2e7e14f5c31b9856079b13d3e3386b96a"
+    ],
+    "limitations": "Historical exact source bytes freshly read back, synthetic navigation and work envelope. Three phases reuse same five claims. No actual current Knowledge OS query, real Work authorization or independent semantic labels."
+  },
+  "decision": "Default deterministic exact source advice remains unchanged. Explicit local shadow only, uses the existing pinned encoder on exact citations, groups equal source and citation sets, feeds recipient verifier with no reviewed calibration, never promotes. Source-unknown/conflict/stale/unsupported claims never score; failed model cannot change original verdict. This is diagnostic plumbing, not a trained quality improvement. Python bridge reuses existing Python owner, no new service.",
+  "remaining": [
+    "E5 model/tokenizer and independent rights-approved semantic corpus not recovered. Scratch/Transfer checkpoints not newly executed in original Python in this turn.",
+    "Conductor UpCloud plugin not available in current discovery, existing blocked operator invocation not retried. Actual new runs used the sandbox and restored original assets.",
+    "Full repo suite, live Agents/Knowledge OS/Goldfish/Vaisto/Cortex/Factory/Taimi deployment and Rust model numerical parity not qualified. Keep #445 draft; #418 untouched."
+  ],
+  "paidCalls": 0,
+  "trainingAdmitted": false,
+  "independentGoldCount": 0,
+  "productionEligible": false,
+  "activation": false
+}

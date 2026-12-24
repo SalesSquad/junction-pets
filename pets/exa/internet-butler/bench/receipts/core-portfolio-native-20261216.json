@@ -1,0 +1,144 @@
+{
+  "schema": "butler.core-portfolio-native-receipt/v1",
+  "date": "2026-12-16",
+  "baseSha": "ff668a09799104a2436d632c58485ce3fbe98fa9",
+  "testedSourceCommit": "9b25a2184c657ed84331b2f0485cfa399b8f3f53",
+  "testedBlobs": {
+    "core_native_head.rs": "ca41ac6985df207c71d905baf09677d24bfa3045",
+    "core_native_replay.py": "9ab47c385a6f1d9dcc0a19d35ba5f6a1a10ef37a",
+    "test_core_native_replay.py": "b239b0c7e7ce3f881343b4252d42d5e41680fbf0",
+    "core_exact_route_eval.py": "7ee11ddcb92a2f4646567883318cb400b0917e2b",
+    "core_e5_experiment.py": "8e8731c012e87d0dbf6a913d3bdd5b860377b5a6",
+    "test_core_e5_experiment.py": "d1ca2ebdbb12906f95d7ce346ddaf381342a1293"
+  },
+  "rustRecovery": {
+    "source": "Agents 83474e3531d10567b836121408d5fb1c00de4247, skills/nexus-artifact-bridge/references/portable-rust-1.100.1.json",
+    "descriptorBlob": "59a6c112a6dc7689f849bfc855e8db3a8c40ed34",
+    "transport": "existing Nexus Artifact Bridge Google Drive mounted files; exact file IDs found via folder pagination; materialized and independently verified",
+    "nativeArchiveSha256": "95f28ed580d4aa686625eb5813276f71e1c2f32e1a1a449c11f3dcb51260495b",
+    "wasmStdSha256": "8021de8ffd8f11cd1f745fc9ea3cb3f48f6f4de453684aea7fd6e6d75c37a1f1",
+    "bytes": 158134460,
+    "officialComponentHashesVerified": 5,
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "host": "x86_64-unknown-linux-gnu",
+    "installation": "task-private prefix; no network; used descriptor-pinned official component installers directly; full existing Nexus launcher not executed"
+  },
+  "native": {
+    "command": "rustc --edition 2024 -D warnings --test core_native_head.rs",
+    "passed": 9,
+    "failed": 0,
+    "sourceSha256": "2eeeb5f7dfb824a375de4564c9f1fa0b11f9e019f3d0aeea7e295f24a06bf170",
+    "binarySha256": "32d371a295f92d136f40a44189917bfced10f517615817d2c84468dd2fd7b2c9",
+    "wasmSha256": "b10f1a6dd3f7fe26c5766719daec2d8f8237cd81608fa10b7686aad829841fac",
+    "wasmCompile": true,
+    "wasmExecuted": false,
+    "notes": "WASM compilation alone does not establish a working stdio host adapter. Narrow offline linear-head experiment; generic AXIOM two-layer DenseHead inspected, not replaced."
+  },
+  "parity": {
+    "environment": "Chat Linux sandbox",
+    "tests": {
+      "normal": 12,
+      "optimized": 12,
+      "failed": 0
+    },
+    "normalLogSha256": "130682a548093fa321afa2344be649d8a4dab0662ec3b5536634e5ae31babcca",
+    "optimizedLogSha256": "5de0dd457d3fc66c06b7a863f87dc199df1ac7ff239cbde308c2b0600e8a53b9",
+    "randomized": {
+      "thresholds": [
+        0.5,
+        0.7
+      ],
+      "casesPerThreshold": 512,
+      "spanScoresPerThreshold": 2044,
+      "probabilityComparisons": 12264,
+      "maxAbsDelta": 4.551914400963142e-15,
+      "verdictMismatches": 0
+    },
+    "trainedArtificialVectorControl": {
+      "train": 48,
+      "dev": 24,
+      "test": 32,
+      "testCorrect": 32,
+      "exactRouteControls": 5,
+      "spanScores": 40,
+      "allWithheld": true
+    },
+    "limitations": "Same random feature groups at both thresholds and repeated under optimized Python. Counts not independent text cases. Numerical parity with the existing Python logistic head only. Full E5 CLI fit/test not run."
+  },
+  "exactRoute": {
+    "datasetSha256": "6917d075dcc38bc67a489a9e5b31f3d80d3115342251a19de0e510d8b4aca373",
+    "datasetGitBlob": "8b860c7e80e4ae026e8c8bc9cc43aa9b27a6eee5",
+    "projectionSha256": "fdaa23ee7b8a31d259159954e46e84bef64c8710dc9d235392882cd506ddac2a",
+    "projectionBytes": 5698,
+    "projectionDigestIndependentlyMatched": true,
+    "ownerBlobs": {
+      "portfolio_grounding": "7d92acaa51f51bbe7045e6b6d88c3c9a6199b5b6",
+      "portfolio_json_evidence": "54ceca670a0c59cdd07f2a5d62ae76058ac03a0d"
+    },
+    "execution": "GitHub exact dataset blob -> independently SHA-256 verified compact projection -> locally reconstructed original owner modules (exact Git blob pins) -> Rust replay; no original source bytes requalified",
+    "trainReserved": {
+      "cases": 125,
+      "correct": 125
+    },
+    "dev": {
+      "cases": 30,
+      "correct": 30
+    },
+    "test": {
+      "cases": 70,
+      "correct": 70,
+      "byClass": {
+        "supported": [
+          23,
+          23
+        ],
+        "refuted": [
+          16,
+          16
+        ],
+        "conflict": [
+          14,
+          14
+        ],
+        "unknown": [
+          17,
+          17
+        ]
+      }
+    },
+    "pairs": 45,
+    "total": 225,
+    "semanticCalls": 0,
+    "typedControls": 8,
+    "allWithheld": 225,
+    "accepted": 0,
+    "rawKnownErrorsOnUnknownConflict": 0,
+    "localReportSha256": "fe8f72d116eabe852855d5015a3ce75d5b8a0fcfe751ffd621660d67cd25dc57",
+    "priorExposedBaseline": {
+      "nano": [
+        22,
+        70
+      ],
+      "scratch": [
+        17,
+        70
+      ]
+    },
+    "limitations": "Previously exposed exact scalar fixture; 90 observed source cases and 135 constructed counterfactuals in original dataset; this run only verifies the projection, not original repo source bytes. Typed source-owner input differs from language-model input. System comparison, not improved trained model or semantic generalization. Conflict mapped from existing owner's unknown/conflicting_observations for diagnostic scoring only."
+  },
+  "gates": {
+    "productionEligible": false,
+    "activation": false,
+    "trainingAdmitted": false,
+    "independentGoldCount": 0,
+    "paidCalls": 0
+  },
+  "remaining": [
+    "Actual E5 encoder files and ONNX dependencies not recovered; no real E5 semantic evaluation or head fit on text embeddings.",
+    "Direct Conductor UpCloud connector absent from live tool inventory; no new cloud job or Mac workload. Existing operator denial was not retried.",
+    "Vaisto, Warpfield, Cortex, Factory Core AI, Taimi and shared knowledge integrations remain owner references, not new live integrations.",
+    "Original PR #418 untouched; no full repo or WASM runtime qualification; #445 stays draft."
+  ],
+  "decision": "Keep exact-source ownership and all refusal boundaries; route the deterministic task without a neural model. Preserve E5 as separate research arm. No new model registry or service."
+}

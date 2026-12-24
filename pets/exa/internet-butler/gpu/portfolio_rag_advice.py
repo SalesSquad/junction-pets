@@ -202,12 +202,18 @@ def checked_packet(raw, digest, snapshot, task, pins):
 def rag_advice(context, task, supplement, expected_supplement_sha256,
                expected_snapshot, source_pins, documents, bindings, claims, *,
                model_path=None, model_sha256=None, decision_proposals=None,
-               decision_model_sha256=None, reviewed_calibration=None):
+               decision_model_sha256=None, reviewed_calibration=None,
+               shadow_model_path=None, shadow_model_sha256=None):
     """Advisory replay from caller-approved scope, source bytes and schema mapping.
 
     Packet metadata supplies navigation only; independent source pins and Git
     blob verification are required before converting exact scalar spans.
     """
+    require((shadow_model_path is None)==(shadow_model_sha256 is None), "explicit shadow model path and digest required")
+    if shadow_model_path is not None:
+        require(exact_digest(shadow_model_sha256) and decision_proposals is None and
+                decision_model_sha256 is None and reviewed_calibration is None,
+                "local shadow cannot inherit external proposals or calibration")
     require(isinstance(task, dict) and set(task)=={"projectId","repository","sourceSha","workId","ledgerSha"}
             and match(ID,task["projectId"]) and match(ID,task["workId"]) and
             match(REPO,task["repository"]) and exact_digest(task["sourceSha"],(40,)) and
@@ -338,7 +344,16 @@ def rag_advice(context, task, supplement, expected_supplement_sha256,
     # A ranking score is not a calibrated decision probability. Only explicit
     # independently pinned model proposals may enter the recipient verifier.
     # Preserve unresolved required bindings when reconstructing evidence.
-    if decision_proposals is not None or decision_model_sha256 is not None or reviewed_calibration is not None:
+    if shadow_model_path is not None:
+        from portfolio_local_shadow import local_proposals
+        from portfolio_decision_verifier import verify_work
+        proposals, result["localDecisionShadow"] = local_proposals(
+            context, claims, result, scoped_documents, shadow_model_path, shadow_model_sha256)
+        result["decisionVerification"] = verify_work(
+            context, scoped_documents, fields, claims, proposals,
+            model_sha=shadow_model_sha256, reviewed_calibration=None,
+            unresolved_scopes=unresolved)
+    elif decision_proposals is not None or decision_model_sha256 is not None or reviewed_calibration is not None:
         require(decision_proposals is not None and exact_digest(decision_model_sha256),
                 "explicit decision proposal list and model digest required")
         from portfolio_decision_verifier import verify_work
