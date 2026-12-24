@@ -2,7 +2,7 @@
 // Owner-local input only; no network, persistence, provider calls or grants.
 import {parseArgs} from "node:util";
 import {buildPortfolio,searchPortfolio} from "../src/memory/portfolio.mjs";
-import {portfolioSearchRank} from "../src/memory/ranking.ts";
+import {portfolioAnswers} from "../src/memory/portfolioAnswers.ts";
 import {createPortfolioRuntime,readPinned,portfolioGenerationDiagnostic} from "../src/memory/portfolio-runtime.mjs";
 const MAX_REQUEST=8192;
 let checkGeneration=false;
@@ -45,7 +45,7 @@ try{
  }else{
   if(v.stdio||checkGeneration)throw Error("stdio and generation check require --notes-root");
   const p=buildPortfolio(readPinned(v.registry,v["registry-blob"]),readPinned(v.catalog,v["catalog-blob"]),readPinned(v.reviews,v["reviews-blob"]));
-  const result=searchPortfolio(p,input,portfolioSearchRank);
+  const result=searchPortfolio(p,input,portfolioAnswers);
   console.log(JSON.stringify({...result,sourceBlobs:{registry:v["registry-blob"],catalog:v["catalog-blob"],reviews:v["reviews-blob"]}},null,2));
  }
 }catch(error){const diagnostic=portfolioGenerationDiagnostic(error);if(checkGeneration&&diagnostic){console.log(JSON.stringify(diagnostic,null,2));process.exitCode=2;}else{console.error("Portfolio lookup refused:",diagnostic?JSON.stringify(diagnostic):error.message);process.exitCode=1;}}

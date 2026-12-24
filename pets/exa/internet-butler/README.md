@@ -319,7 +319,14 @@ Evaluations: `bench/eval_*.mjs` and the `bench/*.md` reports.
 
 ## Owner-local portfolio discovery
 
-Use an already-authorized Knowledge OS checkout. `node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --query "rollback buffer"` loads its current published pinned registry, capability catalog and review observations. For agents, `--notes-root /approved/KnowledgeOS --stdio` accepts bounded JSONL queries on stdin and returns JSONL results on stdout; use `{"repo":"SalesSquad/loom"}` or `{"query":"rollback buffer","limit":8}`. Each request reads the current owner pointer and refuses incomplete or mismatched pins. No external calls, access grants, web endpoint, model promotion or live-current proof. See the [consolidation checkpoint](docs/CHECKPOINT.md) for precise evidence and source-owner refresh contract.
+Ask "do we already have this?" in English or Finnish: `butler --query "tests on the Mac fleet" --summary` on the conductor, or `node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --query "rollback buffer"` with an already-authorized Knowledge OS checkout. The answer comes first in the output:
+
+- `matched: true` and `answers`: rows that cover enough of the question, best first. A row has the capability `id`, `repo`, manifest `path`, declared `text`, `evidence` (runtime level E0–E3 and the last run of its own check, or null), `score` and the question's words that it does not say (`missing`). `kind` is `source` for a file such as a skill and `repository` for a repository without a declaration.
+- `matched: false` and `nearest`: no row covers the question. The nearest rows are for reading, not a hit. `hits` is empty.
+
+A yes means that a row says most of the words, not that the capability does exactly what was asked: read `text` and `missing`. A no is about words too, so ask once more in other words before you build. `hits` lists the matching repositories for callers that need them. Matching is by words with a Finnish glossary in `src/memory/portfolioAnswers.ts`; add a word there when a Finnish question fails.
+
+The command loads the current published pinned registry, capability catalog and review observations. For agents, `--notes-root /approved/KnowledgeOS --stdio` accepts bounded JSONL queries on stdin and returns JSONL results on stdout; use `{"repo":"SalesSquad/loom"}` or `{"query":"rollback buffer","limit":8}`. Each request reads the current owner pointer and refuses incomplete or mismatched pins. No external calls, access grants, web endpoint, model promotion or live-current proof. See the [consolidation checkpoint](docs/CHECKPOINT.md) for precise evidence and source-owner refresh contract.
 
 ### Operational generation preflight
 

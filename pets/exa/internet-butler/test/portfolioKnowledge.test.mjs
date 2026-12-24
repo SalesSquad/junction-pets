@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {buildPortfolio,searchPortfolio} from "../src/memory/portfolio.mjs";
-import {lexicalRank,portfolioEvidenceRank} from "../src/memory/ranking.ts";
+import {lexicalRank} from "../src/memory/ranking.ts";
+import {portfolioAnswers} from "../src/memory/portfolioAnswers.ts";
 const sha="a".repeat(40),other="b".repeat(40);
 function fixture(){
  const reg={schema_version:1,projects:[{id:"kernel",name:"Kernel",summary:"Rust solver"},{id:"archive",name:"Archive"}],github_inventory:[{name:"SalesSquad/Solver",provider_repository_id:"1",project_id:"kernel",archived:false,default_branch:"main"},{name:"SalesSquad/Old",provider_repository_id:"2",project_id:"archive",archived:true,default_branch:"main"}]};
@@ -18,7 +19,7 @@ test("declared manifest text is indexed: a term living only in declared_texts is
  assert.equal(p.records[0].sources[0].declaredTexts.length,1);
  assert.equal(searchPortfolio(p,{query:"Säde"},lexicalRank).hits[0].repo,"SalesSquad/Solver");
  assert.equal(searchPortfolio(p,{query:"valon"},lexicalRank).hits[0].repo,"SalesSquad/Solver");
- assert.equal(searchPortfolio(p,{query:"Säde"},portfolioEvidenceRank).hits[0].repo,"SalesSquad/Solver");
+ assert.equal(searchPortfolio(p,{query:"Säde"},portfolioAnswers).hits[0].repo,"SalesSquad/Solver");
  const h=searchPortfolio(p,{query:"Säde"},lexicalRank).hits[0];
  assert.equal(h.matchingSourceCount,1);
  assert.equal(h.sources[0].declaredTexts[0].includes("Säde"),true);
@@ -158,28 +159,13 @@ test("portfolio field ranking prefers exact owner and actual capability evidence
  a[0].github_inventory.push({name:"SalesSquad/Noise",provider_repository_id:"3",project_id:"other",archived:false,default_branch:"main"});
  a[1].repositories.push({repo:"SalesSquad/Noise",id:3,default_branch:"main",archived:false,head:other,tree_sha:other,source_refs:[{path:"README.md",blob_sha:other}]});
  const p=buildPortfolio(...a);
- assert.equal(searchPortfolio(p,{query:"Solver"},portfolioEvidenceRank).hits[0].repo,"SalesSquad/Solver");
- assert.equal(searchPortfolio(p,{query:"exact geometry"},portfolioEvidenceRank).hits[0].repo,"SalesSquad/Solver");
- assert.equal(searchPortfolio(p,{query:"nonexistentxyz"},portfolioEvidenceRank).hits.length,0);
- assert.equal(searchPortfolio(p,{query:"quantum"},portfolioEvidenceRank).hits.length,0);
- assert.equal(searchPortfolio(p,{query:"quantum",includeCandidates:true},portfolioEvidenceRank).hits[0].reviews[0].disposition,"candidate_only");
- assert.equal(searchPortfolio(p,{repo:"SalesSquad/Noise",query:"solver"},portfolioEvidenceRank).hits[0].matchingSourceCount,0);
+ assert.equal(searchPortfolio(p,{query:"Solver"},portfolioAnswers).hits[0].repo,"SalesSquad/Solver");
+ assert.equal(searchPortfolio(p,{query:"exact geometry"},portfolioAnswers).hits[0].repo,"SalesSquad/Solver");
+ assert.equal(searchPortfolio(p,{query:"nonexistentxyz"},portfolioAnswers).hits.length,0);
+ assert.equal(searchPortfolio(p,{query:"quantum"},portfolioAnswers).hits.length,0);
+ assert.equal(searchPortfolio(p,{query:"quantum",includeCandidates:true},portfolioAnswers).hits[0].reviews[0].disposition,"candidate_only");
+ assert.equal(searchPortfolio(p,{repo:"SalesSquad/Noise",query:"solver"},portfolioAnswers).hits[0].matchingSourceCount,0);
 });
-test("portfolio ranker preserves pointer rank behavior and candidate scope",()=>{
- const docs=[{id:"1",text:"solver geometry"},{id:"2",text:"geometry geometry"}];
- assert.deepEqual(portfolioEvidenceRank("geometry",docs),lexicalRank("geometry",docs));
- assert.deepEqual(portfolioEvidenceRank("unseen",docs),[]);
-});
-
-test("repository identity does not collapse punctuation or single-character name parts",()=>{
- const docs=[
-  {id:"1",text:"a solver repeated solver",portfolioFields:{repoAliases:["A-Solver"],projectAliases:[],declared:[],metadata:"a solver repeated solver",evidence:""}},
-  {id:"2",text:"solver",portfolioFields:{repoAliases:["Solver"],projectAliases:[],declared:[],metadata:"solver",evidence:""}}
- ];
- assert.equal(portfolioEvidenceRank("solver",docs)[0],"2");
- assert.equal(portfolioEvidenceRank("A-Solver",docs)[0],"1");
-});
-
 test("legacy custom portfolio rank receives the exact original id/text shape",()=>{
  const p=buildPortfolio(...fixture());
  let calls=0;
