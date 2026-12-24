@@ -1,5 +1,12 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
+## 24 December: Change-feed uncertainty and bounded coverage
+
+Existing Then·Now·Next and Radar distinct source paths are preserved. [Federal Register API documentation](https://www.federalregister.gov/developers/documentation/api/v1) labels the online XML/feed informational, not the official legal edition, and paginated; never interpret an absent/failed bounded source as no legal change. Existing US/UK change provider clients now refuse non-2xx and malformed feed input; EU CELLAR already refuses malformed metadata. Do not equate historical text/provider update with current legal effect. UI and portable packet explicitly distinguish unavailable/unverified vs bounded checked, including legacy result without coverage metadata. No new provider, crawler, API key, model, scheduler, official-law assertion or advice.
+
+Exact current baseline `02089e9835ad934fc4980d5051730dc22f2b4aa0`: CI03 `bf7c046dc347cf0a` expected-red 2/2 (old missing coverage/accepted HTML or HTTP error). Candidate CI03 `dea0fc280064f5e5` 23/23 initial tests plus live US/UK bounded sources (2/5 matching rows); independent CI02 `623499c14f3eb25c` 27/27 but offline package cache ENOTCACHED, recovered locked normal npm ci and typecheck `387dc0d74e11ded2` terminal0 27/27; separate production bundle `cbfbe5cbaac9b77a` terminal0. Same source + source-scoped patch, no paid API or judge run. Native source landing and actual deployed hosted browser/receiving readback remain distinct. The official law source remains owner-pinned and review-required.
+
+
 ## 20 December: Sovereign Monitor & Signal V4
 
 See [model and Exa capability audit, monitor workflow and Factory contract](SOVEREIGN-MONITOR-SIGNAL-V4.md). Executable candidate `3b1d73112e33a6fe099a9662bf412c9b2eebbd69` / tree `1cc999fc8b92a35aeec0ec98fd1cecd00b7b45a0` tested from `6ea0dd18bb841ccef1f838a66f17dcfe4d79523e`; concurrent #469 catalog-only main change `acac37b0a5972858a0863795bdcedb5fc91be538` preserved; no overlapping files. Reuse private research DB, V3 snapshot/delta and Factory Signal IR at `1cea98606f1d539ef4a374c81c114c7089240cfa`. One explicit owner-scheduler tick, baseline, immutable CAS receipts, replay, same-scope rule binding, dedup and source-bound advisory signal.create drafts with stable proposed IDs. No scheduler, network delivery, editor grant, hosted receiver, production action or model promotion. Legacy provider receipt condition unchanged.

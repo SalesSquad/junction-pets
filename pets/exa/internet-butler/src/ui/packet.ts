@@ -48,6 +48,7 @@ ${moment("What the law said then", r.then, r.evidence.quote)}
 ${moment("What the law says now", r.now)}
 <p class="${r.changed ? "warn" : "ok"}">${r.changed ? `Changed since ${esc(r.eventDate)}: use the amount for the event date, not today's.` : `Unchanged since ${esc(r.eventDate)}.`}</p>
 <p class="meta">${esc(agree)}</p>
+<p class="warn">${r.changeCoverage === "bounded_checked" ? "Change source checked only within its bounded feed; not proof of no other changes." : "Change feed unavailable or unverified; changes could not be established."}</p>
 ${i.verdict ? `<h2>Approximate time comparison</h2><p class="warn">${esc(i.verdict.text)}${i.lastDay ? ` Calendar estimate using the displayed date: <b>${esc(i.lastDay)}</b>. This is not a verified legal deadline.` : ""}</p>` : ""}
 ${i.steps?.length ? `<h2>Where to send it and what to know</h2><ul>${i.steps.map((s) => `<li><b>${esc(s.need)}</b>: ${link(s.url, s.title)}${s.published ? ` <span class="meta">(${esc(s.published)})</span>` : ""}<br><span class="meta">“${esc(s.quote.slice(0, 260))}”</span></li>`).join("")}</ul>` : ""}
 ${i.letter ? `<h2>The claim, ready to send</h2><pre>${esc(i.letter)}</pre>` : ""}

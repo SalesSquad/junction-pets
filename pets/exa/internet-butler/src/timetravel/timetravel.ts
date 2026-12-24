@@ -619,13 +619,19 @@ export interface Change { effective: string; title: string; url: string; upcomin
 export async function amendmentsAfter(ref: OfficialRef, after: string, today: string, f: RawFetch = fetch): Promise<Change[]> {
   if (ref.source === "ecfr") {
     const url = `https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=${ref.title}&conditions%5Bcfr%5D%5Bpart%5D=${ref.part}&conditions%5Btype%5D%5B%5D=RULE&per_page=20&order=newest&fields%5B%5D=title&fields%5B%5D=effective_on&fields%5B%5D=html_url`;
-    const d = (await (await f(url, { headers: UA })).json()) as { results?: Array<{ title: string; effective_on?: string; html_url: string }> };
-    return (d.results ?? []).filter((x) => x.effective_on && x.effective_on > after).map((x) => ({ effective: x.effective_on!, title: x.title, url: x.html_url, upcoming: x.effective_on! > today }));
+    const response = await f(url, { headers: UA, signal: AbortSignal.timeout(15000), redirect: "error" });
+    if (!response.ok) throw Error("Federal Register change feed unavailable");
+    const d = await response.json() as { results?: Array<{ title: string; effective_on?: string; html_url: string }> };
+    if (!Array.isArray(d?.results)) throw Error("Federal Register change feed malformed");
+    return d.results.filter((x) => x.effective_on && x.effective_on > after).map((x) => ({ effective: x.effective_on!, title: x.title, url: x.html_url, upcoming: x.effective_on! > today }));
   }
   if (ref.source === "ukleg") {
     const [type, year, number, ...rest] = ref.path.split("/");
     const provision = rest.length >= 2 ? `${({ section: "s.", regulation: "reg.", article: "art.", schedule: "Sch.", paragraph: "para." } as Record<string, string>)[rest[0]!] ?? rest[0]} ${rest[1]}` : "";
-    const feed = await (await f(`https://www.legislation.gov.uk/changes/affected/${type}/${year}/${number}/data.feed?results-count=50&sort=affecting-year-number&order=descending`, { headers: UA })).text();
+    const response = await f(`https://www.legislation.gov.uk/changes/affected/${type}/${year}/${number}/data.feed?results-count=50&sort=affecting-year-number&order=descending`, { headers: UA, signal: AbortSignal.timeout(15000), redirect: "error" });
+    if (!response.ok) throw Error("UK effects feed unavailable");
+    const feed = await response.text();
+    if (!/<(?:atom:)?feed(?:\s|>)/.test(feed) || !/<\/(?:atom:)?feed>\s*$/.test(feed)) throw Error("UK effects feed malformed");
     const out: Change[] = [];
     for (const e of feed.split("<ukm:Effect ").slice(1)) {
       const attr = (n: string) => e.match(new RegExp(`${n}="([^"]*)"`))?.[1] ?? "";
@@ -679,6 +685,8 @@ export interface ThenNowNext {
   changed: boolean;
   changes: Change[];
   upcoming: Change[];
+  /** Successful bounded source observation, not comprehensive legal coverage. Missing on legacy receipts. */
+  changeCoverage?: "bounded_checked" | "unavailable";
   receipts: JudgmentReceipt[];
   /** quote: verbatim official text; focus: the clause that states the amount (the end of the quote). */
   evidence: { url: string; quote: string; focus?: string; asOf: string };
@@ -786,16 +794,23 @@ export async function thenNowNext(
   const now: Moment = { date: nowDate, url: nowC?.law.url ?? "", clause: nowC?.clause ?? "", amount: nowC ? amountOf(nowC.clause, want) : undefined, p: nowP };
   const changed = !!(then.amount && now.amount && (then.amount.value !== now.amount.value || then.amount.unit !== now.amount.unit)) || template(ownPart(chosen.clause)) !== template(ownPart(now.clause));
   let changes: Change[] = [];
+  let changeCoverage: ThenNowNext["changeCoverage"] = "unavailable";
   try {
     changes = await amendmentsAfter(chosen.ref, future ? nowDate : input.eventDate, today, f);
+    changeCoverage = "bounded_checked";
   } catch {
-    /* change feeds are best-effort */
+    /* Current pinned text remains separate. Do not equate failed change lookup with absence. */
   }
   const upcoming = changes.filter((c) => c.upcoming);
   const before = upcoming.filter((c) => c.effective <= input.eventDate);
+  const changeNote = changeCoverage === "unavailable"
+    ? " Change feed unavailable; future changes are unknown."
+    : before.length
+      ? ` ${before.length} change${before.length > 1 ? "s" : ""} listed in the bounded feed before that date (${before.map((c) => c.effective).join(", ")}); verify independently before acting.`
+      : " No change found in the bounded feed; this does not prove that none exists.";
   const note = future
-    ? `${input.eventDate} is in the future: this is the law as it stands on ${nowDate}.${before.length ? ` ${before.length} announced change${before.length > 1 ? "s take" : " takes"} effect before then (${before.map((c) => c.effective).join(", ")}); check the amount again on the day.` : " No announced change takes effect before then."}`
-    : undefined;
+    ? `${input.eventDate} is in the future: pinned text as of ${nowDate}.${changeNote} Check the official text again on the day.`
+    : changeCoverage === "unavailable" ? "Change feed unavailable; changes could not be verified." : undefined;
   return {
     question: input.question,
     eventDate: input.eventDate,
@@ -806,9 +821,11 @@ export async function thenNowNext(
     changed,
     changes: changes.filter((c) => !c.upcoming),
     upcoming,
+    changeCoverage,
     receipts,
     evidence: { url: chosen.law.url, quote: evidenceQuote(chosen.law.text, chosen.clause), focus: ownPart(chosen.clause), asOf: thenDate },
-    ...(future ? { future, note } : {}),
+    ...(future ? { future } : {}),
+    ...(note ? { note } : {}),
     ruledOut: pickThen.ruledOut,
     ...(computed ? { computed: computed.trim().replace(/^\(|\)$/g, "") } : {}),
     agreement: { agreed: pickThen.agreed, votes: pickThen.votes, abstained: pickThen.abstained, advisory: pickThen.advisory },

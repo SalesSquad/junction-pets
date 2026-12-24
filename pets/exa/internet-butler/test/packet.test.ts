@@ -15,3 +15,11 @@ test("claim packet: self-contained, escaped, no unsafe links", () => {
   assert.match(html, /Dear shop,\nplease refund\./);
   assert.match(html, /Signed on this device: <code>abc123<\/code>/);
 });
+
+test("claim packet separates unverified change coverage from a bounded checked source", () => {
+  const unknown=buildPacket({r, question:"q",generated:"2026-11-15T05:00:00Z"});
+  assert.match(unknown,/Change feed unavailable or unverified/);
+  const bounded=buildPacket({r:Object.assign({},r,{changeCoverage:"bounded_checked"}) as never,question:"q",generated:"2026-11-15T05:00:00Z"});
+  assert.match(bounded,/bounded feed; not proof of no other changes/);
+  assert.doesNotMatch(bounded,/Change feed unavailable or unverified/);
+});
