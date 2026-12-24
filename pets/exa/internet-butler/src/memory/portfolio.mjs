@@ -127,8 +127,8 @@ function buildPortfolio(reg,cap,review){
       const texts=s.declared_texts??[];
       check(Array.isArray(texts)&&texts.length<=4096&&texts.every(x=>str(x,1024)&&x.length>0),"invalid declared texts");
       sourcePointers++;declaredIds+=ids.length;
-      const levels=Object.entries(s.declared_evidence??{}).filter(([id,level])=>ids.includes(id)&&/^E[0-3]$/.test(level));
-      return {path:s.path,blob:s.blob_sha,revision:r.head,declaredIds:[...ids],declaredTexts:[...texts],...(levels.length?{declaredEvidence:Object.fromEntries(levels)}:{})};
+      const measured=Object.entries(s.declared_evidence??{}).filter(([id,e])=>ids.includes(id)&&/^E[0-3]$/.test(e?.level)).map(([id,e])=>[id,{level:e.level,measuredAt:observation(e.observed_at)}]);
+      return {path:s.path,blob:s.blob_sha,revision:r.head,declaredIds:[...ids],declaredTexts:[...texts],...(measured.length?{declaredEvidence:Object.fromEntries(measured)}:{})};
     });
     records.push({repositoryId:id,repo:r.repo,branch:r.default_branch,archived:r.archived,revision:r.head,tree:r.tree_sha,observedAt:observation(r.observed_at)??observation(cap.observed_at)??observation(review.observedDate),project:{id:p.id,name:p.name,summary:p.summary??"",mappingStatus:m.mapping_status??"unknown"},sources,reviews:byReview.get(id)??[]});
   }
@@ -168,7 +168,7 @@ function answerRows(records,reviewsFor){
       if(loose||!s.declaredIds.length&&!ROOT_GUIDE.test(s.path))rows.push({...at,kind:"source",id:null,path:s.path,shown:loose,names:[s.path],text:name+" "+loose});
       for(const id of s.declaredIds){
         const shown=s.declaredTexts.filter(t=>t.startsWith(id+": ")).map(t=>t.slice(id.length+2)).join(" ");
-        rows.push({...at,kind:"capability",id,path:s.path,shown,names:[id],text:name+" "+shown,level:s.declaredEvidence?.[id]});
+        rows.push({...at,kind:"capability",id,path:s.path,shown,names:[id],text:name+" "+shown,measured:s.declaredEvidence?.[id]});
       }
     }
     for(const y of reviewsFor(x))rows.push({...at,kind:"capability",id:y.capabilityId,path:y.path,shown:y.description,names:[y.capabilityId],text:name+" "+y.description});
@@ -179,8 +179,8 @@ function answerRows(records,reviewsFor){
 /** What is known to have run, or null. A declaration alone is not evidence. */
 function answerEvidence(row,record,observations){
   const {state,observedAt,sha:at,reason}=row.id===null?{state:"unobserved"}:observedCapability(record,row.id,observations);
-  if(state==="unobserved")return row.level?{level:row.level}:null;
-  return {...(row.level?{level:row.level}:{}),state,observedAt,sha:at,...(reason?{reason}:{})};
+  if(state==="unobserved")return row.measured??null;
+  return {...row.measured,state,observedAt,sha:at,...(reason?{reason}:{})};
 }
 
 // Reorder one shown source's declared IDs (and their declared texts, paired

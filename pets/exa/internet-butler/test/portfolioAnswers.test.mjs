@@ -36,7 +36,8 @@ function documents() {
       source_refs: [{path: "README.md", blob_sha: sha}, ...(Object.keys(repositories[name]).length ? [{path: MANIFEST, blob_sha: sha,
         declared_ids: Object.keys(repositories[name]),
         declared_texts: Object.entries(repositories[name]).map(([id, text]) => `${id}: ${text}`),
-        ...(name === "agents" ? {declared_evidence: {"agents.mac-dispatch": "E2"}} : {})}] : [])]}))},
+        ...(name === "agents" ? {declared_evidence: {"agents.mac-dispatch": {level: "E2", observed_at: "2026-12-24T01:16:04.550759Z"},
+          "agents.nowhere": {level: "E3", observed_at: null}}} : {})}] : [])]}))},
     {schema: "knowledge-os.repository-capability-review/v1", observedDate: "2026-12-24", rows: []},
   ];
 }
@@ -65,7 +66,8 @@ test("an answer is a capability with its repository, manifest, text, evidence an
   assert.deepEqual(row, {kind: "capability", id: "agents.mac-dispatch", repo: "SalesSquad/agents", path: MANIFEST,
     text: repositories.agents["agents.mac-dispatch"], missing: ["run"]});
   assert.ok(score > 0.5 && score <= 1);
-  assert.deepEqual([evidence.level, evidence.state, evidence.sha], ["E2", "verified", sha]);
+  assert.deepEqual([evidence.level, evidence.measuredAt, evidence.state, evidence.sha],
+    ["E2", "2026-12-24T01:16:04.550759Z", "verified", sha]);
   assert.equal(ask("mail router").answers[0].evidence, null, "no evidence is not a weak kind of evidence");
   // Consumers of the repository view keep it, with the matching repository first.
   assert.equal(r.hits[0].repo, "SalesSquad/agents");
