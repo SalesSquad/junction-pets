@@ -136,14 +136,16 @@ Every new commit on `main` or on a new branch is checked on Linux with the steps
 
 | Step | What it runs |
 | --- | --- |
-| `node` | `npm run validate`, `npm run plugins:check`, `npm test` (every JavaScript test outside the nested packages, company folders included) and `npm run build` |
+| `node` | `npm run validate`, `npm run plugins:check`, `npm test` (every JavaScript test file outside the nested packages that Node finds by its name, company folders included) and `npm run build` |
 | `nested` | `npm run test:nested`: the packages with their own lock file, Internet Butler first of all |
 | `python` | every `test_*.py` and `*_test.py`, one process per file: with `unittest`, as a script when the file has no test case, and with pytest for the Council. The packages come from [`requirements-tests.txt`](requirements-tests.txt) and [`services/council/requirements-dev.txt`](services/council/requirements-dev.txt) |
 | `rust` | `cargo test --manifest-path tools/rml1-sim/Cargo.toml` |
 
 **A green check says nothing about these parts:**
 
-- Company folders without a test of their own: `solutions/afterquery-break-the-agent`, `solutions/banker`, `solutions/meta-find-verify`, `solutions/rokoko-hand-force-lab`, `solutions/s-pankki-rahasaa-coach`.
+- `solutions/arduino-green-edge/active/tests/test_export.mjs`, because Node does not look for that name. By hand, in a full clone: `node --test solutions/arduino-green-edge/active/tests/test_export.mjs`. One of its six tests reads an old commit and fails in a shallow clone.
+- `solutions/afterquery-break-the-agent`: its check is started by hand, `python3 solutions/afterquery-break-the-agent/harbor/settlement-reconciliation/tests/local_regression.py`.
+- Company folders without a test of their own: `solutions/banker`, `solutions/meta-find-verify`, `solutions/rokoko-hand-force-lab`, `solutions/s-pankki-rahasaa-coach`.
 - `solutions/bahn-spreadguard-live`: its tests import the organiser's `spread` package, which is not in this repository.
 - `solutions/intel-physical-ai`, the Python part: it needs OpenCV, PyTorch and model files. Its JavaScript tests do run.
 - `solutions/astrazeneca-care-equity/ml`, which needs PyTorch, and `solutions/astrazeneca-care-equity/serve/tests/test_entrypoint.py`, which is red: it expects the vLLM image v0.29.0 that the recorded runs used, but dependency update #472 moved `serve/Dockerfile` in that folder to v0.35.0. Try that image before you change either side.
