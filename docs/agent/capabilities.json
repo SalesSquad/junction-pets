@@ -5,7 +5,7 @@
       "id": "junction-pets.butler-claim-citation-completeness",
       "summary": "Verify the Junction-owned Butler claim/citation projection against frozen source fixtures; no live search or standalone model promotion.",
       "module": "pets/exa/internet-butler/src/memory/researchReport.mjs",
-      "operation": "Local source check: node --experimental-strip-types --test pets/exa/internet-butler/test/claim-citation-completeness.test.mjs. Use only local synthetic fixtures or disposable state; not a production or deployment gate.",
+      "operation": "Uses only local synthetic fixtures or disposable state; not a production or deployment gate. Command: node --experimental-strip-types --test pets/exa/internet-butler/test/claim-citation-completeness.test.mjs.",
       "evidence": [
         "pets/exa/internet-butler/test/claim-citation-completeness.test.mjs"
       ],
@@ -16,7 +16,7 @@
       "id": "junction-pets.butler-evidence-withdrawal",
       "summary": "Verify bounded invalidation of dependent research claims when admitted evidence is withdrawn in the Junction-owned implementation.",
       "module": "pets/exa/internet-butler/src/research/evidenceWithdrawal.mjs",
-      "operation": "Local source check: node --experimental-strip-types --test pets/exa/internet-butler/test/evidenceWithdrawal.test.mjs. Use only local synthetic fixtures or disposable state; not a production or deployment gate.",
+      "operation": "Uses only local synthetic fixtures or disposable state; not a production or deployment gate. Command: node --experimental-strip-types --test pets/exa/internet-butler/test/evidenceWithdrawal.test.mjs.",
       "evidence": [
         "pets/exa/internet-butler/test/evidenceWithdrawal.test.mjs"
       ],
@@ -27,7 +27,7 @@
       "id": "junction-pets.butler-conflict-dossier",
       "summary": "Validate explicit ambiguity and conflict projection with local synthetic sources; no external retrieval or runtime dispatch.",
       "module": "pets/exa/internet-butler/relay/conflict-dossier.mjs",
-      "operation": "Local source check: node --experimental-strip-types --test pets/exa/internet-butler/test/conflictDossier.test.mjs. Use only local synthetic fixtures or disposable state; not a production or deployment gate.",
+      "operation": "Uses only local synthetic fixtures or disposable state; not a production or deployment gate. Command: node --experimental-strip-types --test pets/exa/internet-butler/test/conflictDossier.test.mjs.",
       "evidence": [
         "pets/exa/internet-butler/test/conflictDossier.test.mjs"
       ],
@@ -36,9 +36,9 @@
     },
     {
       "id": "junction-pets.butler-portfolio-search",
-      "summary": "Butler portfolio knowledge search over the SalesSquad capability catalog: advisory-only lookup by repository, project or free text. The search corpus covers repository/project metadata, source paths, declared capability IDs and, since 2026-12-17, the declared manifest text (declared_texts: summary/operation/scope), so names and terms that live only in manifest text are findable.",
+      "summary": "Search the SalesSquad capability catalog by repository, project or free text. It matches repository and project metadata, source paths, declared capability IDs and the declared summary, operation and scope texts. Advisory and read-only; it answers from one pinned catalog generation, not from live GitHub.",
       "module": "pets/exa/internet-butler/src/memory/portfolio.mjs",
-      "operation": "Owner-local CLI: butler --query <term> [--summary] (scripts/portfolio-knowledge.mjs against the pinned catalog generation). --summary returns the same hits with per-hit capability IDs aggregated once, source paths with declared ID/text counts, project summary text and hit counts, omitting the full declaredIds/declaredTexts lists and blob/revision/tree metadata; the full mode remains the default. Gate: node --test test/portfolioKnowledge.test.mjs in pets/exa/internet-butler.",
+      "operation": "Owner-local CLI: butler --query TERM [--summary], which runs scripts/portfolio-knowledge.mjs in pets/exa/internet-butler. --summary gives the same hits with each capability ID once and without the full declared texts and revision metadata; the full output is the default. Command: node --test pets/exa/internet-butler/test/portfolioKnowledge.test.mjs.",
       "evidence": [
         "pets/exa/internet-butler/test/portfolioKnowledge.test.mjs",
         "pets/exa/internet-butler/src/memory/portfolio.mjs"
@@ -50,7 +50,7 @@
       "id": "junction-pets.gemma-clause-judge",
       "summary": "On-device clause judge: Gemma 4 E2B (MLX 4-bit) + LoRA gemma4-e2b-choice picks the applicable tier among lettered options (FI/EN/DE). Qualified 2026-12-20 on MBP: 91.1% on a 90-item stratified independent-test subset; localhost Decisions API ~120 ms/answer. Gemma Terms of Use apply.",
       "module": "pets/exa/internet-butler/gemma/serve_mlx_decide.py",
-      "operation": "On the MBP install (~/gg-qual): gemma-judge-serve.sh [port] starts POST /v1/decisions + GET /health on 127.0.0.1. Eval: gemma/eval_mlx_choice.py --adapter adapters/gemma4-e2b-choice (artefact in iCloud Junction-2026/Models). Synthetic data only; judge output is a proposal, not a decision of record. Command: python3 -m pytest pets/exa/internet-butler/gemma/eval_mlx_choice.py.",
+      "operation": "Only on the MBP install (~/gg-qual): gemma-judge-serve.sh [port] starts POST /v1/decisions and GET /health on 127.0.0.1. gemma/eval_mlx_choice.py scores an adapter (command in its docstring); the adapter is in iCloud Junction-2026/Models. It needs Apple MLX and that adapter, so nothing here checks it on Linux. Synthetic data only; its output is a proposal, not a decision of record.",
       "evidence": [
         "pets/exa/internet-butler/gemma/TRAINING.md",
         "pets/exa/internet-butler/gemma/serve_mlx_decide.py",
@@ -63,7 +63,7 @@
       "id": "junction-pets.pet-voice",
       "summary": "34 companion characters speak and answer each other by voice in 18 locales (16 languages): Gemini TTS voices, per-character bibles, an explicit reply-language rule (measured language-keeping 91% -> 97%) and a heard-accuracy learning loop. Persona/language discipline source for the Taimi talking characters.",
       "module": "services/pet-voice/pet_voice.py",
-      "operation": "On the owner's MBP: python3 pet_voice.py status|say|talk|relay in services/pet-voice (needs the owner's Gemini key; quota ledger in ssvoice). Offline checks: python3 -m unittest services/pet-voice/test_pet_voice.py. Command: python3 -m pytest services/pet-voice/test_pet_voice.py.",
+      "operation": "On the owner's MBP: python3 pet_voice.py status|say|talk|relay in services/pet-voice (needs the owner's Gemini key; quota ledger in ssvoice). The offline checks need no key and no packages. Command: python3 -m unittest discover -s services/pet-voice.",
       "evidence": [
         "services/pet-voice/README.md",
         "services/pet-voice/voices.json",
