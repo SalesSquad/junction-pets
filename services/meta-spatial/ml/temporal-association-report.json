@@ -1,0 +1,192 @@
+{
+  "actionAuthorized": false,
+  "arms": {
+    "direct-mask-appearance": {
+      "calibration": {
+        "absenceFalseProposal": 0,
+        "abstainAbsent": 40,
+        "abstainPresent": 152,
+        "correctProposal": 0,
+        "precision": null,
+        "queries": 192,
+        "wrongProposal": 0
+      },
+      "holdout": {
+        "absenceFalseProposal": 0,
+        "abstainAbsent": 71,
+        "abstainPresent": 217,
+        "correctProposal": 0,
+        "precision": null,
+        "queries": 288,
+        "wrongProposal": 0
+      },
+      "margin": 0,
+      "threshold": 0.98
+    },
+    "learned-temporal": {
+      "calibration": {
+        "absenceFalseProposal": 0,
+        "abstainAbsent": 40,
+        "abstainPresent": 80,
+        "correctProposal": 72,
+        "precision": 1.0,
+        "queries": 192,
+        "wrongProposal": 0
+      },
+      "holdout": {
+        "absenceFalseProposal": 0,
+        "abstainAbsent": 71,
+        "abstainPresent": 216,
+        "correctProposal": 0,
+        "precision": 0.0,
+        "queries": 288,
+        "wrongProposal": 1
+      },
+      "margin": 0,
+      "threshold": 0.9
+    },
+    "motion-mask-appearance": {
+      "calibration": {
+        "absenceFalseProposal": 0,
+        "abstainAbsent": 40,
+        "abstainPresent": 76,
+        "correctProposal": 76,
+        "precision": 1.0,
+        "queries": 192,
+        "wrongProposal": 0
+      },
+      "holdout": {
+        "absenceFalseProposal": 2,
+        "abstainAbsent": 69,
+        "abstainPresent": 216,
+        "correctProposal": 0,
+        "precision": 0.0,
+        "queries": 288,
+        "wrongProposal": 3
+      },
+      "margin": 0.15,
+      "threshold": 0.84
+    },
+    "predicted-mask-appearance": {
+      "calibration": {
+        "absenceFalseProposal": 0,
+        "abstainAbsent": 40,
+        "abstainPresent": 76,
+        "correctProposal": 76,
+        "precision": 1.0,
+        "queries": 192,
+        "wrongProposal": 0
+      },
+      "holdout": {
+        "absenceFalseProposal": 1,
+        "abstainAbsent": 70,
+        "abstainPresent": 216,
+        "correctProposal": 0,
+        "precision": 0.0,
+        "queries": 288,
+        "wrongProposal": 2
+      },
+      "margin": 0.1,
+      "threshold": 0.84
+    }
+  },
+  "decision": "no-qualified-association-abstain",
+  "kind": "lens.synthetic-temporal-association-qualification",
+  "learnedSyntheticImprovement": false,
+  "model": {
+    "bias": -2.701635356331714,
+    "featureNames": [
+      "mask_iou",
+      "predicted_mask_iou",
+      "motion_agreement",
+      "area_agreement",
+      "appearance_agreement"
+    ],
+    "means": [
+      0.18800762856365663,
+      0.32399790676005213,
+      0.5159687358636083,
+      0.8502353904548029,
+      0.8860535223458789
+    ],
+    "scales": [
+      0.23046142803370867,
+      0.40384437392683625,
+      0.33207576898713886,
+      0.2524511389800948,
+      0.11045881079101974
+    ],
+    "weights": [
+      0.4804820548533931,
+      1.737107350493548,
+      1.334302450561401,
+      0.19029986030435592,
+      0.5454898613009543
+    ]
+  },
+  "nativeMlxQualified": false,
+  "physicalIdentityVerified": false,
+  "productionActivationAuthorized": false,
+  "schemaVersion": 1,
+  "splits": {
+    "calibration": {
+      "families": [
+        [
+          "crossing",
+          91901
+        ],
+        [
+          "accelerating",
+          91902
+        ]
+      ],
+      "queries": 192,
+      "sha256": "6264538070f612ed80b9f55f2d1fcf3b8a3bd2ff28124ed1c83871323934aaf5"
+    },
+    "holdout": {
+      "families": [
+        [
+          "reversal",
+          132701
+        ],
+        [
+          "occluded-reentry",
+          132702
+        ],
+        [
+          "fast-shift",
+          132703
+        ]
+      ],
+      "queries": 288,
+      "sha256": "0ab9a28eb583ae8a661379b5e919d4c3549365b2d4849fe35189a6934493b20d"
+    },
+    "train": {
+      "families": [
+        [
+          "linear",
+          11701
+        ],
+        [
+          "diagonal",
+          11702
+        ],
+        [
+          "slow-drift",
+          11703
+        ]
+      ],
+      "queries": 288,
+      "sha256": "9711ba01db5c54216e4be1e101fefcf530e50e96ab6e5dc3e139276a0f9f0de2"
+    }
+  },
+  "strongestCalibrationIncumbent": "motion-mask-appearance",
+  "syntheticIncumbentQualified": false,
+  "training": {
+    "epochs": 100,
+    "initialWeightSha256": "ba53bcfac77f9ba4bed8d7fa638956a8634043d93348f63ba21af0869952cbce",
+    "pairs": 804,
+    "seed": 41,
+    "trainedWeightSha256": "226ac737441cd954f0d6f77f9243984dad54e0a96cdcf84ebeaf5aaa2116d2b9"
+  }
+}

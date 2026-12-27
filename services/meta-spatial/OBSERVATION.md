@@ -158,3 +158,37 @@ pinned above — that checkpoint is not held, so L0 results carry their
 true model identity and are not fed into the SAM 3.1 bundle contract.
 Propose-only semantics are unchanged. See
 `server-inference/README.md`.
+
+## Separate owner-local MLX SAM 3.1 candidate
+
+The converted MLX candidate has its own exact model/source/checkpoint/version
+identity. It is not the official upstream worker and never crosses the public
+`meta.sam31.observation` JSON contract. The optional trusted host entrypoint
+`runLocalMlxSam31TaskObservation` in
+`services/nemotron-vl/task-observation.mjs` admits a bounded synthetic-scene
+benchmark directory with `receipt.json`, `frame-prefix.json`, and the declared
+PNG frames/masks. The receipt kind is `meta.sam31.mlx-benchmark`. It rechecks
+source and model pins, causal prefix, supplied file bytes, mask dimensions and
+binary pixel counts, exact bounding boxes, true crop digests, and qualification
+metrics. Prompt-union and session-local video track IDs are only hypotheses;
+empty masks make no track and oracle IoU is not confidence.
+
+It requires an independent trusted host `authorize(query)` lookup for the
+exact preserved receipt/prefix/frame digests and current capture/task scope,
+before and after interpretation. This callback must verify original producer
+execution for MODEL and never echo caller claims. Historical benchmark frames
+cannot be relabelled fresh. No public endpoint, remote binding, hosted fallback,
+permission grant, model download, camera capture or child/private data is added.
+The host supplies an explicitly admitted loopback transport; the original
+advisory interpreter, anti-replay gate, unchanged task controls and no-identity
+rule are reused. The returned receipt identifies the MLX candidate separately.
+
+```sh
+node --test services/meta-spatial/mlx-observation-receiver.test.mjs \
+  services/nemotron-vl/task-observation.test.mjs
+```
+
+This qualification reads real synthetic fixture PNG bytes and calls the existing
+advisory planner through an injected loopback HTTP transport; it is not native
+MLX or actual downstream model inference. Native benchmarking and actual current
+capture admission are separate requirements; there is no production activation.

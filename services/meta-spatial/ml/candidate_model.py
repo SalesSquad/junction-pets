@@ -151,30 +151,30 @@ def validate_model(model: dict[str, Any]) -> None:
         raise ValueError("invalid threshold")
 
 
-def train(seed: int = TRAIN_SEED) -> dict[str, Any]:
-    # The two assessment streams have fixed seeds. Reject an overlapping
-    # training stream rather than silently evaluating examples seen in SGD.
-    if type(seed) is not int or seed < 0 or seed > 2**32 - 1:
-        raise ValueError("training seed must be a 32-bit nonnegative integer")
-    if seed in (VALIDATION_SEED, TEST_SEED):
-        raise ValueError("training seed overlaps a reserved evaluation stream")
-    examples = synthetic_examples(seed, TRAIN_COUNT, domain="train")
-    means = [sum(ex.features[j] for ex in examples) / len(examples) for j in range(len(FEATURES))]
+def fit_logistic(examples: list[Example], feature_count: int, seed: int,
+                 epochs: int = EPOCHS) -> tuple[list[float], list[float], list[float], float]:
+    """Reuse the original deterministic logistic optimizer for bounded fixtures."""
+    if not examples or not 1 <= feature_count <= 32 or not 1 <= epochs <= EPOCHS:
+        raise ValueError("invalid bounded training dimensions")
+    if any(len(ex.features) != feature_count or any(not math.isfinite(x) or not 0 <= x <= 1
+               for x in ex.features) for ex in examples):
+        raise ValueError("invalid features")
+    means = [sum(ex.features[j] for ex in examples) / len(examples) for j in range(feature_count)]
     scales = [
         max(1e-6, math.sqrt(sum((ex.features[j] - means[j]) ** 2 for ex in examples) / len(examples)))
-        for j in range(len(FEATURES))
+        for j in range(feature_count)
     ]
     features = [_standardize(ex.features, means, scales) for ex in examples]
-    weights = [0.0] * len(FEATURES)
+    weights = [0.0] * feature_count
     bias = 0.0
     order = list(range(len(examples)))
     rng = random.Random(seed ^ 0x7F7F)
-    for epoch in range(EPOCHS):
+    for epoch in range(epochs):
         rng.shuffle(order)
         step = 0.16 / (1 + epoch * 0.015)
         for offset in range(0, len(order), BATCH_SIZE):
             batch = order[offset : offset + BATCH_SIZE]
-            grad_w = [0.0] * len(FEATURES)
+            grad_w = [0.0] * feature_count
             grad_b = 0.0
             for i in batch:
                 p = _sigmoid(bias + sum(w * x for w, x in zip(weights, features[i])))
@@ -185,6 +185,19 @@ def train(seed: int = TRAIN_SEED) -> dict[str, Any]:
             bias -= step * grad_b / len(batch)
             for j in range(len(weights)):
                 weights[j] -= step * (grad_w[j] / len(batch) + 0.012 * weights[j])
+
+    return means, scales, weights, bias
+
+
+def train(seed: int = TRAIN_SEED) -> dict[str, Any]:
+    # The two assessment streams have fixed seeds. Reject an overlapping
+    # training stream rather than silently evaluating examples seen in SGD.
+    if type(seed) is not int or seed < 0 or seed > 2**32 - 1:
+        raise ValueError("training seed must be a 32-bit nonnegative integer")
+    if seed in (VALIDATION_SEED, TEST_SEED):
+        raise ValueError("training seed overlaps a reserved evaluation stream")
+    examples = synthetic_examples(seed, TRAIN_COUNT, domain="train")
+    means, scales, weights, bias = fit_logistic(examples, len(FEATURES), seed)
 
     model: dict[str, Any] = {
         "schemaVersion": 1,

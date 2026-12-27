@@ -4,6 +4,14 @@ export const SAM31 = Object.freeze({
   weightsRevision: 'daa63191845a41281374e725f4c9e51c7a824460',
   checkpointSha256: '0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6',
 });
+/** Separate converted MLX candidate. Never aliases the official multiplex worker. */
+export const SAM31_MLX = Object.freeze({
+  modelId: 'appautomaton/sam3.1-multiplex-bf16-mlx',
+  codeCommit: '6c1377bcbaa8d964466a5ad44244cabe6675f180',
+  weightsRevision: 'c087cfe51bfaa98f4d272d416317ecdf5221b8b9',
+  checkpointSha256: '0af0f7c5fa26c9668ebf39b8b151822587ea5bfb8a001d26653c2df9837e53b9',
+  mlxVersion: '0.32.5',
+});
 const id = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(value);
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const integer = value => Number.isSafeInteger(value) && value >= 0 && value <= 2147483647;
@@ -12,18 +20,18 @@ export const exact = (value, keys) => value !== null && typeof value === 'object
   Object.getPrototypeOf(value) === Object.prototype && Object.keys(value).length === keys.length &&
   keys.every(key => Object.hasOwn(value, key));
 export function reject(code) { const error = new Error(code); error.code = code; throw error; }
-export function validateObservation(observation) {
+function validateObservationShape(observation, kind, modelPin) {
   const o = observation;
   if (!exact(o, ['schemaVersion','kind','evidenceMode','episodeId','sessionId','captureGeneration','runId',
     'trackGeneration','sourceThroughFrameIndex','frame','model','tracks']) || o.schemaVersion !== 1 ||
-    o.kind !== 'meta.sam31.observation' || !['MODEL','SYNTHETIC'].includes(o.evidenceMode) ||
+    o.kind !== kind || !['MODEL','SYNTHETIC'].includes(o.evidenceMode) ||
     ![o.episodeId,o.sessionId,o.runId].every(id) || ![o.captureGeneration,o.trackGeneration,o.sourceThroughFrameIndex].every(integer)) reject('invalid-observation');
   const f = o.frame;
   if (!exact(f,['frameIndex','sha256','capturedAt','width','height']) || !integer(f.frameIndex) || !hash(f.sha256) ||
     !dimensions(f.width) || !dimensions(f.height) || typeof f.capturedAt !== 'string' ||
     !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(f.capturedAt) ||
     !Number.isFinite(Date.parse(f.capturedAt)) || o.sourceThroughFrameIndex !== f.frameIndex) reject('noncausal-or-invalid-frame');
-  if (!exact(o.model,Object.keys(SAM31)) || !Object.entries(SAM31).every(([key,value]) => o.model[key] === value)) reject('unexpected-sam-model');
+  if (!exact(o.model,Object.keys(modelPin)) || !Object.entries(modelPin).every(([key,value]) => o.model[key] === value)) reject('unexpected-sam-model');
   if (!Array.isArray(o.tracks) || o.tracks.length > 8) reject('invalid-tracks');
   const ids = new Set();
   for (const t of o.tracks) {
@@ -36,6 +44,16 @@ export function validateObservation(observation) {
     ids.add(t.trackId);
   }
   return o;
+}
+
+/** Public worker contract remains strict and unchanged. */
+export function validateObservation(observation) {
+  return validateObservationShape(observation, 'meta.sam31.observation', SAM31);
+}
+
+/** Only the explicitly admitted owner-local adapter uses this separate model kind. */
+export function validateLocalMlxObservation(observation) {
+  return validateObservationShape(observation, 'meta.sam31.mlx.observation', SAM31_MLX);
 }
 
 /** Snapshot binding is repeated at the UI and at the actual private host boundary. */
