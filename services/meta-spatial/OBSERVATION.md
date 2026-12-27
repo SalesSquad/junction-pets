@@ -192,3 +192,30 @@ This qualification reads real synthetic fixture PNG bytes and calls the existing
 advisory planner through an injected loopback HTTP transport; it is not native
 MLX or actual downstream model inference. Native benchmarking and actual current
 capture admission are separate requirements; there is no production activation.
+
+## Narrow synthetic lexical residual
+
+The developer-only `syntheticObservationTransport` no longer substitutes the
+first track when a task label is unknown. Its small source-owned map recognizes
+only singular English/Finnish/Swedish forms of the existing packing fixture's
+camera, microphone and charger; other labels match a complete observed word
+sequence. Unknown context, multiple candidates, duplicate tracks, ambiguity,
+negation and incompatible crop focus abstain. Lexical class never verifies the
+physical object or ownership. This is not a generic translator, SAM prompt
+rewriter or production VLM behavior change. Provider modes are unchanged.
+
+`observation-lexical-fixture.json` freezes 12 development and 48 source-authored
+natural-language holdout rows with separate template families before candidate
+implementation. The old direct transport was measured through the actual
+advisory receiver; a conservative literal token comparator shares the new
+context/ambiguity fences, isolating the incremental value of known singular
+forms. Tests exercise both routes through the existing local-profile interpreter
+with synthetic transport and actual crop bytes, plus foreign/revoked capture.
+These are synthetic packing class suggestions, not SAM segmentation quality,
+physical identity or actual provider calls.
+
+```sh
+node --test services/meta-spatial/observation-lexical.test.mjs \
+ services/nemotron-vl/task-observation.test.mjs \
+ services/meta-spatial/mlx-observation-receiver.test.mjs
+```

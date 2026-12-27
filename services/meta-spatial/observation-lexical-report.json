@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "kind": "lens.synthetic-residual-lexical-qualification",
+  "qualification": "source-owned synthetic receiver only, no real model or identity qualification",
+  "fixtureSha256": "1d8823838ec04ae13ffc62e87e0ebc03d24611439e361333d1c4649a9a33393b",
+  "fixtureFreezeHead": "f1d58a858de1edaa12b87d6b77b4e280849644e0",
+  "baseReceiverHead": "11590bb622c4c0db85d62ceefdfb66c36d6d0117",
+  "candidateHead": "2af7c60232e3c94857f87b6a477d91bb6ab646a0",
+  "baseline": {
+    "job": "5a10a266dbcb9f35",
+    "executor": "CI02",
+    "metrics": {
+      "development/en": {
+        "total": 4,
+        "correct": 2,
+        "wrong": 2,
+        "abstainPositive": 0,
+        "negativeWrong": 2
+      },
+      "development/fi": {
+        "total": 4,
+        "correct": 1,
+        "wrong": 3,
+        "abstainPositive": 0,
+        "negativeWrong": 2
+      },
+      "development/sv": {
+        "total": 4,
+        "correct": 0,
+        "wrong": 4,
+        "abstainPositive": 0,
+        "negativeWrong": 2
+      },
+      "holdout/en": {
+        "total": 16,
+        "correct": 8,
+        "wrong": 8,
+        "abstainPositive": 0,
+        "negativeWrong": 8
+      },
+      "holdout/fi": {
+        "total": 16,
+        "correct": 3,
+        "wrong": 13,
+        "abstainPositive": 0,
+        "negativeWrong": 8
+      },
+      "holdout/sv": {
+        "total": 16,
+        "correct": 3,
+        "wrong": 13,
+        "abstainPositive": 0,
+        "negativeWrong": 8
+      }
+    }
+  },
+  "candidate": {
+    "job": "15509d60ebf28b9d",
+    "executor": "CI02",
+    "metrics": {
+      "literal/development/en": {
+        "total": 4,
+        "correct": 4,
+        "positiveCorrect": 2,
+        "negativeCorrect": 2,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 0
+      },
+      "literal/development/fi": {
+        "total": 4,
+        "correct": 2,
+        "positiveCorrect": 0,
+        "negativeCorrect": 2,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 2
+      },
+      "literal/development/sv": {
+        "total": 4,
+        "correct": 2,
+        "positiveCorrect": 0,
+        "negativeCorrect": 2,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 2
+      },
+      "literal/holdout/en": {
+        "total": 16,
+        "correct": 14,
+        "positiveCorrect": 6,
+        "negativeCorrect": 8,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 2
+      },
+      "literal/holdout/fi": {
+        "total": 16,
+        "correct": 8,
+        "positiveCorrect": 0,
+        "negativeCorrect": 8,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 8
+      },
+      "literal/holdout/sv": {
+        "total": 16,
+        "correct": 8,
+        "positiveCorrect": 0,
+        "negativeCorrect": 8,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 8
+      },
+      "residual/development/en": {
+        "total": 4,
+        "correct": 4,
+        "positiveCorrect": 2,
+        "negativeCorrect": 2,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 0
+      },
+      "residual/development/fi": {
+        "total": 4,
+        "correct": 4,
+        "positiveCorrect": 2,
+        "negativeCorrect": 2,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 0
+      },
+      "residual/development/sv": {
+        "total": 4,
+        "correct": 4,
+        "positiveCorrect": 2,
+        "negativeCorrect": 2,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 0
+      },
+      "residual/holdout/en": {
+        "total": 16,
+        "correct": 14,
+        "positiveCorrect": 6,
+        "negativeCorrect": 8,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 2
+      },
+      "residual/holdout/fi": {
+        "total": 16,
+        "correct": 13,
+        "positiveCorrect": 5,
+        "negativeCorrect": 8,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 3
+      },
+      "residual/holdout/sv": {
+        "total": 16,
+        "correct": 14,
+        "positiveCorrect": 6,
+        "negativeCorrect": 8,
+        "wrong": 0,
+        "negativeWrong": 0,
+        "abstainPositive": 2
+      }
+    }
+  },
+  "holdout": {
+    "queries": 48,
+    "legacyCorrect": 14,
+    "literalCorrect": 30,
+    "residualCorrect": 41,
+    "residualWrong": 0,
+    "residualCorrectPositive": 17,
+    "residualCorrectNegative": 24
+  },
+  "nativeMlxQualified": false,
+  "actualModelInvocations": 0,
+  "physicalIdentityVerified": false,
+  "actionAuthorized": false,
+  "productionActivationAuthorized": false,
+  "limitations": [
+    "Source-frozen authored fixture, not independently blind or real user intent evaluation.",
+    "Three known packing concepts only; exact arbitrary observed labels remain non-translating.",
+    "Actual advisory source receiver used with the synthetic transport, not actual SAM or VLM inference.",
+    "No retuning on holdout."
+  ]
+}

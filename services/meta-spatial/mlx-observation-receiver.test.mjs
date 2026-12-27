@@ -15,7 +15,8 @@ import {FIXTURE} from '../../apps/meta-resume-web/fixture.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const json=b=>Buffer.from(JSON.stringify(b)+'\n');
 const task={taskId:FIXTURE.taskId,revision:4,status:'active',nextStep:{...FIXTURE.steps[2]}}
-task.nextStep={stepId:task.nextStep.stepId,label:task.nextStep.label};
+// The test scene contains shapes, not packing gear; target an actually visible class.
+task.nextStep={stepId:task.nextStep.stepId,label:'red circle'};
 const W=24,H=16;
 const prompts=['red circle','blue rectangle','green triangle'];
 const boxes=[[2,3,7,9],[13,7,20,12]];
