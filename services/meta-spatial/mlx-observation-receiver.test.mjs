@@ -97,14 +97,17 @@ test('actual owner-local synthetic artifact -> same advisory runner via loopback
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>new Promise(resolve=>{server.closeAllConnections();server.close(resolve);}));
-  const fetchImpl=(url,init)=>{
+  const fetchImpl=async(url,init)=>{
     assert.equal(url,'http://127.0.0.1:18765/v1/chat/completions');
     assert.equal(init.headers.Authorization,undefined);
-    return fetch('http://127.0.0.1:'+server.address().port+'/synthetic-local',init);
+    // The injected test transport terminates at the ephemeral loopback fixture;
+    // do not represent its fixture URL as the actual pinned product endpoint.
+    const response=await fetch('http://127.0.0.1:'+server.address().port+'/synthetic-local',init);
+    return new Response(response.body,{status:response.status,headers:response.headers});
   };
   const gate=createObservationGate();
   const result=await runLocalMlxSam31TaskObservation(options,{fetchImpl,gate});
-  assert.equal(result.status,'proposed');assert.equal(result.proposal.physicalIdentityVerified,false);
+  assert.equal(result.status,'proposed',JSON.stringify(result));assert.equal(result.proposal.physicalIdentityVerified,false);
   assert.equal(result.proposal.taskCompletionAuthorized,false);assert.equal(result.binding.frameSha256,receipt.frames[0].sha256);
   assert.equal(result.receipt.localMlx.maskConfidence,'not-provided');
   assert.equal(result.receipt.localMlx.evidenceMode,'SYNTHETIC');
