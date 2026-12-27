@@ -69,3 +69,33 @@ export function extractSnapshotFields(json) {
     issues: [],
   };
 }
+
+/** Compare two original fictional worksheets; no new extraction or source authority. */
+export function compareSnapshotFields(beforeJson, afterJson) {
+  const boundary = {fixtureOnly: true, sourceFetched: false, factVerified: false,
+    providerExecuted: false, authorization: false, semanticChangeVerified: false};
+  const refuse = issue => ({...boundary, status: 'uncomparable', beforeSource: null,
+    afterSource: null, snapshotChanged: null, fields: [], issues: [issue]});
+  const before = extractSnapshotFields(beforeJson), after = extractSnapshotFields(afterJson);
+  if (before.status === 'rejected') return refuse('before-rejected:' + before.issues[0]);
+  if (after.status === 'rejected') return refuse('after-rejected:' + after.issues[0]);
+  if (before.source.url !== after.source.url) return refuse('source-scope-mismatch');
+  if (before.source.asOf !== after.source.asOf) return refuse('comparison-clock-mismatch');
+  if (timestamp(before.source.observedAt) >= timestamp(after.source.observedAt))
+    return refuse('observation-order');
+  if (before.fields.length !== after.fields.length
+    || before.fields.some((row, i) => row.field !== after.fields[i].field))
+    return refuse('field-scope-mismatch');
+
+  const fields = before.fields.map((row, i) => {
+    const next = after.fields[i];
+    const change = row.state !== 'known' || next.state !== 'known' ? 'unknown'
+      : row.value === next.value ? 'unchanged' : 'literal-changed';
+    return {field: row.field, change, before: row, after: next};
+  });
+  const uncertain = fields.some(row => row.change === 'unknown');
+  return {...boundary, status: uncertain ? 'needs-review' : 'compared',
+    beforeSource: before.source, afterSource: after.source,
+    snapshotChanged: before.source.snapshotSha256 !== after.source.snapshotSha256,
+    fields, issues: uncertain ? ['unknown-fields'] : []};
+}

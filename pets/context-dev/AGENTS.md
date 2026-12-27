@@ -65,8 +65,16 @@ extract-snapshot.mjs helper. It accepts a bounded JSON string, two exact .invali
 public URLs and Title/Version/Summary labels. Preserve exact source spans,
 supplied times, digest and unknown/ambiguous fields. A supplied visibility tag
 does not prove privacy or access permission; supplied freshness is not a live
-retrieval. All extracted values remain untrusted page claims, not verified facts.
-The skills-only plugin does not execute or bundle this development helper.
+retrieval. All extracted values remain untrusted page claims, not verified facts. For a paired
+worksheet, the same source must be observed in order under the same as-of clock
+and canonical fields. Preserve both digests/spans; compare known literal values
+only, distinguish cosmetic byte changes from field changes, and keep uncertain
+fields unknown. The source-owned `compareSnapshotFields` developer helper can
+produce this review if a local host actually exposes it; otherwise explain the
+steps as a proposal. An Exa peer ranking is not corroboration without the same
+exact source identity and independent evidence. Do not equate literal change
+with semantic significance or a live observation. The skills-only plugin does
+not execute or bundle these development helpers.
 
 No crawling, monitoring or Context.dev account connection is included. Do not claim data is fresh unless actually retrieved. Respect access restrictions, site terms and privacy; never plan bypasses of authentication or hidden data access.
 
