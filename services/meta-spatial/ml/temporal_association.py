@@ -213,6 +213,7 @@ def qualify():
                         locked[name]["threshold"],locked[name]["margin"])} for name,rule in rules.items()}
     incumbent,learned=arms[strongest]["holdout"],arms["learned-temporal"]["holdout"]
     improvement=learned["wrongProposal"]==0 and learned["correctProposal"]>incumbent["correctProposal"]
+    incumbent_qualified=incumbent["wrongProposal"]==0 and incumbent["correctProposal"]>0
     return {"schemaVersion":1,"kind":"lens.synthetic-temporal-association-qualification",
         "model":model,"training":{"seed":MODEL_SEED,"epochs":EPOCHS,"pairs":len(examples),
           "initialWeightSha256":digest({"weights":[0.0]*len(FEATURES),"bias":0.0}),
@@ -221,7 +222,8 @@ def qualify():
                   for name,rows in zip(("train","calibration","holdout"),(train,cal,holdout),strict=True)},
         "arms":arms,"strongestCalibrationIncumbent":strongest,
         "learnedSyntheticImprovement":improvement,
-        "decision":"candidate-offline-only" if improvement else "retain-incumbent",
+        "decision":"candidate-offline-only" if improvement else ("retain-incumbent" if incumbent_qualified else "no-qualified-association-abstain"),
+        "syntheticIncumbentQualified":incumbent_qualified,
         "nativeMlxQualified":False,"physicalIdentityVerified":False,"actionAuthorized":False,
         "productionActivationAuthorized":False}
 
