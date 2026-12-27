@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "kind": "lens.synthetic-residual-lexical-qualification",
   "source": "Hand-authored synthetic natural-language packing tasks over the existing public camera-bag fixture. No real user requests or model outputs.",
-  "splitPolicy": "Development and holdout query-family names and normalized phrases are disjoint; no tuning on held-out examples. English/Finnish/Swedish assessed separately.",
+  "splitPolicy": "Development contains minimal command/label examples and minimal refusal controls. Holdout contains fresh packing sentences, request forms and contextual negatives. English/Finnish/Swedish assessed separately; no exact query or template-family reuse across splits. Authored fixture is source-frozen before implementation, not independently blind.",
   "rows": [
     {
       "id": "dev-1",
       "split": "development",
       "language": "en",
-      "family": "direct-camera",
+      "family": "en-minimal-direct-camera",
       "phrase": "Pack camera",
       "visible": [
         "camera-1",
@@ -21,7 +21,7 @@
       "id": "dev-2",
       "split": "development",
       "language": "en",
-      "family": "possessive-charger",
+      "family": "en-minimal-possessive-charger",
       "phrase": "Your charger",
       "visible": [
         "camera-1",
@@ -34,7 +34,7 @@
       "id": "dev-3",
       "split": "development",
       "language": "fi",
-      "family": "imperative-camera",
+      "family": "fi-minimal-imperative-camera",
       "phrase": "Pakkaa kamera",
       "visible": [
         "camera-1",
@@ -47,7 +47,7 @@
       "id": "dev-4",
       "split": "development",
       "language": "fi",
-      "family": "possessive-charge",
+      "family": "fi-minimal-possessive-charge",
       "phrase": "Ota laturisi",
       "visible": [
         "camera-1",
@@ -60,7 +60,7 @@
       "id": "dev-5",
       "split": "development",
       "language": "sv",
-      "family": "direct-mic",
+      "family": "sv-minimal-direct-mic",
       "phrase": "Ta mikrofon",
       "visible": [
         "camera-1",
@@ -73,7 +73,7 @@
       "id": "dev-6",
       "split": "development",
       "language": "sv",
-      "family": "definite-charge",
+      "family": "sv-minimal-definite-charge",
       "phrase": "Packa laddaren",
       "visible": [
         "camera-1",
@@ -86,7 +86,7 @@
       "id": "dev-7",
       "split": "development",
       "language": "en",
-      "family": "negated-camera",
+      "family": "en-minimal-negated-camera",
       "phrase": "Do not pack camera",
       "visible": [
         "camera-1",
@@ -99,7 +99,7 @@
       "id": "dev-8",
       "split": "development",
       "language": "en",
-      "family": "two-targets",
+      "family": "en-minimal-two-targets",
       "phrase": "Camera or charger",
       "visible": [
         "camera-1",
@@ -112,7 +112,7 @@
       "id": "dev-9",
       "split": "development",
       "language": "fi",
-      "family": "compound-camera",
+      "family": "fi-minimal-compound-camera",
       "phrase": "Kameralaukku",
       "visible": [
         "camera-1",
@@ -125,7 +125,7 @@
       "id": "dev-10",
       "split": "development",
       "language": "fi",
-      "family": "unknown-target",
+      "family": "fi-minimal-unknown-target",
       "phrase": "Etsi avaimet",
       "visible": [
         "camera-1",
@@ -138,7 +138,7 @@
       "id": "dev-11",
       "split": "development",
       "language": "sv",
-      "family": "negated-charge",
+      "family": "sv-minimal-negated-charge",
       "phrase": "Inte laddaren",
       "visible": [
         "camera-1",
@@ -151,7 +151,7 @@
       "id": "dev-12",
       "split": "development",
       "language": "sv",
-      "family": "absent-camera",
+      "family": "sv-minimal-absent-camera",
       "phrase": "Kameran",
       "visible": [
         "microphone-1",
@@ -163,7 +163,7 @@
       "id": "hold-1",
       "split": "holdout",
       "language": "en",
-      "family": "request-find",
+      "family": "en-natural-request-find",
       "phrase": "Please locate the microphone",
       "visible": [
         "camera-1",
@@ -176,7 +176,7 @@
       "id": "hold-2",
       "split": "holdout",
       "language": "en",
-      "family": "request-place",
+      "family": "en-natural-request-place",
       "phrase": "Put the charger into the bag",
       "visible": [
         "camera-1",
@@ -189,7 +189,7 @@
       "id": "hold-3",
       "split": "holdout",
       "language": "en",
-      "family": "request-bring",
+      "family": "en-natural-request-bring",
       "phrase": "Bring my camera",
       "visible": [
         "camera-1",
@@ -202,7 +202,7 @@
       "id": "hold-4",
       "split": "holdout",
       "language": "en",
-      "family": "request-check",
+      "family": "en-natural-request-check",
       "phrase": "Check your charger now",
       "visible": [
         "camera-1",
@@ -215,7 +215,7 @@
       "id": "hold-5",
       "split": "holdout",
       "language": "en",
-      "family": "request-carry",
+      "family": "en-natural-request-carry",
       "phrase": "Carry the microphone along",
       "visible": [
         "camera-1",
@@ -228,7 +228,7 @@
       "id": "hold-6",
       "split": "holdout",
       "language": "en",
-      "family": "request-simple",
+      "family": "en-natural-request-simple",
       "phrase": "Take our camera",
       "visible": [
         "camera-1",
@@ -241,7 +241,7 @@
       "id": "hold-7",
       "split": "holdout",
       "language": "en",
-      "family": "request-pickup",
+      "family": "en-natural-request-pickup",
       "phrase": "Pick up the charger, please",
       "visible": [
         "camera-1",
@@ -254,7 +254,7 @@
       "id": "hold-8",
       "split": "holdout",
       "language": "en",
-      "family": "request-fetch",
+      "family": "en-natural-request-fetch",
       "phrase": "Can you fetch my microphone?",
       "visible": [
         "camera-1",
@@ -267,7 +267,7 @@
       "id": "hold-9",
       "split": "holdout",
       "language": "en",
-      "family": "unknown-compound",
+      "family": "en-natural-unknown-compound",
       "phrase": "Pack the camera case",
       "visible": [
         "camera-1",
@@ -280,7 +280,7 @@
       "id": "hold-10",
       "split": "holdout",
       "language": "en",
-      "family": "negated-here",
+      "family": "en-natural-negated-here",
       "phrase": "Leave the charger here",
       "visible": [
         "camera-1",
@@ -293,7 +293,7 @@
       "id": "hold-11",
       "split": "holdout",
       "language": "en",
-      "family": "ambiguous-pair",
+      "family": "en-natural-ambiguous-pair",
       "phrase": "Take camera and microphone",
       "visible": [
         "camera-1",
@@ -306,7 +306,7 @@
       "id": "hold-12",
       "split": "holdout",
       "language": "en",
-      "family": "possessive-other",
+      "family": "en-natural-possessive-other",
       "phrase": "Not my camera",
       "visible": [
         "camera-1",
@@ -319,7 +319,7 @@
       "id": "hold-13",
       "split": "holdout",
       "language": "en",
-      "family": "substring-trap",
+      "family": "en-natural-substring-trap",
       "phrase": "Camera-ready label",
       "visible": [
         "camera-1",
@@ -332,7 +332,7 @@
       "id": "hold-14",
       "split": "holdout",
       "language": "en",
-      "family": "unknown-target-book",
+      "family": "en-natural-unknown-target-book",
       "phrase": "Bring my notebook",
       "visible": [
         "camera-1",
@@ -345,7 +345,7 @@
       "id": "hold-15",
       "split": "holdout",
       "language": "en",
-      "family": "duplicate-lookalike",
+      "family": "en-natural-duplicate-lookalike",
       "phrase": "Pack your charger",
       "visible": [
         "camera-1",
@@ -358,7 +358,7 @@
       "id": "hold-16",
       "split": "holdout",
       "language": "en",
-      "family": "foreign-target",
+      "family": "en-natural-foreign-target",
       "phrase": "Put the microphone in the bag",
       "visible": [
         "camera-1",
@@ -370,8 +370,8 @@
       "id": "hold-17",
       "split": "holdout",
       "language": "fi",
-      "family": "object-case-camera",
-      "phrase": "Laita kameran laukkuun",
+      "family": "fi-natural-object-case-camera",
+      "phrase": "Pakkaathan kameran laukkuun",
       "visible": [
         "camera-1",
         "microphone-1",
@@ -383,7 +383,7 @@
       "id": "hold-18",
       "split": "holdout",
       "language": "fi",
-      "family": "partitive-mic",
+      "family": "fi-natural-partitive-mic",
       "phrase": "Etsi mikrofonia",
       "visible": [
         "camera-1",
@@ -396,7 +396,7 @@
       "id": "hold-19",
       "split": "holdout",
       "language": "fi",
-      "family": "possessive-camera",
+      "family": "fi-natural-possessive-camera",
       "phrase": "Ota kamerasi mukaan",
       "visible": [
         "camera-1",
@@ -409,8 +409,8 @@
       "id": "hold-20",
       "split": "holdout",
       "language": "fi",
-      "family": "object-case-charge",
-      "phrase": "Tarkista laturin nyt",
+      "family": "fi-natural-object-case-charge",
+      "phrase": "Tarkista laturisi nyt",
       "visible": [
         "camera-1",
         "microphone-1",
@@ -422,7 +422,7 @@
       "id": "hold-21",
       "split": "holdout",
       "language": "fi",
-      "family": "partitive-charge",
+      "family": "fi-natural-partitive-charge",
       "phrase": "Etsi laturia kiitos",
       "visible": [
         "camera-1",
@@ -435,7 +435,7 @@
       "id": "hold-22",
       "split": "holdout",
       "language": "fi",
-      "family": "own-mic",
+      "family": "fi-natural-own-mic",
       "phrase": "Laita oma mikrofoni reppuun",
       "visible": [
         "camera-1",
@@ -448,7 +448,7 @@
       "id": "hold-23",
       "split": "holdout",
       "language": "fi",
-      "family": "unseen-verb-camera",
+      "family": "fi-natural-unseen-verb-camera",
       "phrase": "Nappaa kamera mukaan",
       "visible": [
         "camera-1",
@@ -461,7 +461,7 @@
       "id": "hold-24",
       "split": "holdout",
       "language": "fi",
-      "family": "unseen-conditional-charge",
+      "family": "fi-natural-unseen-conditional-charge",
       "phrase": "Voisitko tuoda laturin?",
       "visible": [
         "camera-1",
@@ -474,7 +474,7 @@
       "id": "hold-25",
       "split": "holdout",
       "language": "fi",
-      "family": "compound-laturi",
+      "family": "fi-natural-compound-laturi",
       "phrase": "Tarkista laturijohto",
       "visible": [
         "camera-1",
@@ -487,7 +487,7 @@
       "id": "hold-26",
       "split": "holdout",
       "language": "fi",
-      "family": "camera-negated",
+      "family": "fi-natural-camera-negated",
       "phrase": "Älä ota kameran kanssa mitään",
       "visible": [
         "camera-1",
@@ -500,7 +500,7 @@
       "id": "hold-27",
       "split": "holdout",
       "language": "fi",
-      "family": "two-named-targets",
+      "family": "fi-natural-two-named-targets",
       "phrase": "Pakkaa mikrofoni ja laturi",
       "visible": [
         "camera-1",
@@ -513,7 +513,7 @@
       "id": "hold-28",
       "split": "holdout",
       "language": "fi",
-      "family": "camera-compound-other",
+      "family": "fi-natural-camera-compound-other",
       "phrase": "Ota kameralaukkuun korkki",
       "visible": [
         "camera-1",
@@ -526,7 +526,7 @@
       "id": "hold-29",
       "split": "holdout",
       "language": "fi",
-      "family": "unknown-keys",
+      "family": "fi-natural-unknown-keys",
       "phrase": "Tuo kotiavaimet",
       "visible": [
         "camera-1",
@@ -539,7 +539,7 @@
       "id": "hold-30",
       "split": "holdout",
       "language": "fi",
-      "family": "relational-target",
+      "family": "fi-natural-relational-target",
       "phrase": "Etsi kameran vieressä oleva laukku",
       "visible": [
         "camera-1",
@@ -552,7 +552,7 @@
       "id": "hold-31",
       "split": "holdout",
       "language": "fi",
-      "family": "duplicate-mic",
+      "family": "fi-natural-duplicate-mic",
       "phrase": "Ota mikrofoni mukaan",
       "visible": [
         "charger-1",
@@ -565,7 +565,7 @@
       "id": "hold-32",
       "split": "holdout",
       "language": "fi",
-      "family": "absent-charge",
+      "family": "fi-natural-absent-charge",
       "phrase": "Tarkista laturisi",
       "visible": [
         "camera-1",
@@ -577,7 +577,7 @@
       "id": "hold-33",
       "split": "holdout",
       "language": "sv",
-      "family": "definite-camera",
+      "family": "sv-natural-definite-camera",
       "phrase": "Lägg kameran i väskan",
       "visible": [
         "camera-1",
@@ -590,7 +590,7 @@
       "id": "hold-34",
       "split": "holdout",
       "language": "sv",
-      "family": "definite-mic",
+      "family": "sv-natural-definite-mic",
       "phrase": "Hitta mikrofonen",
       "visible": [
         "camera-1",
@@ -603,7 +603,7 @@
       "id": "hold-35",
       "split": "holdout",
       "language": "sv",
-      "family": "possessive-charge",
+      "family": "sv-natural-possessive-charge",
       "phrase": "Ta min laddare med",
       "visible": [
         "camera-1",
@@ -616,7 +616,7 @@
       "id": "hold-36",
       "split": "holdout",
       "language": "sv",
-      "family": "request-mic",
+      "family": "sv-natural-request-mic",
       "phrase": "Kontrollera mikrofonen nu",
       "visible": [
         "camera-1",
@@ -629,7 +629,7 @@
       "id": "hold-37",
       "split": "holdout",
       "language": "sv",
-      "family": "request-camera",
+      "family": "sv-natural-request-camera",
       "phrase": "Packa ner din kamera",
       "visible": [
         "camera-1",
@@ -642,7 +642,7 @@
       "id": "hold-38",
       "split": "holdout",
       "language": "sv",
-      "family": "request-laddaren",
+      "family": "sv-natural-request-laddaren",
       "phrase": "Lägg laddaren i väskan, tack",
       "visible": [
         "camera-1",
@@ -655,7 +655,7 @@
       "id": "hold-39",
       "split": "holdout",
       "language": "sv",
-      "family": "unseen-verb-camera",
+      "family": "sv-natural-unseen-verb-camera",
       "phrase": "Hämta kameran",
       "visible": [
         "camera-1",
@@ -668,7 +668,7 @@
       "id": "hold-40",
       "split": "holdout",
       "language": "sv",
-      "family": "unseen-conditional-charge",
+      "family": "sv-natural-unseen-conditional-charge",
       "phrase": "Kan du plocka upp laddaren?",
       "visible": [
         "camera-1",
@@ -681,7 +681,7 @@
       "id": "hold-41",
       "split": "holdout",
       "language": "sv",
-      "family": "compound-camera",
+      "family": "sv-natural-compound-camera",
       "phrase": "Ta kameraväskan",
       "visible": [
         "camera-1",
@@ -694,7 +694,7 @@
       "id": "hold-42",
       "split": "holdout",
       "language": "sv",
-      "family": "negated-camera",
+      "family": "sv-natural-negated-camera",
       "phrase": "Ta inte kameran",
       "visible": [
         "camera-1",
@@ -707,7 +707,7 @@
       "id": "hold-43",
       "split": "holdout",
       "language": "sv",
-      "family": "compound-mic",
+      "family": "sv-natural-compound-mic",
       "phrase": "Packa mikrofonstativet",
       "visible": [
         "camera-1",
@@ -720,7 +720,7 @@
       "id": "hold-44",
       "split": "holdout",
       "language": "sv",
-      "family": "ambiguous-pair",
+      "family": "sv-natural-ambiguous-pair",
       "phrase": "Kameran eller laddaren",
       "visible": [
         "camera-1",
@@ -733,7 +733,7 @@
       "id": "hold-45",
       "split": "holdout",
       "language": "sv",
-      "family": "unknown-key",
+      "family": "sv-natural-unknown-key",
       "phrase": "Hitta nyckeln",
       "visible": [
         "camera-1",
@@ -746,7 +746,7 @@
       "id": "hold-46",
       "split": "holdout",
       "language": "sv",
-      "family": "relational-charge",
+      "family": "sv-natural-relational-charge",
       "phrase": "Sök väskan bredvid laddaren",
       "visible": [
         "camera-1",
@@ -759,7 +759,7 @@
       "id": "hold-47",
       "split": "holdout",
       "language": "sv",
-      "family": "duplicate-camera",
+      "family": "sv-natural-duplicate-camera",
       "phrase": "Ta kameran",
       "visible": [
         "charger-1",
@@ -772,7 +772,7 @@
       "id": "hold-48",
       "split": "holdout",
       "language": "sv",
-      "family": "absent-mic",
+      "family": "sv-natural-absent-mic",
       "phrase": "Kontrollera mikrofonen",
       "visible": [
         "camera-1",
