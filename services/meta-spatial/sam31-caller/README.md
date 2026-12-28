@@ -17,8 +17,10 @@ run, scoring against ground truth, fail-closed machine receipt.
    require (the same shape as the L0 caller's weights living only
    on CI03). It performs the reversible ZeroGPU hardware swap the
    cascade documented (donor Space parks on cpu-basic, the probe
-   Space takes zero-a10g, both restored afterwards), waits for the
-   Space to run, and invokes its single Gradio function
+   Space takes zero-a10g, known prior requested states restored afterwards),
+   but only when the donor is observed to already request ZeroGPU. If both
+   are parked or either requested state is unknown, stop without requesting
+   hardware. Waits for the Space to run and invokes its exact named Gradio function
    (`run_worker`: pinned sam3 source + pinned checkpoint + the
    fixed multiplex worker on 3 synthetic frames, prompts
    "red circle" / "blue rectangle").
@@ -53,9 +55,17 @@ practice: `compute-vayla/RESERVATIONS.md`, tool:
   defers to that parent booking and does not release it.
 - A booking the driver takes itself (owner `sam31-caller`, or
   `$SAM31_BOOKING_OWNER`) is released in the driver's finally
-  block, whatever the run's outcome; the release is recorded in
-  the registry, and the doctor check `resource-reservations`
+  block only after known completion/failure and confirmed requested-state
+  restoration. Missing or invalid registry, partial or conflicting bookings,
+  and a prior same-owner active booking fail closed. An uncertain submission
+  or hardware request stops, emits `reconciliation_required` and does not
+  replay, restore blindly, or release its booking. A parent booking remains
+  parent-owned. The existing reservation TTL still applies; reconcile the
+  actual provider and parent booking before another run. A local hold is not
+  a provider-side cancellation. The doctor check `resource-reservations`
   watches for reservations that expire unreleased.
+- API metadata must explicitly advertise `/run_worker`; no default
+  endpoint fallback or retry after uncertainty.
 
 ## Run it
 
@@ -63,6 +73,7 @@ Unit/contract checks (no Space, no token, fake results only):
 
 ```sh
 node --test services/meta-spatial/sam31-caller/sam31-caller.test.mjs
+python3 -B services/meta-spatial/sam31-caller/test_sam31_driver.py
 ```
 
 Real run (from the Muse VM / conductor, at an exact merged SHA):
