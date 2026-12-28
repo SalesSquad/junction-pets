@@ -21,15 +21,15 @@ What it does, mirroring the cascade run's documented procedure:
      owner `compute-vayla` (it dispatches this caller as its
      sam31-infer payload), the driver defers to that parent booking
      and does not release it. A booking the driver takes itself is
-     released in the finally block, whatever the outcome.
+     released only after known completion and restoration.
   1. Reads the saved HF token (never prints it).
   2. If the probe Space is parked on cpu-basic, performs the
      reversible ZeroGPU swap: the donor Space
      `aighz1991/r-ml-specialist-zerogpu` moves to cpu-basic, the
-     probe moves to zero-a10g. Both are restored in a finally block,
-     whatever the run's outcome.
+     probe moves to zero-a10g. Only known prior requested states are restored. An uncertain
+     request or submission retains the booking for reconciliation.
   3. Waits for the probe Space to reach RUNNING, joins the Gradio
-     queue of the Space's single function (run_worker) and waits for
+     queue of the Space's exact named function (run_worker) and waits for
      process_completed (SSE), then parses the returned JSON.
   4. Prints exactly one JSON object to stdout: the app's result plus
      a `driver` metadata block (host, swap performed, hardware
@@ -46,6 +46,7 @@ is the .mjs caller's job); 3 = no HF token / transport failure;
 """
 
 import json
+import math
 import os
 import sys
 import time
@@ -76,14 +77,42 @@ class BookingBlocked(Exception):
         self.reservation = reservation
 
 
+class BookingStateUnknown(Exception):
+    """Existing reservation state cannot authorize a hardware request."""
+
+
+class SubmissionUnknown(Exception):
+    """An invocation may still be running; do not replay or release its booking."""
+
+
 def _registry_load():
     try:
         reg = json.loads(REGISTRY_F.read_text())
-        if isinstance(reg.get("reservations"), list):
-            return reg
-    except Exception:  # noqa: BLE001 — absent/corrupt = empty registry
-        pass
-    return {"version": 1, "reservations": []}
+        if not isinstance(reg, dict) or type(reg.get("version")) is not int or reg["version"] != 1:
+            raise ValueError("registry version")
+        if not isinstance(reg.get("reservations"), list):
+            raise ValueError("reservations")
+        ids = set()
+        for r in reg["reservations"]:
+            if not isinstance(r, dict):
+                raise ValueError("record")
+            if not isinstance(r.get("id"), str) or not r["id"] or r["id"] in ids:
+                raise ValueError("record id")
+            ids.add(r["id"])
+            if r.get("status") not in ("active", "released", "expired"):
+                raise ValueError("status")
+            if not isinstance(r.get("owner"), str) or not r["owner"]:
+                raise ValueError("owner")
+            resources = r.get("resources")
+            if not isinstance(resources, list) or not resources or any(
+                    not isinstance(x, str) or not x for x in resources):
+                raise ValueError("resources")
+            expires = r.get("expires_at")
+            if type(expires) not in (int, float) or not math.isfinite(expires):
+                raise ValueError("expires_at")
+        return reg
+    except (OSError, ValueError, TypeError, OverflowError) as exc:
+        raise BookingStateUnknown("reservation registry unavailable or invalid") from exc
 
 
 def _registry_save(reg):
@@ -95,10 +124,10 @@ def _registry_save(reg):
 
 def acquire_booking(owner, task):
     """Take this run's reservation. Returns (mode, record): mode is
-    "acquired" (we hold it; release in finally), "parent" (the
-    compute väylä pre-booked and owns the lifecycle) or "held" (the
-    same owner already holds a covering reservation — proceed, do
-    not release). Raises BookingBlocked for another lane's hold."""
+    "acquired" (we hold it; release after known completion), or
+    "parent" (the compute väylä pre-booked and owns the lifecycle).
+    Any other overlapping hold, including a previous same-owner run,
+    blocks this invocation."""
     import fcntl
 
     REGISTRY_LOCK.parent.mkdir(parents=True, exist_ok=True)
@@ -106,21 +135,23 @@ def acquire_booking(owner, task):
         fcntl.flock(fh, fcntl.LOCK_EX)
         reg = _registry_load()
         now = time.time()
-        for r in reg["reservations"]:
-            if r.get("status") != "active":
-                continue
-            if float(r.get("expires_at", 0)) <= now:
-                continue
-            if not [x for x in BOOKING_RESOURCES
-                    if x in r.get("resources", [])]:
-                continue
-            holder = r.get("owner")
-            if holder == owner:
-                return "held", r
-            if holder == PARENT_OWNER:
+        overlaps = [r for r in reg["reservations"]
+                    if r["status"] == "active" and r["expires_at"] > now
+                    and set(BOOKING_RESOURCES).intersection(r["resources"])]
+        if overlaps:
+            r = overlaps[0]
+            if (len(overlaps) != 1 or
+                    not set(BOOKING_RESOURCES).issubset(r["resources"])):
+                raise BookingBlocked(r)
+            if r["owner"] == owner:
+                raise BookingBlocked(r)
+            if r["owner"] == PARENT_OWNER:
                 return "parent", r
             raise BookingBlocked(r)
-        rec = {"id": f"res-{int(now)}-{owner}",
+        booking_id = f"res-{int(now)}-{owner}"
+        if any(r["id"] == booking_id for r in reg["reservations"]):
+            raise BookingStateUnknown("reservation id already exists")
+        rec = {"id": booking_id,
                "resources": list(BOOKING_RESOURCES),
                "owner": owner, "task": task,
                "acquired_at": now, "expires_at": now + BOOKING_TTL_S,
@@ -136,12 +167,17 @@ def release_booking(owner, booking_id):
     with open(REGISTRY_LOCK, "w") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
         reg = _registry_load()
-        for r in reg["reservations"]:
-            if (r.get("id") == booking_id and r.get("owner") == owner
-                    and r.get("status") == "active"):
-                r["status"] = "released"
-                r["released_at"] = time.time()
+        matches = [r for r in reg["reservations"]
+                   if r["id"] == booking_id and r["owner"] == owner
+                   and r["status"] == "active"]
+        if len(matches) != 1:
+            raise BookingStateUnknown("original active booking missing")
+        rec = matches[0]
+        rec["status"] = "released"
+        rec["released_at"] = time.time()
         _registry_save(reg)
+        if _registry_load() != reg:
+            raise BookingStateUnknown("booking release readback mismatch")
 
 
 def log(*args):
@@ -149,7 +185,13 @@ def log(*args):
 
 
 def hardware_of(api, repo):
-    return str(api.get_space_runtime(repo).hardware)
+    # A sleeping Space's active hardware is not its configured hardware.
+    # Only the two supported pre-existing requested states are admissible.
+    runtime = api.get_space_runtime(repo)
+    requested = str(getattr(runtime, "requested_hardware", None))
+    if requested not in (PARK_HW, ZERO_HW):
+        raise BookingStateUnknown("requested hardware unknown")
+    return requested
 
 
 def wait_running(api, repo, timeout=RUNNING_TIMEOUT_S):
@@ -172,20 +214,10 @@ def call_gradio(token, meta):
     Two raw-HTTP attempts failed live (2026-12-19): queue/join ->
     400 "Session hash not found"; /gradio_api/call/predict -> 500
     (receipts sam31-caller-20261219T153537Z / ...T154413Z). The
-    session/queue protocol for this @spaces.GPU app is what the
-    raw calls got wrong. gradio_client negotiates that protocol
-    against the app's own /info + /config, which is why the caller
-    uses it (run-via-mbp.sh provides the venv). The endpoint name
-    is NOT hardcoded: the app exposes its single function under
-    its own name (`/run_worker` per /gradio_api/info, verified live
-    2026-12-19 after the SAM app was restored to the Space), and
-    gradio_client 2.x does not resolve the legacy `/predict` alias
-    (live attempt sam31-caller-20261219T163301Z died on exactly
-    that ValueError) — the driver resolves the endpoint from the
-    app's own API info instead. One retry after a 30 s pause: the
-    Space's startup flapped through RUNTIME_ERROR cycles before
-    RUNNING in earlier live attempts, and a first call can land
-    while the app is still settling.
+    session/queue protocol for this @spaces.GPU app is handled by
+    gradio_client. Require the exact advertised /run_worker endpoint
+    even when other functions are present. No default endpoint or
+    retry after a possibly submitted job.
     """
     from gradio_client import Client
 
@@ -211,40 +243,21 @@ def call_gradio(token, meta):
         except TypeError:
             return Client(SPACE_URL, hf_token=token, verbose=False)
 
-    def resolve_api_name(client):
-        # Exactly one named endpoint -> use it; anything else ->
-        # None, i.e. submit() defaults to the first endpoint. Any
-        # failure reading the API info also falls back to None.
-        # print_info=False is load-bearing: view_api otherwise
-        # prints a usage banner to stdout, which is the driver's
-        # result channel (first clean run 2026-12-19 polluted
-        # result.json exactly that way; the run itself had passed
-        # and its result was recovered and scored separately).
-        try:
-            info = client.view_api(print_info=False, return_format="dict") or {}
-        except Exception:  # noqa: BLE001 — fall back to default endpoint
-            return None
-        named = list((info.get("named_endpoints") or {}).keys())
-        return named[0] if len(named) == 1 else None
-
-    last_exc = None
-    for attempt in (1, 2):
-        meta["gradioAttempts"] = attempt
-        try:
-            client = make_client()
-            api_name = resolve_api_name(client)
-            meta["apiName"] = api_name
-            job = client.submit(api_name=api_name) if api_name else client.submit()
-            data = job.result(timeout=RUN_TIMEOUT_S)
-            if isinstance(data, (list, tuple)):
-                data = data[0]
-            return json.loads(data) if isinstance(data, str) else data
-        except Exception as exc:  # noqa: BLE001 — one retry, then honest failure
-            last_exc = exc
-            log(f"gradio attempt {attempt} failed:", repr(exc)[:300])
-            if attempt == 1:
-                time.sleep(30)
-    raise RuntimeError(f"gradio call failed twice: {last_exc!r}")
+    client = make_client()
+    info = client.view_api(print_info=False, return_format="dict")
+    named = info.get("named_endpoints") if isinstance(info, dict) else None
+    if not isinstance(named, dict) or "/run_worker" not in named:
+        raise RuntimeError("required /run_worker endpoint not advertised")
+    meta["apiName"] = "/run_worker"
+    meta["gradioAttempts"] = 1
+    try:
+        job = client.submit(api_name="/run_worker")
+        data = job.result(timeout=RUN_TIMEOUT_S)
+    except (Exception, KeyboardInterrupt) as exc:
+        raise SubmissionUnknown("submission outcome unknown; do not replay") from exc
+    if isinstance(data, (list, tuple)):
+        data = data[0]
+    return json.loads(data) if isinstance(data, str) else data
 
 
 def main():
@@ -253,6 +266,7 @@ def main():
     except ImportError:
         log("huggingface_hub not importable in this interpreter")
         return 3
+
     token = get_token()
     if not token:
         log("no saved HF token on this host")
@@ -263,6 +277,9 @@ def main():
     owner = os.environ.get("SAM31_BOOKING_OWNER", "sam31-caller")
     try:
         booking_mode, booking = acquire_booking(owner, "sam31-caller run")
+    except (BookingStateUnknown, OSError):
+        print(json.dumps({"error": "booking_state_unknown"}))
+        return 6
     except BookingBlocked as blocked:
         r = blocked.reservation
         print(json.dumps({"error": "booking_blocked",
@@ -278,49 +295,71 @@ def main():
             "booking": {"mode": booking_mode, "id": booking.get("id"),
                         "owner": booking.get("owner")}}
     swapped = []
+    uncertain = False
+    result = None
+    code = 5
     try:
         before = hardware_of(api, SPACE)
+        donor_before = hardware_of(api, DONOR)
         meta["hardwareBefore"] = before
-        log(SPACE, "hardware:", before)
+        meta["donorHardwareBefore"] = donor_before
+        log(SPACE, "requested hardware:", before)
         if before != ZERO_HW:
-            # The ZeroGPU limit counts *configured* spaces, and a
-            # sleeping donor reports hardware=None while still holding
-            # its slot (first live run, 2026-12-19: probe request was
-            # rejected with "already 10 Spaces running on ZeroGPU").
-            # Park the donor unconditionally — its documented resting
-            # state is zero-a10g, which the finally block restores.
-            api.request_space_hardware(DONOR, PARK_HW)
-            swapped.append((DONOR, ZERO_HW))
-            log(DONOR, "-> cpu-basic (donor swap)")
-            time.sleep(5)
-            api.request_space_hardware(SPACE, ZERO_HW)
-            swapped.append((SPACE, PARK_HW))
+            # Do not silently request a new slot when both Spaces are parked.
+            if donor_before != ZERO_HW:
+                raise BookingStateUnknown("no observed donor ZeroGPU slot")
+            for repo, hw, prior in ((DONOR, PARK_HW, donor_before),
+                                    (SPACE, ZERO_HW, before)):
+                # A failed request may nevertheless have been accepted.
+                uncertain = True
+                api.request_space_hardware(repo, hw)
+                swapped.append((repo, prior))
+                uncertain = False
+                if repo == DONOR:
+                    time.sleep(5)
             meta["swapped"] = True
-            log(SPACE, "-> zero-a10g")
         if not wait_running(api, SPACE):
             log(SPACE, "did not reach RUNNING")
-            return 4
-        started = time.time()
-        result = call_gradio(token, meta)
-        result["driver"] = {**meta, "callWallSeconds": round(time.time() - started, 2)}
-        print(json.dumps(result))
-        return 0
-    except Exception as exc:  # noqa: BLE001 — restore must still run
-        log("run failed:", repr(exc))
-        return 5
+            code = 4
+        else:
+            started = time.time()
+            result = call_gradio(token, meta)
+            if not isinstance(result, dict):
+                raise ValueError("worker result must be an object")
+            meta["callWallSeconds"] = round(time.time() - started, 2)
+            code = 0
+    except SubmissionUnknown:
+        uncertain = True
+        log("submission outcome unknown; retain booking for reconciliation")
+    except Exception as exc:
+        log("run failed:", type(exc).__name__)
     finally:
-        for repo, hw in reversed(swapped):
-            try:
-                api.request_space_hardware(repo, hw)
-                log(repo, "restored ->", hw)
-            except Exception as exc:  # noqa: BLE001
-                log("RESTORE FAILED for", repo, repr(exc))
-        if booking_mode == "acquired":
+        if not uncertain:
+            for repo, hw in reversed(swapped):
+                try:
+                    api.request_space_hardware(repo, hw)
+                    if hardware_of(api, repo) != hw:
+                        raise BookingStateUnknown("restore readback mismatch")
+                    log(repo, "requested hardware restored ->", hw)
+                except Exception:
+                    uncertain = True
+                    log("RESTORE UNKNOWN for", repo)
+                    break
+        if not uncertain and booking_mode == "acquired":
             try:
                 release_booking(owner, booking.get("id"))
                 log("booking released:", booking.get("id"))
-            except Exception as exc:  # noqa: BLE001
-                log("BOOKING RELEASE FAILED:", repr(exc))
+            except Exception:
+                uncertain = True
+                log("BOOKING RELEASE UNKNOWN")
+        if uncertain:
+            print(json.dumps({"error": "reconciliation_required",
+                              "booking": meta["booking"]}))
+            code = 5
+        elif code == 0:
+            result["driver"] = meta
+            print(json.dumps(result))
+    return code
 
 
 if __name__ == "__main__":
