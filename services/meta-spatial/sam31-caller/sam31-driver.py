@@ -167,12 +167,17 @@ def release_booking(owner, booking_id):
     with open(REGISTRY_LOCK, "w") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
         reg = _registry_load()
-        for r in reg["reservations"]:
-            if (r.get("id") == booking_id and r.get("owner") == owner
-                    and r.get("status") == "active"):
-                r["status"] = "released"
-                r["released_at"] = time.time()
+        matches = [r for r in reg["reservations"]
+                   if r["id"] == booking_id and r["owner"] == owner
+                   and r["status"] == "active"]
+        if len(matches) != 1:
+            raise BookingStateUnknown("original active booking missing")
+        rec = matches[0]
+        rec["status"] = "released"
+        rec["released_at"] = time.time()
         _registry_save(reg)
+        if _registry_load() != reg:
+            raise BookingStateUnknown("booking release readback mismatch")
 
 
 def log(*args):
@@ -248,7 +253,7 @@ def call_gradio(token, meta):
     try:
         job = client.submit(api_name="/run_worker")
         data = job.result(timeout=RUN_TIMEOUT_S)
-    except Exception as exc:
+    except (Exception, KeyboardInterrupt) as exc:
         raise SubmissionUnknown("submission outcome unknown; do not replay") from exc
     if isinstance(data, (list, tuple)):
         data = data[0]

@@ -55,8 +55,8 @@ practice: `compute-vayla/RESERVATIONS.md`, tool:
   defers to that parent booking and does not release it.
 - A booking the driver takes itself (owner `sam31-caller`, or
   `$SAM31_BOOKING_OWNER`) is released in the driver's finally
-  block only after known completion/failure and confirmed requested-state
-  restoration. Missing or invalid registry, partial or conflicting bookings,
+  block only after known completion/failure, confirmed requested-state
+  restoration and exact owned-record release readback. Missing or invalid registry, partial or conflicting bookings,
   and a prior same-owner active booking fail closed. An uncertain submission
   or hardware request stops, emits `reconciliation_required` and does not
   replay, restore blindly, or release its booking. A parent booking remains
@@ -109,6 +109,11 @@ node services/meta-spatial/sam31-caller/sam31-caller.mjs \
   the MBP is asleep, the run cannot happen — the fleet wake
   competence (agents.fleet-wake) is the remedy, not a workaround
   here.
+- **Live activation remains held** pending independently bound same-owner
+  current quota/no-overage admission, including the declared 420-second
+  request plus the existing reserve, recheck before submission and actual
+  recipient proof. The defensive source changes do not install or activate
+  a provider route. No automatic replay.
 - ZeroGPU quota is finite (2 400 s/day): every real run is a
   deliberate act with its cost in the receipt, not a cron. Any
   future cadence belongs to the ZeroGPU batch-cadence decision

@@ -50,6 +50,29 @@ class DriverTests(unittest.TestCase):
         driver.release_booking("sam31-caller", rec["id"])
         self.assertEqual(json.loads(self.f.read_text())["reservations"][0]["status"], "released")
 
+    def test_release_missing_exact_owner_id_refuses(self):
+        self.write([])
+        _, rec = driver.acquire_booking("sam31-caller", "test")
+        before = self.f.read_text()
+        with self.assertRaises(driver.BookingStateUnknown):
+            driver.release_booking("foreign", rec["id"])
+        self.assertEqual(self.f.read_text(), before)
+        with self.assertRaises(driver.BookingStateUnknown):
+            driver.release_booking("sam31-caller", "missing")
+        self.assertEqual(self.f.read_text(), before)
+        driver.release_booking("sam31-caller", rec["id"])
+        with self.assertRaises(driver.BookingStateUnknown):
+            driver.release_booking("sam31-caller", rec["id"])
+
+    def test_release_readback_failure_refuses(self):
+        self.write([])
+        _, rec = driver.acquire_booking("sam31-caller", "test")
+        before = self.f.read_text()
+        with patch.object(driver, "_registry_save"):
+            with self.assertRaises(driver.BookingStateUnknown):
+                driver.release_booking("sam31-caller", rec["id"])
+        self.assertEqual(self.f.read_text(), before)
+
     def test_partial_parent_is_not_covering_booking(self):
         self.write([dict(id="parent", owner=driver.PARENT_OWNER, status="active",
                          expires_at=time.time()+300, resources=driver.BOOKING_RESOURCES[:1])])
@@ -93,6 +116,13 @@ class DriverTests(unittest.TestCase):
     def test_uncertain_submit_does_not_replay(self):
         c = self.client({"/run_worker": {}})
         c.submit.side_effect = TimeoutError()
+        with self.assertRaises(driver.SubmissionUnknown):
+            driver.call_gradio("fake", {})
+        c.submit.assert_called_once_with(api_name="/run_worker")
+
+    def test_interrupted_result_does_not_replay(self):
+        c = self.client({"/run_worker": {}})
+        c.submit.return_value.result.side_effect = KeyboardInterrupt()
         with self.assertRaises(driver.SubmissionUnknown):
             driver.call_gradio("fake", {})
         c.submit.assert_called_once_with(api_name="/run_worker")
