@@ -34,7 +34,8 @@ export async function reviewPublicFieldProposals(input){
  }
  const brief=await reviewPublicCaptures(input.captureInput);
  const rows=new Map(brief.rows.map(r=>[r.url,r]));
- const captures=new Map([...input.captureInput.searchCaptures,...input.captureInput.fetchCaptures].map(c=>[c.captureDigest,c]));
+ const publicSources=input.captureInput.publicSources??[];
+ const captures=new Map([...input.captureInput.searchCaptures,...input.captureInput.fetchCaptures,...publicSources].map(c=>[c.captureDigest,c]));
  const fields=[],counts={captured:0,unknown:0,conflict:0};
  for(const field of [...input.fields].sort((a,b)=>cmp(a.key,b.key))){
   const choices=new Map();
@@ -50,6 +51,9 @@ export async function reviewPublicFieldProposals(input){
     if(pin.sourceType==="provider-search-highlight"){
      const source=capture.sources?.[pin.sourceIndex];need(source?.url===row.url);
      original=source.highlights[pin.highlightIndex];
+    }else if(pin.sourceType==="public-source-excerpt"){
+     need(capture.schema==="butler.public-source-excerpt/v1"&&capture.scope==="public"&&capture.url===row.url&&pin.sourceIndex===0&&pin.highlightIndex===null);
+     original=capture.excerpt;
     }else{
      need(pin.sourceType==="provider-fetch-excerpt"&&capture.requestedUrls?.length===1&&capture.requestedUrls[0]===row.url);
      original=capture.excerpt;
@@ -68,7 +72,8 @@ export async function reviewPublicFieldProposals(input){
   const status=sorted.length===0?"unknown":sorted.length===1?"captured":"conflict";
   counts[status]++;fields.push({key:field.key,type:field.type,status,choices:sorted});
  }
- const body={schema:"butler.public-field-proposals/v1",scope:"explicit_selected_provider_literals_only",authority:"discovery-only",
+ const body={schema:"butler.public-field-proposals/v1",scope:publicSources.length?"explicit_selected_public_literals_only":"explicit_selected_provider_literals_only",authority:"discovery-only",
+  ...(publicSources.length?{providerIndependent:brief.providerIndependent===true}:{}),
   query:brief.query,briefDigest:brief.briefDigest,captureIntegrityChecked:true,publisherBytesAuthenticated:false,
   semanticSupportEstablished:false,entityMatchEstablished:false,realWorldCompletenessEstablished:false,humanReviewRequired:true,
   trainingEligible:false,publicationEligible:false,externalActionExecuted:false,providerCalls:0,modelCalls:0,counts,fields};
