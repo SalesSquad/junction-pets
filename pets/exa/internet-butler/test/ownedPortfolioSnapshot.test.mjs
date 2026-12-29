@@ -116,7 +116,9 @@ test("real stdio MCP loads pinned snapshots once, exposes local search and advis
   const frames=[rpc(1,"initialize",{protocolVersion:"2025-03-26"}),{jsonrpc:"2.0",method:"notifications/initialized"},rpc(2,"tools/list",{}),
    call(3,"butler_search",{scope:"public",query:"borrowing",limit:5}),
    call(4,"butler_owned_radar",{rules:[{id:"borrow",query:"borrowing"}]}),
-   call(5,"butler_owned_radar",{rules:[{id:"borrow",query:"borrowing"}],path:first})];
+   call(5,"butler_owned_radar",{rules:[{id:"borrow",query:"borrowing"}],path:first}),
+   call(6,"butler_owned_research_brief",{scope:"public",query:"borrowing",limit:3}),
+   call(7,"butler_owned_research_brief",{scope:"public",query:"nonesuchforeignterm",limit:3})];
   const run=args=>spawnSync(process.execPath,args,{input:frames.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",timeout:10000,env:{...process.env,EXA_API_KEY:"must-not-use",EXA_MCP_URL:"https://invalid.invalid"}});
   const r=run([...cli,...pair]);assert.equal(r.status,0,r.stderr);
   const data=Object.fromEntries(r.stdout.trim().split("\n").map(x=>JSON.parse(x)).map(x=>[x.id,x.result]));
@@ -124,9 +126,18 @@ test("real stdio MCP loads pinned snapshots once, exposes local search and advis
   assert.equal(JSON.parse(data[3].content[0].text).networkCalls,0);
   assert.equal(JSON.parse(data[4].content[0].text).reports[0].matchedCount,1);
   assert.equal(data[5].isError,true);
+  assert.deepEqual(data[2].tools.find(t=>t.name==="butler_owned_research_brief").annotations,{readOnlyHint:true,destructiveHint:false,openWorldHint:false});
+  assert.equal(data[6].isError,false);assert.equal(data[7].isError,false);
+  const research=JSON.parse(data[6].content[0].text),missing=JSON.parse(data[7].content[0].text);
+  assert.equal(research.corpusDigest,b.corpus.corpusDigest);
+  assert.equal(research.status,"matched");assert.ok(research.brief.rows.length>0);
+  assert.equal(research.networkCalls,0);assert.equal(research.providerCalls,0);
+  assert.equal(missing.status,"no_match_in_snapshot");assert.equal(missing.brief,null);
+
   const solo=run(cli);assert.equal(solo.status,0,solo.stderr);
   const listed=solo.stdout.trim().split("\n").map(x=>JSON.parse(x)).find(x=>x.id===2).result.tools;
   assert.ok(!listed.some(t=>t.name==="butler_owned_radar"));
+  assert.ok(listed.some(t=>t.name==="butler_owned_research_brief"));
   for(const args of [[...cli,...pair,"--public-search"],[...cli,"--owned-corpus",second,"--owned-corpus-sha256",next],["scripts/butler-mcp.mjs",...pair],[...cli,"--owned-previous-snapshot",first,"--owned-previous-snapshot-sha256","0".repeat(64)]])assert.notEqual(run(args).status,0);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
