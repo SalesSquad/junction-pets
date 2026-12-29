@@ -20,7 +20,7 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"owned-corpus":{type:"string"},"owned-corpus-sha256":{type:"string"},"owned-snapshot":{type:"string"},"owned-snapshot-sha256":{type:"string"},"owned-previous-snapshot":{type:"string"},"owned-previous-snapshot-sha256":{type:"string"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"original-test-receipt":{type:"boolean"},"product-experiments":{type:"boolean"},"owned-change-targets":{type:"string"},"owned-change-targets-sha256":{type:"string"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"owned-corpus":{type:"string"},"owned-corpus-sha256":{type:"string"},"owned-snapshot":{type:"string"},"owned-snapshot-sha256":{type:"string"},"owned-previous-snapshot":{type:"string"},"owned-previous-snapshot-sha256":{type:"string"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"original-test-receipt":{type:"boolean"},"product-experiments":{type:"boolean"},"owned-change-targets":{type:"string"},"owned-change-targets-sha256":{type:"string"},"owned-change-previous-corpus":{type:"string"},"owned-change-previous-corpus-sha256":{type:"string"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
@@ -34,10 +34,17 @@ const portfolio=currentPath!==undefined?await import("../src/research/ownedPortf
 const current=portfolio?await portfolio.readOwnedPortfolioSnapshot(currentPath,currentPin):null;
 const prior=priorPath!==undefined?await portfolio.readOwnedPortfolioSnapshot(priorPath,priorPin):null;
 if(prior&&(canonicalJson(prior.plan)!==canonicalJson(current.plan)||prior.technical.some((x,i)=>x.branch!==current.technical[i].branch)))throw Error("incompatible pinned portfolio snapshot scopes");
-const owned=ownedPath!==undefined||current?await (async()=>{const {readOwnedPublicCorpus,createOwnedPublicSearch}=await import("../src/research/ownedPublicCorpus.mjs");return createOwnedPublicSearch(current?current.corpus:await readOwnedPublicCorpus(ownedPath,ownedPin));})():null;
 const changePath=args["owned-change-targets"],changePin=args["owned-change-targets-sha256"];
-if(!pairing(changePath,changePin)||(changePath!==undefined&&!owned))throw Error("change desk requires explicit owned source and target pins");
-const changeDesk=changePath===undefined?null:await (await import("../src/research/ownedChangeDesk.mjs")).createChangeDesk(owned,changePath,changePin);
+const previousCorpusPath=args["owned-change-previous-corpus"],previousCorpusPin=args["owned-change-previous-corpus-sha256"];
+if(!pairing(changePath,changePin)||(changePath!==undefined&&ownedPath===undefined&&!current)||
+ !pairing(previousCorpusPath,previousCorpusPin)||(previousCorpusPath!==undefined&&(ownedPath===undefined||changePath===undefined)))
+ throw Error("change desk requires explicit owned source and target pins; a pinned previous corpus requires current corpus and targets");
+const sourceTools=ownedPath!==undefined||current?await import("../src/research/ownedPublicCorpus.mjs"):null;
+const currentCorpus=current?.corpus??(sourceTools?await sourceTools.readOwnedPublicCorpus(ownedPath,ownedPin):null);
+const owned=sourceTools?await sourceTools.createOwnedPublicSearch(currentCorpus):null;
+const previousCorpus=previousCorpusPath!==undefined?await sourceTools.readOwnedPublicCorpus(previousCorpusPath,previousCorpusPin):null;
+const changeDesk=changePath===undefined?null:await (await import("../src/research/ownedChangeDesk.mjs")).createChangeDesk(
+ owned,changePath,changePin,previousCorpus?{before:previousCorpus,after:currentCorpus}:null);
 if(live&&(process.env.EXA_API_KEY||process.env.EXA_MCP_URL))throw Error("public-search requires the existing keyless fixed provider");
 const seen=new Set();
 const publicSearch=live?await import("../relay/exa-mcp.mjs"):null;
@@ -90,7 +97,14 @@ if(noteMemory){
 }
 if(runtime){
  add("butler_knowledge_status","Read exact source-bound owner Knowledge OS generation status.",schema({},[]),a=>{permit(exact(a,""));return runtime.check();});
- add("butler_knowledge_lookup","Find source-owned portfolio navigation leads in the configured private Knowledge OS checkout.",schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),a=>{permit(a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>["query","repo","project","limit"].includes(k)));return runtime.query(a);});
+ const lexicalKeys=["query","repo","project","limit"];
+ const declaredCapability={type:"string",pattern:"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"};
+ const revision={type:"string",pattern:"^[a-f0-9]{40}$"};
+ add("butler_knowledge_lookup","Find navigation leads in the configured private Knowledge OS checkout, or read an exact capability pointer at its owner revision. No execution rights.",
+  {type:"object",oneOf:[schema({query:str,repo:str,project:str,limit:{type:"integer",minimum:1,maximum:20}},[]),
+   schema({repo:str,capabilityId:declaredCapability,expectedRevision:revision},["repo","capabilityId","expectedRevision"])]},
+  a=>{permit((a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).every(k=>lexicalKeys.includes(k)))||
+    exact(a,"repo,capabilityId,expectedRevision"));return runtime.query(a);});
 }
 if(prior&&current){
  add("butler_owned_radar","Compare two operator-pinned same-scope public snapshots using explicit lexical review rules. No network, source authenticity, delivery or world-change claim.",schema({rules:{type:"array",minItems:1,maxItems:16,items:schema({id:{type:"string",maxLength:48},query:{type:"string",minLength:1,maxLength:512}},["id","query"])}},["rules"]),a=>{permit(exact(a,"rules"));return portfolio.projectOwnedRadar(prior,current,a.rules);});

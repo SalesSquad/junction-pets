@@ -111,3 +111,37 @@ test("ambiguous TOML declarations never look like an eligible toolchain",async t
   assert.equal(out.draft,null);
  }
 });
+
+test("existing owned corpus comparison gates release draft and keeps stable proposal ID",async t=>{
+ const s=await setup(t), prev=await setup(t,{url:"https://blog.rust-lang.org/2026/12/17/Previous/",excerpt:"Earlier Cargo release source."});
+ const newArgs=[...s.args,"--owned-change-previous-corpus",prev.args[1],"--owned-change-previous-corpus-sha256",prev.args[3]];
+ const read=r=>{assert.equal(r.status,0,r.stderr);assert.equal(r.replies[3].result.isError,false);return JSON.parse(r.replies[3].result.content[0].text);};
+ const base=read(invoke(s.args,s.input));
+ const fresh=read(invoke(newArgs,s.input));
+ assert.equal(fresh.observation.state,"candidate_difference");
+ assert.equal(fresh.observation.sourceCaptureDigest,fresh.evidence.sourceCaptureDigest);
+ assert.equal(fresh.observation.chronologicalChangeVerified,false);
+ assert.equal(fresh.status,"review_required");
+ assert.equal(fresh.draft.command.id,base.draft.command.id);
+ assert.notEqual(fresh.receiptDigest,base.receiptDigest);
+ assert.deepEqual(read(invoke(newArgs,{...s.input,expectedReceiptDigest:fresh.receiptDigest})),fresh);
+ assert.equal(invoke(newArgs,{...s.input,expectedReceiptDigest:base.receiptDigest}).replies[3].result.isError,true);
+ const already=await setup(t,{title:"Same note, new title",excerpt:quote+". Further context."});
+ const held=read(invoke([...s.args,"--owned-change-previous-corpus",already.args[1],"--owned-change-previous-corpus-sha256",already.args[3]],s.input));
+ assert.equal(held.status,"hold_observation_not_new");
+ assert.equal(held.observation.state,"rule_already_observed");
+ assert.equal(held.draft,null);
+ assert.notEqual(invoke(newArgs.slice(0,-2)).status,0);
+ assert.notEqual(invoke([...newArgs.slice(0,-1),"a".repeat(64)]).status,0);
+ assert.notEqual(invoke([...newArgs.slice(0,4),...newArgs.slice(-4)]).status,0);
+});
+test("an observed diff alone cannot replace literal evidence or unresolved target",async t=>{
+ const prev=await setup(t,{url:"https://blog.rust-lang.org/2026/12/17/Previous/",excerpt:"Earlier Cargo release source."});
+ const testReview=(s)=>JSON.parse(invoke([...s.args,"--owned-change-previous-corpus",prev.args[1],"--owned-change-previous-corpus-sha256",prev.args[3]],s.input).replies[3].result.content[0].text);
+ const missing=testReview(await setup(t,{excerpt:"Rust 1.101 Cargo build profile not quoted."}));
+ assert.equal(missing.observation.state,"candidate_difference");
+ assert.equal(missing.status,"hold_source_unverified");assert.equal(missing.draft,null);
+ const rows=targets();rows.targets[1].manifest=null;
+ const partial=testReview(await setup(t,{},rows));
+ assert.equal(partial.status,"review_partial");assert.equal(partial.draft,null);
+});

@@ -2,6 +2,7 @@
 import {createHash} from "node:crypto";
 import {openSync,fstatSync,readSync,closeSync,constants} from "node:fs";
 import {canonicalJson,sha256Hex} from "../lib/council.ts";
+import {compareOwnedPublicCorpora} from "./ownedPublicCorpus.mjs";
 import {reviewPublicFieldProposals} from "./publicFieldProposals.mjs";
 
 const exact=(v,k)=>v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).sort().join(",")===k.split(",").sort().join(",");
@@ -91,8 +92,24 @@ export async function readChangeDeskTargets(path,expected){
  return {targets:await normalizeTargets(raw),pin:expected};
 }
 
-export async function createChangeDesk(owned,path,pin){
+export async function createChangeDesk(owned,path,pin,corpusPair=null){
  const {targets}=await readChangeDeskTargets(path,pin);
+ let observation=null;
+ if(corpusPair!==null){
+  need(exact(corpusPair,"before,after"));
+  const {before,after}=corpusPair;
+  const delta=await compareOwnedPublicCorpora(before,after);
+  need(delta.afterCorpusDigest===owned.status().corpusDigest);
+  const event=delta.rows.find(x=>x.url===rule.sourceUrl);
+  const previous=before.sources.find(x=>x.url===rule.sourceUrl);
+  observation=Object.freeze({
+   deltaDigest:delta.deltaDigest,beforeCorpusDigest:delta.beforeCorpusDigest,afterCorpusDigest:delta.afterCorpusDigest,
+   sourceUrl:rule.sourceUrl,sourceCaptureDigest:event?.afterDigest??null,previousCaptureDigest:event?.beforeDigest??null,
+   state:previous?.publishedDate===rule.publishedDate&&previous.excerpt.includes(quote)?"rule_already_observed":
+    event&&["only_after_snapshot","capture_changed"].includes(event.status)?"candidate_difference":"no_candidate_difference",
+   chronologicalChangeVerified:false
+  });
+ }
  async function review(input){
   const replay=Object.hasOwn(input??{},"expectedReceiptDigest");
   need(exact(input,"scope,rule,expectedCorpusDigest"+(replay?",expectedReceiptDigest":""))&&input.scope==="public"&&
@@ -117,8 +134,10 @@ export async function createChangeDesk(owned,path,pin){
   const impact=targets.map(target=>({...target,status:!evidence?"unknown_release_evidence":target.channel===null?"unknown_toolchain":
    versionCmp(target.channel,rule.introduced)<0?"review_on_upgrade":"available_on_declared_pin_review_config"}));
   const actionable=impact.filter(x=>x.status==="review_on_upgrade"||x.status==="available_on_declared_pin_review_config");
+  const observed=observation===null||
+   observation.state==="candidate_difference"&&observation.sourceCaptureDigest===evidence?.sourceCaptureDigest;
   let draft=null;
-  if(evidence&&actionable.length===impact.length){
+  if(evidence&&actionable.length===impact.length&&observed){
    // Stable proposal ID follows cited release evidence and exact affected
    // inputs, not time, retry counter or transient display ordering.
    const id=await hash({rule:rule.id,official:evidence.sourceCaptureDigest,targets:actionable});
@@ -129,7 +148,8 @@ export async function createChangeDesk(owned,path,pin){
    draft={command,consumerContract:FACTORY_IR,requiresEditorAuthorization:true,automaticDelivery:false};
   }
   const body={schema:"butler.owned-change-desk/v1",rule,sourceBinding:{corpusDigest:input.expectedCorpusDigest,targetsFileSha256:pin},
-   status:!evidence?"hold_source_unverified":!actionable.length?"hold_targets_unresolved":!draft?"review_partial":"review_required",
+   status:!evidence?"hold_source_unverified":!observed?"hold_observation_not_new":!actionable.length?"hold_targets_unresolved":!draft?"review_partial":"review_required",
+   ...(observation===null?{}:{observation}),
    evidence,impact,draft,scope:"declared_toolchain_only",publisherBytesAuthenticated:false,gitMembershipVerifiedByThisTool:false,
    runtimeVerified:false,defaultChangeAsserted:false,consumerReceived:false,externalActionExecuted:false,networkCalls:0,providerCalls:0,modelCalls:0};
   const receiptDigest=await hash(body);

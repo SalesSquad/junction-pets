@@ -281,3 +281,36 @@ test("exact lookup returns pinned declaration evidence without leaking neighbori
  assert.equal(stdio.status,0,stdio.stderr);
  assert.deepEqual(JSON.parse(stdio.stdout),{ok:true,result});
 });
+
+test("owner MCP exact query is identical to incumbent runtime without opening default tools",t=>{
+ const f=ownerFixture(t);
+ f.data[1].repositories[0].source_refs[0].declared_texts=["exact-geometry: Read the original proof.","other: private neighboring text"];
+ f.publish();
+ const opts={repo:"SalesSquad/Solver",capabilityId:"exact-geometry",expectedRevision:sha};
+ const runtime=createPortfolioRuntime(f.root);
+ const script=new URL("../scripts/butler-mcp.mjs",import.meta.url);
+ const run=(args,queries)=>{
+  const frames=[{jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2025-03-26"}},
+   {jsonrpc:"2.0",method:"notifications/initialized"},{jsonrpc:"2.0",id:2,method:"tools/list",params:{}},
+   ...queries.map((q,i)=>({jsonrpc:"2.0",id:3+i,method:"tools/call",params:{name:"butler_knowledge_lookup",arguments:q}}))];
+  const r=spawnSync(process.execPath,[script.pathname,...args],{encoding:"utf8",timeout:10000,input:frames.map(x=>JSON.stringify(x)).join("\n")+"\n"});
+  assert.equal(r.status,0,r.stderr);
+  return Object.fromEntries(r.stdout.trim().split("\n").map(x=>JSON.parse(x)).map(x=>[x.id,x]));
+ };
+ const miss={...opts,capabilityId:"unknown"},stale={...opts,expectedRevision:other},lexical={query:"geometry"};
+ const q=run(["--notes-root",f.root],[opts,miss,stale,lexical,{...opts,query:""},{...opts,limit:8},{repo:opts.repo,expectedRevision:sha},{...opts,path:"/tmp/denied"}]);
+ const tool=q[2].result.tools.find(x=>x.name==="butler_knowledge_lookup");
+ assert.equal(tool.annotations.readOnlyHint,true);
+ assert.equal(tool.inputSchema.oneOf.length,2);
+ for(const [i,input] of [opts,miss,stale,lexical].entries()){
+  const out=q[i+3].result;assert.equal(out.isError,false);
+  assert.deepEqual(JSON.parse(out.content[0].text),runtime.query(input));
+  if(i<3)assert.ok(!out.content[0].text.includes("private neighboring text"));
+  assert.ok(!out.content[0].text.includes(f.root));
+ }
+ for(const i of [7,8,9,10])assert.equal(q[i].result.isError,true);
+ const def=run([], [opts]);
+ assert.equal(def[2].result.tools.length,9);
+ assert.ok(!def[2].result.tools.some(x=>x.name.startsWith("butler_knowledge_")));
+ assert.equal(def[3].error.code,-32602);
+});

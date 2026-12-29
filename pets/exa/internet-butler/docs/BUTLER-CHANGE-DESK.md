@@ -166,3 +166,19 @@ Synthetic runs always HOLD. A numerical live pass is not provenance validation,
 a launch decision, a ranking, or an authorized Factory effect. There is still
 no enrolled hosted Signal Board tenant or independently read receiver for this
 pilot in the verified evidence, and no admitted private Notes capture target.
+
+### Optional observation-gated review
+
+With current `--owned-corpus` and `--owned-change-targets` and their existing
+pins, start the same MCP process with `--owned-change-previous-corpus` and
+`--owned-change-previous-corpus-sha256` for the preceding owner-admitted
+corpus. The release's exact current capture must occur as a new/changed
+capture in the incumbent corpus comparison **and** pass the original
+official wording, date and target checks. The qualified wording already
+present at that URL/date in the prior corpus holds the draft, even if its
+title or adjacent prose changed. The advisory receipt binds both corpora;
+the stable proposal ID is unchanged for the same eligible draft. Neither
+snapshot chronology nor a real-world change is established. This is not a
+monitor delivery, automatic task, new registry, or hosted receipt.
+
+See the [Butler operating map](BUTLER-OPERATING-MAP.md) for connected owners and adjacent verified work.
