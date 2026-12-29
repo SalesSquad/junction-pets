@@ -25,6 +25,9 @@ function parseLiteral(raw,type,text,start,end){
 }
 
 export async function reviewPublicFieldProposals(input){
+ return reviewSelectedPublicFields(input,null);
+}
+async function reviewSelectedPublicFields(input,witnessBudget){
  need(exact(input,"captureInput,fields")&&Array.isArray(input.fields)&&input.fields.length>=1&&input.fields.length<=16);
  const seen=new Set();
  for(const f of input.fields){
@@ -64,7 +67,15 @@ export async function reviewPublicFieldProposals(input){
     const witness={url:row.url,captureDigest:pin.captureDigest,sourceType:pin.sourceType,sourceIndex:pin.sourceIndex,
      highlightIndex:pin.highlightIndex,sourceExcerptSha256:row.excerptSha256,sourceExcerptStart:pin.start,sourceExcerptEnd:pin.end,
      start,end,exactProviderLiteral:literal,literalSha256};
-    choices.get(key).evidence.set(canonicalJson(witness),witness);
+    const evidence=choices.get(key).evidence,witnessKey=canonicalJson(witness);
+    // Duplicate selections are intentionally deduplicated. Charge only a
+    // newly retained canonical witness, before storing it in this cell.
+    if(witnessBudget&&!evidence.has(witnessKey)){
+     const bytes=Buffer.byteLength(witnessKey,"utf8");
+     if(bytes>witnessBudget.remaining)throw Error("owned public dataset exceeds export budget");
+     witnessBudget.remaining-=bytes;
+    }
+    evidence.set(witnessKey,witness);
    }
    need(choices.get(key).evidence.size>0);
   }
@@ -85,7 +96,11 @@ export async function reviewPublicFieldProposals(input){
  * Cell typing and exact source witnesses remain the single-row review's job.
  * The owned receiver independently binds the corpus/search/fetch pins.
  */
-export async function projectPublicFieldDataset(input){
+export async function projectPublicFieldDataset(input,{witnessByteLimit}={}){
+ // The optional internal transport bound is shared by all rows/cells.
+ // Standalone projection and single-row review retain their old contract.
+ need(witnessByteLimit===undefined||(Number.isSafeInteger(witnessByteLimit)&&witnessByteLimit>=0));
+ const witnessBudget=witnessByteLimit===undefined?null:{remaining:witnessByteLimit};
  need(exact(input,"captureInput,plan,sourceBinding")&&
   exact(input.captureInput,"query,searchCaptures,fetchCaptures,publicSources,limit")&&
   Array.isArray(input.captureInput.searchCaptures)&&input.captureInput.searchCaptures.length===0&&
@@ -117,7 +132,7 @@ export async function projectPublicFieldDataset(input){
  }
  const rows=[],counts={captured:0,unknown:0,conflict:0};
  for(const row of prepared.sort((a,b)=>cmp(a.key,b.key))){
-  const result=await reviewPublicFieldProposals({captureInput,fields:row.fields});
+  const result=await reviewSelectedPublicFields({captureInput,fields:row.fields},witnessBudget);
   need(result.providerIndependent===true&&result.briefDigest===sourceBinding.briefDigest);
   for(const status of Object.keys(counts))counts[status]+=result.counts[status];
   rows.push({key:row.key,cells:result.fields.map(({key,...cell})=>({column:key,...cell}))});

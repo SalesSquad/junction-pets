@@ -15,7 +15,7 @@ Object.assign(process.env, {
   EXA_API_KEY:"", EXA_MCP_FALLBACK:"0", TYPESAFE_API_KEY:"",
   TYPESAFE_ENV_FILE:"/nonexistent/typesafe.env", OPENAI_API_KEY:"",
   OPENAI_ENV_FILE:"/nonexistent/openai.env", VERDA_INFERENCE_KEY:"",
-  LOCAL_JUDGE_URL:"", CATALOG_URL:"", BUTLER_PUBLIC_RESEARCH_TOKEN:""
+  LOCAL_JUDGE_URL:"", CATALOG_URL:"", BUTLER_PUBLIC_RESEARCH_TOKEN:"", JUNCTION_COUNCIL_HUB_ENABLED:"0"
 });
 const { createRelay } = await import("../relay/server.mjs");
 const token = "fixture-export-test-token-00000000000000";
@@ -184,6 +184,107 @@ test("public fixture end-to-end: two retained tasks, exact cited datasets, colle
     for(const saved of selected) assert.deepEqual(await task({op:"get",id:saved.done.id}),saved.done);
     assert.deepEqual({searches,judgments},before);
     t.diagnostic(JSON.stringify({fixture:true, directResearchRuns:1, retainedTaskRuns:2, restoredDatasetRows:2, collectionItems:collection.items.length, projectedRows:table.rows.length, unknownCells:2, projectionCliExactMatch:true, providerFixtureSearches:searches, providerFixtureJudgments:judgments, additionalExportProviderCalls:0, elapsedMs:Math.round(performance.now()-start)}));
+  } finally {
+    await close();
+    await rm(dir,{recursive:true,force:true});
+  }
+});
+
+test("lost HTTP response after durable commit: reconcile original task and evidence without another provider attempt", async t => {
+  const dir=await mkdtemp(join(tmpdir(),"butler-public-lost-response-"));
+  const fixture=sources[0], lost=[];
+  let relay, searches=0, judgments=0;
+  const transport=async(path,init)=>{
+    const body=JSON.parse(init.body);
+    if(path==="/api/exa/search") {
+      searches++;
+      assert.ok(body.query.toLowerCase().includes(fixture.id));
+      const {question,...result}=fixture;
+      return Response.json({results:[result]});
+    }
+    assert.equal(path,"/api/typesafe/judge");
+    judgments++;
+    const answers={};
+    for(const [k,q] of Object.entries(body.questions)) {
+      if(q.type==="noul")answers[k]={type:"noul",noul:k.endsWith("injection")?.02:.95};
+      else if(q.type==="choice") {
+        const selected=k==="handler"?"general_errand":"supports";
+        answers[k]={type:"choice",choice:selected,confidence:.96,probabilities:Object.fromEntries(Object.keys(q.criteria).map(x=>[x,x===selected?.96:.04/(Object.keys(q.criteria).length-1)]))};
+      } else answers[k]={type:"score",score:1,confidence:.9,probabilities:{}};
+    }
+    return Response.json({answers});
+  };
+  async function open() {
+    relay=createRelay({publicResearch:{token,health:{exa:true,typesafe:true},writer:false,fetchRelay:transport},researchTasks:{path:join(dir,"tasks.sqlite")}});
+    // Test-only loss boundary on the real relay: discard the response at send,
+    // after the normal product handler has committed it. Do not retry on the wire.
+    relay.prependListener("request",(req,res)=>{
+      if(req.method!=="POST"||req.url!=="/api/agent/tasks"||req.headers["x-fixture-drop-response"]!=="1")return;
+      res.end=function(chunk){
+        lost.push({status:this.statusCode,body:JSON.parse(chunk)});
+        this.destroy();
+        return this;
+      };
+    });
+    await new Promise((resolve,reject)=>{relay.once("error",reject);relay.listen(0,"127.0.0.1",resolve)});
+  }
+  async function close() {
+    if(relay){const s=relay;relay=null;await new Promise((resolve,reject)=>s.close(e=>e?reject(e):resolve()));}
+  }
+  async function post(input,{expected=200,drop=false}={}) {
+    const response=await fetch("http://127.0.0.1:"+relay.address().port+"/api/agent/tasks",{
+      method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token,...(drop?{"x-fixture-drop-response":"1"}:{})},
+      body:JSON.stringify(input),signal:AbortSignal.timeout(5000)
+    });
+    const body=await response.json();
+    assert.equal(response.status,expected,JSON.stringify(body));
+    return body;
+  }
+  const create={op:"create",requestKey:"fixture-ambiguous-commit-001",input:{question:fixture.question,dataScope:"public"},maxRuns:1,intervalMinutes:0,ttlMinutes:60};
+  try {
+    await open();
+    await assert.rejects(post(create,{drop:true,expected:201}));
+    assert.equal(lost.length,1);
+    assert.equal(lost[0].status,201);
+    const queued=await post(create); // identical key and terms only
+    assert.deepEqual(queued,lost[0].body);
+    assert.equal(searches+judgments,0);
+    const advance={op:"advance",id:queued.id,expectedRevision:queued.rev};
+    await assert.rejects(post(advance,{drop:true}));
+    assert.equal(lost.length,2);
+    assert.equal(lost[1].status,200);
+    const committed=lost[1].body;
+    assert.equal(committed.state,"completed");
+    assert.equal(committed.attempts,1);
+    assertCitations(committed.observation.body,fixture);
+    assert.equal(searches,1);
+    assert.ok(judgments>0);
+    const before={searches,judgments};
+    await close();
+    await open();
+    const recovered=await post({op:"get",id:queued.id});
+    assert.deepEqual(recovered,committed);
+    assert.deepEqual(await post(create),recovered);
+    assert.equal((await post({op:"list",after:null,limit:10})).jobs.length,1);
+    assert.equal((await post({op:"verify",id:queued.id})).observationIntegrity,"verified");
+    await post(advance,{expected:409}); // stale original attempt is never replayed
+    await post({op:"resume",id:queued.id,expectedRevision:recovered.rev},{expected:409});
+    await post({...create,ttlMinutes:120},{expected:409});
+    const binding={id:queued.id,expectedRevision:recovered.rev};
+    const history=await post({op:"history",...binding});
+    assert.equal(history.snapshots.length,1);
+    const exported=await post({op:"export",...binding,observationDigest:recovered.observation.evidenceDigest});
+    const snapshot=await post({op:"snapshot",...binding,snapshotDigest:history.snapshots[0].snapshotDigest});
+    assert.deepEqual(exported.dataset,snapshot.dataset);
+    assertAdvisory(exported);
+    assert.equal(exported.trainingEligible,false);
+    assert.equal(exported.publicationEligible,false);
+    const recipient=await restoreDataset(exported.dataset);
+    const entity=exported.dataset.entities[0];
+    assert.deepEqual(recipient.resolve(recipient.ref(entity.id)),entity);
+    assert.equal(exported.dataset.manifest.source.sha256,recovered.observation.resultDigest);
+    assert.deepEqual({searches,judgments},before);
+    t.diagnostic(JSON.stringify({fixture:true,discardedResponses:lost.length,retainedTasks:1,attempts:recovered.attempts,verifiedSnapshots:history.snapshots.length,retainedEvidenceDigest:recovered.observation.evidenceDigest,providerFixtureSearches:searches,providerFixtureJudgments:judgments,additionalRecoveryProviderCalls:0,staleRetryRefused:true,restoredRecipientRows:exported.dataset.entities.length}));
   } finally {
     await close();
     await rm(dir,{recursive:true,force:true});

@@ -67,7 +67,12 @@ SHA-256 digests and complete citation witnesses (including source and literal
 digests and offsets). Both are in-memory read-only results; export of
 additional unselected corpus text is not part of this tool. JSON remains
 authoritative because spreadsheet formula protection can prefix displayed
-text cells. The complete escaped bundle is limited to 2 MiB. No entity
+text cells. The complete escaped bundle is limited to 2 MiB. A shared early budget
+counts each distinct retained witness's canonical UTF-8 bytes once per
+cell choice, before retaining it. Because every such witness is exported
+in both JSON and CSV, exceeding half the existing bundle cap by witnesses
+alone guarantees refusal; duplicate selections do not consume additional
+budget. The final escaped-size check still limits smaller totals. No entity
 inference, external acquisition, persistence, real-world completeness,
 publisher authenticity, semantic support, model/provider use, training or
 publication follows.
