@@ -1,5 +1,6 @@
 /** Deterministic, owner-local export of exact report evidence. No network or writes. */
 import { projectResearchReport } from "./researchReport.mjs";
+import {projectPublicFieldDataset} from "../research/publicFieldProposals.mjs";
 import { canonicalJson, sha256Hex } from "../lib/council.ts";
 
 // All text cells are formula-inert in common spreadsheets. Machine readers use report.json.
@@ -22,5 +23,31 @@ export async function projectResearchBundle(collection,plan){
  const body={schema:"butler.research-bundle/v1",reportDigest:report.reportDigest,collectionDigest:report.collectionDigest,
   authority:"advisory-only",humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,
   scope:"explicit_selected_captured_claims_only",files};
+ return {...body,bundleDigest:await sha256Hex(canonicalJson(body))};
+}
+
+
+/** Same spreadsheet safety and immutable file envelope for the owned public
+ * literal dataset. The JSON is authoritative; CSV is advisory display.
+ */
+export async function projectPublicFieldDatasetBundle(input){
+ const dataset=await projectPublicFieldDataset(input);
+ const data=[["row","column","status","value_json","capture_digests","source_excerpt_digests","literal_digests","evidence_json"]];
+ for(const row of dataset.rows)for(const cell of row.cells){
+  if(!cell.choices.length)data.push([row.key,cell.column,cell.status,"","","","",""]);
+  for(const choice of cell.choices)data.push([row.key,cell.column,cell.status,canonicalJson(choice.value),
+   canonicalJson(choice.evidence.map(e=>e.captureDigest)),canonicalJson(choice.evidence.map(e=>e.sourceExcerptSha256)),canonicalJson(choice.evidence.map(e=>e.literalSha256)),
+   canonicalJson(choice.evidence)]);
+ }
+ const csv=data.map(row=>row.map(field).join(",")).join("\r\n")+"\r\n";
+ const contents=[["dataset.json","application/json",canonicalJson(dataset)+"\n"],["evidence.csv","text/csv",csv]];
+ const files=await Promise.all(contents.map(async ([name,mediaType,content])=>({name,mediaType,byteLength:Buffer.byteLength(content,"utf8"),sha256:await sha256Hex(content),content})));
+ const body={schema:"butler.public-field-dataset-bundle/v1",...dataset.sourceBinding,datasetDigest:dataset.datasetDigest,
+  scope:dataset.scope,authority:dataset.authority,providerIndependent:true,coverage:"admitted_snapshot_only",captureIntegrityChecked:true,publisherBytesAuthenticated:false,
+  semanticSupportEstablished:false,entityMatchEstablished:false,rowIdentityEstablished:false,realWorldCompletenessEstablished:false,
+  humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,
+  networkCalls:0,providerCalls:0,modelCalls:0,files};
+ // Bound the complete escaped JSON before returning to stdio (which has its own cap).
+ if(Buffer.byteLength(canonicalJson(body),"utf8")>2*1024*1024)throw Error("owned public dataset exceeds export budget");
  return {...body,bundleDigest:await sha256Hex(canonicalJson(body))};
 }

@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {lexicalRank} from "../memory/ranking.ts";
 import {candidateUrl} from "./openai-discovery.mjs";
 import {reviewPublicCaptures} from "./publicCaptureBrief.mjs";
+import {projectPublicFieldDatasetBundle} from "../memory/researchBundle.mjs";
 import {canonicalJson,sha256Hex} from "../lib/council.ts";
 const MAX_BYTES=16*1024*1024, MAX_SOURCES=1000;
 const exact=(v,keys)=>v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).sort().join(",")===keys.split(",").sort().join(",");
@@ -90,7 +91,18 @@ export async function createOwnedPublicSearch(corpus){
   return capture("butler.owned-research-brief/v1",{query:a.query,status,searchCapture,fetchCapture,brief,
    authority:"discovery-only",semanticSupportEstablished:false,modelCalls:0,externalActionExecuted:false});
  }
- return Object.freeze({search,fetchSources,researchBrief,status:()=>({...info})});
+ async function publicDataset(a){
+  need(exact(a,"scope,query,limit,expectedCorpusDigest,expectedBriefDigest,plan")&&
+   a.expectedCorpusDigest===checked.corpusDigest&&hex(a.expectedBriefDigest));
+  const packet=await researchBrief({scope:a.scope,query:a.query,limit:a.limit});
+  // No-match remains a discovery outcome, not a fabricated dataset source.
+  need(packet.status==="matched"&&packet.brief?.briefDigest===a.expectedBriefDigest&&packet.fetchCapture);
+  const captureInput={query:a.query,searchCaptures:[],fetchCaptures:[],
+   publicSources:packet.fetchCapture.publicSources,limit:a.limit};
+  return projectPublicFieldDatasetBundle({captureInput,plan:a.plan,sourceBinding:{corpusDigest:checked.corpusDigest,
+   briefDigest:packet.brief.briefDigest,searchCaptureDigest:packet.searchCapture.captureDigest,fetchCaptureDigest:packet.fetchCapture.captureDigest}});
+ }
+ return Object.freeze({search,fetchSources,researchBrief,publicDataset,status:()=>({...info})});
 }
 
 /** Compare two explicit immutable snapshot observations, not the live world. */
