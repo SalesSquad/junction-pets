@@ -1,5 +1,19 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
+
+## 29 December: TinyFish Replicate Diff and declared literal coverage
+
+[Documented comparison, acceptance and reusable delivery split](TINYFISH-BUTLER-DIFF.md).
+Exact starting main `015ca9e0851c5a49d0c42cfae2ee01620e510cf8`. Existing owned
+dataset stdio accepts opt-in per-cell URL requirements. Three new controls RED on
+unchanged source, 21/21 targeted owner-source checks green, independently rerun
+dataset lane 9/9. System audit compiler manifest SHA-256
+`ff7ed5fc3a88c1f554e36541f79e7a1d5f0bf1cacff4f04f289ebc65a02d99f1`, plan only.
+No paid provider, network fallback, live competitor score, source publication,
+permission, scheduler, or hosted receiver. Next: same blinded fixtures with approved
+provider routes and a genuinely independent outcome harness; never promote
+`requirements_met` to semantic or publisher verification.
+
 ## 24 December: Change-feed uncertainty and bounded coverage
 
 Existing Then·Now·Next and Radar distinct source paths are preserved. [Federal Register API documentation](https://www.federalregister.gov/developers/documentation/api/v1) labels the online XML/feed informational, not the official legal edition, and paginated; never interpret an absent/failed bounded source as no legal change. Existing US/UK change provider clients now refuse non-2xx and malformed feed input; EU CELLAR already refuses malformed metadata. Do not equate historical text/provider update with current legal effect. UI and portable packet explicitly distinguish unavailable/unverified vs bounded checked, including legacy result without coverage metadata. No new provider, crawler, API key, model, scheduler, official-law assertion or advice.

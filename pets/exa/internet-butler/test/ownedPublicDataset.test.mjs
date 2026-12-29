@@ -175,3 +175,66 @@ test("actual owned MCP oversize refusal leaves the same pinned receiver usable",
   assert.deepEqual(datasetOf(b).counts,{captured:1,unknown:9,conflict:0});
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test("required evidence distinguishes a missing literal, missing source and conflict",async()=>{
+ const {service,args,sources}=await fixture(),other="https://example.net/not-selected";
+ const requiredEvidence=[
+  {row:"=fictional-a",column:"quantity",urls:[a]},
+  {row:"fictional-b",column:"quantity",urls:[other,b]},
+  {row:"fictional-b",column:"available",urls:[b]}
+ ];
+ const output=await service.publicDataset({...args,requiredEvidence}),data=datasetOf(output),receipt=data.requiredEvidenceReceipt;
+ assert.equal(output.requiredEvidenceStatus,"conflicted");
+ assert.deepEqual(receipt.counts,{met:1,conflict:1,source_not_selected:1,witness_missing:1});
+ assert.equal(receipt.cells.find(x=>x.row==="=fictional-a").sources[0].status,"conflict");
+ const supported=receipt.cells.find(x=>x.row==="fictional-b"&&x.column==="quantity").sources.find(x=>x.url===b);
+ assert.deepEqual(supported.captureDigests,[sources[1].captureDigest]);
+ assert.equal(receipt.semanticSupportEstablished,false);
+ assert.equal(receipt.sourceIndependenceEstablished,false);
+ assert.equal(output.publicationEligible,false);
+ const reordered=structuredClone(requiredEvidence).reverse();
+ reordered.find(x=>x.urls.length===2).urls.reverse();
+ assert.deepEqual(await service.publicDataset({...args,requiredEvidence:reordered}),output);
+ const {datasetDigest,...body}=data;
+ assert.equal(datasetDigest,hash(canonicalJson(body)));
+ assert.deepEqual(output.files.find(x=>x.name==="evidence.csv"),(await service.publicDataset(args)).files.find(x=>x.name==="evidence.csv"));
+});
+
+test("incomplete requirement cannot be satisfied by evidence from a different URL",async()=>{
+ const {service,args}=await fixture();
+ const present={row:"fictional-b",column:"quantity",urls:[b]};
+ const missing={row:"=fictional-a",column:"label",urls:[b]};
+ assert.equal((await service.publicDataset({...args,requiredEvidence:[present]})).requiredEvidenceStatus,"requirements_met");
+ assert.equal((await service.publicDataset({...args,requiredEvidence:[present,missing]})).requiredEvidenceStatus,"incomplete");
+ assert.equal((await service.publicDataset(args)).requiredEvidenceStatus,undefined);
+ for(const requiredEvidence of [[],[present,present],[{...present,row:"new row"}],[{...present,column:"not mapped"}],
+       [{...present,urls:[b,b]}],[{...present,urls:["file:///tmp/foo"]}],[{...present,urls:["https://127.0.0.1/x"]}]])
+  await assert.rejects(service.publicDataset({...args,requiredEvidence}),/invalid/);
+});
+
+test("existing owned dataset MCP exposes opt-in coverage without remote or write access",async()=>{
+ const {corpus,args}=await fixture(),dir=mkdtempSync(join(tmpdir(),"owned-dataset-evidence-"));
+ try{
+  const path=join(dir,"corpus.json"),bytes=JSON.stringify(corpus);writeFileSync(path,bytes);
+  const script=fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url));
+  const call=(id,requiredEvidence)=>({jsonrpc:"2.0",id,method:"tools/call",params:{
+   name:"butler_owned_public_dataset",arguments:{...args,requiredEvidence}}});
+  const frames=[{jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2025-03-26"}},
+   {jsonrpc:"2.0",method:"notifications/initialized"},{jsonrpc:"2.0",id:2,method:"tools/list",params:{}},
+   call(3,[{row:"fictional-b",column:"quantity",urls:[b]}]),call(4,[{row:"fictional-b",column:"available",urls:[b]}])];
+  const r=spawnSync(process.execPath,[script,"--owned-corpus",path,"--owned-corpus-sha256",hash(bytes)],{
+   input:frames.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",timeout:10000,
+   env:{...process.env,EXA_API_KEY:"must-not-use",EXA_MCP_URL:"https://invalid.invalid"}});
+  assert.equal(r.status,0,r.stderr);
+  const repl=Object.fromEntries(r.stdout.trim().split("\n").map(x=>JSON.parse(x)).map(x=>[x.id,x]));
+  const tool=repl[2].result.tools.find(x=>x.name==="butler_owned_public_dataset");
+  assert.ok(tool.annotations.readOnlyHint);
+  assert.notEqual(tool.inputSchema.properties.requiredEvidence,undefined);
+  for(const [id,expected] of [[3,"requirements_met"],[4,"incomplete"]]){
+   assert.equal(repl[id].result.isError,false);
+   const payload=JSON.parse(repl[id].result.content[0].text);
+   assert.equal(payload.requiredEvidenceStatus,expected);
+   assert.equal(payload.networkCalls,0);assert.equal(payload.externalActionExecuted,false);
+  }
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

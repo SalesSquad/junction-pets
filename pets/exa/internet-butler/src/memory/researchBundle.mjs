@@ -52,6 +52,7 @@ export async function projectPublicFieldDatasetBundle(input){
   scope:dataset.scope,authority:dataset.authority,providerIndependent:true,coverage:"admitted_snapshot_only",captureIntegrityChecked:true,publisherBytesAuthenticated:false,
   semanticSupportEstablished:false,entityMatchEstablished:false,rowIdentityEstablished:false,realWorldCompletenessEstablished:false,
   humanReviewRequired:true,trainingEligible:false,publicationEligible:false,externalActionExecuted:false,
+  ...(dataset.requiredEvidenceReceipt?{requiredEvidenceStatus:dataset.requiredEvidenceReceipt.status}:{}),
   networkCalls:0,providerCalls:0,modelCalls:0,files};
  // Bound the complete escaped JSON before returning to stdio (which has its own cap).
  if(Buffer.byteLength(canonicalJson(body),"utf8")>PUBLIC_DATASET_EXPORT_MAX_BYTES)throw Error("owned public dataset exceeds export budget");

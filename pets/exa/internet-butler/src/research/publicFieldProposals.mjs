@@ -1,6 +1,7 @@
 /** Explicit typed proposals from already reviewed provider captures.
  * No semantic/entity matching, acquisition, model inference, or action authority.
  * Offsets are UTF-16 against exact retained selected brief excerpts. */
+import {candidateUrl} from "./openai-discovery.mjs";
 import {reviewPublicCaptures} from "./publicCaptureBrief.mjs";
 import {canonicalJson,sha256Hex} from "../lib/council.ts";
 
@@ -101,7 +102,7 @@ export async function projectPublicFieldDataset(input,{witnessByteLimit}={}){
  // Standalone projection and single-row review retain their old contract.
  need(witnessByteLimit===undefined||(Number.isSafeInteger(witnessByteLimit)&&witnessByteLimit>=0));
  const witnessBudget=witnessByteLimit===undefined?null:{remaining:witnessByteLimit};
- need(exact(input,"captureInput,plan,sourceBinding")&&
+ need((exact(input,"captureInput,plan,sourceBinding")||exact(input,"captureInput,plan,sourceBinding,requiredEvidence"))&&
   exact(input.captureInput,"query,searchCaptures,fetchCaptures,publicSources,limit")&&
   Array.isArray(input.captureInput.searchCaptures)&&input.captureInput.searchCaptures.length===0&&
   Array.isArray(input.captureInput.fetchCaptures)&&input.captureInput.fetchCaptures.length===0&&
@@ -130,6 +131,18 @@ export async function projectPublicFieldDataset(input,{witnessByteLimit}={}){
   }
   prepared.push({key:row.key,fields:[...columns].map(([key,type])=>({key,type,selections:cells.get(key)??[]}))});
  }
+ const requirements=new Map(), required=Object.hasOwn(input,"requiredEvidence");
+ if(required){
+  need(Array.isArray(input.requiredEvidence)&&input.requiredEvidence.length>=1&&input.requiredEvidence.length<=120);
+  for(const entry of input.requiredEvidence){
+   need(exact(entry,"row,column,urls")&&rowKeys.has(entry.row)&&columns.has(entry.column)&&
+    Array.isArray(entry.urls)&&entry.urls.length>=1&&entry.urls.length<=3&&new Set(entry.urls).size===entry.urls.length&&
+    entry.urls.every(url=>typeof url==="string"&&url.length<=2048&&candidateUrl(url)===url));
+   const key=canonicalJson([entry.row,entry.column]);
+   need(!requirements.has(key));
+   requirements.set(key,{row:entry.row,column:entry.column,urls:[...entry.urls].sort(cmp)});
+  }
+ }
  const rows=[],counts={captured:0,unknown:0,conflict:0};
  for(const row of prepared.sort((a,b)=>cmp(a.key,b.key))){
   const result=await reviewSelectedPublicFields({captureInput,fields:row.fields},witnessBudget);
@@ -137,8 +150,31 @@ export async function projectPublicFieldDataset(input,{witnessByteLimit}={}){
   for(const status of Object.keys(counts))counts[status]+=result.counts[status];
   rows.push({key:row.key,cells:result.fields.map(({key,...cell})=>({column:key,...cell}))});
  }
+ let requiredEvidenceReceipt;
+ if(required){
+  // Count each declared evidence slot exactly once. A source hit or terminal
+  // result is not support; only a literal already checked by the projector is.
+  const available=new Set(captureInput.publicSources.map(source=>source.url));
+  const evidenceCounts={met:0,conflict:0,source_not_selected:0,witness_missing:0};
+  const cells=[];
+  for(const row of rows)for(const cell of row.cells){
+   const wanted=requirements.get(canonicalJson([row.key,cell.column]));
+   if(!wanted)continue;
+   const sources=wanted.urls.map(url=>{
+    const pins=cell.status==="captured"?cell.choices[0].evidence.filter(pin=>pin.url===url):[];
+    const status=cell.status==="conflict"?"conflict":!available.has(url)?"source_not_selected":pins.length?"met":"witness_missing";
+    evidenceCounts[status]++;
+    return {url,status,captureDigests:[...new Set(pins.map(pin=>pin.captureDigest))].sort(cmp)};
+   });
+   cells.push({row:row.key,column:cell.column,sources});
+  }
+  const status=evidenceCounts.conflict?"conflicted":evidenceCounts.source_not_selected||evidenceCounts.witness_missing?"incomplete":"requirements_met";
+  requiredEvidenceReceipt={schema:"butler.required-source-evidence/v1",status,counts:evidenceCounts,cells,
+   limit:"explicit_requirements_only",semanticSupportEstablished:false,sourceIndependenceEstablished:false};
+ }
  const body={schema:"butler.public-field-dataset/v1",scope:"explicit_selected_public_literals_only",authority:"discovery-only",providerIndependent:true,
   sourceBinding:{...sourceBinding},query:captureInput.query,
+  ...(required?{requiredEvidenceReceipt}:{}),
   columns:[...columns].sort(([a],[b])=>cmp(a,b)).map(([key,type])=>({key,type})),rows,counts,
   sourceCaptureDigests:captureInput.publicSources.map(x=>x.captureDigest).sort(cmp),
   captureIntegrityChecked:true,publisherBytesAuthenticated:false,semanticSupportEstablished:false,entityMatchEstablished:false,

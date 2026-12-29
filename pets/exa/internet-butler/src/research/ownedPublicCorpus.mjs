@@ -92,14 +92,16 @@ export async function createOwnedPublicSearch(corpus){
    authority:"discovery-only",semanticSupportEstablished:false,modelCalls:0,externalActionExecuted:false});
  }
  async function publicDataset(a){
-  need(exact(a,"scope,query,limit,expectedCorpusDigest,expectedBriefDigest,plan")&&
+  const required=Object.hasOwn(a??{},"requiredEvidence");
+  need(exact(a,"scope,query,limit,expectedCorpusDigest,expectedBriefDigest,plan"+(required?",requiredEvidence":""))&&
    a.expectedCorpusDigest===checked.corpusDigest&&hex(a.expectedBriefDigest));
   const packet=await researchBrief({scope:a.scope,query:a.query,limit:a.limit});
   // No-match remains a discovery outcome, not a fabricated dataset source.
   need(packet.status==="matched"&&packet.brief?.briefDigest===a.expectedBriefDigest&&packet.fetchCapture);
   const captureInput={query:a.query,searchCaptures:[],fetchCaptures:[],
    publicSources:packet.fetchCapture.publicSources,limit:a.limit};
-  return projectPublicFieldDatasetBundle({captureInput,plan:a.plan,sourceBinding:{corpusDigest:checked.corpusDigest,
+  return projectPublicFieldDatasetBundle({captureInput,plan:a.plan,
+   ...(required?{requiredEvidence:a.requiredEvidence}:{}),sourceBinding:{corpusDigest:checked.corpusDigest,
    briefDigest:packet.brief.briefDigest,searchCaptureDigest:packet.searchCapture.captureDigest,fetchCaptureDigest:packet.fetchCapture.captureDigest}});
  }
  return Object.freeze({search,fetchSources,researchBrief,publicDataset,status:()=>({...info})});
