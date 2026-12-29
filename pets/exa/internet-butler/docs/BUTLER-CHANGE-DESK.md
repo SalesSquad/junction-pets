@@ -44,11 +44,44 @@ narrow. Missing, floating, ambiguous and nonstandard manifests stay unknown.
   field shape and editor prerequisite. Digest
   `f54357d269e078b859d47684ac250cb7af3540cde8b39bf9256f4dd30478bf25`.
   This is a readback of the dossier and draft, not an accepted Factory task.
-- Next acceptance: original authorized Factory actor accepts exactly one draft,
+- Hosted acceptance still open: authorized Factory actor accepts exactly one draft,
   genuine observer reads back the same action ID and source digest, and a lost
   acknowledgment is reconciled without a second create. Its production owner
   must also verify revocation, release and rollback. Currently no offer
   permission, dispatcher, approval or live recipient is added.
+
+## Actual Factory receiver rehearsal (29 Dec 2026)
+
+The incumbent `genome-server` from Factory main
+`56b40686f895eeff4e6d17c4539f28202f9e0fba` (Rust 1.100.1, owner-pinned
+crate versions) accepted the real dossier in a fresh loopback SQLite instance.
+No existing workspace, remote database, hosted credentials or deployed services
+were accessed. This subsequent receiver run is distinct from the shape-only
+check above. The tool does not send anything on its own.
+
+Use [the repeatable proof harness](../bench/factory-change-desk-rehearsal.py)
+with an independently verified owner development binary, its SHA-256, the
+real dossier JSON and its canonical digest. It refuses to use a remote endpoint
+and passes only freshly generated test credentials to the local process.
+
+```sh
+python3 bench/factory-change-desk-rehearsal.py <owner-genome-server> <binary-sha256> <dossier.json> <dossier-sha256>
+```
+
+The existing Factory command envelope uses the proposal ID as request ID, the
+reviewed starting revision, and the dossier digest embedded in the signal's
+detail. The rehearsal drops the successful response at the client boundary,
+verifies committed state as a separate viewer, abruptly stops the Rust server,
+then restarts it on the same isolated database and rotates the test editor token.
+The same envelope returns its original revision and a replay flag; changed
+content using the same ID conflicts. An independent read-only SQLite connection
+counts exactly one receipt and one outbox event. 13/13 checks pass. Binary
+SHA-256 `dd916adf40105382a0e00102d04cd596accb17b240ea8df85ae45631aaa29ebe`;
+sanitized run log SHA-256
+`5526cbd015464088fca6734ec1b2718274f9e4957f59ab9aa4301b9de982da6a`.
+Receipt revision 1, signal/request ID
+`7c90fd1807a5ff906f2eabb6132954c464b99c8aa7bc8948a2872ec951e90adb`.
+No production qualification follows from the rehearsal.
 
 ## Preregistration draft: 120 blinded cases, no provider runs
 

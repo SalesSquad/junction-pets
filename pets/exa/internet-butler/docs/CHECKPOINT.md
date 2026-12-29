@@ -1,5 +1,14 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
+## 29 December: Change Desk actual owner-local receipt
+
+[Factory receiver acceptance and exact replay](BUTLER-CHANGE-DESK.md#actual-factory-receiver-rehearsal-29-dec-2026).
+13/13 on actual Factory Rust HTTP + disposable SQLite, source
+`56b40686f895eeff4e6d17c4539f28202f9e0fba`. After response loss and abrupt restart,
+same request read back revision 1, with exactly one stored receipt and one outbox
+row. Unauthenticated/viewer writes, rotated old credential and changed intent
+refused. No hosted workspace touched or release asserted.
+
 
 ## 29 December: Change Desk two-repository source receipt
 
