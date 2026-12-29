@@ -3,6 +3,7 @@ import {openSync, fstatSync, readSync, closeSync, constants} from "node:fs";
 import {createHash} from "node:crypto";
 import {lexicalRank} from "../memory/ranking.ts";
 import {candidateUrl} from "./openai-discovery.mjs";
+import {reviewPublicCaptures} from "./publicCaptureBrief.mjs";
 import {canonicalJson,sha256Hex} from "../lib/council.ts";
 const MAX_BYTES=16*1024*1024, MAX_SOURCES=1000;
 const exact=(v,keys)=>v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).sort().join(",")===keys.split(",").sort().join(",");
@@ -73,7 +74,23 @@ export async function createOwnedPublicSearch(corpus){
   need(exact(a,"scope,urls")&&a.scope==="public"&&Array.isArray(a.urls)&&a.urls.length>=1&&a.urls.length<=3&&new Set(a.urls).size===a.urls.length&&a.urls.every(u=>typeof u==="string"&&seen.has(u)&&byURL.has(u)));
   return capture("butler.owned-source-fetch/v1",{publicSources:a.urls.map(u=>byURL.get(u)),authority:"admitted-source-excerpts-only"});
  }
- return Object.freeze({search,fetchSources,status:()=>({...info})});
+ // Compose only the URLs selected by this specific query; prior session hits
+ // never broaden the brief. The incumbent fetch bound is three excerpts.
+ async function researchBrief(a){
+  need(exact(a,"scope,query,limit")&&Number.isInteger(a.limit)&&a.limit>=1&&a.limit<=3);
+  const searchCapture=await search(a);
+  let fetchCapture=null,brief=null,status=searchCapture.status;
+  if(searchCapture.sources.length){
+   fetchCapture=await fetchSources({scope:"public",urls:searchCapture.sources.map(s=>s.url)});
+   brief=await reviewPublicCaptures({query:a.query,searchCaptures:[],fetchCaptures:[],
+    publicSources:fetchCapture.publicSources,limit:a.limit});
+   // Title discovery alone is not excerpt evidence.
+   if(!brief.rows.length)status="no_matching_excerpt_in_selected_sources";
+  }
+  return capture("butler.owned-research-brief/v1",{query:a.query,status,searchCapture,fetchCapture,brief,
+   authority:"discovery-only",semanticSupportEstablished:false,modelCalls:0,externalActionExecuted:false});
+ }
+ return Object.freeze({search,fetchSources,researchBrief,status:()=>({...info})});
 }
 
 /** Compare two explicit immutable snapshot observations, not the live world. */

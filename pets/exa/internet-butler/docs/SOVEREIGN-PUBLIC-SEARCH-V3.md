@@ -30,6 +30,22 @@ node scripts/butler-mcp.mjs --owned-corpus /absolute/corpus.json --owned-corpus-
 node scripts/owned-portfolio-cycle.mjs radar before.json <before-file-sha> after.json <after-file-sha> '[{"id":"rust","query":"Rust release"}]'
 ```
 
+The pinned-corpus or pinned-portfolio-snapshot MCP now offers
+`butler_owned_research_brief` with
+`{"scope":"public","query":"Rust ownership","limit":3}`.
+This one call reuses the existing lexical search, the selected-source fetch
+(maximum three) and `butler_public_brief`'s excerpt reviewer; no caller-supplied
+URL, path, provider, filter or automatic follow-up. It returns the original
+search and selected fetch captures, the existing reviewed brief and an outer
+integrity digest. `no_match_in_snapshot` has null fetch and brief; title-only
+discovery can instead return `no_matching_excerpt_in_selected_sources` with
+the actual empty reviewed brief and unmatched terms. Neither absence is a
+real-world claim. The tool is not exposed without an explicitly pinned
+owned corpus/snapshot or in legacy public-search mode. Existing multi-call
+tools and exact source pins remain unchanged. No network, provider, model,
+external action, semantic support, publisher authentication, training or
+publication authority follows.
+
 The radar only ranks new/changed retained excerpt captures, using the existing
 BM25. It reports at most five matches per rule, total candidate count and
 selection truncation. Rules are explicit, bounded and do not generate queries.
