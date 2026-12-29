@@ -1,0 +1,15 @@
+{
+  "schema": "butler.temporal-reference-rates/v1",
+  "reviewedOn": "2026-12-05",
+  "source": "https://www.gov.uk/national-minimum-wage-rates",
+  "amendments": ["https://www.legislation.gov.uk/uksi/2024/432/regulation/2/made", "https://www.legislation.gov.uk/uksi/2025/401/made", "https://www.legislation.gov.uk/uksi/2026/357/made?view=plain"],
+  "assumptions": "Eligible non-apprentice workers, nominal GBP hourly rates. Test texts and HTTP captures are constructed; table values are source-backed, not independent legal gold.",
+  "rows": [
+    {"from":"2024-04-01","through":"2025-03-31","scope":"age21plus","regulation":"4","pence":1144},
+    {"from":"2024-04-01","through":"2025-03-31","scope":"age18to20","regulation":"4A","pence":860},
+    {"from":"2025-04-01","through":"2026-03-31","scope":"age21plus","regulation":"4","pence":1221},
+    {"from":"2025-04-01","through":"2026-03-31","scope":"age18to20","regulation":"4A","pence":1000},
+    {"from":"2026-04-01","through":"2027-03-31","scope":"age21plus","regulation":"4","pence":1271},
+    {"from":"2026-04-01","through":"2027-03-31","scope":"age18to20","regulation":"4A","pence":1085}
+  ]
+}

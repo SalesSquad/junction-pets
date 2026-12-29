@@ -1,0 +1,61 @@
+{
+  "schema": "butler.system-audit-v3-rust-qualification/v1",
+  "date": "2026-12-10",
+  "base": "a29d63781d3b9a2f94f40ccff995a45ee2c3e84e",
+  "sourceBlobs": {
+    "src/research/rustSurface.mjs": "ffff6ca6d868acee750f1355c591bb0f277d020e",
+    "src/research/repositoryStructure.mjs": "1fbd4fc79aad178556f9b3870c5d4e5488ada484",
+    "scripts/investigate.mjs": "8adb2d823eca4ba3b9c8bbdd336033a874e2d25d",
+    "test/rust-repository-structure.test.mjs": "76c49b49a21312d04c2da11de5f34f0035bc6e5a"
+  },
+  "nativeParser": {
+    "repo": "SalesSquad/agents",
+    "revision": "42ead67458ec75c3fa9cc3e03a49d3d54c7f70f3",
+    "path": "bin/pr-rust-surface",
+    "sourceFilesVerified": 10,
+    "lockSha256": "99dab4453970560f8e8416be1761d0573f6d9df83044bae8a5d2cc4ff5a713be",
+    "rust": "1.100.1",
+    "rustArchiveSha256": "95f28ed580d4aa686625eb5813276f71e1c2f32e1a1a449c11f3dcb51260495b",
+    "dependencyArchiveSha256": "5655ac0b473b172c0a4d6efab0130a985d410dde988d45601055314257eba46d",
+    "lockedCratesVerified": 4,
+    "binarySha256": "bcf915cd25d362363a5b2a6f852196bccbb131bee27771df331c60c21fd4b18e",
+    "command": "cargo test --locked --offline; cargo build --locked --offline --release",
+    "passed": 33,
+    "failed": 0,
+    "logSha256": "e7830f74653cb81f78e95e38e482efde4d777cc6d69a94b30c86697b76d6b521"
+  },
+  "butler": {
+    "command": "node --experimental-strip-types --test test/*.test.mjs",
+    "node": "22.16.0",
+    "typescript": "5.8.3 host",
+    "passed": 65,
+    "failed": 0,
+    "skipped": 1,
+    "newNativeTests": 4,
+    "skipReason": "existing standalone HTTP router test requires installed lane dependencies",
+    "logSha256": "6ff9d97204ec864f1a4535dcd85836d2599ce14fbcefa497d15bd92d49e47839",
+    "scope": "12 focused test files in private scratch; not full repository"
+  },
+  "actualRustInventory": {
+    "treeSha": "3f5ddc0c5ab5f3f7095d9fd70c01bef8236ba0cf",
+    "prefix": "bin/pr-rust-surface/src",
+    "declaredFiles": 8,
+    "parsed": 8,
+    "symbols": 142,
+    "rootLevelDependencies": 4,
+    "exactDeclaredModules": 3,
+    "unresolvedModules": 1,
+    "frontier": 17,
+    "reviewMask": 0,
+    "structuralGaps": true,
+    "reportSha256": "6eefec37ca230e1874edec8bd5f8fe04ffb24348cddb44d49240c46478154f7f"
+  },
+  "limitations": [
+    "Current UpCloud execution connector not discovered; isolated Linux and owner-private Nexus transfer used.",
+    "No arbitrary target execution. Rust root-level syntactic edges only; full nested modules, macros, Cargo resolution and semantic equivalence not proven.",
+    "No live external provider, browser, full standalone router or portfolio-runtime bridge, deployment or full monorepo qualification."
+  ],
+  "providerCalls": 0,
+  "externalActions": false,
+  "productionQualified": false
+}

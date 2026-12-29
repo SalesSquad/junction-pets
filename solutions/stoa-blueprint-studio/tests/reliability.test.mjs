@@ -109,3 +109,131 @@ test('HTTP uses hardened V2 and imports IFC with source-bound quantity evidence'
   assert.equal((await scoped.json()).result.status,'abstained');
   const remote = await fetch(base+'/api/demo',{headers:{Origin:'https://example.com'}}); assert.equal(remote.status,403);
 });
+
+test('explicit quantity units override project defaults for area, length and volume', () => {
+  const net = "What is the total net volume of walls on 'Ground'?";
+  const area = "What is the net floor area of the room 'Room (101)' on 'Ground'?";
+  const length = "What is the total length of walls on 'Ground'?";
+  const metric = STEP.replace('#4=IFCUNITASSIGNMENT', [
+    '#5=IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.);',
+    '#6=IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.);',
+    '#7=IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.);',
+    '#4=IFCUNITASSIGNMENT',
+  ].join('\n'));
+  const explicit = metric.replace('$,$,2000000000.', '$,#5,2.').replace('$,$,12000000.', '$,#6,12.');
+  assert.equal(answerIfc(parseIfc(explicit), net).answer, '2 m³');
+  assert.equal(answerIfc(parseIfc(explicit), area).answer, '12 m²');
+  const linear = explicit.replace("IFCQUANTITYVOLUME('NetVolume',$,#5,2.", "IFCQUANTITYLENGTH('Length',$,#7,2.");
+  assert.equal(answerIfc(parseIfc(linear), length).metric.value, 2);
+  const reverse = metric.replace('(#1,#2,#3)', '(#7,#6,#5)').replace('$,$,2000000000.', '$,#3,2000000000.');
+  assert.equal(answerIfc(parseIfc(reverse), net).answer, '2 m³');
+});
+
+test('missing, ambiguous or dimensionally inconsistent quantity evidence abstains', () => {
+  const ask = src => answerIfc(parseIfc(src), "What is the total net volume of walls on 'Ground'?");
+  const alternate = "#53=IFCQUANTITYVOLUME('NetVolume',$,$,4000000000.);";
+  const ambiguous = STEP.replace('#51=', alternate+'\n#51=').replace('(#50)', '(#50,#53)');
+  for (const src of [
+    STEP.replace('$,$,2000000000.', '$,#999,2000000000.'),
+    STEP.replace('$,$,2000000000.', '$,#2,2000000000.'),
+    STEP.replace('.CUBIC_METRE.', '.SQUARE_METRE.'),
+    STEP.replace("IFCQUANTITYVOLUME('NetVolume'", "IFCQUANTITYAREA('NetVolume'"),
+    ambiguous,
+  ]) assert.equal(ask(src).status, 'abstained');
+});
+
+test('select the referenced project assignment and refuse ambiguous defaults', () => {
+  const net = src => answerIfc(parseIfc(src), "What is the total net volume of walls on 'Ground'?");
+  const file = STEP.replace('#4=IFCUNITASSIGNMENT', [
+    '#5=IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.);',
+    '#6=IFCUNITASSIGNMENT((#1,#2,#5));',
+    '#4=IFCUNITASSIGNMENT',
+  ].join('\n'));
+  const project = file.replace('#10=', "#7=IFCPROJECT('project',$,'A',$,$,$,$,$,#4);\n#10=");
+  assert.equal(net(project).answer, '2 m³');
+  for (const bad of [file, project.replace('#4);', '#999);'),
+    project.replace('(#1,#2,#3)', '(#1,#2,#3,#5)')]) assert.equal(net(bad).status, 'abstained');
+  assert.equal(net(file.replace('$,$,2000000000.', '$,#5,2.')).answer, '2 m³');
+});
+
+test('typed area fallback respects explicit units, preserves literals and cites the source', () => {
+  const property = STEP.replace('#40=IFCQUANTITYAREA', '#5=IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.);\n#40=IFCQUANTITYAREA')
+    .replace('(#20),#41', '(#20),#61')
+    .replace("'FireRating',$,IFCLABEL('EI60'),$", "'Area',$,IFCAREAMEASURE(12.),#5");
+  const area = src => answerIfc(parseIfc(src), "What is the net floor area of the room 'Room (101)' on 'Ground'?");
+  const original = area(property);
+  assert.equal(original.answer, '12 m²');
+  assert.deepEqual(original.evidence.map(c => c.entityId), ['#20','#60','#5']);
+  assert.equal(area(property.replace('12.),#5', '12000000.),$')).answer, '12 m²');
+  const literal = property.replace('IFCAREAMEASURE(12.)', "IFCLABEL('12')");
+  assert.equal(answerIfc(parseIfc(literal), "What is the property 'Area' of entity #20?").answer, '12');
+  for (const bad of [literal, property.replace('IFCAREAMEASURE', 'IFCVOLUMEMEASURE'),
+    property.replace('12.),#5', '12.),#3'), property.replace('12.),#5', '12.),#999'),
+    property.replace('(#60)', '(#60,#60)')]) assert.equal(area(bad).status, 'abstained');
+  const single = property.replace('(#20,#21,#22)', '(#20,#22)');
+  const total = answerIfc(parseIfc(single), "What is the total net floor area of rooms on 'Ground'?");
+  assert.equal(total.answer, '12 m²');
+  assert.deepEqual(total.evidence.map(c => c.entityId), ['#20','#60','#5']);
+});
+
+test('preserve physical volume across project and explicit units', () => {
+  const units = [['$',1],['.DECI.',1000],['.CENTI.',1000000],['.MILLI.',1000000000]];
+  for (const [prefix,projectFactor] of units) {
+    for (const override of [null, ...units]) {
+      for (const expected of [0.125, 2, 1234.567]) {
+        const [declared, factor] = override ?? [prefix, projectFactor];
+        const src = STEP.replace('#3=IFCSIUNIT(*,.VOLUMEUNIT.,.MILLI.,.CUBIC_METRE.);', [
+          '#3=IFCSIUNIT(*,.VOLUMEUNIT.,' + prefix + ',.CUBIC_METRE.);',
+          '#5=IFCSIUNIT(*,.VOLUMEUNIT.,' + declared + ',.CUBIC_METRE.);',
+        ].join('\n')).replace('$,$,2000000000.', '$,' + (override ? '#5' : '$') + ',' + (expected * factor).toFixed(3));
+        const result = answerIfc(parseIfc(src), "What is the net volume of walls in the model?");
+        assert.equal(result.metric?.value, expected, [prefix, declared, expected].join('/'));
+      }
+    }
+  }
+});
+
+for (const [product, kind] of [['IFCWALL','walls'], ['IFCSLAB','slabs']]) {
+  test('whole-model volume includes unassigned ' + kind + ' and preserves storey scope', () => {
+    const source = STEP.replace('IFCWALL(', product + '(').replace('ENDSEC;END-ISO', [
+      '#70=IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.);',
+      "#71=" + product + "('extra',$,'Annex',$,$,$,$,$);",
+      "#72=IFCQUANTITYVOLUME('NetVolume',$,#70,3.75);",
+      "#73=IFCELEMENTQUANTITY('q3',$,'BaseQuantities',$,$,(#72));",
+      "#74=IFCRELDEFINESBYPROPERTIES('p3',$,$,$,(#71),#73);",
+      'ENDSEC;END-ISO',
+    ].join('\n'));
+    const ask = (input, scope) => answerIfc(parseIfc(input), 'What is the net volume of ' + kind + ' ' + scope + '?');
+    const all = ask(source, 'in the model');
+    assert.equal(all.answer, '5.75 m³');
+    assert.deepEqual(all.evidence.map(e => e.entityId), ['#22','#71']);
+    assert.deepEqual(all.evidence.flatMap(e => e.quantitySources.map(q => q.entityId)), ['#50','#72']);
+    const ground = ask(source, "on 'Ground'");
+    assert.equal(ground.answer, '2 m³');
+    assert.deepEqual(ground.evidence.map(e => e.entityId), ['#22']);
+    const unmeasured = source.replace('(#71),#73', '(#21),#73');
+    for (const bad of [unmeasured, source.replace('#70,3.75', '#2,3.75')]) {
+      const result = ask(bad, 'in the model');
+      assert.equal(result.status, 'abstained');
+      assert.match(result.explanation, /Incomplete NetVolume coverage/);
+      assert.equal(ask(bad, "on 'Ground'").answer, '2 m³');
+    }
+    const nested = source.replace('ENDSEC;END-ISO', "#75=IFCRELAGGREGATES('a',$,$,$,#22,(#71));\nENDSEC;END-ISO");
+    assert.equal(ask(nested, 'in the model').answer, '2 m³');
+  });
+}
+
+test('do not silently discard a competing non-SI volume unit in the project assignment', () => {
+  const net = src => answerIfc(parseIfc(src), 'What is the net volume of walls in the model?');
+  const units = STEP.replace('#4=IFCUNITASSIGNMENT((#1,#2,#3));', [
+    "#5=IFCCONVERSIONBASEDUNIT(#6,.VOLUMEUNIT.,'Cubic Foot',#7);",
+    '#6=IFCDIMENSIONALEXPONENTS(3,0,0,0,0,0,0);',
+    '#7=IFCMEASUREWITHUNIT(IFCVOLUMEMEASURE(28316846.592),#3);',
+    '#4=IFCUNITASSIGNMENT((#1,#2,#3,#5));',
+  ].join('\n'));
+  assert.equal(net(units).status, 'abstained');
+  assert.equal(net(units.replace('#3,#5', '#5,#3')).status, 'abstained');
+  assert.equal(net(units.replace('$,$,2000000000.', '$,#3,2000000000.')).answer, '2 m³');
+  assert.equal(net(units.replace('#3,#5', '#3').replace('$,$,2000000000.', '$,#5,2000000000.')).status, 'abstained');
+  assert.equal(net(units.replace('#3,#5', '#3')).answer, '2 m³');
+});

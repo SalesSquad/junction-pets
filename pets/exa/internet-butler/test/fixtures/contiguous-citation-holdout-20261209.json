@@ -1,0 +1,21 @@
+{
+  "schema":"butler.contiguous-citation-fixture/v1",
+  "scope":"synthetic public-document-style text; independent authored source-family labels, no publisher capture or semantic adjudication",
+  "cases":[
+    {"id":"dev-guide-positive","split":"development","family":"guide","highlights":["The guide includes a printed record and a glossary."],"quote":"printed record and a glossary","expected":"present"},
+    {"id":"dev-guide-splice","split":"development","family":"guide","highlights":["The guide includes a printed record","and a glossary is optional."],"quote":"printed record and a glossary","expected":"fabricated"},
+    {"id":"dev-museum-absent","split":"development","family":"museum","highlights":["The museum is open every Tuesday."],"quote":"open every Sunday","expected":"fabricated"},
+    {"id":"h-postal-positive","split":"holdout","family":"postal","highlights":["Dispatch occurs on Wednesday.","Returns are accepted within thirty calendar days."],"quote":"accepted within thirty calendar days","expected":"present"},
+    {"id":"h-postal-splice","split":"holdout","family":"postal","highlights":["Returns are accepted within thirty","calendar days may be excluded."],"quote":"accepted within thirty calendar days","expected":"fabricated"},
+    {"id":"h-garden-positive","split":"holdout","family":"garden","highlights":["‘Seed exchange’ is scheduled for May — registration is optional."],"quote":"'seed exchange' is scheduled for May - registration","expected":"present"},
+    {"id":"h-garden-splice","split":"holdout","family":"garden","highlights":["‘Seed exchange’ is scheduled","for May — registration is optional."],"quote":"'seed exchange' is scheduled for May - registration","expected":"fabricated"},
+    {"id":"h-transit-positive","split":"holdout","family":"transit","highlights":["A daily ticket\nremains valid for two hours."],"quote":"daily ticket remains valid for two hours","expected":"present"},
+    {"id":"h-transit-splice","split":"holdout","family":"transit","highlights":["A daily ticket","remains valid for two hours only in zone C."],"quote":"daily ticket remains valid for two hours","expected":"fabricated"},
+    {"id":"h-catalog-positive","split":"holdout","family":"catalog","highlights":["The latest catalogue is available in Finnish and Swedish.","Earlier catalogues are archived."],"quote":"available in Finnish and Swedish","expected":"present"},
+    {"id":"h-catalog-splice","split":"holdout","family":"catalog","highlights":["The latest catalogue is available in Finnish","and Swedish editions have a separate release date."],"quote":"available in Finnish and Swedish","expected":"fabricated"},
+    {"id":"h-shoreline-positive","split":"holdout","family":"shoreline","highlights":["The shoreline survey covers the northern coast.","The shoreline survey covers the southern coast."],"quote":"survey covers the southern coast","expected":"present"},
+    {"id":"h-shoreline-missing","split":"holdout","family":"shoreline","highlights":["The shoreline survey covers the northern coast."],"quote":"survey covers the northern coast","missingSource":true,"expected":"fabricated"},
+    {"id":"h-deadline-short","split":"holdout","family":"deadline","highlights":["July is the application deadline."],"quote":"July","expected":"fabricated"},
+    {"id":"h-deadline-splice","split":"holdout","family":"deadline","highlights":["The application deadline","is the Friday after the published announcement."],"quote":"The application deadline is the Friday","expected":"fabricated"}
+  ]
+}

@@ -1,0 +1,4645 @@
+{
+  "schema": "butler.evidence-shift/v1",
+  "rights": "owner-private-source-research-only",
+  "labeling": "closed-world deterministic typed scalar comparison; not human annotation",
+  "trainingAdmitted": false,
+  "productionEligible": false,
+  "splits": {
+    "train": [
+      "Cadence",
+      "RiveMotionKit",
+      "loom",
+      "harmaja-wind-lab",
+      "taimivideogen",
+      "bankmatch"
+    ],
+    "dev": [
+      "taimi-native",
+      "savi"
+    ],
+    "test": [
+      "NativeDesignLab",
+      "diagram-studio",
+      "youth-employment-observatory"
+    ]
+  },
+  "families": [
+    {
+      "id": "Cadence",
+      "repository": "SalesSquad/Cadence",
+      "split": "train",
+      "revisions": {
+        "current": "8f556a165c69dbd419087a33452c14a4b66db59b",
+        "prior": "d5f5a1873e0cb88b09b4a303be109469181ee2d9"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "8f556a165c69dbd419087a33452c14a4b66db59b",
+          "path": "crates/cadence-audio/Cargo.toml",
+          "treeSha": "84737787ba56122eeacbafd7c317e955acf9fdc0",
+          "exists": true,
+          "blobSha": "6c0e70097ef66f02afaa97eeb6b0a2bbbd1bc7d3",
+          "sha256": "003b3b70fc5689688fa6534734bc533b59a251db1f70de1986e97fd57726427e",
+          "format": "toml",
+          "id": "current:crates/cadence-audio/Cargo.toml"
+        },
+        {
+          "revision": "d5f5a1873e0cb88b09b4a303be109469181ee2d9",
+          "path": "crates/cadence-audio/Cargo.toml",
+          "treeSha": "16e9a9585048831877e6f08112303cb6154def3a",
+          "exists": true,
+          "blobSha": "6c0e70097ef66f02afaa97eeb6b0a2bbbd1bc7d3",
+          "sha256": "003b3b70fc5689688fa6534734bc533b59a251db1f70de1986e97fd57726427e",
+          "format": "toml",
+          "id": "prior:crates/cadence-audio/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RiveMotionKit",
+      "repository": "SalesSquad/RiveMotionKit",
+      "split": "train",
+      "revisions": {
+        "current": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+        "prior": "5c3db7633a3ea3774e6efbf9127a539752a83fce"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+          "path": "package.json",
+          "treeSha": "0c02db853044701e8b297b736c4203b6ba84c2a5",
+          "exists": true,
+          "blobSha": "5cbac128edd095d992ae8593725a10f14d930849",
+          "sha256": "32434aa23bcd75cbfdbaf7b122434d6c522d8d78f3b88d79129f4b288aab7aff",
+          "format": "json",
+          "id": "current:package.json"
+        },
+        {
+          "revision": "5c3db7633a3ea3774e6efbf9127a539752a83fce",
+          "path": "package.json",
+          "treeSha": "8a9df053ee927c1086bf8afd4cb91ea3da53b1c9",
+          "exists": true,
+          "blobSha": "5cbac128edd095d992ae8593725a10f14d930849",
+          "sha256": "32434aa23bcd75cbfdbaf7b122434d6c522d8d78f3b88d79129f4b288aab7aff",
+          "format": "json",
+          "id": "prior:package.json"
+        },
+        {
+          "revision": "35c26191c8354478ab65aea8268ea8af85fe30cc",
+          "path": "crates/motion-genome/Cargo.toml",
+          "treeSha": "0c02db853044701e8b297b736c4203b6ba84c2a5",
+          "exists": true,
+          "blobSha": "6fee16bcddb3eb79377673f967d76b4bcaf98b11",
+          "sha256": "ad77ec06f619e71704594657c4fbcd41341bd398ab388702450b018b19809ef5",
+          "format": "toml",
+          "id": "current:crates/motion-genome/Cargo.toml"
+        },
+        {
+          "revision": "5c3db7633a3ea3774e6efbf9127a539752a83fce",
+          "path": "crates/motion-genome/Cargo.toml",
+          "treeSha": "8a9df053ee927c1086bf8afd4cb91ea3da53b1c9",
+          "exists": false,
+          "blobSha": null,
+          "sha256": null,
+          "format": "toml",
+          "id": "prior:crates/motion-genome/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "loom",
+      "repository": "SalesSquad/loom",
+      "split": "train",
+      "revisions": {
+        "current": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+        "prior": "1c6857d8b92cff230a3f9c456f204d9c61d7f7d3"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "7c86779d912deab32c5ff710ab9ae2316d375df5",
+          "path": "crates/loom-layout/Cargo.toml",
+          "treeSha": "a1962b00bb10a0fb67cf4fc27653c2ec72901e0e",
+          "exists": true,
+          "blobSha": "8b44d1af7d09e8bb69dd8f6a0fa70acdcff79477",
+          "sha256": "74e85cba59b6ea9d534e5f7c04bc03238c9b929f6a17e3c9a3d588657208b1c8",
+          "format": "toml",
+          "id": "current:crates/loom-layout/Cargo.toml"
+        },
+        {
+          "revision": "1c6857d8b92cff230a3f9c456f204d9c61d7f7d3",
+          "path": "crates/loom-layout/Cargo.toml",
+          "treeSha": "cf79d0aee407df7c27946f82f33d4bbd131909aa",
+          "exists": true,
+          "blobSha": "8b44d1af7d09e8bb69dd8f6a0fa70acdcff79477",
+          "sha256": "74e85cba59b6ea9d534e5f7c04bc03238c9b929f6a17e3c9a3d588657208b1c8",
+          "format": "toml",
+          "id": "prior:crates/loom-layout/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "harmaja-wind-lab",
+      "repository": "SalesSquad/harmaja-wind-lab",
+      "split": "train",
+      "revisions": {
+        "current": "fa6934ca6bf495d0193a810d721bc8050274569f",
+        "prior": "916d415de1db7908150404e2e06f78032227c6d9"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "fa6934ca6bf495d0193a810d721bc8050274569f",
+          "path": "native/wind-intelligence-fusion/Cargo.toml",
+          "treeSha": "9687d71386e1ab438705b30d80faab76e4e33ee1",
+          "exists": true,
+          "blobSha": "72a4021104b1023ace6cf230fa92f1c145c9e2fd",
+          "sha256": "1dec0f5af646b5739fa231832680d0458dd1405b9dfcfc0b6003b244caa77cc7",
+          "format": "toml",
+          "id": "current:native/wind-intelligence-fusion/Cargo.toml"
+        },
+        {
+          "revision": "916d415de1db7908150404e2e06f78032227c6d9",
+          "path": "native/wind-intelligence-fusion/Cargo.toml",
+          "treeSha": "44ca6aaea1b0c482eb2ed3b5f23bb3e856957c07",
+          "exists": true,
+          "blobSha": "72a4021104b1023ace6cf230fa92f1c145c9e2fd",
+          "sha256": "1dec0f5af646b5739fa231832680d0458dd1405b9dfcfc0b6003b244caa77cc7",
+          "format": "toml",
+          "id": "prior:native/wind-intelligence-fusion/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "taimivideogen",
+      "repository": "SalesSquad/taimivideogen",
+      "split": "train",
+      "revisions": {
+        "current": "ceb6d8fe7c7ec97dfb5d4b0f549b537f29407a2c",
+        "prior": "cbc4b9ef242e52b57181cb938f7ba1d6366d9505"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "ceb6d8fe7c7ec97dfb5d4b0f549b537f29407a2c",
+          "path": "package.json",
+          "treeSha": "d937a9fcbb390c00bf4f03900f40400f7dc9efbf",
+          "exists": true,
+          "blobSha": "cc6504588d90c2d99eacccf58c871f0348738461",
+          "sha256": "0cf54326b7efdb87fe9d6fb98d3a77a292250f748527807eadf59dd98a76d818",
+          "format": "json",
+          "id": "current:package.json"
+        },
+        {
+          "revision": "cbc4b9ef242e52b57181cb938f7ba1d6366d9505",
+          "path": "package.json",
+          "treeSha": "6cbda5459f1ab00a52be54c145a121eaa788b0e4",
+          "exists": true,
+          "blobSha": "cc6504588d90c2d99eacccf58c871f0348738461",
+          "sha256": "0cf54326b7efdb87fe9d6fb98d3a77a292250f748527807eadf59dd98a76d818",
+          "format": "json",
+          "id": "prior:package.json"
+        }
+      ]
+    },
+    {
+      "id": "bankmatch",
+      "repository": "SalesSquad/bankmatch",
+      "split": "train",
+      "revisions": {
+        "current": "5a199e6d2d452bd4241c0043b8e4f1c66f490fbe",
+        "prior": "0d5e5a39a0d086138abdd611cf08c116dc8b9122"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "5a199e6d2d452bd4241c0043b8e4f1c66f490fbe",
+          "path": "package.json",
+          "treeSha": "559f371691d71f1382978aaa8ecf8501ed00afdb",
+          "exists": true,
+          "blobSha": "c124b28a1fa0602b8a59bc0fe647731fcf280f10",
+          "sha256": "5580937efd5fb88e5e5a777c51aeef0108518c531846eb9bde52b32f10ab7794",
+          "format": "json",
+          "id": "current:package.json"
+        },
+        {
+          "revision": "0d5e5a39a0d086138abdd611cf08c116dc8b9122",
+          "path": "package.json",
+          "treeSha": "1479f3fe975330671acb3a3dfa8e7d6fb23147d2",
+          "exists": true,
+          "blobSha": "c124b28a1fa0602b8a59bc0fe647731fcf280f10",
+          "sha256": "5580937efd5fb88e5e5a777c51aeef0108518c531846eb9bde52b32f10ab7794",
+          "format": "json",
+          "id": "prior:package.json"
+        }
+      ]
+    },
+    {
+      "id": "taimi-native",
+      "repository": "SalesSquad/taimi-native",
+      "split": "dev",
+      "revisions": {
+        "current": "c289150f8cf68d573b7fab63c87a72f6315b49e7",
+        "prior": "f49da686035e12569adba890e0797d5295d848ea"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "c289150f8cf68d573b7fab63c87a72f6315b49e7",
+          "path": "apps/web/package.json",
+          "treeSha": "91baebc8c802d433aa3851acf7f15479714151ca",
+          "exists": true,
+          "blobSha": "7e2750ef748b38238c828dedec5f85c053a21f24",
+          "sha256": "5a0d60d2a9aa7326eabf41d872f0dc0f527902c32c7322f9aaf04ca76173c174",
+          "format": "json",
+          "id": "current:apps/web/package.json"
+        },
+        {
+          "revision": "f49da686035e12569adba890e0797d5295d848ea",
+          "path": "apps/web/package.json",
+          "treeSha": "a7cebc7072e622c85626a4e14de96e0b24a9858b",
+          "exists": true,
+          "blobSha": "7e2750ef748b38238c828dedec5f85c053a21f24",
+          "sha256": "5a0d60d2a9aa7326eabf41d872f0dc0f527902c32c7322f9aaf04ca76173c174",
+          "format": "json",
+          "id": "prior:apps/web/package.json"
+        }
+      ]
+    },
+    {
+      "id": "savi",
+      "repository": "SalesSquad/savi",
+      "split": "dev",
+      "revisions": {
+        "current": "798b424dc94d221440ad360d3fa3ee5c0943ceba",
+        "prior": "f3b7b99dc5db42c684cb1e61af30932d451a6308"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "798b424dc94d221440ad360d3fa3ee5c0943ceba",
+          "path": "crates/savi-core/Cargo.toml",
+          "treeSha": "0f36476d942b6bc9c84a29f14558b76692457bc0",
+          "exists": true,
+          "blobSha": "12659ddd32161d3482b6dfa8acd9003f64305578",
+          "sha256": "c620057d06f69192a318c995348a55269d024c975b2d6bd9679dc5000b9ce9a3",
+          "format": "toml",
+          "id": "current:crates/savi-core/Cargo.toml"
+        },
+        {
+          "revision": "f3b7b99dc5db42c684cb1e61af30932d451a6308",
+          "path": "crates/savi-core/Cargo.toml",
+          "treeSha": "6c37d75579d66130fc34df507707433f81d75c65",
+          "exists": true,
+          "blobSha": "12659ddd32161d3482b6dfa8acd9003f64305578",
+          "sha256": "c620057d06f69192a318c995348a55269d024c975b2d6bd9679dc5000b9ce9a3",
+          "format": "toml",
+          "id": "prior:crates/savi-core/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "NativeDesignLab",
+      "repository": "SalesSquad/NativeDesignLab",
+      "split": "test",
+      "revisions": {
+        "current": "692f7eb5de7651f6235bd0653bb1d1ba0a493d99",
+        "prior": "9aac1c907906c32b79200541f3de6662f11b8a29"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "692f7eb5de7651f6235bd0653bb1d1ba0a493d99",
+          "path": "Kide/catalog.json",
+          "treeSha": "c393383a46d9d6ce7ec2304f131dbc7452b47667",
+          "exists": true,
+          "blobSha": "8afe8b087e027afbc9b57eb1ff752c785c5de733",
+          "sha256": "0ad521040fa9f29ccd456bff9701c134b60f6de6b2c49de6f8e9c5dc70faa8c3",
+          "format": "json",
+          "id": "current:Kide/catalog.json"
+        },
+        {
+          "revision": "9aac1c907906c32b79200541f3de6662f11b8a29",
+          "path": "Kide/catalog.json",
+          "treeSha": "a943460e8a790768fd62d4a1c6e29cad3f685914",
+          "exists": true,
+          "blobSha": "bf6bc083fca73ee674f6cdc3908f9ad3f5ed7353",
+          "sha256": "d2dc25a61184d9a761b7042d6ec9280ecfb09d9f156bece1d916de51ee65f2e0",
+          "format": "json",
+          "id": "prior:Kide/catalog.json"
+        },
+        {
+          "revision": "692f7eb5de7651f6235bd0653bb1d1ba0a493d99",
+          "path": "Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+          "treeSha": "c393383a46d9d6ce7ec2304f131dbc7452b47667",
+          "exists": true,
+          "blobSha": "708d21a32283f95b508b56aac4df54176f74a688",
+          "sha256": "bb6791613fc292c6f1815f05e60f82f3bb84e12389cd4276ab528341c79b07ca",
+          "format": "toml",
+          "id": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+        },
+        {
+          "revision": "9aac1c907906c32b79200541f3de6662f11b8a29",
+          "path": "Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+          "treeSha": "a943460e8a790768fd62d4a1c6e29cad3f685914",
+          "exists": false,
+          "blobSha": null,
+          "sha256": null,
+          "format": "toml",
+          "id": "prior:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "diagram-studio",
+      "repository": "SalesSquad/diagram-studio",
+      "split": "test",
+      "revisions": {
+        "current": "13ff8ee33e1c8ba5ea6ab499f58b2df1420e07fd",
+        "prior": "1512abefd4e7e67e70a9179eb659fcbd2bc42f2e"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "13ff8ee33e1c8ba5ea6ab499f58b2df1420e07fd",
+          "path": "engine/Cargo.toml",
+          "treeSha": "4960c30241f1e8daeabe32a5cdd7fc0d03112136",
+          "exists": true,
+          "blobSha": "2482edc19c5f521ebbc3224b6447fd7a4ef3c527",
+          "sha256": "627a696e23da39548e0b450184635182b6c655011ffadec2c5355316bb7841ee",
+          "format": "toml",
+          "id": "current:engine/Cargo.toml"
+        },
+        {
+          "revision": "1512abefd4e7e67e70a9179eb659fcbd2bc42f2e",
+          "path": "engine/Cargo.toml",
+          "treeSha": "ae6c45f07415a43135cce933061d30f07111954c",
+          "exists": true,
+          "blobSha": "4dddf40280e797c2263703e0e1a1019b81a64c02",
+          "sha256": "3c172f7d382698fe1f8ccb8238be3705c4a227bb7d75166db3e6cbe7bbe533a8",
+          "format": "toml",
+          "id": "prior:engine/Cargo.toml"
+        },
+        {
+          "revision": "13ff8ee33e1c8ba5ea6ab499f58b2df1420e07fd",
+          "path": "studio/catalog.json",
+          "treeSha": "4960c30241f1e8daeabe32a5cdd7fc0d03112136",
+          "exists": true,
+          "blobSha": "e72c3bab05b04d6b9f4d25f3bc6defb31f5949d1",
+          "sha256": "f0916c10d781b54254cbfa14362cb8d12bbcc1e762c35cdb2d41bebccb05c5b0",
+          "format": "json",
+          "id": "current:studio/catalog.json"
+        },
+        {
+          "revision": "1512abefd4e7e67e70a9179eb659fcbd2bc42f2e",
+          "path": "studio/catalog.json",
+          "treeSha": "ae6c45f07415a43135cce933061d30f07111954c",
+          "exists": true,
+          "blobSha": "7a0ec99aa30b189128336f529993b9fdc4fbf514",
+          "sha256": "7411eb2df942891b046f5a55586dd184a3c1c53faa849b5e8cf5272a3f0562b9",
+          "format": "json",
+          "id": "prior:studio/catalog.json"
+        }
+      ]
+    },
+    {
+      "id": "youth-employment-observatory",
+      "repository": "SalesSquad/youth-employment-observatory",
+      "split": "test",
+      "revisions": {
+        "current": "4d647e94188aed5f520763957ffdfa296179890b",
+        "prior": "62635a6e963f1d594fd5885b4b2305fba0d5085d"
+      },
+      "rights": "owner-private-source-research-only",
+      "sources": [
+        {
+          "revision": "4d647e94188aed5f520763957ffdfa296179890b",
+          "path": "atlas/crates/atlas-kernel/Cargo.toml",
+          "treeSha": "72961402b2b224298f7e82bbe1e7d1e0926f3411",
+          "exists": true,
+          "blobSha": "8255bf3425bfc4b11e6beb12325e9d56aeb95d72",
+          "sha256": "3d4702380f1fbaecd3c1b5dce55e3a4037484d09b5f1a3a69a266e0b77b0554e",
+          "format": "toml",
+          "id": "current:atlas/crates/atlas-kernel/Cargo.toml"
+        },
+        {
+          "revision": "62635a6e963f1d594fd5885b4b2305fba0d5085d",
+          "path": "atlas/crates/atlas-kernel/Cargo.toml",
+          "treeSha": "51a926069276a41ff7f145b022c6471bf646d0fc",
+          "exists": true,
+          "blobSha": "8255bf3425bfc4b11e6beb12325e9d56aeb95d72",
+          "sha256": "3d4702380f1fbaecd3c1b5dce55e3a4037484d09b5f1a3a69a266e0b77b0554e",
+          "format": "toml",
+          "id": "prior:atlas/crates/atlas-kernel/Cargo.toml"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "id": "Cadence:crates/cadence-audio/Cargo.toml:package.name",
+      "familyId": "Cadence",
+      "selector": "package.name",
+      "path": "crates/cadence-audio/Cargo.toml",
+      "question": "In the supplied Cadence snapshot of crates/cadence-audio/Cargo.toml, does package.name equal \"cadence-audio\"?",
+      "assertedValue": "cadence-audio",
+      "cases": [
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.name",
+              "value": "cadence-audio",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/cadence-audio/Cargo.toml",
+              "selector": "package.name",
+              "value": "cadence-audio",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.name",
+              "value": "cadence-audio-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.name",
+              "value": "cadence-audio",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.name",
+              "value": "cadence-audio-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "Cadence:crates/cadence-audio/Cargo.toml:package.version",
+      "familyId": "Cadence",
+      "selector": "package.version",
+      "path": "crates/cadence-audio/Cargo.toml",
+      "question": "In the supplied Cadence snapshot of crates/cadence-audio/Cargo.toml, does package.version equal \"0.1.0\"?",
+      "assertedValue": "0.1.0",
+      "cases": [
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/cadence-audio/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "Cadence:crates/cadence-audio/Cargo.toml:package.edition",
+      "familyId": "Cadence",
+      "selector": "package.edition",
+      "path": "crates/cadence-audio/Cargo.toml",
+      "question": "In the supplied Cadence snapshot of crates/cadence-audio/Cargo.toml, does package.edition equal \"2021\"?",
+      "assertedValue": "2021",
+      "cases": [
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.edition:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.edition:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/cadence-audio/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.edition:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.edition:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:package.edition:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "Cadence:crates/cadence-audio/Cargo.toml:dependencies#count",
+      "familyId": "Cadence",
+      "selector": "dependencies#count",
+      "path": "crates/cadence-audio/Cargo.toml",
+      "question": "In the supplied Cadence snapshot of crates/cadence-audio/Cargo.toml, does dependencies#count equal 0?",
+      "assertedValue": 0,
+      "cases": [
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:dependencies#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 0,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:dependencies#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/cadence-audio/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 0,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:dependencies#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:dependencies#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 1,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "Cadence:crates/cadence-audio/Cargo.toml:dependencies#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/cadence-audio/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 0,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/cadence-audio/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 1,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "RiveMotionKit:package.json:name",
+      "familyId": "RiveMotionKit",
+      "selector": "name",
+      "path": "package.json",
+      "question": "In the supplied RiveMotionKit snapshot of package.json, does name equal \"@rivemotionkit/workspace\"?",
+      "assertedValue": "@rivemotionkit/workspace",
+      "cases": [
+        {
+          "id": "RiveMotionKit:package.json:name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "@rivemotionkit/workspace",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:package.json:name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "name",
+              "value": "@rivemotionkit/workspace",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:package.json:name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:package.json:name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "@rivemotionkit/workspace-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:package.json:name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "@rivemotionkit/workspace",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "@rivemotionkit/workspace-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "RiveMotionKit:package.json:private",
+      "familyId": "RiveMotionKit",
+      "selector": "private",
+      "path": "package.json",
+      "question": "In the supplied RiveMotionKit snapshot of package.json, does private equal true?",
+      "assertedValue": true,
+      "cases": [
+        {
+          "id": "RiveMotionKit:package.json:private:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:package.json:private:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:package.json:private:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:package.json:private:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": false,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:package.json:private:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": false,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "RiveMotionKit:package.json:scripts#count",
+      "familyId": "RiveMotionKit",
+      "selector": "scripts#count",
+      "path": "package.json",
+      "question": "In the supplied RiveMotionKit snapshot of package.json, does scripts#count equal 4?",
+      "assertedValue": 4,
+      "cases": [
+        {
+          "id": "RiveMotionKit:package.json:scripts#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 4,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:package.json:scripts#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "scripts#count",
+              "value": 4,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:package.json:scripts#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:package.json:scripts#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 5,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:package.json:scripts#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 4,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 5,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.name",
+      "familyId": "RiveMotionKit",
+      "selector": "package.name",
+      "path": "crates/motion-genome/Cargo.toml",
+      "question": "In the supplied RiveMotionKit snapshot of crates/motion-genome/Cargo.toml, does package.name equal \"motion-genome\"?",
+      "assertedValue": "motion-genome",
+      "cases": [
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.name",
+              "value": "motion-genome",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.name",
+              "value": "motion-genome-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.name",
+              "value": "motion-genome",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.name",
+              "value": "motion-genome-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.version",
+      "familyId": "RiveMotionKit",
+      "selector": "package.version",
+      "path": "crates/motion-genome/Cargo.toml",
+      "question": "In the supplied RiveMotionKit snapshot of crates/motion-genome/Cargo.toml, does package.version equal \"0.1.0\"?",
+      "assertedValue": "0.1.0",
+      "cases": [
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "RiveMotionKit:crates/motion-genome/Cargo.toml:package.version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/motion-genome/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/motion-genome/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "loom:crates/loom-layout/Cargo.toml:package.name",
+      "familyId": "loom",
+      "selector": "package.name",
+      "path": "crates/loom-layout/Cargo.toml",
+      "question": "In the supplied loom snapshot of crates/loom-layout/Cargo.toml, does package.name equal \"loom-layout\"?",
+      "assertedValue": "loom-layout",
+      "cases": [
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.name",
+              "value": "loom-layout",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/loom-layout/Cargo.toml",
+              "selector": "package.name",
+              "value": "loom-layout",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.name",
+              "value": "loom-layout-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.name",
+              "value": "loom-layout",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.name",
+              "value": "loom-layout-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "loom:crates/loom-layout/Cargo.toml:package.version",
+      "familyId": "loom",
+      "selector": "package.version",
+      "path": "crates/loom-layout/Cargo.toml",
+      "question": "In the supplied loom snapshot of crates/loom-layout/Cargo.toml, does package.version equal \"0.1.0\"?",
+      "assertedValue": "0.1.0",
+      "cases": [
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/loom-layout/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "loom:crates/loom-layout/Cargo.toml:package.edition",
+      "familyId": "loom",
+      "selector": "package.edition",
+      "path": "crates/loom-layout/Cargo.toml",
+      "question": "In the supplied loom snapshot of crates/loom-layout/Cargo.toml, does package.edition equal \"2021\"?",
+      "assertedValue": "2021",
+      "cases": [
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.edition:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.edition:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/loom-layout/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.edition:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.edition:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:package.edition:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "loom:crates/loom-layout/Cargo.toml:dependencies#count",
+      "familyId": "loom",
+      "selector": "dependencies#count",
+      "path": "crates/loom-layout/Cargo.toml",
+      "question": "In the supplied loom snapshot of crates/loom-layout/Cargo.toml, does dependencies#count equal 5?",
+      "assertedValue": 5,
+      "cases": [
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:dependencies#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 5,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:dependencies#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/loom-layout/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 5,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:dependencies#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:dependencies#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 6,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:dependencies#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 5,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 6,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "loom:crates/loom-layout/Cargo.toml:features#count",
+      "familyId": "loom",
+      "selector": "features#count",
+      "path": "crates/loom-layout/Cargo.toml",
+      "question": "In the supplied loom snapshot of crates/loom-layout/Cargo.toml, does features#count equal 3?",
+      "assertedValue": 3,
+      "cases": [
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:features#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "features#count",
+              "value": 3,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:features#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/loom-layout/Cargo.toml",
+              "selector": "features#count",
+              "value": 3,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:features#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:features#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "features#count",
+              "value": 4,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "loom:crates/loom-layout/Cargo.toml:features#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/loom-layout/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "features#count",
+              "value": 3,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/loom-layout/Cargo.toml",
+              "selector": "features#count",
+              "value": 4,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.name",
+      "familyId": "harmaja-wind-lab",
+      "selector": "package.name",
+      "path": "native/wind-intelligence-fusion/Cargo.toml",
+      "question": "In the supplied harmaja-wind-lab snapshot of native/wind-intelligence-fusion/Cargo.toml, does package.name equal \"wind-intelligence-fusion\"?",
+      "assertedValue": "wind-intelligence-fusion",
+      "cases": [
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.name",
+              "value": "wind-intelligence-fusion",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.name",
+              "value": "wind-intelligence-fusion",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.name",
+              "value": "wind-intelligence-fusion-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.name",
+              "value": "wind-intelligence-fusion",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.name",
+              "value": "wind-intelligence-fusion-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.version",
+      "familyId": "harmaja-wind-lab",
+      "selector": "package.version",
+      "path": "native/wind-intelligence-fusion/Cargo.toml",
+      "question": "In the supplied harmaja-wind-lab snapshot of native/wind-intelligence-fusion/Cargo.toml, does package.version equal \"0.1.0\"?",
+      "assertedValue": "0.1.0",
+      "cases": [
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.edition",
+      "familyId": "harmaja-wind-lab",
+      "selector": "package.edition",
+      "path": "native/wind-intelligence-fusion/Cargo.toml",
+      "question": "In the supplied harmaja-wind-lab snapshot of native/wind-intelligence-fusion/Cargo.toml, does package.edition equal \"2021\"?",
+      "assertedValue": "2021",
+      "cases": [
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.edition:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.edition:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.edition:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.edition:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "harmaja-wind-lab:native/wind-intelligence-fusion/Cargo.toml:package.edition:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:native/wind-intelligence-fusion/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:native/wind-intelligence-fusion/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimivideogen:package.json:name",
+      "familyId": "taimivideogen",
+      "selector": "name",
+      "path": "package.json",
+      "question": "In the supplied taimivideogen snapshot of package.json, does name equal \"taimi-demo-video\"?",
+      "assertedValue": "taimi-demo-video",
+      "cases": [
+        {
+          "id": "taimivideogen:package.json:name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "taimi-demo-video",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "name",
+              "value": "taimi-demo-video",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "taimi-demo-video-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "taimi-demo-video",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "taimi-demo-video-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimivideogen:package.json:version",
+      "familyId": "taimivideogen",
+      "selector": "version",
+      "path": "package.json",
+      "question": "In the supplied taimivideogen snapshot of package.json, does version equal \"1.0.0\"?",
+      "assertedValue": "1.0.0",
+      "cases": [
+        {
+          "id": "taimivideogen:package.json:version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "1.0.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "version",
+              "value": "1.0.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "1.0.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "1.0.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "1.0.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimivideogen:package.json:dependencies#count",
+      "familyId": "taimivideogen",
+      "selector": "dependencies#count",
+      "path": "package.json",
+      "question": "In the supplied taimivideogen snapshot of package.json, does dependencies#count equal 16?",
+      "assertedValue": 16,
+      "cases": [
+        {
+          "id": "taimivideogen:package.json:dependencies#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "dependencies#count",
+              "value": 16,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:dependencies#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "dependencies#count",
+              "value": 16,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:dependencies#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:dependencies#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "dependencies#count",
+              "value": 17,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:dependencies#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "dependencies#count",
+              "value": 16,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "dependencies#count",
+              "value": 17,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimivideogen:package.json:scripts#count",
+      "familyId": "taimivideogen",
+      "selector": "scripts#count",
+      "path": "package.json",
+      "question": "In the supplied taimivideogen snapshot of package.json, does scripts#count equal 73?",
+      "assertedValue": 73,
+      "cases": [
+        {
+          "id": "taimivideogen:package.json:scripts#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 73,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:scripts#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "scripts#count",
+              "value": 73,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimivideogen:package.json:scripts#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:scripts#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 74,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimivideogen:package.json:scripts#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 73,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 74,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "bankmatch:package.json:name",
+      "familyId": "bankmatch",
+      "selector": "name",
+      "path": "package.json",
+      "question": "In the supplied bankmatch snapshot of package.json, does name equal \"bankmatch-cloud-ci\"?",
+      "assertedValue": "bankmatch-cloud-ci",
+      "cases": [
+        {
+          "id": "bankmatch:package.json:name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "bankmatch-cloud-ci",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "name",
+              "value": "bankmatch-cloud-ci",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "bankmatch-cloud-ci-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "bankmatch-cloud-ci",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "name",
+              "value": "bankmatch-cloud-ci-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "bankmatch:package.json:version",
+      "familyId": "bankmatch",
+      "selector": "version",
+      "path": "package.json",
+      "question": "In the supplied bankmatch snapshot of package.json, does version equal \"0.0.0\"?",
+      "assertedValue": "0.0.0",
+      "cases": [
+        {
+          "id": "bankmatch:package.json:version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "0.0.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "version",
+              "value": "0.0.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "0.0.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "0.0.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "version",
+              "value": "0.0.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "bankmatch:package.json:private",
+      "familyId": "bankmatch",
+      "selector": "private",
+      "path": "package.json",
+      "question": "In the supplied bankmatch snapshot of package.json, does private equal true?",
+      "assertedValue": true,
+      "cases": [
+        {
+          "id": "bankmatch:package.json:private:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:private:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:private:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:private:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": false,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:private:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "private",
+              "value": false,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "bankmatch:package.json:scripts#count",
+      "familyId": "bankmatch",
+      "selector": "scripts#count",
+      "path": "package.json",
+      "question": "In the supplied bankmatch snapshot of package.json, does scripts#count equal 1?",
+      "assertedValue": 1,
+      "cases": [
+        {
+          "id": "bankmatch:package.json:scripts#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 1,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:scripts#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:package.json",
+              "selector": "scripts#count",
+              "value": 1,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "bankmatch:package.json:scripts#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:scripts#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 2,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "bankmatch:package.json:scripts#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 1,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:package.json",
+              "selector": "scripts#count",
+              "value": 2,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimi-native:apps/web/package.json:name",
+      "familyId": "taimi-native",
+      "selector": "name",
+      "path": "apps/web/package.json",
+      "question": "In the supplied taimi-native snapshot of apps/web/package.json, does name equal \"taimi-family-studio\"?",
+      "assertedValue": "taimi-family-studio",
+      "cases": [
+        {
+          "id": "taimi-native:apps/web/package.json:name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "name",
+              "value": "taimi-family-studio",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:apps/web/package.json",
+              "selector": "name",
+              "value": "taimi-family-studio",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "name",
+              "value": "taimi-family-studio-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "name",
+              "value": "taimi-family-studio",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "name",
+              "value": "taimi-family-studio-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimi-native:apps/web/package.json:version",
+      "familyId": "taimi-native",
+      "selector": "version",
+      "path": "apps/web/package.json",
+      "question": "In the supplied taimi-native snapshot of apps/web/package.json, does version equal \"0.1.0\"?",
+      "assertedValue": "0.1.0",
+      "cases": [
+        {
+          "id": "taimi-native:apps/web/package.json:version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:apps/web/package.json",
+              "selector": "version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimi-native:apps/web/package.json:private",
+      "familyId": "taimi-native",
+      "selector": "private",
+      "path": "apps/web/package.json",
+      "question": "In the supplied taimi-native snapshot of apps/web/package.json, does private equal true?",
+      "assertedValue": true,
+      "cases": [
+        {
+          "id": "taimi-native:apps/web/package.json:private:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:private:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:apps/web/package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:private:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:private:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "private",
+              "value": false,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:private:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "private",
+              "value": true,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "private",
+              "value": false,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "taimi-native:apps/web/package.json:scripts#count",
+      "familyId": "taimi-native",
+      "selector": "scripts#count",
+      "path": "apps/web/package.json",
+      "question": "In the supplied taimi-native snapshot of apps/web/package.json, does scripts#count equal 45?",
+      "assertedValue": 45,
+      "cases": [
+        {
+          "id": "taimi-native:apps/web/package.json:scripts#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "scripts#count",
+              "value": 45,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:scripts#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:apps/web/package.json",
+              "selector": "scripts#count",
+              "value": 45,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:scripts#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:scripts#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "scripts#count",
+              "value": 46,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "taimi-native:apps/web/package.json:scripts#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:apps/web/package.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "scripts#count",
+              "value": 45,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:apps/web/package.json",
+              "selector": "scripts#count",
+              "value": 46,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "savi:crates/savi-core/Cargo.toml:package.name",
+      "familyId": "savi",
+      "selector": "package.name",
+      "path": "crates/savi-core/Cargo.toml",
+      "question": "In the supplied savi snapshot of crates/savi-core/Cargo.toml, does package.name equal \"savi-core\"?",
+      "assertedValue": "savi-core",
+      "cases": [
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "package.name",
+              "value": "savi-core",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/savi-core/Cargo.toml",
+              "selector": "package.name",
+              "value": "savi-core",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "package.name",
+              "value": "savi-core-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "package.name",
+              "value": "savi-core",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "package.name",
+              "value": "savi-core-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "savi:crates/savi-core/Cargo.toml:dependencies#count",
+      "familyId": "savi",
+      "selector": "dependencies#count",
+      "path": "crates/savi-core/Cargo.toml",
+      "question": "In the supplied savi snapshot of crates/savi-core/Cargo.toml, does dependencies#count equal 6?",
+      "assertedValue": 6,
+      "cases": [
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:dependencies#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 6,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:dependencies#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:crates/savi-core/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 6,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:dependencies#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:dependencies#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 7,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "savi:crates/savi-core/Cargo.toml:dependencies#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:crates/savi-core/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 6,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:crates/savi-core/Cargo.toml",
+              "selector": "dependencies#count",
+              "value": 7,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "NativeDesignLab:Kide/catalog.json:schemaVersion",
+      "familyId": "NativeDesignLab",
+      "selector": "schemaVersion",
+      "path": "Kide/catalog.json",
+      "question": "In the supplied NativeDesignLab snapshot of Kide/catalog.json, does schemaVersion equal 1?",
+      "assertedValue": 1,
+      "cases": [
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:schemaVersion:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "schemaVersion",
+              "value": 1,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:schemaVersion:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:Kide/catalog.json",
+              "selector": "schemaVersion",
+              "value": 1,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:schemaVersion:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:schemaVersion:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "schemaVersion",
+              "value": 2,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:schemaVersion:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "schemaVersion",
+              "value": 1,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "schemaVersion",
+              "value": 2,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "NativeDesignLab:Kide/catalog.json:productionApproved",
+      "familyId": "NativeDesignLab",
+      "selector": "productionApproved",
+      "path": "Kide/catalog.json",
+      "question": "In the supplied NativeDesignLab snapshot of Kide/catalog.json, does productionApproved equal false?",
+      "assertedValue": false,
+      "cases": [
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:productionApproved:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "productionApproved",
+              "value": false,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:productionApproved:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:Kide/catalog.json",
+              "selector": "productionApproved",
+              "value": false,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:productionApproved:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:productionApproved:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "productionApproved",
+              "value": true,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:productionApproved:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "productionApproved",
+              "value": false,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "productionApproved",
+              "value": true,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "NativeDesignLab:Kide/catalog.json:components#count",
+      "familyId": "NativeDesignLab",
+      "selector": "components#count",
+      "path": "Kide/catalog.json",
+      "question": "In the supplied NativeDesignLab snapshot of Kide/catalog.json, does components#count equal 5?",
+      "assertedValue": 5,
+      "cases": [
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:components#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "components#count",
+              "value": 5,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:components#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:Kide/catalog.json",
+              "selector": "components#count",
+              "value": 5,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:components#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:components#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "components#count",
+              "value": 6,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:components#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "components#count",
+              "value": 5,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "components#count",
+              "value": 6,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "NativeDesignLab:Kide/catalog.json:compositionCollection#count",
+      "familyId": "NativeDesignLab",
+      "selector": "compositionCollection#count",
+      "path": "Kide/catalog.json",
+      "question": "In the supplied NativeDesignLab snapshot of Kide/catalog.json, does compositionCollection#count equal 8?",
+      "assertedValue": 8,
+      "cases": [
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:compositionCollection#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "compositionCollection#count",
+              "value": 8,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:compositionCollection#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:Kide/catalog.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:compositionCollection#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:compositionCollection#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "compositionCollection#count",
+              "value": 9,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Kide/catalog.json:compositionCollection#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:Kide/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "compositionCollection#count",
+              "value": 8,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:Kide/catalog.json",
+              "selector": "compositionCollection#count",
+              "value": 9,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.name",
+      "familyId": "NativeDesignLab",
+      "selector": "package.name",
+      "path": "Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+      "question": "In the supplied NativeDesignLab snapshot of Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml, does package.name equal \"household-calendar-core\"?",
+      "assertedValue": "household-calendar-core",
+      "cases": [
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.name",
+              "value": "household-calendar-core",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.name",
+              "value": "household-calendar-core-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.name",
+              "value": "household-calendar-core",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.name",
+              "value": "household-calendar-core-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.version",
+      "familyId": "NativeDesignLab",
+      "selector": "package.version",
+      "path": "Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+      "question": "In the supplied NativeDesignLab snapshot of Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml, does package.version equal \"0.1.0\"?",
+      "assertedValue": "0.1.0",
+      "cases": [
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "NativeDesignLab:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml:package.version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:Apps/Reference50/HouseholdCalendar/RustCore/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "diagram-studio:engine/Cargo.toml:package.name",
+      "familyId": "diagram-studio",
+      "selector": "package.name",
+      "path": "engine/Cargo.toml",
+      "question": "In the supplied diagram-studio snapshot of engine/Cargo.toml, does package.name equal \"diagram-studio\"?",
+      "assertedValue": "diagram-studio",
+      "cases": [
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.name",
+              "value": "diagram-studio",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:engine/Cargo.toml",
+              "selector": "package.name",
+              "value": "diagram-studio",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.name",
+              "value": "diagram-studio-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.name",
+              "value": "diagram-studio",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.name",
+              "value": "diagram-studio-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "diagram-studio:engine/Cargo.toml:package.version",
+      "familyId": "diagram-studio",
+      "selector": "package.version",
+      "path": "engine/Cargo.toml",
+      "question": "In the supplied diagram-studio snapshot of engine/Cargo.toml, does package.version equal \"0.5.0\"?",
+      "assertedValue": "0.5.0",
+      "cases": [
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.5.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:engine/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.2.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.5.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.5.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.5.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "diagram-studio:engine/Cargo.toml:package.edition",
+      "familyId": "diagram-studio",
+      "selector": "package.edition",
+      "path": "engine/Cargo.toml",
+      "question": "In the supplied diagram-studio snapshot of engine/Cargo.toml, does package.edition equal \"2021\"?",
+      "assertedValue": "2021",
+      "cases": [
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.edition:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.edition:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:engine/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.edition:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.edition:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:engine/Cargo.toml:package.edition:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:engine/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:engine/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "diagram-studio:studio/catalog.json:native_modes#count",
+      "familyId": "diagram-studio",
+      "selector": "native_modes#count",
+      "path": "studio/catalog.json",
+      "question": "In the supplied diagram-studio snapshot of studio/catalog.json, does native_modes#count equal 15?",
+      "assertedValue": 15,
+      "cases": [
+        {
+          "id": "diagram-studio:studio/catalog.json:native_modes#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "native_modes#count",
+              "value": 15,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:native_modes#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:studio/catalog.json",
+              "selector": "native_modes#count",
+              "value": 7,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:native_modes#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:native_modes#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "native_modes#count",
+              "value": 16,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:native_modes#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "native_modes#count",
+              "value": 15,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "native_modes#count",
+              "value": 16,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "diagram-studio:studio/catalog.json:upstream_types#count",
+      "familyId": "diagram-studio",
+      "selector": "upstream_types#count",
+      "path": "studio/catalog.json",
+      "question": "In the supplied diagram-studio snapshot of studio/catalog.json, does upstream_types#count equal 52?",
+      "assertedValue": 52,
+      "cases": [
+        {
+          "id": "diagram-studio:studio/catalog.json:upstream_types#count:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "upstream_types#count",
+              "value": 52,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:upstream_types#count:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:studio/catalog.json",
+              "selector": "upstream_types#count",
+              "value": 52,
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:upstream_types#count:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:upstream_types#count:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "upstream_types#count",
+              "value": 53,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "diagram-studio:studio/catalog.json:upstream_types#count:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:studio/catalog.json"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "upstream_types#count",
+              "value": 52,
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:studio/catalog.json",
+              "selector": "upstream_types#count",
+              "value": 53,
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.name",
+      "familyId": "youth-employment-observatory",
+      "selector": "package.name",
+      "path": "atlas/crates/atlas-kernel/Cargo.toml",
+      "question": "In the supplied youth-employment-observatory snapshot of atlas/crates/atlas-kernel/Cargo.toml, does package.name equal \"entry-atlas-kernel\"?",
+      "assertedValue": "entry-atlas-kernel",
+      "cases": [
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.name:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.name",
+              "value": "entry-atlas-kernel",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.name:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.name",
+              "value": "entry-atlas-kernel",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.name:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.name:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.name",
+              "value": "entry-atlas-kernel-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.name:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.name",
+              "value": "entry-atlas-kernel",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.name",
+              "value": "entry-atlas-kernel-synthetic",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.version",
+      "familyId": "youth-employment-observatory",
+      "selector": "package.version",
+      "path": "atlas/crates/atlas-kernel/Cargo.toml",
+      "question": "In the supplied youth-employment-observatory snapshot of atlas/crates/atlas-kernel/Cargo.toml, does package.version equal \"0.1.0\"?",
+      "assertedValue": "0.1.0",
+      "cases": [
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.version:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.version:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.version:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.version:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.version:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.0",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.version",
+              "value": "0.1.1",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    },
+    {
+      "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.edition",
+      "familyId": "youth-employment-observatory",
+      "selector": "package.edition",
+      "path": "atlas/crates/atlas-kernel/Cargo.toml",
+      "question": "In the supplied youth-employment-observatory snapshot of atlas/crates/atlas-kernel/Cargo.toml, does package.edition equal \"2021\"?",
+      "assertedValue": "2021",
+      "cases": [
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.edition:current",
+          "variant": "current",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.edition:prior",
+          "variant": "prior",
+          "sourceRefs": [
+            "prior:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "prior:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            }
+          ],
+          "label": "supported",
+          "provenance": "source-derived"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.edition:withdrawal",
+          "variant": "withdrawal",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [],
+          "label": "unknown",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.edition:changed",
+          "variant": "changed",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "refuted",
+          "provenance": "synthetic-counterfactual"
+        },
+        {
+          "id": "youth-employment-observatory:atlas/crates/atlas-kernel/Cargo.toml:package.edition:conflict",
+          "variant": "conflict",
+          "sourceRefs": [
+            "current:atlas/crates/atlas-kernel/Cargo.toml"
+          ],
+          "evidence": [
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2021",
+              "origin": "source-derived"
+            },
+            {
+              "sourceId": "current:atlas/crates/atlas-kernel/Cargo.toml",
+              "selector": "package.edition",
+              "value": "2024",
+              "origin": "synthetic-counterfactual"
+            }
+          ],
+          "label": "conflict",
+          "provenance": "synthetic-counterfactual"
+        }
+      ]
+    }
+  ],
+  "skippedSelectors": [
+    {
+      "family": "youth-employment-observatory",
+      "path": "atlas/crates/atlas-kernel/Cargo.toml",
+      "selector": "dependencies#count",
+      "reason": "no current exact scalar"
+    }
+  ]
+}

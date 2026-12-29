@@ -18,7 +18,7 @@ spec.loader.exec_module(adapter)
 
 class VerdaCollectorTests(unittest.TestCase):
     def setUp(self):
-        self.context = tempfile.TemporaryDirectory(dir="/private/tmp")
+        self.context = tempfile.TemporaryDirectory(dir="/private/tmp" if Path("/private/tmp").is_dir() else None)
         self.addCleanup(self.context.cleanup)
         self.root = Path(self.context.name)
         self.db = self.root / "jobs.sqlite3"

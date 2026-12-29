@@ -1,0 +1,33 @@
+{
+  "schema": "butler.evidence-shift-receipt/v1",
+  "baseSource": "f6d265df6f047197dfe46474d1f5c703dd312493",
+  "host": "conductor-rust-ci-03",
+  "runtime": "Python 3.12.3",
+  "datasetSha256": "6917d075dcc38bc67a489a9e5b31f3d80d3115342251a19de0e510d8b4aca373",
+  "builderSha256": "a2fc468399eea6b42a941a199c46926b88c834065b9b81f402bd51576e51817d",
+  "testSha256": "fd9daf6023830f911eb944551488caacfda2e924c5730a1d109dc536a09d1215",
+  "families": 11,
+  "questionPairs": 45,
+  "cases": 225,
+  "observedSnapshotCases": 90,
+  "syntheticCounterfactualCases": 135,
+  "sources": 28,
+  "sourceBlobs": 26,
+  "labels": {
+    "supported": 83,
+    "unknown": 50,
+    "refuted": 47,
+    "conflict": 45
+  },
+  "priorLabels": {
+    "supported": 38,
+    "unknown": 5,
+    "refuted": 2
+  },
+  "testsNormal": 8,
+  "testsOptimized": 8,
+  "byteIdenticalPinnedReplay": true,
+  "externalModelRequests": 0,
+  "trainingAdmitted": false,
+  "productionEligible": false
+}

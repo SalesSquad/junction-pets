@@ -1,0 +1,2840 @@
+{
+  "schema": "butler.multilingual-evidence-twins/v1",
+  "sourceRepository": "SalesSquad/junction-pets",
+  "sourceRevision": "f6d265df6f047197dfe46474d1f5c703dd312493",
+  "rights": {
+    "scope": "owner_private_internal_evaluation_only",
+    "redistributionEligible": false,
+    "trainingEligible": false
+  },
+  "labelProvenance": {
+    "questions": "agent_authored_EN_and_FI_translation_pairs",
+    "answer": "exact_source_literal_utf8_span",
+    "missing": "matched_synthetic_evidence_withdrawal",
+    "independentHumanLabels": false
+  },
+  "families": [
+    {
+      "id": "catalog",
+      "split": "development",
+      "path": "apps/catalog/README.md",
+      "blobSha": "afc3f03ffb79a849b5cc1a2e8c773a1c921c5134",
+      "sha256": "70f2d8e79ae00f3109422fe2dda744c50018d1da3d82133b2c9041ffb8150673"
+    },
+    {
+      "id": "browser-catalog",
+      "split": "development",
+      "path": "apps/companion-browser-apps/README.md",
+      "blobSha": "883fcb164a14dd4aa122bc70203d7dc6466b03c0",
+      "sha256": "b86e14712617707ea7d46eca83297773f1cd6e79dbf8566337b3125c89bca692"
+    },
+    {
+      "id": "knowledge-shell",
+      "split": "test",
+      "path": "apps/knowledge-os/README.md",
+      "blobSha": "3ba26f8c9f1037eef3f7053f438e1b319b7084bb",
+      "sha256": "d139ad819278f223bfaebd17df509973a800f22d0a83f974a7d81317ddf2f526"
+    },
+    {
+      "id": "evidence-kit",
+      "split": "development",
+      "path": "services/evidence-kit/README.md",
+      "blobSha": "336a5442033ec3855105727454c05ec6b8a51cd9",
+      "sha256": "b9a9605c41ed3243b52d7386dbd83fde347b5a5bfc825425102c629add5c98a5"
+    },
+    {
+      "id": "experiment-registry",
+      "split": "test",
+      "path": "services/experiment-registry/README.md",
+      "blobSha": "a4e39624685dc4482e2df2d0532010d2f8c09a40",
+      "sha256": "54fae07136836a54a38b374a1b60f12239b2c668cc1a028c5dbe84bdb979ea0a"
+    },
+    {
+      "id": "synthetic-learning",
+      "split": "development",
+      "path": "services/lens-learning/README.md",
+      "blobSha": "5fbb293b5dd85795c68883fd9b68b81cc5a3a998",
+      "sha256": "b27f3c97801ab44b8703c2f713ab195abd3472caccb23af6d503e333d4c489ae"
+    },
+    {
+      "id": "green-edge",
+      "split": "test",
+      "path": "solutions/arduino-green-edge/README.md",
+      "blobSha": "81d10c0fc07f3ba2545552950b8e90225d90bed3",
+      "sha256": "20404d48bacd87245e06ab9d719de1da5065ca557e0b1b696e9cd0660f9e939b"
+    },
+    {
+      "id": "chronicle-witness",
+      "split": "test",
+      "path": "solutions/mariadb-wikipedia-time/README.md",
+      "blobSha": "5933fef36c10750e801ef74488b4ccd8e5309334",
+      "sha256": "55f4e9af1a52cdb923ce1d07a544661acc7cc413c2a0f3aff22a9409c42c0fe1"
+    },
+    {
+      "id": "stoa",
+      "split": "development",
+      "path": "solutions/stoa-blueprint-studio/README.md",
+      "blobSha": "63c4016ae20429f8aa6a8dfd65da9235161abf7a",
+      "sha256": "4dcb4733c895771269e59e7588cab676d20b481ef6089180237ea2c4abb8d26c"
+    },
+    {
+      "id": "roundlens",
+      "split": "test",
+      "path": "solutions/cala-founder-opportunity-graph/README.md",
+      "blobSha": "29db39bb1270d189bd0286bbff413e4e75db1895",
+      "sha256": "da58226886a9aee15ec47afe60162e0b62a780c4445014c501956280e00fade1"
+    },
+    {
+      "id": "lumo",
+      "split": "development",
+      "path": "solutions/s-pankki-economic-trainer/README.md",
+      "blobSha": "03a15c8fb9667d1e88676e5a494e433a0240830c",
+      "sha256": "4e97f9af15d317ef095ef83cf8a51b443bde22667de325075ac33aeaffdaccac"
+    },
+    {
+      "id": "earned-trust",
+      "split": "test",
+      "path": "solutions/tieto-earned-trust/README.md",
+      "blobSha": "a12e2d5201529a203a9d79dc5a68ef06313ed4d1",
+      "sha256": "aafd5917a159ed1a7067d7f21e151c7b4ab654ac5020775269528255082be7a6"
+    }
+  ],
+  "rows": [
+    {
+      "id": "catalog-1-en-present",
+      "pairId": "catalog-1",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "What is the catalogue workspace called?",
+      "candidates": [
+        {
+          "start": 391,
+          "end": 439,
+          "sha256": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+          "text": "The workspace name is `@chibi/junction-catalog`.",
+          "id": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328"
+        },
+        {
+          "start": 2049,
+          "end": 2128,
+          "sha256": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+          "text": "The stable atlas mapping follows package `artIndex`; rows have six equal cells.",
+          "id": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be"
+        }
+      ],
+      "answer": {
+        "candidateId": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+        "text": "@chibi/junction-catalog",
+        "start": 23,
+        "end": 46
+      }
+    },
+    {
+      "id": "catalog-1-en-missing",
+      "pairId": "catalog-1",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "What is the catalogue workspace called?",
+      "candidates": [
+        {
+          "start": 30,
+          "end": 66,
+          "sha256": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c",
+          "text": "This is the event discovery surface.",
+          "id": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c"
+        },
+        {
+          "start": 2049,
+          "end": 2128,
+          "sha256": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+          "text": "The stable atlas mapping follows package `artIndex`; rows have six equal cells.",
+          "id": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "catalog-1-fi-present",
+      "pairId": "catalog-1",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mikä on luettelon työtilan nimi?",
+      "candidates": [
+        {
+          "start": 391,
+          "end": 439,
+          "sha256": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+          "text": "The workspace name is `@chibi/junction-catalog`.",
+          "id": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328"
+        },
+        {
+          "start": 2049,
+          "end": 2128,
+          "sha256": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+          "text": "The stable atlas mapping follows package `artIndex`; rows have six equal cells.",
+          "id": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be"
+        }
+      ],
+      "answer": {
+        "candidateId": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+        "text": "@chibi/junction-catalog",
+        "start": 23,
+        "end": 46
+      }
+    },
+    {
+      "id": "catalog-1-fi-missing",
+      "pairId": "catalog-1",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mikä on luettelon työtilan nimi?",
+      "candidates": [
+        {
+          "start": 30,
+          "end": 66,
+          "sha256": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c",
+          "text": "This is the event discovery surface.",
+          "id": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c"
+        },
+        {
+          "start": 2049,
+          "end": 2128,
+          "sha256": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+          "text": "The stable atlas mapping follows package `artIndex`; rows have six equal cells.",
+          "id": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "catalog-2-en-present",
+      "pairId": "catalog-2",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "How many equal cells does each atlas row contain?",
+      "candidates": [
+        {
+          "start": 391,
+          "end": 439,
+          "sha256": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+          "text": "The workspace name is `@chibi/junction-catalog`.",
+          "id": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328"
+        },
+        {
+          "start": 2049,
+          "end": 2128,
+          "sha256": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+          "text": "The stable atlas mapping follows package `artIndex`; rows have six equal cells.",
+          "id": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be"
+        }
+      ],
+      "answer": {
+        "candidateId": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+        "text": "six",
+        "start": 63,
+        "end": 66
+      }
+    },
+    {
+      "id": "catalog-2-en-missing",
+      "pairId": "catalog-2",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "How many equal cells does each atlas row contain?",
+      "candidates": [
+        {
+          "start": 30,
+          "end": 66,
+          "sha256": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c",
+          "text": "This is the event discovery surface.",
+          "id": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c"
+        },
+        {
+          "start": 391,
+          "end": 439,
+          "sha256": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+          "text": "The workspace name is `@chibi/junction-catalog`.",
+          "id": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "catalog-2-fi-present",
+      "pairId": "catalog-2",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Kuinka monta yhtä suurta solua atlasrivillä on?",
+      "candidates": [
+        {
+          "start": 391,
+          "end": 439,
+          "sha256": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+          "text": "The workspace name is `@chibi/junction-catalog`.",
+          "id": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328"
+        },
+        {
+          "start": 2049,
+          "end": 2128,
+          "sha256": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+          "text": "The stable atlas mapping follows package `artIndex`; rows have six equal cells.",
+          "id": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be"
+        }
+      ],
+      "answer": {
+        "candidateId": "fd6d5bce3bdd25db042e39e50e652a1a9abcba589a232d0178217238184d13be",
+        "text": "six",
+        "start": 63,
+        "end": 66
+      }
+    },
+    {
+      "id": "catalog-2-fi-missing",
+      "pairId": "catalog-2",
+      "familyId": "catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Kuinka monta yhtä suurta solua atlasrivillä on?",
+      "candidates": [
+        {
+          "start": 30,
+          "end": 66,
+          "sha256": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c",
+          "text": "This is the event discovery surface.",
+          "id": "aac6b166588404a65276e4bf00c41e6fbc7c0012e407d950da495c879f2f348c"
+        },
+        {
+          "start": 391,
+          "end": 439,
+          "sha256": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328",
+          "text": "The workspace name is `@chibi/junction-catalog`.",
+          "id": "c9ca14f087cf3f8155417d0b5e7d3c4840b8699de9969982741f6630f8a8b328"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "browser-catalog-1-en-present",
+      "pairId": "browser-catalog-1",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "What condition must the output directory meet before export?",
+      "candidates": [
+        {
+          "start": 563,
+          "end": 598,
+          "sha256": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+          "text": "The output directory must not exist",
+          "id": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab"
+        },
+        {
+          "start": 1446,
+          "end": 1576,
+          "sha256": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+          "text": "Stoa's DXF parser and conservative evidence-bound question engine run inside\nthe browser and keep imported drawings in tab memory.",
+          "id": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9"
+        }
+      ],
+      "answer": {
+        "candidateId": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+        "text": "not exist",
+        "start": 26,
+        "end": 35
+      }
+    },
+    {
+      "id": "browser-catalog-1-en-missing",
+      "pairId": "browser-catalog-1",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "What condition must the output directory meet before export?",
+      "candidates": [
+        {
+          "start": 325,
+          "end": 404,
+          "sha256": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a",
+          "text": "One pet may have more than one app; each has its own directory and entry point.",
+          "id": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a"
+        },
+        {
+          "start": 1446,
+          "end": 1576,
+          "sha256": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+          "text": "Stoa's DXF parser and conservative evidence-bound question engine run inside\nthe browser and keep imported drawings in tab memory.",
+          "id": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "browser-catalog-1-fi-present",
+      "pairId": "browser-catalog-1",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mikä ehto vientihakemiston on täytettävä ennen vientiä?",
+      "candidates": [
+        {
+          "start": 563,
+          "end": 598,
+          "sha256": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+          "text": "The output directory must not exist",
+          "id": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab"
+        },
+        {
+          "start": 1446,
+          "end": 1576,
+          "sha256": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+          "text": "Stoa's DXF parser and conservative evidence-bound question engine run inside\nthe browser and keep imported drawings in tab memory.",
+          "id": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9"
+        }
+      ],
+      "answer": {
+        "candidateId": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+        "text": "not exist",
+        "start": 26,
+        "end": 35
+      }
+    },
+    {
+      "id": "browser-catalog-1-fi-missing",
+      "pairId": "browser-catalog-1",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mikä ehto vientihakemiston on täytettävä ennen vientiä?",
+      "candidates": [
+        {
+          "start": 325,
+          "end": 404,
+          "sha256": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a",
+          "text": "One pet may have more than one app; each has its own directory and entry point.",
+          "id": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a"
+        },
+        {
+          "start": 1446,
+          "end": 1576,
+          "sha256": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+          "text": "Stoa's DXF parser and conservative evidence-bound question engine run inside\nthe browser and keep imported drawings in tab memory.",
+          "id": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "browser-catalog-2-en-present",
+      "pairId": "browser-catalog-2",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "Where does the browser Stoa retain imported drawings?",
+      "candidates": [
+        {
+          "start": 563,
+          "end": 598,
+          "sha256": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+          "text": "The output directory must not exist",
+          "id": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab"
+        },
+        {
+          "start": 1446,
+          "end": 1576,
+          "sha256": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+          "text": "Stoa's DXF parser and conservative evidence-bound question engine run inside\nthe browser and keep imported drawings in tab memory.",
+          "id": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9"
+        }
+      ],
+      "answer": {
+        "candidateId": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+        "text": "tab memory",
+        "start": 119,
+        "end": 129
+      }
+    },
+    {
+      "id": "browser-catalog-2-en-missing",
+      "pairId": "browser-catalog-2",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "Where does the browser Stoa retain imported drawings?",
+      "candidates": [
+        {
+          "start": 325,
+          "end": 404,
+          "sha256": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a",
+          "text": "One pet may have more than one app; each has its own directory and entry point.",
+          "id": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a"
+        },
+        {
+          "start": 563,
+          "end": 598,
+          "sha256": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+          "text": "The output directory must not exist",
+          "id": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "browser-catalog-2-fi-present",
+      "pairId": "browser-catalog-2",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Missä Stoan selainversio säilyttää tuodut piirustukset?",
+      "candidates": [
+        {
+          "start": 563,
+          "end": 598,
+          "sha256": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+          "text": "The output directory must not exist",
+          "id": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab"
+        },
+        {
+          "start": 1446,
+          "end": 1576,
+          "sha256": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+          "text": "Stoa's DXF parser and conservative evidence-bound question engine run inside\nthe browser and keep imported drawings in tab memory.",
+          "id": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9"
+        }
+      ],
+      "answer": {
+        "candidateId": "4d811ca11d26a99eeb086cead6d9640492e3f6f81a32913efc127d1f87ca71c9",
+        "text": "tab memory",
+        "start": 119,
+        "end": 129
+      }
+    },
+    {
+      "id": "browser-catalog-2-fi-missing",
+      "pairId": "browser-catalog-2",
+      "familyId": "browser-catalog",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Missä Stoan selainversio säilyttää tuodut piirustukset?",
+      "candidates": [
+        {
+          "start": 325,
+          "end": 404,
+          "sha256": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a",
+          "text": "One pet may have more than one app; each has its own directory and entry point.",
+          "id": "0546ee7d072ef71551c1ddfe5e8af0ee486fa98fd62ef6de4ec890c5e92fdf4a"
+        },
+        {
+          "start": 563,
+          "end": 598,
+          "sha256": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab",
+          "text": "The output directory must not exist",
+          "id": "2aa4625049468e6535dd7ee91a766d4400883dbaaa7ad78ef8835cd5614244ab"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "knowledge-shell-1-en-present",
+      "pairId": "knowledge-shell-1",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "What kind of snapshot must be selected in the Knowledge OS shell?",
+      "candidates": [
+        {
+          "start": 95,
+          "end": 194,
+          "sha256": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+          "text": "The public-safe shell lets the owner select a project/module and an **explicit immutable snapshot**",
+          "id": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f"
+        },
+        {
+          "start": 474,
+          "end": 528,
+          "sha256": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+          "text": "copies **only `public/`** into the catalog's generated",
+          "id": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439"
+        }
+      ],
+      "answer": {
+        "candidateId": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+        "text": "explicit immutable snapshot",
+        "start": 70,
+        "end": 97
+      }
+    },
+    {
+      "id": "knowledge-shell-1-en-missing",
+      "pairId": "knowledge-shell-1",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "What kind of snapshot must be selected in the Knowledge OS shell?",
+      "candidates": [
+        {
+          "start": 306,
+          "end": 392,
+          "sha256": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b",
+          "text": "It ships no private documents, owner operational URLs, counts, keys or runtime claims.",
+          "id": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b"
+        },
+        {
+          "start": 474,
+          "end": 528,
+          "sha256": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+          "text": "copies **only `public/`** into the catalog's generated",
+          "id": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "knowledge-shell-1-fi-present",
+      "pairId": "knowledge-shell-1",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Millainen tilannekuva Knowledge OS:n käyttöliittymässä valitaan?",
+      "candidates": [
+        {
+          "start": 95,
+          "end": 194,
+          "sha256": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+          "text": "The public-safe shell lets the owner select a project/module and an **explicit immutable snapshot**",
+          "id": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f"
+        },
+        {
+          "start": 474,
+          "end": 528,
+          "sha256": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+          "text": "copies **only `public/`** into the catalog's generated",
+          "id": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439"
+        }
+      ],
+      "answer": {
+        "candidateId": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+        "text": "explicit immutable snapshot",
+        "start": 70,
+        "end": 97
+      }
+    },
+    {
+      "id": "knowledge-shell-1-fi-missing",
+      "pairId": "knowledge-shell-1",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Millainen tilannekuva Knowledge OS:n käyttöliittymässä valitaan?",
+      "candidates": [
+        {
+          "start": 306,
+          "end": 392,
+          "sha256": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b",
+          "text": "It ships no private documents, owner operational URLs, counts, keys or runtime claims.",
+          "id": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b"
+        },
+        {
+          "start": 474,
+          "end": 528,
+          "sha256": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+          "text": "copies **only `public/`** into the catalog's generated",
+          "id": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "knowledge-shell-2-en-present",
+      "pairId": "knowledge-shell-2",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "Which source directory does the catalogue producer copy?",
+      "candidates": [
+        {
+          "start": 95,
+          "end": 194,
+          "sha256": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+          "text": "The public-safe shell lets the owner select a project/module and an **explicit immutable snapshot**",
+          "id": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f"
+        },
+        {
+          "start": 474,
+          "end": 528,
+          "sha256": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+          "text": "copies **only `public/`** into the catalog's generated",
+          "id": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439"
+        }
+      ],
+      "answer": {
+        "candidateId": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+        "text": "public/",
+        "start": 15,
+        "end": 22
+      }
+    },
+    {
+      "id": "knowledge-shell-2-en-missing",
+      "pairId": "knowledge-shell-2",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "Which source directory does the catalogue producer copy?",
+      "candidates": [
+        {
+          "start": 306,
+          "end": 392,
+          "sha256": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b",
+          "text": "It ships no private documents, owner operational URLs, counts, keys or runtime claims.",
+          "id": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b"
+        },
+        {
+          "start": 95,
+          "end": 194,
+          "sha256": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+          "text": "The public-safe shell lets the owner select a project/module and an **explicit immutable snapshot**",
+          "id": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "knowledge-shell-2-fi-present",
+      "pairId": "knowledge-shell-2",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Minkä lähdehakemiston luettelon muodostaja kopioi?",
+      "candidates": [
+        {
+          "start": 95,
+          "end": 194,
+          "sha256": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+          "text": "The public-safe shell lets the owner select a project/module and an **explicit immutable snapshot**",
+          "id": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f"
+        },
+        {
+          "start": 474,
+          "end": 528,
+          "sha256": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+          "text": "copies **only `public/`** into the catalog's generated",
+          "id": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439"
+        }
+      ],
+      "answer": {
+        "candidateId": "abed4c5b9b61a6c16910dfc1348b3e6168d59bf8b61a3c00812c34e6b4120439",
+        "text": "public/",
+        "start": 15,
+        "end": 22
+      }
+    },
+    {
+      "id": "knowledge-shell-2-fi-missing",
+      "pairId": "knowledge-shell-2",
+      "familyId": "knowledge-shell",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Minkä lähdehakemiston luettelon muodostaja kopioi?",
+      "candidates": [
+        {
+          "start": 306,
+          "end": 392,
+          "sha256": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b",
+          "text": "It ships no private documents, owner operational URLs, counts, keys or runtime claims.",
+          "id": "0cf97e1ad78debc0281f578c746fc3a4e0b0b15de23ba3db925383bf8e41253b"
+        },
+        {
+          "start": 95,
+          "end": 194,
+          "sha256": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f",
+          "text": "The public-safe shell lets the owner select a project/module and an **explicit immutable snapshot**",
+          "id": "3c580b666a0b0c8a15cd9135b5b28e5bc7cc8a625bdc8ade1ebef1a266ceb75f"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "evidence-kit-1-en-present",
+      "pairId": "evidence-kit-1",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "Which tabular-data calculation is an executable Evidence Kit consumer?",
+      "candidates": [
+        {
+          "start": 529,
+          "end": 584,
+          "sha256": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+          "text": "`@salessquad/evidence-kit@0.1.0` is an internal package",
+          "id": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a"
+        },
+        {
+          "start": 263,
+          "end": 343,
+          "sha256": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+          "text": "Executable consumers: DXF room area, CSV exact-decimal total, and corpus review.",
+          "id": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584"
+        }
+      ],
+      "answer": {
+        "candidateId": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+        "text": "CSV exact-decimal total",
+        "start": 37,
+        "end": 60
+      }
+    },
+    {
+      "id": "evidence-kit-1-en-missing",
+      "pairId": "evidence-kit-1",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "Which tabular-data calculation is an executable Evidence Kit consumer?",
+      "candidates": [
+        {
+          "start": 807,
+          "end": 863,
+          "sha256": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d",
+          "text": "This package itself requires no dependency installation.",
+          "id": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d"
+        },
+        {
+          "start": 529,
+          "end": 584,
+          "sha256": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+          "text": "`@salessquad/evidence-kit@0.1.0` is an internal package",
+          "id": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "evidence-kit-1-fi-present",
+      "pairId": "evidence-kit-1",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mikä taulukkomuotoinen laskentatehtävä on Evidence Kitin suoritettava käyttökohde?",
+      "candidates": [
+        {
+          "start": 529,
+          "end": 584,
+          "sha256": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+          "text": "`@salessquad/evidence-kit@0.1.0` is an internal package",
+          "id": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a"
+        },
+        {
+          "start": 263,
+          "end": 343,
+          "sha256": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+          "text": "Executable consumers: DXF room area, CSV exact-decimal total, and corpus review.",
+          "id": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584"
+        }
+      ],
+      "answer": {
+        "candidateId": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+        "text": "CSV exact-decimal total",
+        "start": 37,
+        "end": 60
+      }
+    },
+    {
+      "id": "evidence-kit-1-fi-missing",
+      "pairId": "evidence-kit-1",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mikä taulukkomuotoinen laskentatehtävä on Evidence Kitin suoritettava käyttökohde?",
+      "candidates": [
+        {
+          "start": 807,
+          "end": 863,
+          "sha256": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d",
+          "text": "This package itself requires no dependency installation.",
+          "id": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d"
+        },
+        {
+          "start": 529,
+          "end": 584,
+          "sha256": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+          "text": "`@salessquad/evidence-kit@0.1.0` is an internal package",
+          "id": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "evidence-kit-2-en-present",
+      "pairId": "evidence-kit-2",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "Which version is named for the internal Evidence Kit package?",
+      "candidates": [
+        {
+          "start": 529,
+          "end": 584,
+          "sha256": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+          "text": "`@salessquad/evidence-kit@0.1.0` is an internal package",
+          "id": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a"
+        },
+        {
+          "start": 263,
+          "end": 343,
+          "sha256": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+          "text": "Executable consumers: DXF room area, CSV exact-decimal total, and corpus review.",
+          "id": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584"
+        }
+      ],
+      "answer": {
+        "candidateId": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+        "text": "0.1.0",
+        "start": 26,
+        "end": 31
+      }
+    },
+    {
+      "id": "evidence-kit-2-en-missing",
+      "pairId": "evidence-kit-2",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "Which version is named for the internal Evidence Kit package?",
+      "candidates": [
+        {
+          "start": 807,
+          "end": 863,
+          "sha256": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d",
+          "text": "This package itself requires no dependency installation.",
+          "id": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d"
+        },
+        {
+          "start": 263,
+          "end": 343,
+          "sha256": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+          "text": "Executable consumers: DXF room area, CSV exact-decimal total, and corpus review.",
+          "id": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "evidence-kit-2-fi-present",
+      "pairId": "evidence-kit-2",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mikä versio sisäiselle Evidence Kit -paketille on merkitty?",
+      "candidates": [
+        {
+          "start": 529,
+          "end": 584,
+          "sha256": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+          "text": "`@salessquad/evidence-kit@0.1.0` is an internal package",
+          "id": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a"
+        },
+        {
+          "start": 263,
+          "end": 343,
+          "sha256": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+          "text": "Executable consumers: DXF room area, CSV exact-decimal total, and corpus review.",
+          "id": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584"
+        }
+      ],
+      "answer": {
+        "candidateId": "82dd6edb6ce92b64cd6c4d0718bdf7be9d13a7c7d2d1d3beaf08a3f3a484d55a",
+        "text": "0.1.0",
+        "start": 26,
+        "end": 31
+      }
+    },
+    {
+      "id": "evidence-kit-2-fi-missing",
+      "pairId": "evidence-kit-2",
+      "familyId": "evidence-kit",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mikä versio sisäiselle Evidence Kit -paketille on merkitty?",
+      "candidates": [
+        {
+          "start": 807,
+          "end": 863,
+          "sha256": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d",
+          "text": "This package itself requires no dependency installation.",
+          "id": "3011de63d6cb869c7a52e9c9c5195923d9a8f4c9c0860be14dfd00719b340b2d"
+        },
+        {
+          "start": 263,
+          "end": 343,
+          "sha256": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584",
+          "text": "Executable consumers: DXF room area, CSV exact-decimal total, and corpus review.",
+          "id": "ba1c1f522f618f18815be44dfb508361d9905120219c1cb112fd8d16f1bc9584"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "experiment-registry-1-en-present",
+      "pairId": "experiment-registry-1",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "What kind of run metadata is retained in the registry repository?",
+      "candidates": [
+        {
+          "start": 289,
+          "end": 367,
+          "sha256": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+          "text": "The repository retains only *redacted run metadata* and source/artifact hashes",
+          "id": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52"
+        },
+        {
+          "start": 2718,
+          "end": 2768,
+          "sha256": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+          "text": "Re-ingesting the same\ncanonical JSON is idempotent",
+          "id": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee"
+        }
+      ],
+      "answer": {
+        "candidateId": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+        "text": "redacted run metadata",
+        "start": 29,
+        "end": 50
+      }
+    },
+    {
+      "id": "experiment-registry-1-en-missing",
+      "pairId": "experiment-registry-1",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "What kind of run metadata is retained in the registry repository?",
+      "candidates": [
+        {
+          "start": 2684,
+          "end": 2717,
+          "sha256": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232",
+          "text": "Run IDs are stable and immutable.",
+          "id": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232"
+        },
+        {
+          "start": 2718,
+          "end": 2768,
+          "sha256": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+          "text": "Re-ingesting the same\ncanonical JSON is idempotent",
+          "id": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "experiment-registry-1-fi-present",
+      "pairId": "experiment-registry-1",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Millaista ajometatietoa rekisterin lähdekoodivarasto säilyttää?",
+      "candidates": [
+        {
+          "start": 289,
+          "end": 367,
+          "sha256": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+          "text": "The repository retains only *redacted run metadata* and source/artifact hashes",
+          "id": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52"
+        },
+        {
+          "start": 2718,
+          "end": 2768,
+          "sha256": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+          "text": "Re-ingesting the same\ncanonical JSON is idempotent",
+          "id": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee"
+        }
+      ],
+      "answer": {
+        "candidateId": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+        "text": "redacted run metadata",
+        "start": 29,
+        "end": 50
+      }
+    },
+    {
+      "id": "experiment-registry-1-fi-missing",
+      "pairId": "experiment-registry-1",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Millaista ajometatietoa rekisterin lähdekoodivarasto säilyttää?",
+      "candidates": [
+        {
+          "start": 2684,
+          "end": 2717,
+          "sha256": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232",
+          "text": "Run IDs are stable and immutable.",
+          "id": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232"
+        },
+        {
+          "start": 2718,
+          "end": 2768,
+          "sha256": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+          "text": "Re-ingesting the same\ncanonical JSON is idempotent",
+          "id": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "experiment-registry-2-en-present",
+      "pairId": "experiment-registry-2",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "How is re-ingestion of identical canonical JSON described?",
+      "candidates": [
+        {
+          "start": 289,
+          "end": 367,
+          "sha256": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+          "text": "The repository retains only *redacted run metadata* and source/artifact hashes",
+          "id": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52"
+        },
+        {
+          "start": 2718,
+          "end": 2768,
+          "sha256": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+          "text": "Re-ingesting the same\ncanonical JSON is idempotent",
+          "id": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee"
+        }
+      ],
+      "answer": {
+        "candidateId": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+        "text": "idempotent",
+        "start": 40,
+        "end": 50
+      }
+    },
+    {
+      "id": "experiment-registry-2-en-missing",
+      "pairId": "experiment-registry-2",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "How is re-ingestion of identical canonical JSON described?",
+      "candidates": [
+        {
+          "start": 2684,
+          "end": 2717,
+          "sha256": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232",
+          "text": "Run IDs are stable and immutable.",
+          "id": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232"
+        },
+        {
+          "start": 289,
+          "end": 367,
+          "sha256": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+          "text": "The repository retains only *redacted run metadata* and source/artifact hashes",
+          "id": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "experiment-registry-2-fi-present",
+      "pairId": "experiment-registry-2",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Miten saman kanonisen JSON-aineiston uudelleentuontia kuvataan?",
+      "candidates": [
+        {
+          "start": 289,
+          "end": 367,
+          "sha256": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+          "text": "The repository retains only *redacted run metadata* and source/artifact hashes",
+          "id": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52"
+        },
+        {
+          "start": 2718,
+          "end": 2768,
+          "sha256": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+          "text": "Re-ingesting the same\ncanonical JSON is idempotent",
+          "id": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee"
+        }
+      ],
+      "answer": {
+        "candidateId": "f54e413adc75e2783d651e921a3b95ebf8ad94503016bb796f471103a4251cee",
+        "text": "idempotent",
+        "start": 40,
+        "end": 50
+      }
+    },
+    {
+      "id": "experiment-registry-2-fi-missing",
+      "pairId": "experiment-registry-2",
+      "familyId": "experiment-registry",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Miten saman kanonisen JSON-aineiston uudelleentuontia kuvataan?",
+      "candidates": [
+        {
+          "start": 2684,
+          "end": 2717,
+          "sha256": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232",
+          "text": "Run IDs are stable and immutable.",
+          "id": "148f0b1ebd02986a228323dab3d1dbd5e557c3842ab0dc70bd8c360f67758232"
+        },
+        {
+          "start": 289,
+          "end": 367,
+          "sha256": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52",
+          "text": "The repository retains only *redacted run metadata* and source/artifact hashes",
+          "id": "56820fda67492afdb99a395ce9087999e8c6f6590d816b8428ea59c37f858d52"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "synthetic-learning-1-en-present",
+      "pairId": "synthetic-learning-1",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "How are episodes, preferences and learning outcomes related in this design?",
+      "candidates": [
+        {
+          "start": 612,
+          "end": 688,
+          "sha256": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+          "text": "The Junction implementation is a portable reference and developer simulation",
+          "id": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e"
+        },
+        {
+          "start": 389,
+          "end": 472,
+          "sha256": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+          "text": "Episodes, confirmed preferences, and user-attested learning outcomes stay\nseparate.",
+          "id": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3"
+        }
+      ],
+      "answer": {
+        "candidateId": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+        "text": "separate",
+        "start": 74,
+        "end": 82
+      }
+    },
+    {
+      "id": "synthetic-learning-1-en-missing",
+      "pairId": "synthetic-learning-1",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "How are episodes, preferences and learning outcomes related in this design?",
+      "candidates": [
+        {
+          "start": 612,
+          "end": 688,
+          "sha256": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+          "text": "The Junction implementation is a portable reference and developer simulation",
+          "id": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e"
+        },
+        {
+          "start": 473,
+          "end": 532,
+          "sha256": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa",
+          "text": "Goals and feedback can change the suggested amount of help.",
+          "id": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "synthetic-learning-1-fi-present",
+      "pairId": "synthetic-learning-1",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Miten jaksot, mieltymykset ja oppimistulokset pidetään tässä toteutuksessa?",
+      "candidates": [
+        {
+          "start": 612,
+          "end": 688,
+          "sha256": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+          "text": "The Junction implementation is a portable reference and developer simulation",
+          "id": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e"
+        },
+        {
+          "start": 389,
+          "end": 472,
+          "sha256": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+          "text": "Episodes, confirmed preferences, and user-attested learning outcomes stay\nseparate.",
+          "id": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3"
+        }
+      ],
+      "answer": {
+        "candidateId": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+        "text": "separate",
+        "start": 74,
+        "end": 82
+      }
+    },
+    {
+      "id": "synthetic-learning-1-fi-missing",
+      "pairId": "synthetic-learning-1",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Miten jaksot, mieltymykset ja oppimistulokset pidetään tässä toteutuksessa?",
+      "candidates": [
+        {
+          "start": 612,
+          "end": 688,
+          "sha256": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+          "text": "The Junction implementation is a portable reference and developer simulation",
+          "id": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e"
+        },
+        {
+          "start": 473,
+          "end": 532,
+          "sha256": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa",
+          "text": "Goals and feedback can change the suggested amount of help.",
+          "id": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "synthetic-learning-2-en-present",
+      "pairId": "synthetic-learning-2",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "What kind of implementation is the Junction learning loop described as?",
+      "candidates": [
+        {
+          "start": 612,
+          "end": 688,
+          "sha256": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+          "text": "The Junction implementation is a portable reference and developer simulation",
+          "id": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e"
+        },
+        {
+          "start": 389,
+          "end": 472,
+          "sha256": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+          "text": "Episodes, confirmed preferences, and user-attested learning outcomes stay\nseparate.",
+          "id": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3"
+        }
+      ],
+      "answer": {
+        "candidateId": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+        "text": "portable reference and developer simulation",
+        "start": 33,
+        "end": 76
+      }
+    },
+    {
+      "id": "synthetic-learning-2-en-missing",
+      "pairId": "synthetic-learning-2",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "What kind of implementation is the Junction learning loop described as?",
+      "candidates": [
+        {
+          "start": 389,
+          "end": 472,
+          "sha256": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+          "text": "Episodes, confirmed preferences, and user-attested learning outcomes stay\nseparate.",
+          "id": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3"
+        },
+        {
+          "start": 473,
+          "end": 532,
+          "sha256": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa",
+          "text": "Goals and feedback can change the suggested amount of help.",
+          "id": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "synthetic-learning-2-fi-present",
+      "pairId": "synthetic-learning-2",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Millaiseksi Junctionin oppimissilmukan toteutus on kuvattu?",
+      "candidates": [
+        {
+          "start": 612,
+          "end": 688,
+          "sha256": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+          "text": "The Junction implementation is a portable reference and developer simulation",
+          "id": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e"
+        },
+        {
+          "start": 389,
+          "end": 472,
+          "sha256": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+          "text": "Episodes, confirmed preferences, and user-attested learning outcomes stay\nseparate.",
+          "id": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3"
+        }
+      ],
+      "answer": {
+        "candidateId": "7bf3a24668d42afd7594cd1815acb3719983c9613b4932ec7702006cb371062e",
+        "text": "portable reference and developer simulation",
+        "start": 33,
+        "end": 76
+      }
+    },
+    {
+      "id": "synthetic-learning-2-fi-missing",
+      "pairId": "synthetic-learning-2",
+      "familyId": "synthetic-learning",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Millaiseksi Junctionin oppimissilmukan toteutus on kuvattu?",
+      "candidates": [
+        {
+          "start": 389,
+          "end": 472,
+          "sha256": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3",
+          "text": "Episodes, confirmed preferences, and user-attested learning outcomes stay\nseparate.",
+          "id": "e12e32a6661c1f61fac31ac0d241f610dfe3f0250042ee4ff951a73f60b521b3"
+        },
+        {
+          "start": 473,
+          "end": 532,
+          "sha256": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa",
+          "text": "Goals and feedback can change the suggested amount of help.",
+          "id": "fcb57867d7f247556c9805d8f36684d76bdcd598cd087652229180360feba3fa"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "green-edge-1-en-present",
+      "pairId": "green-edge-1",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "How many recent decision fingerprints does the local replay retain?",
+      "candidates": [
+        {
+          "start": 945,
+          "end": 1014,
+          "sha256": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+          "text": "Replay state and last eight decision fingerprints live only in\nmemory",
+          "id": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389"
+        },
+        {
+          "start": 777,
+          "end": 846,
+          "sha256": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+          "text": "ES modules require HTTP; opening the HTML as a file is not supported.",
+          "id": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b"
+        }
+      ],
+      "answer": {
+        "candidateId": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+        "text": "eight",
+        "start": 22,
+        "end": 27
+      }
+    },
+    {
+      "id": "green-edge-1-en-missing",
+      "pairId": "green-edge-1",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "How many recent decision fingerprints does the local replay retain?",
+      "candidates": [
+        {
+          "start": 1248,
+          "end": 1327,
+          "sha256": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2",
+          "text": "controls are native keyboard inputs with visible focus, labels and status text.",
+          "id": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2"
+        },
+        {
+          "start": 777,
+          "end": 846,
+          "sha256": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+          "text": "ES modules require HTTP; opening the HTML as a file is not supported.",
+          "id": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "green-edge-1-fi-present",
+      "pairId": "green-edge-1",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Kuinka monta viimeisintä päätössormenjälkeä paikallinen toisto säilyttää?",
+      "candidates": [
+        {
+          "start": 945,
+          "end": 1014,
+          "sha256": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+          "text": "Replay state and last eight decision fingerprints live only in\nmemory",
+          "id": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389"
+        },
+        {
+          "start": 777,
+          "end": 846,
+          "sha256": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+          "text": "ES modules require HTTP; opening the HTML as a file is not supported.",
+          "id": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b"
+        }
+      ],
+      "answer": {
+        "candidateId": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+        "text": "eight",
+        "start": 22,
+        "end": 27
+      }
+    },
+    {
+      "id": "green-edge-1-fi-missing",
+      "pairId": "green-edge-1",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Kuinka monta viimeisintä päätössormenjälkeä paikallinen toisto säilyttää?",
+      "candidates": [
+        {
+          "start": 1248,
+          "end": 1327,
+          "sha256": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2",
+          "text": "controls are native keyboard inputs with visible focus, labels and status text.",
+          "id": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2"
+        },
+        {
+          "start": 777,
+          "end": 846,
+          "sha256": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+          "text": "ES modules require HTTP; opening the HTML as a file is not supported.",
+          "id": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "green-edge-2-en-present",
+      "pairId": "green-edge-2",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "Which transport is required by the browser ES modules?",
+      "candidates": [
+        {
+          "start": 945,
+          "end": 1014,
+          "sha256": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+          "text": "Replay state and last eight decision fingerprints live only in\nmemory",
+          "id": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389"
+        },
+        {
+          "start": 777,
+          "end": 846,
+          "sha256": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+          "text": "ES modules require HTTP; opening the HTML as a file is not supported.",
+          "id": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b"
+        }
+      ],
+      "answer": {
+        "candidateId": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+        "text": "HTTP",
+        "start": 19,
+        "end": 23
+      }
+    },
+    {
+      "id": "green-edge-2-en-missing",
+      "pairId": "green-edge-2",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "Which transport is required by the browser ES modules?",
+      "candidates": [
+        {
+          "start": 945,
+          "end": 1014,
+          "sha256": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+          "text": "Replay state and last eight decision fingerprints live only in\nmemory",
+          "id": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389"
+        },
+        {
+          "start": 1248,
+          "end": 1327,
+          "sha256": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2",
+          "text": "controls are native keyboard inputs with visible focus, labels and status text.",
+          "id": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "green-edge-2-fi-present",
+      "pairId": "green-edge-2",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mitä siirtoprotokollaa selaimen ES-moduulit edellyttävät?",
+      "candidates": [
+        {
+          "start": 945,
+          "end": 1014,
+          "sha256": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+          "text": "Replay state and last eight decision fingerprints live only in\nmemory",
+          "id": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389"
+        },
+        {
+          "start": 777,
+          "end": 846,
+          "sha256": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+          "text": "ES modules require HTTP; opening the HTML as a file is not supported.",
+          "id": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b"
+        }
+      ],
+      "answer": {
+        "candidateId": "f89c015e106c800e81a76db3cb0e56b0187275617f46aded4c7161033228464b",
+        "text": "HTTP",
+        "start": 19,
+        "end": 23
+      }
+    },
+    {
+      "id": "green-edge-2-fi-missing",
+      "pairId": "green-edge-2",
+      "familyId": "green-edge",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mitä siirtoprotokollaa selaimen ES-moduulit edellyttävät?",
+      "candidates": [
+        {
+          "start": 945,
+          "end": 1014,
+          "sha256": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389",
+          "text": "Replay state and last eight decision fingerprints live only in\nmemory",
+          "id": "4b31a088e8a7396efbc4a878c4f16c7008768f26faf0b04f5b2e65d79607f389"
+        },
+        {
+          "start": 1248,
+          "end": 1327,
+          "sha256": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2",
+          "text": "controls are native keyboard inputs with visible focus, labels and status text.",
+          "id": "59ebab3054aae5a136d4a17c8ea20a665e9079e5efd726d0aa66bd259e293ef2"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "chronicle-witness-1-en-present",
+      "pairId": "chronicle-witness-1",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "What is the revision-count limit of the Chronicle fixture?",
+      "candidates": [
+        {
+          "start": 1161,
+          "end": 1188,
+          "sha256": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+          "text": "5000-revision fixture limit",
+          "id": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952"
+        },
+        {
+          "start": 1698,
+          "end": 1771,
+          "sha256": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+          "text": "database SYSTEM_TIME, which measures our later import/correction history.",
+          "id": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b"
+        }
+      ],
+      "answer": {
+        "candidateId": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+        "text": "5000",
+        "start": 0,
+        "end": 4
+      }
+    },
+    {
+      "id": "chronicle-witness-1-en-missing",
+      "pairId": "chronicle-witness-1",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "What is the revision-count limit of the Chronicle fixture?",
+      "candidates": [
+        {
+          "start": 1698,
+          "end": 1771,
+          "sha256": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+          "text": "database SYSTEM_TIME, which measures our later import/correction history.",
+          "id": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b"
+        },
+        {
+          "start": 930,
+          "end": 983,
+          "sha256": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d",
+          "text": "The bundled example is SYNTHETIC, not Wikipedia data.",
+          "id": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "chronicle-witness-1-fi-present",
+      "pairId": "chronicle-witness-1",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mikä on Chronicle-testiaineiston revisioiden enimmäismäärä?",
+      "candidates": [
+        {
+          "start": 1161,
+          "end": 1188,
+          "sha256": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+          "text": "5000-revision fixture limit",
+          "id": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952"
+        },
+        {
+          "start": 1698,
+          "end": 1771,
+          "sha256": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+          "text": "database SYSTEM_TIME, which measures our later import/correction history.",
+          "id": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b"
+        }
+      ],
+      "answer": {
+        "candidateId": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+        "text": "5000",
+        "start": 0,
+        "end": 4
+      }
+    },
+    {
+      "id": "chronicle-witness-1-fi-missing",
+      "pairId": "chronicle-witness-1",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mikä on Chronicle-testiaineiston revisioiden enimmäismäärä?",
+      "candidates": [
+        {
+          "start": 1698,
+          "end": 1771,
+          "sha256": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+          "text": "database SYSTEM_TIME, which measures our later import/correction history.",
+          "id": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b"
+        },
+        {
+          "start": 930,
+          "end": 983,
+          "sha256": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d",
+          "text": "The bundled example is SYNTHETIC, not Wikipedia data.",
+          "id": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "chronicle-witness-2-en-present",
+      "pairId": "chronicle-witness-2",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "What does the database system time measure in the documented design?",
+      "candidates": [
+        {
+          "start": 1161,
+          "end": 1188,
+          "sha256": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+          "text": "5000-revision fixture limit",
+          "id": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952"
+        },
+        {
+          "start": 1698,
+          "end": 1771,
+          "sha256": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+          "text": "database SYSTEM_TIME, which measures our later import/correction history.",
+          "id": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b"
+        }
+      ],
+      "answer": {
+        "candidateId": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+        "text": "later import/correction history",
+        "start": 41,
+        "end": 72
+      }
+    },
+    {
+      "id": "chronicle-witness-2-en-missing",
+      "pairId": "chronicle-witness-2",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "What does the database system time measure in the documented design?",
+      "candidates": [
+        {
+          "start": 1161,
+          "end": 1188,
+          "sha256": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+          "text": "5000-revision fixture limit",
+          "id": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952"
+        },
+        {
+          "start": 930,
+          "end": 983,
+          "sha256": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d",
+          "text": "The bundled example is SYNTHETIC, not Wikipedia data.",
+          "id": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "chronicle-witness-2-fi-present",
+      "pairId": "chronicle-witness-2",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mitä tietokannan järjestelmäaika mittaa kuvatussa suunnitelmassa?",
+      "candidates": [
+        {
+          "start": 1161,
+          "end": 1188,
+          "sha256": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+          "text": "5000-revision fixture limit",
+          "id": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952"
+        },
+        {
+          "start": 1698,
+          "end": 1771,
+          "sha256": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+          "text": "database SYSTEM_TIME, which measures our later import/correction history.",
+          "id": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b"
+        }
+      ],
+      "answer": {
+        "candidateId": "6fbe62a9609a37b4182fcf6b2f8d098721d582579ce5180789f54fcccc6ac49b",
+        "text": "later import/correction history",
+        "start": 41,
+        "end": 72
+      }
+    },
+    {
+      "id": "chronicle-witness-2-fi-missing",
+      "pairId": "chronicle-witness-2",
+      "familyId": "chronicle-witness",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mitä tietokannan järjestelmäaika mittaa kuvatussa suunnitelmassa?",
+      "candidates": [
+        {
+          "start": 1161,
+          "end": 1188,
+          "sha256": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952",
+          "text": "5000-revision fixture limit",
+          "id": "5b8f9a644b453505adfa355fefe1ce509969ac341c1eb4bace4fb6e9a35a0952"
+        },
+        {
+          "start": 930,
+          "end": 983,
+          "sha256": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d",
+          "text": "The bundled example is SYNTHETIC, not Wikipedia data.",
+          "id": "a4bf5ceef9c42136f2decc01ad1685f778e09b1d7748ee7242fbc691df19555d"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "stoa-1-en-present",
+      "pairId": "stoa-1",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "What is the size limit stated for DXF import?",
+      "candidates": [
+        {
+          "start": 1365,
+          "end": 1406,
+          "sha256": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+          "text": "The local app now imports **DXF (6 MiB)**",
+          "id": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854"
+        },
+        {
+          "start": 1862,
+          "end": 1947,
+          "sha256": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+          "text": "DXF HATCH support is limited to **one explicitly closed, straight polyline boundary**",
+          "id": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c"
+        }
+      ],
+      "answer": {
+        "candidateId": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+        "text": "6 MiB",
+        "start": 33,
+        "end": 38
+      }
+    },
+    {
+      "id": "stoa-1-en-missing",
+      "pairId": "stoa-1",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "What is the size limit stated for DXF import?",
+      "candidates": [
+        {
+          "start": 552,
+          "end": 637,
+          "sha256": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0",
+          "text": "No real-data accuracy or physical-change qualification is implied by these new tools.",
+          "id": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0"
+        },
+        {
+          "start": 1862,
+          "end": 1947,
+          "sha256": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+          "text": "DXF HATCH support is limited to **one explicitly closed, straight polyline boundary**",
+          "id": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "stoa-1-fi-present",
+      "pairId": "stoa-1",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mikä on DXF-tuonnille ilmoitettu kokoraja?",
+      "candidates": [
+        {
+          "start": 1365,
+          "end": 1406,
+          "sha256": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+          "text": "The local app now imports **DXF (6 MiB)**",
+          "id": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854"
+        },
+        {
+          "start": 1862,
+          "end": 1947,
+          "sha256": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+          "text": "DXF HATCH support is limited to **one explicitly closed, straight polyline boundary**",
+          "id": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c"
+        }
+      ],
+      "answer": {
+        "candidateId": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+        "text": "6 MiB",
+        "start": 33,
+        "end": 38
+      }
+    },
+    {
+      "id": "stoa-1-fi-missing",
+      "pairId": "stoa-1",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mikä on DXF-tuonnille ilmoitettu kokoraja?",
+      "candidates": [
+        {
+          "start": 552,
+          "end": 637,
+          "sha256": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0",
+          "text": "No real-data accuracy or physical-change qualification is implied by these new tools.",
+          "id": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0"
+        },
+        {
+          "start": 1862,
+          "end": 1947,
+          "sha256": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+          "text": "DXF HATCH support is limited to **one explicitly closed, straight polyline boundary**",
+          "id": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "stoa-2-en-present",
+      "pairId": "stoa-2",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "What kind of boundary is supported for a DXF HATCH object?",
+      "candidates": [
+        {
+          "start": 1365,
+          "end": 1406,
+          "sha256": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+          "text": "The local app now imports **DXF (6 MiB)**",
+          "id": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854"
+        },
+        {
+          "start": 1862,
+          "end": 1947,
+          "sha256": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+          "text": "DXF HATCH support is limited to **one explicitly closed, straight polyline boundary**",
+          "id": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c"
+        }
+      ],
+      "answer": {
+        "candidateId": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+        "text": "one explicitly closed, straight polyline boundary",
+        "start": 34,
+        "end": 83
+      }
+    },
+    {
+      "id": "stoa-2-en-missing",
+      "pairId": "stoa-2",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "What kind of boundary is supported for a DXF HATCH object?",
+      "candidates": [
+        {
+          "start": 552,
+          "end": 637,
+          "sha256": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0",
+          "text": "No real-data accuracy or physical-change qualification is implied by these new tools.",
+          "id": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0"
+        },
+        {
+          "start": 1365,
+          "end": 1406,
+          "sha256": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+          "text": "The local app now imports **DXF (6 MiB)**",
+          "id": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "stoa-2-fi-present",
+      "pairId": "stoa-2",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Millainen rajaviiva DXF HATCH -objektille on tuettu?",
+      "candidates": [
+        {
+          "start": 1365,
+          "end": 1406,
+          "sha256": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+          "text": "The local app now imports **DXF (6 MiB)**",
+          "id": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854"
+        },
+        {
+          "start": 1862,
+          "end": 1947,
+          "sha256": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+          "text": "DXF HATCH support is limited to **one explicitly closed, straight polyline boundary**",
+          "id": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c"
+        }
+      ],
+      "answer": {
+        "candidateId": "8f81d117e20435b1806321598382f004df2d4c6cd201ca2dd362ddd9b244639c",
+        "text": "one explicitly closed, straight polyline boundary",
+        "start": 34,
+        "end": 83
+      }
+    },
+    {
+      "id": "stoa-2-fi-missing",
+      "pairId": "stoa-2",
+      "familyId": "stoa",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Millainen rajaviiva DXF HATCH -objektille on tuettu?",
+      "candidates": [
+        {
+          "start": 552,
+          "end": 637,
+          "sha256": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0",
+          "text": "No real-data accuracy or physical-change qualification is implied by these new tools.",
+          "id": "26763859e7047d1df20a7aca23595e6192471d2e760a2a93ad456ef4d3ff9bb0"
+        },
+        {
+          "start": 1365,
+          "end": 1406,
+          "sha256": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854",
+          "text": "The local app now imports **DXF (6 MiB)**",
+          "id": "3b93e40de26bd2feb7debd6e74f6fd27f9bb2a2cf0f81561f37d81d7bd95f854"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "roundlens-1-en-present",
+      "pairId": "roundlens-1",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "When do the local review records disappear unless exported?",
+      "candidates": [
+        {
+          "start": 878,
+          "end": 933,
+          "sha256": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+          "text": "Reviews disappear on reload; download to preserve them.",
+          "id": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3"
+        },
+        {
+          "start": 2497,
+          "end": 2540,
+          "sha256": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+          "text": "The file is read locally with a 256 KiB cap",
+          "id": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+        "text": "reload",
+        "start": 21,
+        "end": 27
+      }
+    },
+    {
+      "id": "roundlens-1-en-missing",
+      "pairId": "roundlens-1",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "When do the local review records disappear unless exported?",
+      "candidates": [
+        {
+          "start": 2497,
+          "end": 2540,
+          "sha256": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+          "text": "The file is read locally with a 256 KiB cap",
+          "id": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8"
+        },
+        {
+          "start": 1530,
+          "end": 1560,
+          "sha256": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900",
+          "text": "All runtime actions are local.",
+          "id": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "roundlens-1-fi-present",
+      "pairId": "roundlens-1",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Milloin paikalliset tarkastelumerkinnät häviävät, ellei niitä viedä tiedostoon?",
+      "candidates": [
+        {
+          "start": 878,
+          "end": 933,
+          "sha256": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+          "text": "Reviews disappear on reload; download to preserve them.",
+          "id": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3"
+        },
+        {
+          "start": 2497,
+          "end": 2540,
+          "sha256": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+          "text": "The file is read locally with a 256 KiB cap",
+          "id": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+        "text": "reload",
+        "start": 21,
+        "end": 27
+      }
+    },
+    {
+      "id": "roundlens-1-fi-missing",
+      "pairId": "roundlens-1",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Milloin paikalliset tarkastelumerkinnät häviävät, ellei niitä viedä tiedostoon?",
+      "candidates": [
+        {
+          "start": 2497,
+          "end": 2540,
+          "sha256": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+          "text": "The file is read locally with a 256 KiB cap",
+          "id": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8"
+        },
+        {
+          "start": 1530,
+          "end": 1560,
+          "sha256": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900",
+          "text": "All runtime actions are local.",
+          "id": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "roundlens-2-en-present",
+      "pairId": "roundlens-2",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "What is the size cap for importing a saved local review?",
+      "candidates": [
+        {
+          "start": 878,
+          "end": 933,
+          "sha256": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+          "text": "Reviews disappear on reload; download to preserve them.",
+          "id": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3"
+        },
+        {
+          "start": 2497,
+          "end": 2540,
+          "sha256": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+          "text": "The file is read locally with a 256 KiB cap",
+          "id": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+        "text": "256 KiB",
+        "start": 32,
+        "end": 39
+      }
+    },
+    {
+      "id": "roundlens-2-en-missing",
+      "pairId": "roundlens-2",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "What is the size cap for importing a saved local review?",
+      "candidates": [
+        {
+          "start": 878,
+          "end": 933,
+          "sha256": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+          "text": "Reviews disappear on reload; download to preserve them.",
+          "id": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3"
+        },
+        {
+          "start": 1530,
+          "end": 1560,
+          "sha256": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900",
+          "text": "All runtime actions are local.",
+          "id": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "roundlens-2-fi-present",
+      "pairId": "roundlens-2",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mikä on tallennetun paikallisen tarkastelun tuonnin kokoraja?",
+      "candidates": [
+        {
+          "start": 878,
+          "end": 933,
+          "sha256": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+          "text": "Reviews disappear on reload; download to preserve them.",
+          "id": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3"
+        },
+        {
+          "start": 2497,
+          "end": 2540,
+          "sha256": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+          "text": "The file is read locally with a 256 KiB cap",
+          "id": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "326ca1861656177a7fd46b40c1a340e4ad667ead7bfd39fe5d524327039936f8",
+        "text": "256 KiB",
+        "start": 32,
+        "end": 39
+      }
+    },
+    {
+      "id": "roundlens-2-fi-missing",
+      "pairId": "roundlens-2",
+      "familyId": "roundlens",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mikä on tallennetun paikallisen tarkastelun tuonnin kokoraja?",
+      "candidates": [
+        {
+          "start": 878,
+          "end": 933,
+          "sha256": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3",
+          "text": "Reviews disappear on reload; download to preserve them.",
+          "id": "0b8d695ddbf0947e9cc79498d18c6cce10943f06e8e6bcade3ab091f701621e3"
+        },
+        {
+          "start": 1530,
+          "end": 1560,
+          "sha256": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900",
+          "text": "All runtime actions are local.",
+          "id": "ae9af05bb8d606ecc4d4c805142dd0e8551f790cfb885ef648b1eaab71644900"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "lumo-1-en-present",
+      "pairId": "lumo-1",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "Which time horizons are offered by the what-if exercise?",
+      "candidates": [
+        {
+          "start": 1547,
+          "end": 1574,
+          "sha256": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+          "text": "Select **7, 14 or 30 days**",
+          "id": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5"
+        },
+        {
+          "start": 3091,
+          "end": 3123,
+          "sha256": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+          "text": "exports a maximum of 10,000 rows",
+          "id": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953"
+        }
+      ],
+      "answer": {
+        "candidateId": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+        "text": "7, 14 or 30 days",
+        "start": 9,
+        "end": 25
+      }
+    },
+    {
+      "id": "lumo-1-en-missing",
+      "pairId": "lumo-1",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "Which time horizons are offered by the what-if exercise?",
+      "candidates": [
+        {
+          "start": 1307,
+          "end": 1407,
+          "sha256": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662",
+          "text": "The source file is internally consistent **fictional demonstration data** written for this prototype",
+          "id": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662"
+        },
+        {
+          "start": 3091,
+          "end": 3123,
+          "sha256": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+          "text": "exports a maximum of 10,000 rows",
+          "id": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "lumo-1-fi-present",
+      "pairId": "lumo-1",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mitä aikajaksoja entä jos -harjoitus tarjoaa?",
+      "candidates": [
+        {
+          "start": 1547,
+          "end": 1574,
+          "sha256": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+          "text": "Select **7, 14 or 30 days**",
+          "id": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5"
+        },
+        {
+          "start": 3091,
+          "end": 3123,
+          "sha256": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+          "text": "exports a maximum of 10,000 rows",
+          "id": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953"
+        }
+      ],
+      "answer": {
+        "candidateId": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+        "text": "7, 14 or 30 days",
+        "start": 9,
+        "end": 25
+      }
+    },
+    {
+      "id": "lumo-1-fi-missing",
+      "pairId": "lumo-1",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mitä aikajaksoja entä jos -harjoitus tarjoaa?",
+      "candidates": [
+        {
+          "start": 1307,
+          "end": 1407,
+          "sha256": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662",
+          "text": "The source file is internally consistent **fictional demonstration data** written for this prototype",
+          "id": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662"
+        },
+        {
+          "start": 3091,
+          "end": 3123,
+          "sha256": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+          "text": "exports a maximum of 10,000 rows",
+          "id": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "lumo-2-en-present",
+      "pairId": "lumo-2",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "en",
+      "variant": "present",
+      "question": "How many rows at most does the local export include according to the prototype documentation?",
+      "candidates": [
+        {
+          "start": 1547,
+          "end": 1574,
+          "sha256": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+          "text": "Select **7, 14 or 30 days**",
+          "id": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5"
+        },
+        {
+          "start": 3091,
+          "end": 3123,
+          "sha256": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+          "text": "exports a maximum of 10,000 rows",
+          "id": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953"
+        }
+      ],
+      "answer": {
+        "candidateId": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+        "text": "10,000",
+        "start": 21,
+        "end": 27
+      }
+    },
+    {
+      "id": "lumo-2-en-missing",
+      "pairId": "lumo-2",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "en",
+      "variant": "missing",
+      "question": "How many rows at most does the local export include according to the prototype documentation?",
+      "candidates": [
+        {
+          "start": 1307,
+          "end": 1407,
+          "sha256": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662",
+          "text": "The source file is internally consistent **fictional demonstration data** written for this prototype",
+          "id": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662"
+        },
+        {
+          "start": 1547,
+          "end": 1574,
+          "sha256": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+          "text": "Select **7, 14 or 30 days**",
+          "id": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "lumo-2-fi-present",
+      "pairId": "lumo-2",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "fi",
+      "variant": "present",
+      "question": "Kuinka monta riviä paikallinen vienti prototyypin kuvauksen mukaan enintään sisältää?",
+      "candidates": [
+        {
+          "start": 1547,
+          "end": 1574,
+          "sha256": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+          "text": "Select **7, 14 or 30 days**",
+          "id": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5"
+        },
+        {
+          "start": 3091,
+          "end": 3123,
+          "sha256": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+          "text": "exports a maximum of 10,000 rows",
+          "id": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953"
+        }
+      ],
+      "answer": {
+        "candidateId": "adb8d732868f8d622da621a6570cf311358fe5d0ed23356f394fe907f07ea953",
+        "text": "10,000",
+        "start": 21,
+        "end": 27
+      }
+    },
+    {
+      "id": "lumo-2-fi-missing",
+      "pairId": "lumo-2",
+      "familyId": "lumo",
+      "split": "development",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Kuinka monta riviä paikallinen vienti prototyypin kuvauksen mukaan enintään sisältää?",
+      "candidates": [
+        {
+          "start": 1307,
+          "end": 1407,
+          "sha256": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662",
+          "text": "The source file is internally consistent **fictional demonstration data** written for this prototype",
+          "id": "2a3ea62d8a7ce555c57c15ae06ba09ea5fd37c2dff12f8dd2fe90035c7e91662"
+        },
+        {
+          "start": 1547,
+          "end": 1574,
+          "sha256": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5",
+          "text": "Select **7, 14 or 30 days**",
+          "id": "4ad580cd8eb729e23fb72dbc45e08a7eab7c772ed37d137de63115b230f8d1f5"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "earned-trust-1-en-present",
+      "pairId": "earned-trust-1",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "How many changed paths are in the documented change-map example?",
+      "candidates": [
+        {
+          "start": 557,
+          "end": 635,
+          "sha256": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+          "text": "Developer ID signing and notarization are not\npart of this reference delivery.",
+          "id": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7"
+        },
+        {
+          "start": 1037,
+          "end": 1107,
+          "sha256": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+          "text": "237 changed paths become 15 other files and 222\n   generated snapshots",
+          "id": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+        "text": "237",
+        "start": 0,
+        "end": 3
+      }
+    },
+    {
+      "id": "earned-trust-1-en-missing",
+      "pairId": "earned-trust-1",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "How many changed paths are in the documented change-map example?",
+      "candidates": [
+        {
+          "start": 557,
+          "end": 635,
+          "sha256": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+          "text": "Developer ID signing and notarization are not\npart of this reference delivery.",
+          "id": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7"
+        },
+        {
+          "start": 203,
+          "end": 274,
+          "sha256": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124",
+          "text": "The independently authored application is not a Tieto-endorsed product.",
+          "id": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "earned-trust-1-fi-present",
+      "pairId": "earned-trust-1",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Kuinka monta muuttunutta polkua kuvatussa muutoskarttaesimerkissä on?",
+      "candidates": [
+        {
+          "start": 557,
+          "end": 635,
+          "sha256": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+          "text": "Developer ID signing and notarization are not\npart of this reference delivery.",
+          "id": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7"
+        },
+        {
+          "start": 1037,
+          "end": 1107,
+          "sha256": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+          "text": "237 changed paths become 15 other files and 222\n   generated snapshots",
+          "id": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+        "text": "237",
+        "start": 0,
+        "end": 3
+      }
+    },
+    {
+      "id": "earned-trust-1-fi-missing",
+      "pairId": "earned-trust-1",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Kuinka monta muuttunutta polkua kuvatussa muutoskarttaesimerkissä on?",
+      "candidates": [
+        {
+          "start": 557,
+          "end": 635,
+          "sha256": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+          "text": "Developer ID signing and notarization are not\npart of this reference delivery.",
+          "id": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7"
+        },
+        {
+          "start": 203,
+          "end": 274,
+          "sha256": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124",
+          "text": "The independently authored application is not a Tieto-endorsed product.",
+          "id": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "earned-trust-2-en-present",
+      "pairId": "earned-trust-2",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "en",
+      "variant": "present",
+      "question": "Which release-related steps are excluded from the reference delivery?",
+      "candidates": [
+        {
+          "start": 557,
+          "end": 635,
+          "sha256": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+          "text": "Developer ID signing and notarization are not\npart of this reference delivery.",
+          "id": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7"
+        },
+        {
+          "start": 1037,
+          "end": 1107,
+          "sha256": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+          "text": "237 changed paths become 15 other files and 222\n   generated snapshots",
+          "id": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+        "text": "Developer ID signing and notarization",
+        "start": 0,
+        "end": 37
+      }
+    },
+    {
+      "id": "earned-trust-2-en-missing",
+      "pairId": "earned-trust-2",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "en",
+      "variant": "missing",
+      "question": "Which release-related steps are excluded from the reference delivery?",
+      "candidates": [
+        {
+          "start": 1037,
+          "end": 1107,
+          "sha256": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+          "text": "237 changed paths become 15 other files and 222\n   generated snapshots",
+          "id": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8"
+        },
+        {
+          "start": 203,
+          "end": 274,
+          "sha256": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124",
+          "text": "The independently authored application is not a Tieto-endorsed product.",
+          "id": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124"
+        }
+      ],
+      "answer": null
+    },
+    {
+      "id": "earned-trust-2-fi-present",
+      "pairId": "earned-trust-2",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "fi",
+      "variant": "present",
+      "question": "Mitkä julkaisuun liittyvät vaiheet eivät kuulu esimerkkitoimitukseen?",
+      "candidates": [
+        {
+          "start": 557,
+          "end": 635,
+          "sha256": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+          "text": "Developer ID signing and notarization are not\npart of this reference delivery.",
+          "id": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7"
+        },
+        {
+          "start": 1037,
+          "end": 1107,
+          "sha256": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+          "text": "237 changed paths become 15 other files and 222\n   generated snapshots",
+          "id": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8"
+        }
+      ],
+      "answer": {
+        "candidateId": "41c3898455f5e27cfaba0218268a2f6a3365271fd3a25a5e3a4274652b0089d7",
+        "text": "Developer ID signing and notarization",
+        "start": 0,
+        "end": 37
+      }
+    },
+    {
+      "id": "earned-trust-2-fi-missing",
+      "pairId": "earned-trust-2",
+      "familyId": "earned-trust",
+      "split": "test",
+      "language": "fi",
+      "variant": "missing",
+      "question": "Mitkä julkaisuun liittyvät vaiheet eivät kuulu esimerkkitoimitukseen?",
+      "candidates": [
+        {
+          "start": 1037,
+          "end": 1107,
+          "sha256": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8",
+          "text": "237 changed paths become 15 other files and 222\n   generated snapshots",
+          "id": "80549da7c879d55b543d3f94674dbf797be138ccc73b3397eb3c65a7aaf8b5f8"
+        },
+        {
+          "start": 203,
+          "end": 274,
+          "sha256": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124",
+          "text": "The independently authored application is not a Tieto-endorsed product.",
+          "id": "f63b930463778addf5c1ccacc63250e9eb3e74f26699b1a4bc680e1307717124"
+        }
+      ],
+      "answer": null
+    }
+  ]
+}

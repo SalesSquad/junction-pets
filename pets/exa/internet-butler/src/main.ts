@@ -44,7 +44,14 @@ async function main() {
   await council.init();
   const model = new LocalModel();
   const egress = createEgress(council);
-  const state: UiState = { health: await relayHealth(), timeline: [], busy: false, chain: "checking…", persistent };
+  const state: UiState = { health: { exa: false, typesafe: false, relayStatus: "checking" }, timeline: [], busy: false, chain: "checking…", persistent };
+  let healthRequest = 0;
+  async function refreshHealth() {
+    const request = ++healthRequest;
+    const health = await relayHealth();
+    if (request === healthRequest) { state.health = health; render(); }
+    return health;
+  }
 
   const verify = async () => {
     const broken = await council.verifyChain();
@@ -67,8 +74,9 @@ async function main() {
           <p class="tag">Local-first. Your documents stay on this device; only the questions leave it, and only with your permission.</p>
         </div>
         <div class="status">
-          <span class="pill ${state.health.exa ? "on" : "off"}">Exa ${state.health.exa ? (state.health.exaMode === "mcp-keyless" ? "live · keyless MCP" : "live · API") : "not configured"}</span>
-          <span class="pill ${state.health.typesafe ? "on" : "off"}">TypeSafe ${state.health.typesafe ? esc(state.health.model) : "not configured"}</span>
+          <span aria-live="polite" class="pill ${state.health.relayStatus === "reachable" ? "on" : "off"}">Relay ${state.health.relayStatus ?? "checking"}</span>
+          <span class="pill ${state.health.exa ? "on" : "off"}">Exa ${state.health.exa ? (state.health.exaMode === "mcp-keyless" ? "configured · keyless MCP" : "configured · API") : state.health.relayStatus === "reachable" ? "not configured" : "not verified"}</span>
+          <span class="pill ${state.health.typesafe ? "on" : "off"}">TypeSafe ${state.health.typesafe ? esc(state.health.model ?? "configured") : state.health.relayStatus === "reachable" ? "not configured" : "not verified"}</span>
           <span class="pill ${model.ready ? "on" : "off"}" title="${esc(model.state.detail)}">On-device: ${esc(model.state.backend === "none" ? "none" : model.state.backend)} · ${esc(model.state.status)}</span>
         </div>
       </header>
@@ -82,7 +90,7 @@ async function main() {
           </details>
           <div class="row">
             <button id="run" class="primary" ${state.busy ? "disabled" : ""}>${state.busy ? "Working…" : "Take care of it"}</button>
-            <button id="demo" ${state.busy ? "disabled" : ""}>Load synthetic demo</button>
+            <button id="demo" ${state.busy ? "disabled" : ""}>Load synthetic demo (offline)</button>
           </div>
           <div class="model">
             <h3>On-device model</h3>
@@ -201,6 +209,7 @@ async function main() {
   }
 
   async function go() {
+    if (state.busy) return;
     const errand = (root.querySelector("#errand") as HTMLTextAreaElement).value.trim();
     const doc = (root.querySelector("#doc") as HTMLTextAreaElement).value;
     if (!errand) return;
@@ -208,10 +217,12 @@ async function main() {
     state.timeline = [];
     state.run = undefined;
     state.notice = undefined;
-    state.health = await relayHealth();
     render();
     try {
-      state.run = await runErrand({ council, egress, model, health: state.health, outcomes, emit: (e) => { state.timeline.push(e); render(); } }, errand, doc);
+      // The explicit built-in sample never calls configured providers.
+      const replay = errand === SYNTHETIC_ERRAND && doc === SYNTHETIC_DOCUMENT;
+      const health: RelayHealth = replay ? { exa: false, typesafe: false, writer: false } : await refreshHealth();
+      state.run = await runErrand({ council, egress, model, health, outcomes, emit: (e) => { state.timeline.push(e); render(); } }, errand, doc);
     } catch (err) {
       state.notice = { kind: "blocked", text: (err as Error).message };
     } finally {
@@ -234,8 +245,9 @@ async function main() {
     if (result.mailto) window.location.href = result.mailto;
   }
 
-  await verify();
   render();
+  void refreshHealth();
+  await verify();
 }
 
 void main();

@@ -9,12 +9,22 @@ import {compileInvestigation,runInvestigation} from "../src/research/investigati
 const token="synthetic-wave4-research-token-0000000000";
 const req={socket:{remoteAddress:"127.0.0.1",localPort:8787},headers:{authorization:"Bearer "+token}};
 const input={dataScope:"public",question:"Find public museum opening hours",retrieval:"dual"};
-function fixture({dualSearch=true,failSecond=false}={}){
- let search=0,active=0,peak=0,calls=0;
+function fixture({dualSearch=true,failSecond=false,barrier=false}={}){
+ let search=0,active=0,peak=0,calls=0;let laneWaiters=[];
+ // Barrier, not a sleep: both dual lanes must reach the transport before
+ // either completes, so peak===2 proves concurrent launch deterministically.
+ // Council checkEgress serializes its receipt checks, so a fixed delay races
+ // the scheduler under parallel-suite load (peak stayed 1). A sequential
+ // regression instead times out here and still fails the peak assertion.
+ // Only the peak-asserting fixture enables it; other fixtures also drive
+ // single-lane searches, which would wait out the barrier timeout.
+ const awaitLanePair=()=>new Promise(resolve=>{laneWaiters.push(resolve);
+  if(laneWaiters.length===2){const waiters=laneWaiters;laneWaiters=[];waiters.forEach(r=>r());}
+  else setTimeout(()=>{laneWaiters=laneWaiters.filter(r=>r!==resolve);resolve();},2000).unref?.();});
  const research=createPublicResearch({token,dualSearch,health:{exa:true,typesafe:true,writer:false},fetchRelay:async(path,init)=>{
   calls++;const b=JSON.parse(init.body);
   if(path==="/api/exa/search"){
-   const n=++search;active++;peak=Math.max(peak,active);await new Promise(r=>setTimeout(r,5));active--;
+   const n=++search;active++;peak=Math.max(peak,active);await (barrier?awaitLanePair():new Promise(r=>setTimeout(r,5)));active--;
    if(failSecond&&n===2)return new Response("",{status:503});
    return Response.json({results:[{id:"collision",url:"https://museum.example.org/hours",title:"Hours",highlights:["The museum opens at 10 AM every weekday."]},...(b.query.includes("original authoritative")?[{id:"new",url:"https://museum.example.org/visit",title:"Visit",highlights:["The museum entrance is open every weekday."]}]:[])]});
   }
@@ -30,7 +40,7 @@ function fixture({dualSearch=true,failSecond=false}={}){
 }
 test("dual search is separately opt-in, two parallel lanes deduplicate exact captures, failure holds",async()=>{
  const off=fixture({dualSearch:false});assert.equal((await off.research.run(req,input)).status,403);assert.equal(off.calls(),0);
- const f=fixture(),r=await f.research.run(req,input);assert.equal(r.status,200);assert.equal(r.body.status,"research_ready");assert.equal(f.search(),2);assert.equal(f.peak(),2);
+ const f=fixture({barrier:true}),r=await f.research.run(req,input);assert.equal(r.status,200);assert.equal(r.body.status,"research_ready");assert.equal(f.search(),2);assert.equal(f.peak(),2);
  assert.equal(r.body.retrieval.uniqueCaptures,2);assert.equal(r.body.retrieval.repeatedCaptures,1);assert.equal(r.body.retrieval.selectedCaptures,2);
  assert.equal(r.body.receipts.filter(x=>x.capability==="exa.search").length,2);
  const failed=fixture({failSecond:true}),bad=await failed.research.run(req,input);assert.equal(bad.body.status,"blocked");assert.equal(bad.body.claims.length,0);assert.equal(failed.search(),2);

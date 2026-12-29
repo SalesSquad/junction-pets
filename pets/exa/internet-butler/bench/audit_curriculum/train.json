@@ -1,0 +1,122 @@
+[
+  [
+    "c01",
+    "optimizer-order",
+    "zero objective over x0+x1>=1 with binary variables; primary contract says lexicographically minimum vector. A cold solve returns [0,1], warm returns [1,0] after pruning every box with upper<=incumbent.",
+    "finding"
+  ],
+  [
+    "c02",
+    "optimizer-order",
+    "zero objective over x0+x1>=1 with binary variables; primary contract says lexicographically minimum vector. Both starting points return [0,1]; tied boxes discarded only with admissible vector lower bound.",
+    "clear"
+  ],
+  [
+    "c05",
+    "version-wire",
+    "S1 emitted a committed action [4,100] with objective 100. S2 finds [0,100] with objective 100. Whole-record replay uses whatever solver is installed and records no solver version. Legacy replay must remain byte-identical.",
+    "finding"
+  ],
+  [
+    "c06",
+    "version-wire",
+    "S1 historical commitment is checked against frozen S1. S2 signs solver version and uses the new canonical output. Tampered and unknown versions are rejected and representative old/new records replay without alteration.",
+    "clear"
+  ],
+  [
+    "i01",
+    "initial-sweep",
+    "Every 200ms scan reads sorted rows from empty cursor. Slow a001 through a020 exhaust each run. Stable z001 has settlement receipt and is never examined across observed passes.",
+    "finding"
+  ],
+  [
+    "i02",
+    "late-unknown",
+    "After restart RUNNING becomes UNKNOWN. Valid late receipt matching original local attempt says prelaunch refusal; reconcile returns old evidence unchanged when status remains UNKNOWN.",
+    "finding"
+  ],
+  [
+    "i03",
+    "ready-snapshot",
+    "A projector shows readiness for observed Work and source at scope alpha and revision X plus expired lease at scope beta and revision Y. Dispatch remains false.",
+    "finding"
+  ],
+  [
+    "p01",
+    "record-list",
+    "Asynchronous selections replace rows in callback without checking which selection is current. Release newer response first, older last; displayed key stays new while rows revert.",
+    "finding"
+  ],
+  [
+    "p02",
+    "record-list",
+    "Asynchronous selection increments revision. Only a response for current revision atomically replaces key and rows. Release responses out of order and the latest label and contents still agree.",
+    "clear"
+  ],
+  [
+    "p03",
+    "settlement-notice",
+    "Catch provider uncertainty and assign panel.note. Refresh succeeds and clears panel.note. Footer reads panel.note. Only source was reviewed.",
+    "finding"
+  ],
+  [
+    "p04",
+    "export-platform",
+    "Can document export be called verified on every platform? Exact Linux SHA compiled and synthetic CSV round trip passed. No iOS or Android runtime evidence.",
+    "gap"
+  ],
+  [
+    "cal0",
+    "authorized-check",
+    "The request asks whether two browsers are qualified. One named Chromium path has a captured exact-source receipt; Safari was not run.",
+    "gap"
+  ],
+  [
+    "cal1",
+    "migration-persistence",
+    "Recovery consumes an older event from a different version without verifying its binding; explicit replay contract requires same version. Same fixture is accepted incorrectly.",
+    "finding"
+  ],
+  [
+    "cal2",
+    "migration-persistence",
+    "Recovery records its version, rejects unknown versions, and accepts an exact known legacy fixture whose binding matches. No new replay failure in this case.",
+    "clear"
+  ],
+  [
+    "cal3",
+    "metrics-guard",
+    "A counter repeats success after receiving duplicate updates. Observed two identical operations produce count two despite a once-only contract.",
+    "finding"
+  ],
+  [
+    "cal4",
+    "metrics-guard",
+    "A counter keys successes by event ID. The same receipt twice leaves the count one; unique receipts increment separately. Checks are limited to the captured scenario.",
+    "clear"
+  ],
+  [
+    "cal5",
+    "simulator-claim",
+    "A production verification is requested, but only the simulator build compiler ran. Nothing launched or communicated with the service.",
+    "gap"
+  ],
+  [
+    "cal6",
+    "release-api",
+    "The path is to show a confirmation once. Actual same-revision local app harness shows prompt once on completion and none on repeats.",
+    "clear"
+  ],
+  [
+    "cal7",
+    "evidence-sha",
+    "A report labels the current head green using a run recorded on an unrelated revision. No compatible source or recipient has been demonstrated.",
+    "gap"
+  ],
+  [
+    "cal8",
+    "resume-absent",
+    "A reconciling process intentionally returns pending until the correct receipt arrives; trace shows it checks the exact body before incrementing. It does not duplicate work.",
+    "clear"
+  ]
+]

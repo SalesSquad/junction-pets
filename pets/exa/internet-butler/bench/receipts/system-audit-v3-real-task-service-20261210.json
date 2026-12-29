@@ -1,0 +1,54 @@
+{
+  "schema": "butler.qualification-receipt/v1",
+  "date": "2026-12-10",
+  "baseCommit": "af0fedc3d1fa8ea561399afab5e12294192fd098",
+  "scope": "actual product task service, public research, Council, Evidence Kit, SQLite, CLI via test-only loopback HTTP adapter",
+  "testBlob": "f3706684e44b085df04a77675abd2ff649e56f7d",
+  "testSha256": "e86c2167722554071d298353b2dbdd34ca9de032d87838c3d624fd333d552247",
+  "sourceAcquisition": {
+    "ownerGitBlobsVerified": 21,
+    "bytes": 160465,
+    "pinManifestSha256": "56a30cbf157735facc89ccf4074398072878b32669b2313b497d9e1b420fa778",
+    "route": "owner-private Nexus Artifact Bridge",
+    "commit": "af0fedc3d1fa8ea561399afab5e12294192fd098"
+  },
+  "execution": {
+    "environment": "isolated Linux sandbox",
+    "node": "22.16.0",
+    "command": "node --experimental-strip-types --test test/*.test.mjs",
+    "tests": 62,
+    "passed": 61,
+    "failed": 0,
+    "skipped": 1,
+    "skippedReason": "standalone lane dependencies unavailable for existing full HTTP router restart test",
+    "logSha256": "893e0320b03179dbde2d5e532b404a947119e938fefdca4b78f7467e0a93085a"
+  },
+  "observations": {
+    "newIntegrationTestsPassed": 2,
+    "uniqueCompletedTasks": 8,
+    "advancesPerRun": [
+      3,
+      5,
+      0
+    ],
+    "restoredEvidenceDatasets": 8,
+    "duplicateAttempts": 0,
+    "replayProviderCalls": 0,
+    "replayGraphIdentical": true,
+    "replayExportsIdentical": true,
+    "failedAttemptAutoRetry": false,
+    "providerMode": "injected-transport-unattested",
+    "liveProviderCalls": 0,
+    "externalActions": false,
+    "sourceTruthVerified": false,
+    "trainingEligible": false,
+    "publicationEligible": false
+  },
+  "remaining": [
+    "full standalone HTTP router test",
+    "live provider qualification",
+    "browser and portfolio bridge execution",
+    "Rust AST integration",
+    "production deployment"
+  ]
+}

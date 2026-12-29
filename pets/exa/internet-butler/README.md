@@ -13,11 +13,48 @@ Built for Junction 2026: Exa's *Internet Butler* challenge. The same project can
 
 The first verified-execution wave is described in [V2 implementation and evidence](docs/BUTLER-V2-WAVE1.md): conservative temporal authority and an opt-in, authenticated public-research agent interface. The live EU metadata path and real provider execution are not yet qualified. This candidate does not send or execute external actions.
 
+## System audit recipe
+
+For public black-box/white-box competitor and technology audits, use the existing investigation compiler with `--profile=system-audit`. See [System Audit](docs/SYSTEM-AUDIT.md) for all six facets, evidence rules, coverage accounting, and the Partly V4 reference. Compile/plan remain offline; no new provider or action authority.
+
 ## V3 research missions (development candidate)
 
 Use the existing durable task API to compose a bounded public research mission. `node scripts/investigate.mjs --compile="public question" --language=en` emits a four-facet manifest (en, fi, de); `--manifest=mission.json` only plans. With the existing authorized loopback task relay, `--prepare` creates local tasks and `--execute=2` explicitly advances at most two queued facets. Re-running the identical manifest reuses its task IDs. Uncertain delivery, expired observations and multiple captures require review. The evidence-cover optimizer selects a bounded subset of observed advisory sources, not proof of completeness. No external actions or automatic provider retries.
 
 For explicit dual retrieval, the operator must enable `BUTLER_PUBLIC_RESEARCH_DUAL=1` and the public research/task input must contain `retrieval: "dual"`. Two fixed search lanes run in parallel, exact captures are deduplicated and fused before existing strict reviews. Single retrieval remains the default. A failed lane prevents promotion. See [Wave 4](docs/BUTLER-V3-WAVE4.md) for experiments and limits.
+
+## Native Search discovery (offline capture)
+
+Use the existing research CLI to import a public, already-authorized OpenAI Responses API search capture without contacting any provider:
+
+```sh
+node scripts/investigate.mjs --search-capture=public-response.json --data-scope=public
+```
+
+The capture must be the completed Responses JSON object with the `web_search_call.action.sources` inclusion from the [OpenAI web search contract](https://developers.openai.com/api/docs/guides/tools-web-search). It is not a Chat transcript or an Agents API session. This command produces bounded, deduplicated HTTPS URL candidates, distinguishes cited from consulted sources and binds the exact input bytes with SHA-256. It rejects incomplete/malformed captures, unexpected tool calls and combined execute/prepare flags. Query-bearing, fragment-bearing, credential-bearing, literal-IP and obvious local URLs are omitted rather than rewritten. Domain-shaped URLs are not proof of public DNS or permission; only import reviewed public captures. The adapter does not prove a provider ran, authenticate a capture, export model answer text as quotations, fetch pages, or qualify candidates for the existing evidence cover. Source text must be independently acquired and validated under the existing Council and strict source-review path before any claim is promoted. Empty candidate sets exit 2. Existing Exa, private mode, task service and action permissions are unchanged; no live OpenAI adapter activation or provider spending.
+
+Focused qualification: `node --test --test-concurrency=4 test/openaiDiscovery*.test.mjs` (22/22 synthetic unit and actual CLI fixture tests in Node 22.16.0 on Linux; complete product suite and live provider capture not tested).
+
+
+### Offline provider comparison
+
+Use the existing research CLI on two reviewed public captures from the same intended question:
+
+```sh
+node scripts/investigate.mjs --search-capture=openai.json --exa-capture=exa.json --data-scope=public
+```
+
+The report compares distinct URL sets, overlap/Jaccard, Exa result order, OpenAI citation/consultation flags and repeated Exa highlight digests. Empty or disjoint sets or differing highlight digests at a repeated URL require review (exit 2); differences can be excerpt selection, not semantic contradictions. OpenAI relevance ranking, provider authenticity and same-query pairing are not established. Optional `--encoder-ranking=ranking.json` accepts a reviewed offline object with schema `butler.discovery-ranking/v1`, the three exact report `binding` fields, a 64-hex `modelSha256`, and unique `rankedUrls` from the exact candidate union; partial rankings remain explicit. This does not execute or qualify an encoder. The result remains discovery-only, not evidence-cover input, and never fetches or submits any provider requests. Do not equate agreement with truth or use these reports as training gold. No changes to Council, verified evidence, provider permission or production model selection.
+
+Focused local qualification at base 933b9cc446a03fb3265b5cc4dd1b50df589de488: Node 22.16.0, `node --test --test-concurrency=4 test/openaiDiscovery*.test.mjs test/searchComparison.test.mjs`, 32/32 passed including 1,024 exhaustive subset-pair cases. Synthetic fixtures, not a live OpenAI/Exa benchmark or new model training; complete product suite and live API/Dot not tested. Test log SHA256 4941ffea019eeed4eb0b1d5e41cc19125d7155fecaaff331b132ae1988ec3617. The ongoing encoder PR #418 retains its separate checkpoint and release gates.
+
+## Cross-source advisory review (development candidate, default off)
+
+The existing authenticated, direct `POST /api/agent/research` request may explicitly include an integer `crossReviewBudget` (1–32) only if the operator has enabled `BUTLER_PUBLIC_RESEARCH_CROSS_REVIEW=1` after separate live qualification and budget approval. This limits additional one-pair Jev judgments, not the existing initial search/judgment cost or dollars. The existing durable task validator rejects the extension; no schedule or task activation. The default request, private mode, action permission and evidence admission are unchanged.
+
+Each already supported claim is compared against every individual excerpt from the other retained captures. Require another distinct URL string, pre-count the entire review before extra calls, reuse the existing Council, strict typed citation validation and confidence threshold, and hold the whole packet on insufficient budget, previous failure, missing/uncertain result or advisory contradiction. No automatic retries or winner selection. Exact claim, source URL and excerpt hashes bind the trace; the original request hash includes the budget. A different URL is not necessarily an independent source. A confident `says_nothing` is neither corroboration nor truth; `no_conflict_detected` refers only to examined retained excerpts, not all available sources. Human review remains mandatory.
+
+Local Linux Node 22.16.0 qualification at base 4fbd0210dacc41c7f423a37c9ee45a542debce8b: 33/33 focused public-research tests (20 cross-review, six full handler fixtures, seven existing tests) and 32/32 prior Search tests; 256 exhaustive judgment-state sequences. The full actual public-research handler, Council, redaction and strict citation path used injected synthetic provider responses. No live provider call, full product build, server socket test, durable extension, new model training, calibration, deployment or activation. Test-log SHA256 `c22c6472efcf424aafe88ce1842277060cdf891235654080c2e74edda4d96105`; Search regression log `016fcec516231b77740e65a955497ed12e9687794d597416847e5510bddbd1a3`. Reproduce with `node --experimental-strip-types --test --test-concurrency=4 test/crossSourceReview.test.mjs test/publicResearchCrossReview.test.mjs test/publicResearch.test.mjs`. Preserve the existing encoder admission and separate ongoing #418 owner lane.
 
 ## Intelligence planning (research candidate)
 
@@ -282,4 +319,23 @@ Evaluations: `bench/eval_*.mjs` and the `bench/*.md` reports.
 
 ## Owner-local portfolio discovery
 
-Use an already-authorized Knowledge OS checkout. `node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --query "rollback buffer"` loads its current published pinned registry, capability catalog and review observations. For agents, `--notes-root /approved/KnowledgeOS --stdio` accepts bounded JSONL queries on stdin and returns JSONL results on stdout; use `{"repo":"SalesSquad/loom"}` or `{"query":"rollback buffer","limit":8}`. Each request reads the current owner pointer and refuses incomplete or mismatched pins. No external calls, access grants, web endpoint, model promotion or live-current proof. See the [consolidation checkpoint](docs/CHECKPOINT.md) for precise evidence and source-owner refresh contract.
+Ask "do we already have this?" in English or Finnish: `butler --query "tests on the Mac fleet" --summary` on the conductor, or `node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --query "rollback buffer"` with an already-authorized Knowledge OS checkout. The answer comes first in the output:
+
+- `matched: true` and `answers`: rows that cover enough of the question, best first. A row has the capability `id`, `repo`, manifest `path`, declared `text`, `evidence` (runtime level E0–E3 with the time it was measured, and the last run of its own check, or null), `score` and the question's words that it does not say (`missing`). `kind` is `source` for a file such as a skill and `repository` for a repository without a declaration.
+- `matched: false` and `nearest`: no row covers the question. The nearest rows are for reading, not a hit. `hits` is empty.
+
+A yes means that a row says most of the words, not that the capability does exactly what was asked: read `text` and `missing`. A no is about words too, so ask once more in other words before you build. `hits` lists the matching repositories for callers that need them. Matching is by words with a Finnish glossary in `src/memory/portfolioAnswers.ts`; add a word there when a Finnish question fails.
+
+The command loads the current published pinned registry, capability catalog and review observations. For agents, `--notes-root /approved/KnowledgeOS --stdio` accepts bounded JSONL queries on stdin and returns JSONL results on stdout; use `{"repo":"SalesSquad/loom"}` or `{"query":"rollback buffer","limit":8}`. Each request reads the current owner pointer and refuses incomplete or mismatched pins. No external calls, access grants, web endpoint, model promotion or live-current proof. See the [consolidation checkpoint](docs/CHECKPOINT.md) for precise evidence and source-owner refresh contract.
+
+### Operational generation preflight
+
+Before querying a shared portfolio generation, use the existing owner-local reader:
+
+```sh
+node --experimental-strip-types scripts/portfolio-knowledge.mjs --notes-root /approved/KnowledgeOS --check-generation
+```
+
+The command emits `butler.portfolio-generation/v1`; exit 0 means the exact pinned projection is internally coherent, exit 2 means it cannot be used. It remains advisory and does not attest live repository heads. A `blob_mismatch` identifies the affected fixed component and expected/observed Git blob digests; a `membership_mismatch` reports registry and catalog identity counts. Do not edit the consumer or bypass pins. Publish a coherent producer generation, then retry. The normal JSONL query error now includes the optional typed diagnostic while retaining the old `ok:false,error` contract; no partial hits are returned.
+
+The existing dated agent route `POST /api/agent/ask` preserves its compatibility response `covered:false` for unavailable dependencies but adds `decisionStatus`, `downstreamStatus` and explicit `reviewNeeded`. Missing local private-mode providers never suggest hosted search as a fallback. `GET /api/agent/card` reports configuration readiness, not verified provider liveness. The browser's relay status distinguishes unreachable relay from missing configured providers and the built-in synthetic demo always runs offline. See [operational readiness](docs/OPERATIONAL-READINESS-20261207.md).

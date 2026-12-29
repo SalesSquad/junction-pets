@@ -1,0 +1,81 @@
+{
+  "schema": "butler.retrieval-v3-exposed/v1",
+  "manifestSha256": "78b32d1ca938c8d1b4ae539c9bee80fe9d635c95b2600d6237cc87c84fd2d8c6",
+  "bodiesSha256": "97448826a43adf84cdd0c0dfd93499c3242542186e3118284299ab76f6fd37e8",
+  "vectorsSha256": "38697f9d1d57439b9f737e256ed95a297f02cbbf25da04dcc975ccc6ec27b2c1",
+  "model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "embeddingSpaceSha256": "8e08cb58c22422d053cf3c6f1cbb1f76edae4950dfdfe1eac7ae0f73850a324e",
+  "families": 8,
+  "passages": 78,
+  "metrics": {
+    "corpusChar": {
+      "n": 32,
+      "hit1": 10,
+      "recall5": 17,
+      "recall10": 18,
+      "recall20": 23,
+      "mrr": 0.41756259198705303,
+      "languageHit1": {
+        "fi": 3,
+        "en": 7
+      }
+    },
+    "bm25": {
+      "n": 32,
+      "hit1": 6,
+      "recall5": 11,
+      "recall10": 11,
+      "recall20": 12,
+      "mrr": 0.26743091977466976,
+      "languageHit1": {
+        "fi": 0,
+        "en": 6
+      }
+    },
+    "lexicalRRF": {
+      "n": 32,
+      "hit1": 10,
+      "recall5": 16,
+      "recall10": 17,
+      "recall20": 22,
+      "mrr": 0.4110578424724351,
+      "languageHit1": {
+        "fi": 3,
+        "en": 7
+      }
+    },
+    "dense": {
+      "n": 32,
+      "hit1": 17,
+      "recall5": 21,
+      "recall10": 22,
+      "recall20": 25,
+      "mrr": 0.6017022569897524,
+      "languageHit1": {
+        "fi": 7,
+        "en": 10
+      }
+    },
+    "hybridRRF": {
+      "n": 32,
+      "hit1": 17,
+      "recall5": 22,
+      "recall10": 23,
+      "recall20": 24,
+      "mrr": 0.606751325149267,
+      "languageHit1": {
+        "fi": 7,
+        "en": 10
+      }
+    }
+  },
+  "labels": "exposed weak span annotations",
+  "withheldVariantsExcluded": 32,
+  "minimumAcceptedIndependentFamilies": {
+    "risk05Fixed": 59,
+    "risk05NineThresholds": 102
+  },
+  "unknownQualified": false,
+  "productionEligible": false,
+  "trainingAdmitted": false
+}

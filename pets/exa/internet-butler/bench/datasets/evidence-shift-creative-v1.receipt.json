@@ -1,0 +1,41 @@
+{
+  "actualExitCode": 0,
+  "command": "python3 bench/datasets/evidence-shift-creative-v1.py --source-dir <task-private-exact-source-dir>",
+  "datasetSha256": "17d0b7bf825778971e4b7edc4f70a4cd17206b49bba30b8d81ab523240537253",
+  "method": "Exact owner Git source objects read into ephemeral task files; verified SHA-256 and Git blob before extraction. Generate, then independent readback replay exact dataset bytes; set oracle checks every mutation and eight negative controls.",
+  "observedDate": "2026-12-08",
+  "ownerSourceBase": "f6d265df6f047197dfe46474d1f5c703dd312493",
+  "python": "3.12.3",
+  "replayStdoutSha256": "1bef913982dfd3d448b99791f52a2e04e6702e39b11bff5348f405fbe0457da8",
+  "result": {
+    "datasetSha256": "17d0b7bf825778971e4b7edc4f70a4cd17206b49bba30b8d81ab523240537253",
+    "groups": 24,
+    "independentGoldRows": 0,
+    "labelRows": {
+      "changed": 24,
+      "conflict": 48,
+      "missing": 48,
+      "same": 48
+    },
+    "negativeControls": 8,
+    "publicationEligibleRows": 0,
+    "rawSourceBytesRetained": false,
+    "rows": 168,
+    "sourceFamilies": 4,
+    "sourceFamilyOverlap": 0,
+    "sourceFields": 24,
+    "sourcePinsVerified": 4,
+    "splitRows": {
+      "dev": 84,
+      "holdout": 84
+    },
+    "syntheticOnly": true,
+    "trainingEligibleRows": 0
+  },
+  "runner": "conductor-rust-ci-04 owner-private direct shell",
+  "schema": "butler.evidence-shift-creative-replay/v1",
+  "scope": "test-only synthetic variants of pinned owner evidence values; no actual change, model, gold labels, training, commercial release, or provider call",
+  "scriptSha256": "dba903ee6c1f778f51ec90fd03fe24ceac184795877a6041034703695fa49f5d",
+  "sourceRights": "owner-private source-reference-only; no raw source bytes, binary assets or third-party material in dataset",
+  "splitNote": "Source-family-disjoint dev/holdout labels. Shared synthetic fixture is not a hidden external holdout or model qualification."
+}

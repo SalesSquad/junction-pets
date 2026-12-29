@@ -315,8 +315,9 @@ class CloudBoundaries(unittest.TestCase):
     def test_private_cache_fetches_exact_opaque_publisher_bytes(self):
         payload = b"opaque public licensed dataset bytes"
         entry, provider, calls = self.cache_transport(payload)
+        inside_window = cloud.instant(cloud.DEADLINE) - dt.timedelta(hours=1)
         with tempfile.TemporaryDirectory() as folder, patch.object(cloud, "_DATA_CACHE_ASSETS", None), \
-                patch.object(cloud, "gh", side_effect=provider):
+                patch.object(cloud, "gh", side_effect=provider), patch.object(cloud, "utcnow", return_value=inside_window):
             path = Path(folder) / "train.parquet"
             cloud.fetch(entry, path)
             self.assertEqual(path.read_bytes(), payload)

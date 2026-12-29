@@ -1,0 +1,48 @@
+{
+  "schema": "butler.system-audit-v3-readback-qualification/v1",
+  "date": "2026-12-10",
+  "base": "3742741dbc828f360c29e465a3492886777a1013",
+  "sourceBlobs": {
+    "src/research/investigation.mjs": "fec7d3ce198e7e9003d749db19a94b0b0b617a72",
+    "src/research/auditRuntime.mjs": "6383915089bf5e20dc4ace1e261e77e1eb6f78b2",
+    "scripts/investigate.mjs": "54ba2efdd444f8d9353a4d7e3c3ef10000c3c9b3",
+    "test/audit-parallel.test.mjs": "4a06d1bb8b41c94c9d63de206ea8fb4080e3fdce",
+    "test/audit-runtime-real-relay.test.mjs": "b5310df820d04b92cb63de3cd4ea2b49dd4aae62"
+  },
+  "negativeExperiment": {
+    "description": "Concurrent provider advances against existing actual product task service violate its single-active-attempt admission; measured peak 1 rather than 3. Candidate rejected; production guards unchanged.",
+    "logSha256": "a7ac5cd3df02c58de86e434a24c46661ec39b26d14030000034edaedacac7f28"
+  },
+  "candidate": {
+    "command": "node --experimental-strip-types --test test/*.test.mjs",
+    "scope": "13 focused test files in isolated scratch",
+    "passed": 69,
+    "failed": 0,
+    "skipped": 1,
+    "logSha256": "2ecc8d546cc3cac9a5795f54ac476327d23bd2eee13cdee095bf8168025a8c80",
+    "syntheticWidthBudgetCombinations": 15,
+    "actualTaskService": {
+      "transport": "loopback HTTP test adapter with injected read latency",
+      "storage": "actual product SQLite",
+      "providerMode": "injected-transport-unattested",
+      "maxConcurrentReadbacks": 3,
+      "maxActiveSearches": 1,
+      "advances": [
+        3,
+        5,
+        0
+      ],
+      "uniqueTasks": 8,
+      "duplicateAttempts": 0,
+      "replayGraphIdentical": true,
+      "replayExportsIdentical": true
+    }
+  },
+  "limitations": [
+    "Existing single-provider guard unchanged. No distributed parallel execution.",
+    "Conductor UpCloud plugin unavailable. No real provider or full standalone router test, no production deployment or whole-monorepo verification."
+  ],
+  "liveProviderCalls": 0,
+  "externalActions": false,
+  "productionQualified": false
+}

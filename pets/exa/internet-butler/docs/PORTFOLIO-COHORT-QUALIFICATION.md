@@ -97,6 +97,20 @@ Only the structured lane is measured. No new weights, network path,
 permissions, live product wiring or production eligibility. The 95% goal for
 unstructured and independently adjudicated material remains unqualified.
 
+## Automated refresh (2026-12-06)
+
+The existing Butler training loop invokes `gpu/portfolio_eval_refresh.py` after each changed, independently approved evaluation input tuple. It accepts the same four file/pin pairs as the cohort CLI and `--receipt-dir` for the existing task-owned receipt directory. It computes the original V4 paired diagnostics, publishes a deterministic create-only report, recognizes byte-identical repeats, and refuses incorrect pins or conflicting prior reports. Frozen cohorts are not modified; newly adjudicated cohorts receive new manifests and pins. No inference, automatic labels, release approval, or model activation is granted.
+
+Actual isolated CI04 Python 3.12.3 integration on parent `420780f1c07dd3b6f592fdec0927ded5a85b87ca`: paired original evaluator, idempotent replay, changed checkpoint, incorrect pin and tampered receipt all passed, synthetic fixture only. Tested script blob `285166607be3ab9b933c1362b0f3cd3cb5074e2c`, SHA256 `eec8f86a18adccc75354eb198c289013c959b21a226a2aa2f4ae664bd9d11791`. No actual candidate qualification or hosted auto-run demonstrated by this test.
+
+## Work-phase advisory integration (2026-12-06)
+
+`gpu/portfolio_work_advice.py` exposes a bounded read-only call to the existing StructuredEvidence adapter for an exact admitted Work/entity/revision before, during and after ordinary work. It returns supported/contradicted/unknown claims, review-required IDs and original citations, with no model/provider invocation or execution authority. Callers must independently establish source admission and exact Work binding; the phase label is not a workflow state transition. The CI04 Python 3.12.3 test at parent 5ea46fd960bb70aa9d0feb4a8cc495fc6a83e78c passed all three phases, three verdict paths, cross-tenant/stale revision and duplicate rejection with synthetic receipts. Script blob f0abdbf6360e76e859a411e89107684b835635d2, test 3fdda0f4e96f220942582ad9b7245ba8ea4cabfa. Existing Workbench/Agent Foundry runtime adoption and actual independent work outcomes remain separate; no live service claim.
+
+## Historical #418 research appendix — held
+
+The following original findings and recipes are preserved without changing the historical evaluation, model admission or source rights. The independent family-disjoint lockbox, real-receiving and signed review gates in [Independent qualification](INDEPENDENT-QUALIFICATION-20261211.md) remain unfulfilled. No new training or provider call accompanies this source reconciliation.
+
 ## 2026-12-05 annotated evidence retrieval transfer
 
 [ContractNLI](https://stanfordnlp.github.io/contract-nli/) benchmark protocol

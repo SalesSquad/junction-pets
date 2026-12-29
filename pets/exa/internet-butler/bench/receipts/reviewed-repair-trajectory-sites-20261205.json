@@ -1,0 +1,79 @@
+{
+  "schema": "butler.reviewed-repair-trajectory-source-proof/v1",
+  "compact": {
+    "repo": "SalesSquad/sites-sync-bridge",
+    "refs": {
+      "before": "97b8172b4202bc4c490562564591c8a6345bc020",
+      "repaired": "d136f513a2b9e38dfafe5ed31c4eb38fde495c02",
+      "candidate": "d9d4924460bc4d2a1536745aba363b449225c15c",
+      "landed": "17d0a9e030822dbf6666605273e34a9a4bc8c149"
+    },
+    "reviewComment": 7435531160,
+    "files": [
+      {
+        "path": "fleet/catalog_reconciliation.py",
+        "beforeBlob": "f681b6e1752961c6384b9bf882e8dccbdf2e6b16",
+        "acceptedBlob": "d6432df12d8c3f02b9a6df35343d506c94d8bb03",
+        "replacements": 3,
+        "offsetEncoding": "UTF-16",
+        "offsets": [
+          6306,
+          9345,
+          9401
+        ],
+        "beforeBytes": 12598,
+        "acceptedBytes": 12595
+      },
+      {
+        "path": "fleet/test_catalog_reconciliation.py",
+        "beforeBlob": "9f26dba0d06dd10969648f7b639d4f47c057c8fc",
+        "acceptedBlob": "1ff26c2357b38678e88de0403b2739a5792f5130",
+        "replacements": 4,
+        "offsetEncoding": "UTF-16",
+        "offsets": [
+          6724,
+          6764,
+          6909,
+          6954
+        ],
+        "beforeBytes": 7674,
+        "acceptedBytes": 7670
+      },
+      {
+        "path": "fleet/fleet_audit.py",
+        "beforeBlob": "340a615adfa47120b383ffd50d9105beb790a22c",
+        "acceptedBlob": "340a615adfa47120b383ffd50d9105beb790a22c",
+        "replacements": 0,
+        "offsetEncoding": "UTF-16",
+        "offsets": [],
+        "beforeBytes": 5470,
+        "acceptedBytes": 5470
+      }
+    ],
+    "landedTree": "7e7fef8a41fb250513a2f3e60d69bda983a38674",
+    "landedParents": [
+      "15add1d9336d56f66756c0935e5b90c8d41c9f53",
+      "d9d4924460bc4d2a1536745aba363b449225c15c"
+    ]
+  },
+  "sourceProof": "exact reviewed textual repair and accepted blob/tree continuity",
+  "observedReview": {
+    "compilerBefore": "failed",
+    "compilerAfter": "passed",
+    "normalTests": "7/7",
+    "optimizedTests": "7/7",
+    "runtime": "Python 3.13.5",
+    "qualification": "owner-associated historical review report; not rerun here"
+  },
+  "observedContextBytes": {
+    "compact": 1246,
+    "expandedBeforeAndAcceptedFiles": 51477,
+    "reviewBody": 1227
+  },
+  "contextLimit": "Byte counts are actual serialized/source bytes; no matched token, latency, cost, or retrieval-quality result. Compact pointers cannot independently replace full source.",
+  "trainingAdmitted": false,
+  "independentGold": false,
+  "productionEligible": false,
+  "trajectoryLabel": "development example; independently adjudicated holdout not established",
+  "noLiveSyncClaim": true
+}

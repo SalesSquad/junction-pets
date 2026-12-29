@@ -1,0 +1,351 @@
+{
+  "schema": "butler.owner-receipt-scope-diagnostic/v1",
+  "purpose": "support vs contradiction vs unobserved scope assertions on authentic repository-reported execution receipts",
+  "splitPolicy": "repository disjoint train/dev; NativeDesignLab #59 + Conductor #381 share Factory bank and are one jointly held-out dependency family; no chronological or independent-human claim",
+  "labels": {
+    "E": "supported by exact source excerpt",
+    "C": "explicitly contradicted by exact source excerpt",
+    "N": "not established in exact excerpt"
+  },
+  "sourceRows": [
+    {
+      "kind": "git_blob",
+      "repo": "SalesSquad/youth-employment-observatory",
+      "ref": "a05c8a10b81615a6955d5678ccbae04f7b2003b8",
+      "path": "docs/ENTRY_OPPORTUNITY_STUDIO.md",
+      "blob": "2f0b28ada3769a57056b2b6fb5615be33d0643af",
+      "start": 10614,
+      "end": 11728,
+      "excerptSha256": "364146e157be6e61e0aad13bfcb596b6fac7671a9394b2146b62477bc5beffd4",
+      "split": "train",
+      "family": "entry",
+      "claims": [
+        [
+          "E",
+          "The focused qualification ran 22 Python tests successfully."
+        ],
+        [
+          "E",
+          "The staged synthetic fixture produced 36 matching Python and Node cases."
+        ],
+        [
+          "C",
+          "This focused run executed the actual product browser interaction."
+        ],
+        [
+          "C",
+          "The transferred source was a full repository checkout."
+        ],
+        [
+          "N",
+          "The real user interface responds in under 100 milliseconds."
+        ],
+        [
+          "N",
+          "The product has an empirical cross-country employment effect."
+        ]
+      ],
+      "sourceSha256": "663979f3568bcec221768c10aa5de9232fd2617f64e40da5b478b6efd570da09",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    },
+    {
+      "kind": "git_blob",
+      "repo": "SalesSquad/chibi",
+      "ref": "ecd0d7aa3b94a348ce4855581f51f7c5d6ba925a",
+      "path": "research/golfer-tour-week/ASCENSION-VI-20261206.md",
+      "blob": "7a4214f545d67ae6bf8f523b479ca9ee4a3a5f69",
+      "start": 3697,
+      "end": 6760,
+      "excerptSha256": "5682bfe6b4ed8dc3fd97a7215b5fa744577141ce4e8a8a03cfcf6588c2960ab7",
+      "split": "train",
+      "family": "golfer",
+      "claims": [
+        [
+          "E",
+          "The actual Node-focused suite passed 11 tests without skips."
+        ],
+        [
+          "E",
+          "Abrupt change performed worse than the last-session baseline."
+        ],
+        [
+          "C",
+          "The whole Sites TypeScript project passed in this source transfer."
+        ],
+        [
+          "C",
+          "The reported interval was promoted as a calibrated physical forecast."
+        ],
+        [
+          "N",
+          "A player improved their next real round by one stroke."
+        ],
+        [
+          "N",
+          "The cloud service median response was 80 milliseconds."
+        ]
+      ],
+      "sourceSha256": "0d3c6bffd0f9c7af7557e012415db63ebe9f97dc258fc4341212471c6fbd1ff4",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    },
+    {
+      "kind": "git_blob",
+      "repo": "SalesSquad/mail-engine",
+      "ref": "a31d96ab6dc6c3499d1a3bc2d83cf6775caf894e",
+      "path": "docs/PACT_AGENT_OPERATIONS_WORKSPACE.md",
+      "blob": "c5901d904e7fe305581c2bef923cd10a54fadca3",
+      "start": 7432,
+      "end": 8624,
+      "excerptSha256": "06092de7e4faaea06c00d3bb2abaa488133fafdbaadf1b36f646ba7713a3d2bc",
+      "split": "train",
+      "family": "mail",
+      "claims": [
+        [
+          "E",
+          "The locked Rust root suite passed 451 tests."
+        ],
+        [
+          "E",
+          "The exact qualification included 9 fresh browser smoke checks."
+        ],
+        [
+          "C",
+          "The original Rust suite had zero ignored tests."
+        ],
+        [
+          "C",
+          "The synthetic qualification authenticated live customer accounts."
+        ],
+        [
+          "N",
+          "The median full command center load time was two seconds."
+        ],
+        [
+          "N",
+          "Real customers closed deals faster after the change."
+        ]
+      ],
+      "sourceSha256": "c585b81eb63b98e97de4902ff559849d3de1511747649852cb49432fb37d945d",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    },
+    {
+      "kind": "git_blob",
+      "repo": "SalesSquad/screenshot-context",
+      "ref": "4c719643b906a1ee125662cb70b3bafe2b0dd396",
+      "path": "docs/STANDALONE-SELECTED-STUDIO.md",
+      "blob": "bcafd1718f0422d735b6f52a1f65a5c0e6a01849",
+      "start": 3717,
+      "end": 5536,
+      "excerptSha256": "8543930768afd493614f5d0f23bc1c984c9a65301bdb985a6b8051b6e7c7a432",
+      "split": "train",
+      "family": "screenshot",
+      "claims": [
+        [
+          "E",
+          "Actual native compiler/test output remains a release requirement."
+        ],
+        [
+          "E",
+          "The exported metadata receipt omits original pixels and OCR content."
+        ],
+        [
+          "C",
+          "The source fixture has qualified the standalone native application."
+        ],
+        [
+          "C",
+          "The exported receipt includes raw image pixels."
+        ],
+        [
+          "N",
+          "The native app consumes under 100 MB of memory."
+        ],
+        [
+          "N",
+          "The signed app has been reviewed by ten customers."
+        ]
+      ],
+      "sourceSha256": "9a1c5bc432140823956bb9f7f4b3607a9db88c7ba2f0087ddd9c8915ced5eb3f",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    },
+    {
+      "kind": "git_blob",
+      "repo": "SalesSquad/work-archive",
+      "ref": "4bd8ddbd1292f10f5bb70a80bc98772007886b9a",
+      "path": "dot-recovery/2026-12-06/taimi-first-week-quality/README.md",
+      "blob": "d5798971cde39374c3de77673f4c33f91d2c4d8e",
+      "start": 1665,
+      "end": 2719,
+      "excerptSha256": "f9fdddd174c7273c0ca8fe371c1bcf804ecd0ffff9afb1afd9cdfe0d58807e4a",
+      "split": "dev",
+      "family": "taimi",
+      "claims": [
+        [
+          "E",
+          "The final compiled native Chrome quality checks passed seven of seven."
+        ],
+        [
+          "E",
+          "Inspection found an unfocused skip-link overlay and default monospace input."
+        ],
+        [
+          "C",
+          "The final qualification proved the real backend."
+        ],
+        [
+          "C",
+          "No issues were found in the visual inspection."
+        ],
+        [
+          "N",
+          "The measured parent onboarding conversion rate increased."
+        ],
+        [
+          "N",
+          "The actual median cold start time was one second."
+        ]
+      ],
+      "sourceSha256": "f7c67bc88f75a8c7502740cb21cc2c13516018161b767ec4a6be237d5a08ab7a",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    },
+    {
+      "kind": "git_blob",
+      "repo": "SalesSquad/BankMatch",
+      "ref": "27474c3e2e8e6fa4431e3de7ff72edfa0c8c416a",
+      "path": "docs/BANKMATCH_GROUPED_REVIEW_20261206.md",
+      "blob": "a4efb19a1d6864768733d8601c2930f58bfc7f56",
+      "start": 2103,
+      "end": 5228,
+      "excerptSha256": "10dd868c15db0c91e04aaba936c1e84eb64276772d7e909d9501f52e96908c87",
+      "split": "dev",
+      "family": "bankmatch",
+      "claims": [
+        [
+          "E",
+          "The native Chrome workpaper runner passed 15 of 15 paths."
+        ],
+        [
+          "E",
+          "Grouped candidate recall remained one of two while triage was two of two."
+        ],
+        [
+          "C",
+          "The grouped candidate recall was two of two."
+        ],
+        [
+          "C",
+          "The qualification involved live banking data."
+        ],
+        [
+          "N",
+          "Real-world reconciliation precision is 99 percent."
+        ],
+        [
+          "N",
+          "The service reduced enterprise working time by one hour."
+        ]
+      ],
+      "sourceSha256": "936b76f49b6a0e2afe8d5d5a7ab9add51203fbf3607db411fa8e499ed4a6a5fb",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    },
+    {
+      "kind": "git_blob",
+      "repo": "SalesSquad/NativeDesignLab",
+      "ref": "b3e30afbd1b6ebdef0356d2d9accbe037ac5b365",
+      "path": "Apps/Reference50/OMEGA_FACTORY_FAILURE.md",
+      "blob": "b2ee12ea43de8ccbb78c5214e4efb6ba40814e91",
+      "start": 3753,
+      "end": 6073,
+      "excerptSha256": "cf5f214c346389dd0edf48a6619caf77ef0af0d0d3532386a8d36d7d7b31329c",
+      "split": "test",
+      "family": "factory-source-bank",
+      "claims": [
+        [
+          "E",
+          "The first real ESM CLI execution failed with a ReferenceError."
+        ],
+        [
+          "E",
+          "The corrected actual Node replay passed 76 checks."
+        ],
+        [
+          "E",
+          "Twelve exact target source files matched the owner source bank."
+        ],
+        [
+          "C",
+          "The initial pure V8 checks proved the ESM CLI executed successfully."
+        ],
+        [
+          "C",
+          "The selected-source bank supplied all forty unique target inputs without residual transfer."
+        ],
+        [
+          "C",
+          "The reduction in connector source packet characters established lower aggregate network bytes."
+        ],
+        [
+          "N",
+          "The current production application had a measured p95 request latency below 50ms."
+        ],
+        [
+          "N",
+          "A separate human reviewer estimated a twenty-minute developer saving."
+        ]
+      ],
+      "sourceSha256": "5eaa617a72a09dcf1619c8626dfd51d1fa567730b063a69ad18ac58fbf324177",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    },
+    {
+      "kind": "github_comment",
+      "repo": "SalesSquad/conductor",
+      "commentId": 7452576227,
+      "sourceRef": "https://github.com/SalesSquad/conductor/pull/381#issuecomment-7452576227",
+      "bodySha256": "2c5d4da13349dda9f646d87fc1909c7dd03364dd5363d39cf41ac284b279446b",
+      "start": 0,
+      "end": 1570,
+      "excerptSha256": "2c5d4da13349dda9f646d87fc1909c7dd03364dd5363d39cf41ac284b279446b",
+      "split": "test",
+      "family": "factory-source-bank",
+      "claims": [
+        [
+          "E",
+          "The isolated Python qualification passed 11 unit tests."
+        ],
+        [
+          "E",
+          "The original bank verifier checked 268 entries."
+        ],
+        [
+          "E",
+          "The synthetic original SQLite Work observation produced one terminal change and zero on replay."
+        ],
+        [
+          "C",
+          "The qualification accessed the live Work ledger."
+        ],
+        [
+          "C",
+          "The selected source bank was materialized and executed as a complete Git checkout."
+        ],
+        [
+          "C",
+          "The test proved live event delivery."
+        ],
+        [
+          "N",
+          "The production service handled one thousand real events per second."
+        ],
+        [
+          "N",
+          "The real parent agent median acknowledgement latency was five seconds."
+        ]
+      ],
+      "sourceSha256": "2c5d4da13349dda9f646d87fc1909c7dd03364dd5363d39cf41ac284b279446b",
+      "annotation": "weak_scope_label_from_owner_source; not independent human gold"
+    }
+  ],
+  "activation": false,
+  "trainingAdmitted": false,
+  "productionEligible": false
+}

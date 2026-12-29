@@ -1,15 +1,100 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
+## 29 December: Change Desk actual owner-local receipt
+
+[Factory receiver acceptance and exact replay](BUTLER-CHANGE-DESK.md#actual-factory-receiver-rehearsal-29-dec-2026).
+13/13 on actual Factory Rust HTTP + disposable SQLite, source
+`56b40686f895eeff4e6d17c4539f28202f9e0fba`. After response loss and abrupt restart,
+same request read back revision 1, with exactly one stored receipt and one outbox
+row. Unauthenticated/viewer writes, rotated old credential and changed intent
+refused. No hosted workspace touched or release asserted.
+
+
+## 29 December: Change Desk two-repository source receipt
+
+[Runbook, observation and preregistration draft](BUTLER-CHANGE-DESK.md), exact
+starting main `c085d2b4215239679e4bb5ada21f9ef6d6bc89d6`. Official Cargo
+announcement supports optional settings, not a shipped default change. Factory
+and Chibi pins both 1.100.1; review on upgrade, not a runtime finding.
+Real stdio reviewer and independent second-process readback match the dossier
+`f54357d269e078b859d47684ac250cb7af3540cde8b39bf9256f4dd30478bf25`. Separate
+Python rehash and source-pinned Factory IR shape pass. Still no Factory receipt,
+hosted promotion or live vendor comparison. No changes to credentials, grants,
+external actions, scheduler or protected default tool surface.
+
+
+## 29 December: TinyFish Replicate Diff and declared literal coverage
+
+[Documented comparison, acceptance and reusable delivery split](TINYFISH-BUTLER-DIFF.md).
+Exact starting main `015ca9e0851c5a49d0c42cfae2ee01620e510cf8`. Existing owned
+dataset stdio accepts opt-in per-cell URL requirements. Three new controls RED on
+unchanged source, 21/21 targeted owner-source checks green, independently rerun
+dataset lane 9/9. System audit compiler manifest SHA-256
+`ff7ed5fc3a88c1f554e36541f79e7a1d5f0bf1cacff4f04f289ebc65a02d99f1`, plan only.
+No paid provider, network fallback, live competitor score, source publication,
+permission, scheduler, or hosted receiver. Next: same blinded fixtures with approved
+provider routes and a genuinely independent outcome harness; never promote
+`requirements_met` to semantic or publisher verification.
+
+## 24 December: Change-feed uncertainty and bounded coverage
+
+Existing Then·Now·Next and Radar distinct source paths are preserved. [Federal Register API documentation](https://www.federalregister.gov/developers/documentation/api/v1) labels the online XML/feed informational, not the official legal edition, and paginated; never interpret an absent/failed bounded source as no legal change. Existing US/UK change provider clients now refuse non-2xx and malformed feed input; EU CELLAR already refuses malformed metadata. Do not equate historical text/provider update with current legal effect. UI and portable packet explicitly distinguish unavailable/unverified vs bounded checked, including legacy result without coverage metadata. No new provider, crawler, API key, model, scheduler, official-law assertion or advice.
+
+Exact current baseline `02089e9835ad934fc4980d5051730dc22f2b4aa0`: CI03 `bf7c046dc347cf0a` expected-red 2/2 (old missing coverage/accepted HTML or HTTP error). Candidate CI03 `dea0fc280064f5e5` 23/23 initial tests plus live US/UK bounded sources (2/5 matching rows); independent CI02 `623499c14f3eb25c` 27/27 but offline package cache ENOTCACHED, recovered locked normal npm ci and typecheck `387dc0d74e11ded2` terminal0 27/27; separate production bundle `cbfbe5cbaac9b77a` terminal0. Same source + source-scoped patch, no paid API or judge run. Native source landing and actual deployed hosted browser/receiving readback remain distinct. The official law source remains owner-pinned and review-required.
+
+
+## 20 December: Sovereign Monitor & Signal V4
+
+See [model and Exa capability audit, monitor workflow and Factory contract](SOVEREIGN-MONITOR-SIGNAL-V4.md). Executable candidate `3b1d73112e33a6fe099a9662bf412c9b2eebbd69` / tree `1cc999fc8b92a35aeec0ec98fd1cecd00b7b45a0` tested from `6ea0dd18bb841ccef1f838a66f17dcfe4d79523e`; concurrent #469 catalog-only main change `acac37b0a5972858a0863795bdcedb5fc91be538` preserved; no overlapping files. Reuse private research DB, V3 snapshot/delta and Factory Signal IR at `1cea98606f1d539ef4a374c81c114c7089240cfa`. One explicit owner-scheduler tick, baseline, immutable CAS receipts, replay, same-scope rule binding, dedup and source-bound advisory signal.create drafts with stable proposed IDs. No scheduler, network delivery, editor grant, hosted receiver, production action or model promotion. Legacy provider receipt condition unchanged.
+
+CI03 `bddccce40fd23db3` exit 0: 22/22 focused including 5 new and genuine separate CLI/SQLite reopen, exact monitor history, replay and tamper controls. Existing system-audit compiler emitted `butler.investigation/v1` for official Exa docs, planning only. CI04 `b0cf4351ebdc69db` exit 0: real Rust release endpoint read twice, first retained baseline, second already_retained, sequence 1, zero drafts/external actions, receipt head `2757e8ac98dd67d7e165ffbdd18ddfe130d7be5d5d91ecc9fc13cac69ca7d8cd`, snapshot `d9ef0f93b9be63152c123b769f9a5ed4bd08639f0e2ef69fe076e9beba5f4d1d`. Positive changed-snapshot signals are synthetic tests only. Pilot DB ephemeral. CI05 `9ceb20dcb5d4b45f`: 545 Butler pass, 11 pre-existing skips, typecheck/build exit 0, existing Vite dynamic-import warning. Factory exact source CI06 `47044857c7a91cf0`: 34 Signal Core pass, 1 declared ignored; separate owner core test, not a joined receiver dispatch. Model metrics and negative experiments are source-receipt audit, not freshly trained or live model admission. Exa official docs comparison (one plugin discovery search and public web docs; no billable agent run), no Exa runtime query in owned pilot.
+
+Next: broaden reviewed public publisher frontiers, qualify E5 #467 on independent family-disjoint search labels, connect existing scheduler with bounded owner-approved persistent DB and Factory editor recipient readback, not a second scheduler or automatic publishing. No full web or Exa parity claim.
+
+### V3 follow-up: directly callable pinned portfolio MCP
+
+Executable candidate `70a9296120a0516058214b3d72001953a33a27f3`. Reuse the same stdio MCP and exact pinned snapshot file reader for both CLI and agent; optional prior/current pair exposes `butler_owned_radar`. No paths from tool calls, no automatic updates or event delivery. Existing corpus-only MCP remains unchanged, legacy/live flags are mutually exclusive. CI03 `57d78acc023bf05b` 24 pass, 3 pre-existing E5 source/receipt skips, zero failures including actual stdio MCP and default tool manifest compatibility. CI04 `45afc2beddbf809e` live direct Rust release intake and actual stdio MCP: 5 hits, zero search network/provider calls, prior=current gives zero radar candidates; report `c0d8dc87b6eceb012b7450c6c9dc818c13e5ebb1769b13aaf8abc55eae2caafd`. CI05 `2a6bd2851ddb3238` 540 Butler passes, 11 pre-existing skips, typecheck/build exit 0. Root previously qualified at V3 candidate; not repeated for MCP-only follow-up. No hosted route, model promotion, task receipt migration or production scheduling. Next: existing Signal OS advisory consumer, source-model holdout and authorized knowledge readback; see V3 runbook.
+
+## 20 December: Sovereign Search V3 — federation and advisory Internet Radar
+
+Continue #466 and #468 from exact main `da2c347b6e63ee5efde705c82debf2fab81d6c82`. See [V3 runbook](SOVEREIGN-PUBLIC-SEARCH-V3.md). Reuse original licensed Markdown crawl bundles, release metadata capture, owned corpus, BM25 and snapshot delta. No new scheduler or model registry. One explicit multi-family acquisition, complete-or-refuse; pinned file export for existing MCP; deterministic advisory candidate IDs and separate raw-byte-only changes. No authenticated source, chronology, world-change, training, publication or action claim. Exact executable candidate `bda7516699c6bbe9e73f36edb720ba0a9cd1b3a1`, tree `9a0f2f17c1c5d668bf1022d754ecc4fd204a6ef3`.
+
+Conductor owner-direct-shell evidence: CI03 `329fd968a9368fe2` terminal 0 (21/21 focused, including 5 new and genuine incumbent stdio MCP); CI04 `bf4cfd2d24b8ad32` terminal 0 (19 bounded publisher requests, 9 real source rows across Rust Book 2, Reference 2, stable release metadata 5; snapshot `118750d33440ded08fcb273dc805a9c7ade0e0862afb1f5b09f6a2c057a68a5f`; corpus `b047dcc2ac91215dd4224ab028d82de5f8529419c6d4c14868d3387fa3a3c9f6`; 5 local query hits, 0 search network/provider calls, 1 exact brief row, replay 0 radar matches). CI05 `ac230480c9de3b06`: Butler 539 pass, 11 prior skips, typecheck and Vite build exit 0; existing dynamic-import warning. CI06 `a9c42a5da7f8b400`: root validation pass, 2245 + 23 pass, 3 prior skips. Total distinct full-suite passes 2807, no failures. Pilot DB/artifacts remained ephemeral; no production enrollment. Final checkpoint-only change does not modify executable candidate files.
+
+Next: preserve open multilingual encoder #467; qualify existing Research Tasks/Signal OS receiver for advisory-only candidate IDs (legacy receipt requires Exa search and typed judge), then authorized SAMPO/Nexus Browser/Knowledge OS integration and readback. Graphify UpCloud search returned `binding_missing`; do not claim receiver registration. Exa legacy relay still exists. No new spending, hosted activation or paid query.
+
+## 19 December: provider-independent scoped public briefs
+
+The existing read-only `butler_public_brief` accepts optional retained public
+source excerpts with a caller-provided integrity digest, without an Exa or model
+call. Match exact domain boundaries before ranking; exclude wins. The optional
+inclusive publication date range keeps only attributed dates in that range and
+refuses undated candidates rather than substituting crawl time. Exact excerpt
+spans and source digest remain attached. This is source-scoped ranking, not
+crawl/index/freshness authority, provider authenticity or web-scale parity.
+Original capture mode and paired comparison keep their prior contracts. There
+is no network fetch in this path. See `test/publicCaptureBrief.test.mjs`.
+
+## 19 December: portfolio frontier comparison and Finnish/English commands
+
+The existing `butler-mcp` now exposes read-only `butler_portfolio_frontier`.
+It compiles bounded natural language into a portable review packet for four
+controls groups: source, permission, MCP and durable recovery. It also maps a
+pinned report command to the **existing** Knowledge OS route, without calling it.
+Do not start a parallel index or scheduler.
+
+Validated in Linux Node 24.24.0: 26/26 in the new and affected research suites.
+The real Council–Butler packet references Notes #1683 and Mail Engine #119/#118:
+12 local/isolated controls, 2 not observed, no hosted proof; 4 owner drafts,
+zero calls to providers, identical after MCP restart. Comparison digest
+`3dd96b707fe5b2831327d8eb3c7a38ced6fd9b97f6fd495994924d2299fb6ba3`.
+Missing explicit controls are source permission revocation surviving restart
+and rollback of the complete original Work chain. The Council original named
+release gate, Dot identity binding and same-scope hosted readback remain open.
+This is tool source and local qualification, not a hosted rollout or permission grant.
+See [System Audit](SYSTEM-AUDIT.md#portfolio-frontier-natural-language-commands).
+
 **Resume from this section.** Canonical owner: `SalesSquad/junction-pets/main/pets/exa/internet-butler`. One implementation, no duplicate product or release lane. This checkpoint consolidates source, research receipts and decisions; it is **not production or 95% qualification**.
-
-### Jev and owned decisions: consolidated research entrypoint
-
-[Paired replay, source map and next qualification](PORTFOLIO-COHORT-QUALIFICATION.md#one-decision-research-spine-replay-jev-and-the-owned-encoder).
-Run the existing typed, compiled and local-shadow path on the same captured
-input and compare without granting authority. Keeps the existing structured
-JSON authority boundary, source-admitted retrieval and separate promotion
-checks. See [the run receipt](../bench/receipts/program-paired-integration-20261205.json)
-for local checks and limits. No live Jev parity, model promotion or deployment.
 
 | Lane | Retained evidence / decision |
 |---|---|
@@ -20,6 +105,101 @@ for local checks and limits. No live Jev parity, model promotion or deployment.
 | Admission / persistence | PR #410 missing single-snapshot pin and unknown-index checks reconciled atop atomic checkpoint writer, score validation and later changes; prior frozen-head transfer negative result retained. |
 | Qualification | V4 strict source-bound gate and 31/31 requirement mutations; calibration threshold 1.01, zero authorized coverage. No live model replacement. |
 | Portfolio knowledge | Existing Knowledge OS projection adapter and exact scope ranker validation; no separate registry. |
+
+### 14 December: Butler cumulative intelligence
+
+See [scoped negative-knowledge replay and memory ownership](BUTLER-CUMULATIVE-INTELLIGENCE.md).
+This is a local evidence projection, not live knowledge promotion or work authority.
+
+### Typed literal evidence boundaries — source-grounded report regression (9 December 2026)
+
+Canonical parent `63eba8ce350b18cb2eed4ab33d136a4b33561755` after #428.
+The existing table's integer/boolean token delimiter used one UTF-16 code
+unit on each side and a small ASCII punctuation set. A numeric or boolean
+fragment next to an astral number/letter, combining mark, Unicode minus,
+fullwidth plus or Arabic decimal punctuation could become a false
+captured value and manufacture a conflict. Keep ASCII typed grammar and
+explicit selections; examine at most two adjacent UTF-16 units per side,
+preserve existing conservative punctuation refusals, and extend only a
+bounded set of Unicode token-continuation/sign/separator characters.
+Raw text excerpts and exact UTF-8 excerpt digests are unchanged. No
+unbounded multilingual parser, separator interpretation, claim truth,
+source completeness or authority is asserted.
+
+Frozen fixture SHA256
+`1d035d72d856790d17642b429906a295995fa6b9d044d5c7b129ba11431e4167`, finalized
+at `f4be58c4123e54fe5101fc3f8bde70771371a8d3` before either implementation or
+evaluation. Four development and twelve family-disjoint authored synthetic
+public-document-style cases, not independent publisher captures. Exact
+parent held-out: 5/12 correct, seven false captured partial values.
+Candidate 12/12, all five positive captures unchanged, all seven negatives
+refused. Actual original table and direct report projector both reject an
+invalid fragment rather than fabricate conflict, preserve valid distinct
+typed values as conflict, and preserve absent selections as unknown, with
+citation digests and existing advisory-only flags.
+
+Supported Node24.22.3 actual `test/researchTable.test.mjs` and
+`test/typed-evidence-boundaries.test.mjs` 9/9 tests, original86 multilingual
+excerpts (23 expected refusals, zero discrepancies) retained. No network,
+provider, login, model, action or authority change. No root monorepo build,
+live publisher provenance, NLI/encoder score or release qualification.
+
+### Contiguous citation presence — legacy normalization regression (9 December 2026)
+
+Source owner same canonical Junction Pets, parent
+`f6e5b9924703cca421c63457fc03c124ea5115ed`; standalone remains historical.
+The legacy normalized presence check joined independent highlights, so a
+synthetic fabricated contiguous quote could be accepted as present even
+though neither captured excerpt contained it. The strict exact path already
+requires one actual highlight. This repair applies the legacy's existing
+normalization to each highlight separately; no source acquisition, provider,
+judgment threshold, strict mode, action authority or release changed.
+Normalized presence remains only a first pass, not semantic entailment or a
+verbatim byte-level citation. Fabricated results remain held even when a
+synthetic positive judgment is supplied.
+
+Frozen fixture SHA-256
+`cb5e6d68e6e1f51778c70d7ceff51fffba5084e11737d2cbcf43bdef44b1efe5`, committed
+before implementation. Three development and twelve family-disjoint
+holdout cases, manually authored synthetic public-document text, not
+publisher captures, independent real labels or a model benchmark.
+On exact parent, 7/12 holdout classifications correct, five unsupported
+cross-highlight quotations accepted. Candidate matches 12/12, all five
+valid normalized quotes preserved and all seven negative cases refused;
+the five false presence accepts removed. Existing strict byte matching
+remains stricter than normalized presence. Node 24.22.3 actual focused
+`test/core.test.ts` and `test/citations-contiguous.test.ts`: 15/15, no
+provider calls (existing core uses an injected fixture transport); no full
+root monorepo build, live site or provider parity. No NLI/encoder score
+change. Preserve the 80.85% exposed ContractNLI and negative model receipts.
+
+### Conflict Intelligence V2 — review-only dossier and applicability classification (5 December 2026)
+
+Base `921f8f1e96e9fa6f09ace89bb573a2c3b3918722`. Extends the existing opt-in cross-source review without changing the existing judge, Council, provider admission or held-claim decision. The direct public research response now retains a separate `conflictDossier` for a terminal contradiction when the exact original and alternate excerpts can be rebound without redaction. Otherwise the dossier is withheld; claims, sources and proposal remain held. Publication dates are descriptive only. No automatic authoritative interval inference or winner selection.
+
+Use the existing research CLI offline: `node --experimental-strip-types scripts/investigate.mjs --conflict-dossier=dossier.json --reviewed-applicability=review.json --data-scope=public`. The review JSON has exactly `dossierSha256`, `original`, `alternate`; each side has `excerptSha256`, `scopeKey` (nonempty string or null), `effectiveFrom`, `effectiveThrough` (both real YYYY-MM-DD or both null). Closed intervals are compared deterministically; different keys or disjoint dates are only candidate explanations. The labels are unauthenticated reviewer declarations; a hash binds bytes, not truth. No claim promotion, fetch, execution flags, new provider calls or model activation. Existing public redaction is a bounded identifier screen, not proof of anonymization; query/fragment-bearing URLs are conservatively withheld (including some legitimate official version URLs). Use reviewed public inputs only. No new authority engine or registry.
+
+Local Linux Node 22.16.0: 76/76 focused tests (65 prior, 11 new), 1,296 exhaustive closed-interval pairs against independent enumerated-day oracle, plus prior 256 judgment sequences and 1,024 Search set pairs. Existing public research handler integration uses synthetic transport; no live provider call, full product build, independent security/release review or deployment. Test command from the Butler subtree: `node --experimental-strip-types --test --test-concurrency=4 test/crossSourceReview.test.mjs test/publicResearchCrossReview.test.mjs test/publicResearch.test.mjs test/conflictDossier.test.mjs test/openaiDiscovery.test.mjs test/openaiDiscoveryCli.test.mjs test/searchComparison.test.mjs`. Log SHA256 `93feb17faf49238cd54f4bd1f28d7effd6d8e2c2ff592d6a84c62d9fbe8d69c4`. Tested blobs: dossier `3b3f6ea09a6accc07ff3f4eca00b26c2e779302d`, relay `d6bd3fe9d188349f9cde0188abc2ae1567e2a728`, CLI `a088b770b308ba4581778c2007452e5d18a18b24`, new test `591b3b63d13fc10c6c6e38cd208718851db3b62a`, updated integration test `acbe13f20730ab423d83fdc9b646697d317b5915`. Prior encoder owner PR #418 untouched. Next: independently reviewed real temporal/scope cases; separately qualify authorized point-in-time source identity and applicability, compare semantic judges and only then consider evidence-backed adjudication. Keep default-off and no-promotion fences.
+
+### Temporal Intelligence V3 — event-date replay of captured official versions (5 December 2026)
+
+Base `e553b5034cebbca098c35c53430157d1c39f4d29`. Add optional offline capture replay to the existing V2 conflict CLI; reuse the exact existing `src/warrant/pointInTime.ts` (`lawOn`, typed identity, date and consolidation metadata selection), no new resolver, no network acquisition, permission change, live provider, production release or claim promotion.
+
+Command: `node --experimental-strip-types scripts/investigate.mjs --conflict-dossier=dossier.json --reviewed-applicability=review.json --official-version-capture=capture.json --data-scope=public`. The bundle `butler.official-version-replay/v1` has exactly schema, dataScope, dossierSha256, reviewSha256, eventDate, capturedOn, original, alternate, captures. Each side declares ref (EUR-Lex base CELEX or a restricted UK section/regulation/article path), snapshotDate and excerptSha256. Each capture has exact url, accept (null for UK XML, application/xhtml+xml for CELLAR text, application/sparql-results+json for CELLAR metadata), status=200, UTF-8 body, bodySha256. Maximum 12 captures and 2 MiB aggregate body bytes; existing CLI also limits each input file to 2 MiB. Duplicate, missing, denied, foreign, unused and mutated responses cannot yield a complete replay. No redirects, eCFR query URLs (excluded by V2 dossier policy), unversioned base EU text, or article-level EU scope assertion in this wave. Operator supplies authorized reviewed public inputs; capturedOn and reviewer labels are not authenticated. `comparison_ready` means both snapshot and event selections replayed and exact snapshot excerpt/quote matched, not that legal applicability or truth is proven. Distinguish event snapshot URL, normalized text equality, exact event excerpt presence and declared interval relation. All outputs remain human-review-only.
+
+Actual focused Linux sandbox Node 22.16.0: 96/96 tests, 18 new tests, 2 existing point-in-time tests, 76 prior conflict/cross-source/Search tests. 128 date-boundary cases against an independent day-index oracle; global fetch trap observed zero calls. Existing resolver and its test verified against Git blobs `218c7b5a53545c9b6caebb08a1dd5314010b59f5` and `6f1d299eaa0da77e0803c27e81a6db21f4b0dcc2`. New tested blobs: replay `06bae7597558c8dfd8a672f8cb63d626463a6576`, CLI `c7109362a3602af79eb62022b9c3a94c6c199ce6`, tests `6e56f3c970819fe2bb37f91642689b1bb051dbd4`. Log SHA256 `5987430badaac0483ee4c3a7e16abc221b5970b55908a2d4316f6e1c31883bdd`. Reproduce from Butler subtree: `node --experimental-strip-types --test --test-concurrency=4 test/pointInTime.test.ts test/crossSourceReview.test.mjs test/publicResearchCrossReview.test.mjs test/publicResearch.test.mjs test/conflictDossier.test.mjs test/openaiDiscovery.test.mjs test/openaiDiscoveryCli.test.mjs test/searchComparison.test.mjs test/conflictVersionReplay.test.mjs`.
+
+Replay data are constructed fixtures, not publisher captures. Public CELEX identity-only smoke cases observed at official EUR-Lex pages https://eur-lex.europa.eu/eli/reg/2016/399/2017-04-07/eng , https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A02016R0399-20240710 and https://eur-lex.europa.eu/eli/reg/2016/399/2025-10-12/eng . Consolidated texts are documentary rather than legally binding: https://eur-lex.europa.eu/collection/eu-law/consleg.html?locale=en . UK revision/point-in-time limitations: https://www.legislation.gov.uk/help . No raw official HTTP capture, complete version-history attestation, independent legal labels, full product build, production activation or new encoder training. Preserve ongoing separate encoder owner work. Next: independently reviewed complete official captures with provenance and adjudicated scope/date cases; exact article-level/authority checks and shadow evaluation before release consideration.
+
+### Evidence Adjudication V4 — provision-bound shadow review (5 December 2026)
+
+Base `050fb10954f8f843602aa6a8d14370601c196e5c`. Add optional `--provision-review=provision.json` to the existing V3 offline conflict CLI, requiring the same dossier, reviewed applicability and official-version capture inputs plus explicit public scope. Reuse existing `lawOn` and EU article selector, not a new parser or decision authority. UK uses the entire normalized text from the restricted provision URL; EU requires an exact reviewer-provided article span matching the incumbent selector, including unique occurrence. Hashes and UTF-8 byte ranges bind the entire normalized document and focused text; locate the excerpt and quote uniquely within that focus. Repeated, missing or tampered spans cannot produce a temporal candidate. Offsets refer to normalized UTF-8 resolver text, not raw HTTP offsets. Include a deterministic manifest of used/unused captured request digests, UTF-8 body digests and sizes; this binds capture content but does not authenticate the publisher.
+
+The optional `butler.provision-review/v1` object has exactly schema, dataScope, dossierSha256, reviewSha256, bundleSha256, original and alternate. Each side declares article (EU string of 1–4 positive digits with optional lowercase suffix; UK null), snapshot and event. Each focus declares normalizedTextSha256, focusSha256, startByte and endByte (nonempty half-open range). Review labels are not authenticated. Only a same-declared-provision, same-reviewed-scope, disjoint declared interval with matching event focus and exactly one uniquely bound event excerpt/quote, other excerpt and quote absent, and consistent declared interval membership yields a temporal explanation candidate. Distinct declared references/keys may yield a scope difference candidate, never proven disjoint legal scope. Coexisting, ambiguous or missing excerpts stay held. `comparison_ready` retains V3's replay meaning; `adjudication.status` is always review_required, promotion false. No live calls, credentials, legal decision, production activation or privilege changes.
+
+Actual Linux sandbox Node 22.16.0: 110/110 focused tests (96 prior, 14 new), four test-process concurrency setting, 256 independent UTF-8 offset oracle cases, 30 generated temporal/scope pairs from six official rate-table values. The EU constructed counterexample retains the old excerpt in a different article; whole-document presence is true, reviewed article presence is absent. Global fetch trap saw zero calls. Reference values and sources in `bench/temporal-reference-rates.json`; eligible non-apprentice assumption. HTTP fixtures and expected pair outcomes constructed; not independent legal gold. Official table https://www.gov.uk/national-minimum-wage-rates , amendments https://www.legislation.gov.uk/uksi/2024/432/regulation/2/made , https://www.legislation.gov.uk/uksi/2025/401/made , https://www.legislation.gov.uk/uksi/2026/357/made?view=plain . No raw HTTP authenticity, legal applicability, actual external judge comparison, full product build, independent safety review, model training or deployment. Existing encoder owner PR #418 untouched.
+
+Log SHA256 `4809ddeb2c8cee35c0ec3a650240e9b2626a7c3d228accfdfc8559fbb64e6dd9`. Tested blobs: focus `1603909178584d3e58bf03e54495633d835e59d3`, replay `3214e086e22cf750ed154d6ca3ac6d9540c7f7ba`, CLI `775a92be47b0fd3e48b8c62cf0ca69a831bf07ed`, test `bb916ac4474381e7dd0d93b6049ab81573f2a96c`, reference `8a096e4c0c7f58f2f4abf2886d273d52a5ecd946`. Reproduce from Butler subtree: `node --experimental-strip-types --test --test-concurrency=4 test/pointInTime.test.ts test/crossSourceReview.test.mjs test/publicResearchCrossReview.test.mjs test/publicResearch.test.mjs test/conflictDossier.test.mjs test/openaiDiscovery.test.mjs test/openaiDiscoveryCli.test.mjs test/searchComparison.test.mjs test/conflictVersionReplay.test.mjs test/conflictProvision.test.mjs`. Next: independently collected authentic publisher snapshots and reviewer-signed adjudications; compare actual semantic judges on sealed real data, never substitute synthetic evidence for qualification.
 
 ### Independent Chat Linux consolidation verification and next integration
 
@@ -376,3 +556,319 @@ The optional totality campaign binds suite-specific hashes in the generated plan
 ## 5 December — scoped hybrid retrieval V1 (research only)
 
 [Exact source, replay and reproduction](../bench/HYBRID-RETRIEVAL-20261205.md). Existing EvidenceIndex and encoder unchanged; opt-in char/word TF-IDF and passage-option encoder with tie-aware weighted reciprocal rank fusion. 16/16 focused tests, 12 actual processes, 6,000 synthetic scope/citation/rank oracle checks with zero differences. Exposed #419 replay: char 36/48, fixed hybrid 33/48, warm encoder 31/48, dev-selected hybrid 30/48. Keep strongest sparse baseline, no new model, admission, live route or promotion. Fresh independent human-adjudicated multilingual full retrieval still required.
+
+### Mutation triage encoder transfer — 2026-12-05
+
+Research-only observed synthetic test outcomes, not human-adjudicated semantic
+labels or real defect prevalence. Exact encoder blob
+`bccd40a5f53658076e9aecfdad8da89f935fa8f3`; incumbent weight blob
+`7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4`, SHA256
+`2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f`.
+Actual native MacBook Pro, four worker processes per experiment. Both
+experiments use four scratch and four warm seeds, dev-NLL selection, no
+test-based selection. 576 + 960 = 1536 optimizer updates across 16 runs.
+The first diagnostic uses prior measured augmented-suite outcomes and
+fresh numeric-scale and field-substitution variants (disjoint original
+source lines and mutation operator families; same source module).
+82/14/8 train/dev/test rows; all eight test outcomes are assertion kills.
+Uniform 33.33%, incumbent 0%, prior-frequency, char TF-IDF logistic, scratch
+and warm all 100%. NLL incumbent 1.30158, prior-frequency .25300, lexical
+.17899, scratch .11230, warm .22395. Test is too small and single-class.
+Receipt `c45c94b541af24dc9ab2c66fb1031a2523a1b85fea8453f9a836fbcf6ef70380`.
+
+Second diagnostic separates entire repositories: 146 Butler train (67 kills,
+61 survivors, 18 errors), 13 JUURI dev (6/7/0), 24 Taimi test (10/14/0).
+Historic exposed mutations, not blind independent data. Verified exact variant
+hashes and all JUURI/Taimi original observation bytes from existing ChaosLab
+bundles. Test accuracy/NLL: incumbent 8.33%/1.20826, prior-frequency
+41.67%/.83832, char TF-IDF logistic 41.67%/.85236, scratch 41.67%/.78398,
+warm 58.33%/.73156. Warm detects the correct prior outcome in only 2/10
+kill cases and 12/14 survivor cases. No reliable error-class evidence.
+No model admission or promotion. Do not select candidates on these test results.
+Receipt `1ea935f0ce60c53c723c9ae2d16f9a40070833d5a0eb5b600a9b90b70db1e134`;
+dataset `5d078083f19e95ec8a1671566c6cffbf2af869bea796d438ea36de35f978d672`.
+All candidate saves reload with exact scoring parity and threshold 1.01.
+
+Private iCloud Model Library package
+`AI/Model Library/packages/butler-mutation-triage-20261205-1ea935f0`,
+manifest SHA256 `7f1f37688c465549745008a89c9b8ae21154576f177b4d1fff12e281027c4db0`;
+existing model-package helper verified all 12 members, 3002799 bytes,
+complete true, pairing unknown, runnable false (manifest does not prove runtime).
+Evaluation data and exact receipts preserved separately in
+`Agents/receipts/butler-mutation-triage-20261205-1ea935f0`,
+7 files, 216593 bytes, manifest SHA256
+`63825bbbbcf8cee1f1238518e9daba6d8e27478ef9a9d5bb124f987c0fecf1ec`.
+Producer readback only; cross-device sync and UpCloud replication not verified.
+
+Reproduce from exact Butler source; retrieve archived prior receipt directory
+`Agents/receipts/butler-totality-20261205-e0710d34` and exact incumbent bytes.
+For cross-repo inputs stage pinned JUURI source (blob 2a1501c7bff10092f9be6cffab1facecaa6ef2fb),
+Taimi base source (480c67d4f37cb2fabdd27f2339b4bba2ef0f6194) as
+juuri.rs and taimi.rs; from ChaosLab 27ed1d57955461405ab131fb21d2c433fadc8519
+stage JUURI and Taimi mutation pilot scripts as juuri-pilot.py and taimi-pilot.py
+and their private evidence bundles as juuri-bundle.json and taimi-bundle.json.
+```sh
+python3 bench/train_mutation_triage_diagnostic.py --prior PRIOR/combined.json --incumbent INCUMBENT.json --out NEW_DIR
+python3 bench/train_mutation_cross_repo_diagnostic.py --prior-dir PRIOR --incumbent INCUMBENT.json --inputs INPUTS --out NEW_CROSS_REPO_DIR
+```
+Next: genuinely unseen source repositories, balanced error/survival cases and
+independently reviewed original repair spans; calibrate risk/coverage on
+separate data, preserve incumbent. No deployed controller or paid dispatch.
+
+### Fresh numeric/field mutation and independent-reference diagnostic
+
+Actual Linux sandbox, four processes (CPU quota 4), gate blob
+`6cf8680ffee1ea2c43bfcf021685323e5975f3ce`. Frozen seed 2026120501
+and distinct literal-scaling/field-substitution operators, 6505 assess
+and 4115 rollback inputs, 10620 clean-source comparisons, zero differences
+or exceptions. Source-selected fresh 66 structurally distinct variants:
+26 numeric-scale (26 detected), 40 field-substitution (38 detected).
+One mutant violates totality, counted as a contract deviation, not an
+assertion kill. 64/66 have at least one decision/activation/rollback
+deviation. Two remaining variants only change failure identifiers:
+schema -> schema__missing and coverage -> coverage__missing. Subsequent
+separate explicit checks on invalid schema and coverage detected both;
+not part of the frozen original campaign. This is diagnostic evidence,
+not independent source-family or release qualification. No gate change.
+
+Script SHA256 `8f4af0bcb0476f6991b5530e36758e738655e0422cd52c9f495e1e4fa3619698`;
+Git blob `62aea646355f97cf73dafaa9f160af0099040947`.
+Frozen plan SHA256 `2ef268b9c1a9ce0ea96e6c88ecfe2233c338b6f651441d6149429b79a298dc6a`;
+receipt `a50933bb9d9183e2bfa900e23d91ecfe4e4036c343b71402a8834d139dc55341`;
+follow-up failure reason receipt
+`8f423a5a84dd53b815bc30332f9b13f4f11a6541f816501c4a9b067044eb1e21`.
+Run the exact script and exact gate beside each other in fresh private
+scratch, normal Python interpreter, not -O. This version deliberately
+requires a new fresh-evidence output directory. Original Linux receipts
+are local sandbox artifacts; remote archive not verified. Prior archived
+model runs and gate remain unchanged. No promotion or dispatch.
+
+Existing Mac Repo Control responded with 576 checkout observations. The
+canonical-name original-junction candidate was verified against its exact
+GitHub remote, but its local HEAD 4f487d9a242838c0e751f418ee360b3b0d35b8da
+was dirty and no canonical Work was listed for that checkout. Do not
+overwrite, choose another checkout by name, or dispatch a paid task
+without the actual owning Work/admission. No controller deployment.
+
+
+## 5 December 2026 — decision calibration repair and paired program review
+
+Current research PR #418: [independent review and exact results](https://github.com/SalesSquad/junction-pets/pull/418#issuecomment-7432310249). At this observation status open, draft=true, head `42defc2b5dfc9c0db37e573248b436f180a28cd5`. Tested repair commit `5a3cbe7069505486b9ce4a436024f6738bf3c70a`; corrected files were independently read back unchanged at branch head `42defc2b5dfc9c0db37e573248b436f180a28cd5`. Branch scope only, not a main runtime landing or activation. Preserve the active owner's additional Confer/Jev research and current main's mutation-triage and generated-mutation evidence. Do not merge the evolving draft solely on older-head test evidence.
+
+Historical factorized report blob `44fca2fb42dfe3139dd428d438c5ee81c2526160`: 7,191 supervised training decisions, 391 dev, 391 cal, 1,462 historic test; 1,224/1,462 factorized correct vs 1,099/1,462 incumbent and 1,223/1,462 flat sparse. Wrong decisive answers on 651 unknowns: 113 vs 187 incumbent, 138 sparse. Paired factorized minus incumbent +8.55 pp, clustered interval [+6.42,+10.67] pp on exposed corpus; no independent release claim, all calibrated accepted counts zero. Original ContractNLI archive download failed in this Chat Linux session; receipt arithmetic checked, no new real-corpus training.
+
+Correct the existing class-specific research calibration function: preserve ordinary arithmetic, fall back to centered logits before division overflow, reject non-real/nonfinite score matrices, malformed gold/cluster/key inputs and missing splits. Keep development-only selection, separate calibration, ties refused, 72 independent zero-error calibration clusters per predicted class and activation=false. Exact baseline `7ede64d4225addfcc7ec194408d12a0145634afe`; tested corrected source `c6e3dcde4b34ff959293b78ad01aa0f459a305b3`, new test `cb96f833035860f5419cb3fbbe90d952f485c45e`. Baseline failed three test methods (two assertion failures and four errors across subtests); corrected 6/6 normal and 6/6 optimized Python. Twelve actual Linux processes, 300 randomized ordinary complete reports exactly identical, 54,000 extreme-logit probability rows match independent limiting softmax oracle, receipt SHA256 `bf7ed0291f77a11a6df0e1732e5b4ba72b23c5990d661914012fbdf2982dca82`. Local harness blob `1488f09529be348b4b5645a53f1ebb5ea0cfbea2`. Red, green, optimized log SHA256 `33bbe8a219556562ee247b49d7ba7baf7c33aff63429aa122703d705d81c7a4a`, `7395a2dae78c53bd66558e2103fc9a7987d879059c39596dcfd71103210008f0`, `8e590911a5302f871b0d169ea93bdb07878de784f4ea947044731d90f299dabb`. Reproduce on the corrected branch from bench: `python -m unittest -v test_contractnli_selective` and `python -O -m unittest -v test_contractnli_selective`.
+
+Independent Node 22.16 replay of exact compiled program blob `ec3ec24bf8521d1bf7f5458e6e22c207f5c28e9c` and extracted interval arm `ccd451456290358760482a0adeb82617931103fa` (source `e9e40a48e1d36c8249460569f94f77912af50d71`): 48,600 interval cases, 653,400 grid point evaluations, 65,373 decisive consistency checks, zero mismatches; local harness `5b7d0334140788c0304c804b3e2915e8a193dd19`, receipt SHA256 `3614a4b438a58bd8eb723a16a03d5a83628cbf949109b527536552390481684c`. This is interval containment and decision arithmetic, not full adapter replay. Other agent's program integration receipt `3b0bfc5e2ac94158557f8c1387d26c37c204b036` reports 12 Node tests and 28 real local loopback batches, 70 predicates, zero authoritative answers and zero hosted calls. No live Jev comparison, new weights or full root gate. No production authority added.
+
+Next: consolidate the final exact owner head of #418 once new Confer/Jev additions and combined source evidence are reviewed; preserve append-only checkpoint records from concurrent main. Obtain approved original archive and genuinely new independently adjudicated evidence families, strengthen contradiction/exception and missing-evidence cases, compare factorized and matched flat/sparse and stronger model arms without selecting on exposed test. Export safe deterministic estimator format only after evidence. No model promotion, provider cost, deployment or remote artifact-store write.
+
+
+## 5 December — Semantic Retrieval V2 hard-negative/full-PR diagnostic (negative)
+
+[Exact source, cohort, results and reproduction](../bench/SEMANTIC-RETRIEVAL-V2-20261205.md). Existing encoder and scoped Hybrid V1 unchanged. Eight new repo families, 78 full PR description passages, 32 bilingual weak-label queries plus 32 target-family-withheld variants. 12 local processes, six warm and six scratch trials, 576 actual optimizer updates; 16/16 focused tests. New full-pool Hit@1: char 11/32, fixed hybrid 8/32, fitted lexical 7/32, prior 4/32, both new models 0/32; all seven methods fail grouped calibration, threshold 1.01. No model promotion, data admission, authority or live route. Retain stronger sparse baseline and prior model; next compare existing authorized pretrained multilingual capabilities on independent fresh complete sources.
+
+### Test-aware mutation triage — 2026-12-05
+
+Research basis: SODA (ASE 2024, https://doi.org/10.1145/3691620.3695491)
+uses mutant/test semantic association; 2026 methodology review
+https://doi.org/10.1007/s10515-026-00626-9 cautions against cross-project
+evaluation pitfalls. This research-only implementation adds exact test
+method context and baseline executed-line traces, without a new runtime,
+scheduler, authority, or automatic skip rule.
+
+Actual isolated MacBook Pro, four worker slots. Exact source commits:
+Butler 2f382079f87883206d80e250b8afe1849376f58d, Agents
+756a81f9a1a750a3845e0668bb7e5f76c1d20bdf, Conductor
+26f1e38efc01b85bd6f5a91768cec7923813931f. Baseline 18/3/7 selected
+original test methods all pass; Conductor methods use mock provider
+adapters. 117/204/125 AST mutants, 2106/612/875 measured mutant-test
+pairs. Killed/survived/error respectively: 293/1774/39, 13/458/141,
+58/723/94. No unresolved whole-mutant runner results. Function-body
+mutations only, bounded selected methods, structural rather than semantic
+deduplication; overlapping historical Butler mutants are allowed in train.
+The matrix contains baseline coverage, not coverage of mutated execution.
+Plan SHA256 e049a979fa6aa2135e82c6db1beff3b352ca958d84205f4f9fa2f3d71e40ce3e;
+matrix Butler 9ad804cc16c4be666c0cb8021d9bfff9d5117827c92074afa038de047366c4b6,
+Agents 165d5da029f38db85949705e3040cea3afa079dfc4ee5e80a05b7654c89a7d1f,
+Conductor c67414c2446cfc1a28f1a5ad0e0fed245b6b1540dba3f9b4198acfe8ba9b5c1e.
+Original runner observations are structured test results, not raw stdout.
+No claim of all source-owned tests or live provider execution.
+
+Exact encoder bccd40a5f53658076e9aecfdad8da89f935fa8f3 and incumbent
+7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4. Eight fits (diff/aware,
+scratch/warm, seeds 6500/6501, six epochs) = 1584 updates; train only
+Butler; model selection by Agents dev NLL; Conductor held out from fit.
+All four neural exports reload with exact scoring parity, threshold 1.01.
+On Conductor: pair accuracy/macro F1/NLL: incumbent diff .1943/.1363/1.2722;
+prior .8263/.3016/.6990; baseline reach .8263/.3016/.5284;
+diff warm .8263/.3016/.6421; aware warm .8263/.3016/.6837;
+structured logistic .8411/.4562/.7413. Neural candidates mostly predict
+the majority class, not a sufficient gain. Structured detects 44/58
+assertion-failure pairs but 0/94 error pairs. With budget 31/125 mutants,
+structured ranking finds 29 clean survivors, baseline reach 27, prior 20;
+whole-mutant statuses are 1 clean killed, 68 clean survived, 56 unresolved
+(error precedence), so survivor AP on only known cases is not informative.
+Uniform tie argmax selects first class, not fractional random accuracy.
+Top-quarter ranking is advisory; no test may be skipped. Pair rows within
+the same mutation/test are dependent, not independent samples.
+
+After seeing Conductor results, a separate development-only structured
+grid (12 C/weight-exponent combinations) selected C=.01, exponent=0 on
+Agents dev macro F1. Conductor is now exposed, not a new held-out test.
+Selected result .8217 accuracy/.4318 F1/.6342 NLL, 28 clean survivors
+in 31, 39/58 assertion kills, 0/94 error-class recall. No promotion.
+Exported numeric model validated by exact reload parity and refusal of
+three malformed model variants; source scripts all py_compile pass.
+Neural receipt fd781573b1751353534e1350a3981f36175d3d57d29d3d4e5e2f72116b9eeb0d;
+structured receipt 66a6ce97daf67547c5db944b3d72029d2eba692676e44dc32790e9a11c8c0afd;
+structured export 9bb8cbb132431b4a9b1cf9dc17ed4f6f6cf0446a59303d3b5774713bffddbd73.
+
+Private existing Model Library package
+`AI/Model Library/packages/butler-test-aware-triage-20261205-fd781573`
+manifest SHA256 98f9bfae5c7cb96d541af72d484422e81186296f50e0ae110606aa729d55dbc4,
+15/15 member integrity verified, complete true, pairing unknown, runnable
+false. Exact matrix/plan/protocol/receipt files separately retained at
+`Agents/receipts/butler-test-aware-triage-20261205-fd781573`,
+8 files, 1045309 bytes, manifest SHA256
+009a9a9e07236c93fc84d2a431c1b4a2512f8903a59c391d8885ed91e33634fa.
+Producer readback only, no remote sync or UpCloud replication verified.
+
+Reproduce in isolated trusted scratch at the three pinned source commits.
+Stage exact Butler bench/mutation_generation.py and gpu encoder/gate plus
+four original test files named in CONFIG; stage Agents bin/pr_chaos_review.py
+and bin/tests/test_pr_mutation_review.py under projects/agents/ and
+projects/agents/tests/ respectively; stage Conductor original
+conductor_runtime/cloud_first.py and tests/test_cloud_first.py under
+projects/conductor/. Use exact Git object bytes and normal Python, not -O.
+```sh
+python3 bench/test_matrix_diagnostic.py --out NEW_MATRIX
+python3 bench/train_test_aware_triage.py --matrix NEW_MATRIX --incumbent PINNED_MODEL.json --out NEW_TRAINED
+python3 bench/train_structured_triage.py --matrix NEW_MATRIX --out NEW_STRUCTURED
+```
+Next: add genuinely new source families and error-rich paired test contexts
+including Rust, TypeScript and Swift; learn error detection separately,
+measure utility under actual time budget, retain independent human-reviewed
+repair outcomes and use group-level uncertainty. Existing Work/Conductor
+admission remains required. No deployed integration, weights replacement,
+paid provider calls, skip authority, or independently admitted training labels.
+
+
+## 5 December 2026 — supervised CONFER conditional-decision diagnostic
+
+[Source](../bench/train_confer_conditional.mjs) and [full receipt](../bench/receipts/confer-conditional-training-20261205.json). Source blob `5e9c367235da080728ff1a31871b124f53518eff`, receipt blob `dc2207ab50e9e05fb7a5ee79c299c8a438f82d26`. Standalone research companion to #418's existing frozen CONFER transfer check; no new runtime, model registry, provider, or authority. Keep #418's ongoing owner changes separate. Training ran in the isolated V8 connector execution environment (56.755 s, eight sequential fits, not Linux worker processes) after Linux sandbox DNS prevented fetching the original public data. All three exact CSV byte sequences were read through the authorized GitHub connector, and independently recomputed Git blob SHA-1 hashes matched the upstream source pins. No external paid inference or data upload beyond the aggregate receipt; no trained estimator exported or activated.
+
+Dataset: Azin, Dumitrescu, Inkpen and Singh (2025), [CONFER](https://github.com/Conditional-NLI/CONFER), CC BY 4.0, exact revision `e466a2f794da51e3cfc624a51196d6051283da1d`. Cite [the paper](https://caiac.pubpub.org/pub/keh8ij01/release/1). Original processed train/validation/test 6,981/2,367/2,348 rows, Git blobs `1e7c7fff4ffa684ea100a8556192457ab597304f` (1,203,830 B), `24bc8c30c7b6876553cc44651aa9ef124a6952e2` (415,797 B), `21771561359ee220926c97edc6e9b9718997ff8d` (403,144 B). Two train rows lack hypotheses (train_type2_again_2951 and train_type2_again_3013); explicitly excluded before fitting, no eval rows missing. Canonical premise groups remove listed surface wrappers and normalize whitespace/case; train 6,979 / dev 1,172 / cal 1,195 / test 2,348, group counts 2,165/362/361/721. Validation groups deterministically split by hash, no exact canonical premise group crossed splits. Shared generated semantic templates remain; this is historical public test replay, not an untouched human-adjudicated release holdout.
+
+Four feature/model configurations, two deterministic seeds (731, 947), eight epochs each, 446,656 row-wise SGD update steps in total. Signed hashed 8,192-dimensional word/character features; explicit antecedent/consequent overlap and negation/conditional marker features for relation variants; no UID, type metadata or gold label as features. Train-only fitting, development NLL chooses each arm's seed/epoch and overall candidate before test scoring; class-specific dev threshold selection, one calibration check per predicted decisive class. Calibration grouping assumes independent canonical premise groups; this assumption is not established by template-generated data. Raw results (correct/2,348, NLL, wrong decisive on 861 neutral rows):
+
+| Arm | Correct | Raw accuracy | NLL | Wrong decisive on neutral |
+|---|---:|---:|---:|---:|
+| Hypothesis-only control | 2,039 | 86.84% | .349196 | 165 |
+| Text pair flat | 2,222 | 94.63% | .204924 | 95 |
+| Relation flat (dev-selected) | 2,244 | 95.57% | .160911 | 88 |
+| Relation factorized presence/polarity | 2,241 | 95.44% | .182658 | 97 |
+
+Selected relation-flat seed 947 epoch 8, dev NLL .09556444. High hypothesis-only baseline warns of dataset artifacts; relation features improve over matched pair baseline by 22/2,348, 0.94 pp, not evidence of frontier/general NLI parity. #418's historical incumbent forced-label result was 915/2,348 (38.97%); not a fair matched training comparison (previous checkpoint had no CONFER supervised fit, different feature/model pipeline). Do not use any of these test outcomes to tune the next model.
+
+Selected development cuts E=.5/C=.65; E calibration screen failed (356/368, 89 selected canonical groups, 3 with errors). C passed nominal grouped binomial calibration screen (372/378, 359 groups, 6 with errors, p=.000872 at 5% family-risk null). Historical test C-only 711/776=91.62% precision; 47.81% known decisive coverage; 65 wrong decisive answers on neutral cases. Even ungated two-class development cuts yield only 1462/1545=94.63% decisive precision and 83 false decisive on unknown. Neither reaches 95% precision at 75% known coverage. No promotion; all result fields activation=false and productionEligible=false. Calibration-screen terminology is diagnostic, not authorization or an independently certified guarantee.
+
+Reproduce in authorized scratch using Node and the exact upstream CSV bytes; the CLI independently checks each Git blob pin before fitting:
+```sh
+node bench/train_confer_conditional.mjs /approved/CONFER/data/processed > NEW_RECEIPT.json
+```
+Original experiment function executed in V8; the Node file wrapper was not independently replayed on the complete corpus in Linux this session. No model weight artifact, full root suite, device run, live provider, or private artifact-store write. Next: move beyond exposed templates with genuinely new held-out semantic trigger/source families and reviewed conditional/exception/negation counterfactuals; fit on separate approved data, compare hypothesis-only and same-input sparse baselines and use the existing V4 grouped qualification/receipt contracts. Preserve source-specific scope checks and unknown/abstain policy. Keep canonical incumbent unchanged.
+
+
+### 8 December 2026 — owned research dataset capability (TinyFish comparator)
+
+Owner asked broader Butler product. Canonical source landed directly at `437cdc8b45136f51bb9e37443e825d2e8252c217`, tree `662c017223d9b3401bdddf3be512501a0917d0eb`. [Product direction and contract](BUTLER-RESEARCH-DATA-PRODUCT-20261208.md). Existing authenticated durable research task has a read-only, revision + observation-digest-bound export using original Evidence Kit. Immutable structured advisory claims, exact source/quote/highlight digests, capture status and provenance; no raw source quote copied, rights unknown, no publication/training eligibility. Held old observations explicitly historic; stale/revised/tampered and unauthorized exports refuse. No provider calls or external actions, no second scheduler or model. Actual fleet-index UpCloud exact committed source Node v26.14, locked offline npm install, job ff419fc909d1117b: 12/12 task tests incl actual HTTP export after restart; typecheck/build pass. Full standalone exact job 553d2d10ebbe0dbb: 319 pass, 3 declared native Kättely/libsodium skips, 0 fail; SHA256 c48a0b6d0c1d233d13650f5e6c1c43111234f76e4b55fbe59beace8d54a6852e. Actual default branch readback matched. No live provider, browser/client UI, native, production or benchmark superiority claim. Existing research owners #418/#422/#426/#427 preserved. Next: extend the existing review and task lifecycle with typed dataset history/diff and authorized source retrieval comparisons; evaluate actual matched benign TinyFish/Exa/Jev tasks with independent source labels, no paid route or automatic promotion.
+
+### 8 December 2026 — durable research observation history and comparison
+
+The canonical owner-private research task endpoint now retains bounded verified observations in the existing SQLite database, atomically with task completion, and exposes revision-bound history metadata, historical Evidence Kit snapshots, and captured citation-binding differences. Existing previous-observation metadata and authority/Council remain unchanged. Failed/held/expired/superseded attempts do not append; legacy prefix is explicitly unavailable and only the remaining exact capture is retained on next verified observation. Historical snapshot reads run the original verification, bind the task/spec and hash-linked sequence, and refuse missing/corrupt history or stale revision. No network calls, new scheduler, dataset redistribution or training eligibility. Diff does not infer factual change. [Contract](BUTLER-RESEARCH-DATA-PRODUCT-20261208.md).
+
+Landed main exact `75fc315b8c2c5bdccd5bee612c870e8315921beb`, tree `c989ecae934638a26171ead4abf1831403fe78fe`; default-branch research-tasks blob `93c6fe13aa85f6cb243b83a3a109a4d9d8fbdf04` byte-identical. Actual fleet-index UpCloud Node v26.14 locked offline npm install, job 21e88c765f5f899c: 16/16 research task tests (actual HTTP historical dataset read after relay restart), typecheck/build pass, whole standalone suite 323 pass, 3 declared native Kättely/libsodium skips, 0 fail. Log SHA256 b03b4c883d2d8b2178b472bfefdab75f2d89674020e30daf5489bac83612f541. First shallow-checkout attempt a3211b0e788840b0 stopped before test at unavailable HEAD^; exact rerun above succeeded. No live provider, product browser, separate native tests, monorepo-wide rerun, tenant-service deployment, actual external actions, or competitor superiority claim. Preserve other research owner lanes; next integrate actual user-facing research history UI and independent evidence acquisition only under existing project gates.
+
+
+Actual existing Evidence Kit recipient replay added as a focused integration test (not a second engine). Exact landed test-only successor `609f7c728adec39a3da1d70278b1b6dc5b7cb999`, tree `2378d7ae9a3cc17435dd8c6331fc44553853bf9c`, test blob `2c4ab94dae791e72212bfa1b69942e14c60cd63a` read back on main. It restores historical dataset from actual loopback HTTP after the relay restart, resolves the original record reference, rejects that reference in the newer generation and rejects a tampered snapshot. UpCloud fleet-index job 7b5134f3e0d06b72: 16/16 task tests, 323/3 declared skips full standalone; log digests 7e9ccc1a7c336386cd969235f71526d44c889062f9a3eac077dd32bbac3d8c5a and f54d56b1ce0a7a5dede9774777facd64d27414bf6afadbe3b035ed7ea32ca30c. The recipient is actual Evidence Kit source in the same checkout, fixture observations only; no Knowledge OS ingestion, live provider or deployment claimed.
+
+## 2026-12-12 — source-isolated public research handoff
+
+The opt-in stdio `butler_fetch_sources` takes one to three previously
+discovered public URLs. Each successful result contains a single-URL capture
+that can be passed to the existing `butler_public_brief` or typed field review.
+A failed source cannot become evidence or suppress a successful other source;
+a rate limit stops the rest of the batch. The older grouped fetch remains
+compatible for display, not source attribution. MCP application-level errors
+from Exa do not produce captures. Capture hashes identify provider output and
+do not establish publisher authenticity, truth or task authority.
+
+See [the BM25 calibration and falsification](../bench/discovery-scope-calibration/README.md).
+The fitted gate was rejected; no model, default policy or scheduler changed.
+The free provider canary must be qualified on an authorized egress route;
+local fixture success is not a provider, Knowledge OS ingestion or production
+receipt. Reuse the existing Notes metadata-only handoff, never store the raw
+provider body as organizational memory.
+
+Repository source inventory now loads the separately locked
+`typescript-ast` 5.9.3 library; the existing TypeScript 7.0.2 CLI remains
+the app typechecker. The 7.0.2 compiler package does not expose
+`createSourceFile`; the previous single dependency broke repository and
+per-file inventory after the compiler update. The two versions have distinct
+entry points; no source is executed by the inventory parser.
+
+## 2026-12-12 — paired product experiments
+
+See [paired product experiments](PRODUCT-EXPERIMENTS.md). Three opt-in
+stdio entry points freeze controlled user journeys, review paired receipts,
+and project a no-go/defer result into the original Factory handoff. No
+launcher, production model, queue, Work or Factory decision gate was added.
+
+
+### 15 December: Butler Live donor receipt readback
+
+The historical standalone Internet Butler checkout `aac4fb9376e52d999281397088bc22673b2f1a6e` and public donor Freefall `e0b2f1be2f5f8684e308940f31b69a8c8b5a5550` were bound by the original CI04 audit `61b072fe78eb1120`. The external donor Rust job `f197cb762784c579` returned terminal exit 0. Its exact returned output-tail SHA-256 was `e04032dfcfa41ede2bd56c738f6e07d8ad3e133645818bf92e6aac02680b048e`. This is not a full log digest, product integration, native Windows execution, or an authorization to replay. Original Conductor response remains `VERIFY_REQUIRED_GATE_AND_RECEIVER` with both `recipient_verified=false` and `replay_authorized=false`.
+
+Canonical Butler added an offline-only receipt consumer for externally authenticated original observations and independently bound source/output pins. CI04 candidate `3f88cb16eab6f977` exercised the canonical source and a fresh authenticated read of the original terminal result; three positive/refusal tests ran. Malformed input, source mismatch, changed bytes, nonterminal/failed work, or an elevated authority flag are rejected. The result is only `donor_evidence_consumed`, not a product receiver pass. Next gate: resolve an existing admitted original Conductor Work/attempt and a separately qualified canonical Butler receiving workflow. No device input, screen/audio capture, provider submission, production activation or automatic continuation is enabled.
+
+The existing canonical package now exposes `npm run -s qualify:butler-live-donor -- --receipt /absolute/path/to/receipt.json` for this admitted historical donor observation. It uses checked-in source/run/digest pins, a bounded regular-file snapshot, and a redacted held result with exit 2. Supply only a locally materialized authenticated gateway response; the JSON file is not proof of authenticity on its own. CI04 `db4882a964b879b1` actual package-command readback consumed the original receipt, while a missing file and a bad envelope both returned exit 2. No live external provider, new work, receiver authorization, or replay.
+
+### 15 December: Butler Live relay evidence readback
+
+The canonical relay at `d0261f4e79dd3038c2b560209cb3092a33cb4f0b` now exposes an opt-in `butlerLiveDonorReceipt` status on the existing loopback `/api/health`. The operator may select a local, authenticated receipt snapshot with `BUTLER_LIVE_DONOR_RECEIPT_PATH`. Default health is unchanged. The route never lets the HTTP caller select a file; non-loopback listener/sockets, foreign Host, and forwarded requests omit the field. Only scoped status and explicit negative authority flags are returned; no receipt values or path.
+
+CI04 `8ddd4178bd565ff0` terminal exit 0, four tests, real loopback receiving the original pinned terminal donor evidence and holding a changed-output control. Exact default reading and a fresh real loopback check independently confirmed. This is one product evidence-view path, not live Freefall or Conductor Work acceptance. Original `recipient_verified=false` and `replay_authorized=false` remain intact.
+
+
+### Portfolio command browser adapter
+
+The shared parser has a bounded browser preview and the existing stdio consumer.
+Sandbox acceptance is the focused Node suite. Native Chromium registration,
+private UpCloud activation and readback from two actual enrolled agents remain
+separate evidence; source landing never changes their permissions.
+
+## 29 Dec 2026 — Change Desk comparison qualification tooling
+
+The source-held [Change Desk evaluation](BUTLER-CHANGE-DESK.md) now defines
+a deterministic 120-case synthetic pack, separate oracle/simulator envelope,
+and fail-closed paired scoring. The affected suite covers tampered fixtures,
+incomplete arms, critical effects, unknown costs, and non-promotion of
+synthetic scores. It does not record any hosted Factory acceptance, external
+provider runs, or a Knowledge OS reader receipt. Next: register an independent
+evaluator and matched authorized arms, then run the separately qualified live
+receiver and reader paths only with their existing owners.
+
+## Historical #418 research-only source reconciliation
+
+The following original entrypoint is retained for the historical draft. The independent qualification protocol and its hold remain in force; this is not a new current serving entrypoint.
+
+### Jev and owned decisions: consolidated research entrypoint
+
+[Paired replay, source map and next qualification](PORTFOLIO-COHORT-QUALIFICATION.md#one-decision-research-spine-replay-jev-and-the-owned-encoder).
+Run the existing typed, compiled and local-shadow path on the same captured
+input and compare without granting authority. Keeps the existing structured
+JSON authority boundary, source-admitted retrieval and separate promotion
+checks. See [the run receipt](../bench/receipts/program-paired-integration-20261205.json)
+for local checks and limits. No live Jev parity, model promotion or deployment.
+

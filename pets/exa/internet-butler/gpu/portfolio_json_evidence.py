@@ -111,11 +111,15 @@ def scalar_offsets(raw):
 
 class StructuredEvidence:
     """One local compilation of existing approved source and schema-owner pins."""
-    def __init__(self, documents, bindings):
+    def __init__(self, documents, bindings, *, unresolved_scopes=()):
         if not isinstance(documents, dict) or len(documents) > MAX_FILES:
             raise ValueError('invalid admitted documents')
         indexes, active, observed, seen = {}, {}, [], set()
-        unresolved = set(); self._unresolved = unresolved
+        if not isinstance(unresolved_scopes, (tuple, list, set, frozenset)) or len(unresolved_scopes) > MAX_BINDINGS or any(
+            not isinstance(scope, Scope) for scope in unresolved_scopes
+        ):
+            raise ValueError('invalid explicitly unresolved scopes')
+        unresolved = set(unresolved_scopes); self._unresolved = unresolved
         for b in bindings:
             if len(seen) >= MAX_BINDINGS or not isinstance(b, FieldBinding) or not isinstance(b.scope, Scope):
                 raise ValueError('invalid field binding')
@@ -153,7 +157,7 @@ class StructuredEvidence:
             observed.append(Observation(b.scope, encoded, b.source_sha256, start, end, sha(raw[start:end])))
         self._index = EvidenceIndex(active, observed)
 
-    def evaluate(self, scope, claimed):
+    def evaluate(self, scope, claimed, ranker=None):
         try:
             verified_claim = canonical(claimed)
         except ValueError:
@@ -164,4 +168,4 @@ class StructuredEvidence:
             raise ValueError('invalid claim scope')
         if scope in self._unresolved:
             return EvidenceIndex._result('unknown', 'incomplete_bound_scope', [])
-        return self._index.evaluate(scope, verified_claim)
+        return self._index.evaluate(scope, verified_claim, ranker)

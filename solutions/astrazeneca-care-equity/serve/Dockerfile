@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.29
 #
 # SAMA pathway scribe: a thin layer on the official vLLM OpenAI-server image that
 # adds one LoRA adapter and a start script. Research artefact trained on
@@ -33,7 +33,7 @@
 # its Dockerfile builds against CUDA 13.0.3 and its entrypoint is `vllm serve`.
 # For a byte-exact pin use the digest that Docker Hub listed on 2026-11-14:
 #   docker.io/vllm/vllm-openai@sha256:c2914767605584b6d8f45686b82de173ecc99e781897aa3d0a66dacd72c51ae1
-ARG VLLM_IMAGE=docker.io/vllm/vllm-openai:v0.29.0
+ARG VLLM_IMAGE=docker.io/vllm/vllm-openai:v0.35.0
 FROM ${VLLM_IMAGE}
 
 # Snapshot of unsloth/gemma-3-4b-it that the training box downloaded (runs/train.jsonl).

@@ -10,5 +10,16 @@
     <div id="tt"></div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    <details id="portfolio-command"><summary>Portfolio command preview</summary>
+      <form><label>Komento <input type="text" maxlength="240" required placeholder="Näytä portfolion työtilanne"></label>
+      <button type="submit">Esikatsele</button></form>
+      <label><input type="checkbox"> Salli selaimen WebMCP-esikatselu tässä välilehdessä</label>
+      <span data-status role="status">stopped</span>
+      <pre><output aria-live="polite"></output></pre>
+    </details>
+    <script type="module">
+      import {mount} from './src/ui/portfolioWebMcp.mjs';
+      mount(document.querySelector('#portfolio-command'), document, navigator);
+    </script>
   </body>
 </html>

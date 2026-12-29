@@ -1,0 +1,18 @@
+# QASPER paper-family evidence retrieval diagnostic
+Research-only. No model/provider fit, raw corpus redistribution, production promotion or action authority. Source: Dasigi et al., [QASPER](https://aclanthology.org/2021.naacl-main.365/), [publisher dataset card](https://huggingface.co/datasets/allenai/qasper/tree/fdc9d8214fbab5dd782958601db4d678e6934a54), dataset CC BY 4.0. Underlying paper licenses and attribution remain separate; this is limited read-only evaluation and aggregates, not training-data clearance. Raw archives are not committed.
+
+Executed on isolated CI03 Linux Python 3.12.3, Node v24.22.3 existing owner-documented runtime (binary SHA256 a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01). Exact owner revision f1696462a9224ba430038ee888e6beb588218c03, actual imported BM25/RRF ranking.ts Git blob f86d80dabf3735cdb69171e33f126191fec6b286. Two runs produced byte-identical aggregate output. Nothing was sent to model providers.
+
+Original train/dev/test paper IDs retained; exclude exact prior paper ID, canonical title, or abstract overlap, and repeated question IDs. This checks exact identities, not a comprehensive near-duplicate or model-training audit. Train is reserved and never scored. Only benign title allowlist; conservatively exclude disallowed topic terms in title, abstract, body or question. At least two distinct annotators, unanimous answerability, and every positive annotator evidence paragraph must map to a text candidate. Duplicate normalized paragraph texts collapse. Figures/tables and ambiguous judgments excluded. Annotator IDs and corpus text are not exported. Assess only paragraph retrieval conditional on known paper, **not** open-world retrieval or answer entailment. Any annotated relevant paragraph gives rank credit; this is not complete multi-paragraph sufficiency. Test was never used to select thresholds.
+
+Dev: 76 questions (73 positives, 3 no-answer), 36 paper families. Test: 116 (109 positives, 7 no-answer), 44 families; no exact preceding paper family overlap. Development grid fixed 0,.05,.1,.2,.3,.4,.5,.75,1,always-abstain. Select maximum positive acceptance subject to <=10% no-answer false acceptance on dev only; use higher threshold for ties. Confidence here is score margin, not calibrated model probability. RRF margin is the minimum of the two lane margins. Rank ties conservatively place gold last among equal-score passages.
+
+| Arm | Test Hit@1 | Hit@5 | MRR | Frozen margin | Accepted positive /109 | Falsely accepted no-answer /7 | Wrong top-1 among accepted positive |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Actual BM25 | 34 | 73 | .47431 | .30 | 25 | 3 | 16 |
+| Independent char 2-4 gram cosine | 38 | 72 | .49567 | .20 | 22 | 2 | 8 |
+| Fixed RRF | 33 | 75 | .47641 | .20 | 16 | 2 | 7 |
+
+All unfiltered methods falsely accepted 7/7 no-answer cases. All fail the 70% positive coverage, 10% no-answer false acceptance and low selective-error research gates; small negative samples and public corpus exposure are further limitations. Character ranking modestly improves MRR here, but cannot be promoted. Preserve earlier NoMIRACL and CLERC diagnostics separately. No comparison to new live Jev requests.
+
+Replay from Butler subtree, using an empty task-local archive directory and the verified Node runtime: `python3 bench/qasper_evidence_retrieval.py --archive-dir /path/to/disposable/archive-dir --node /path/to/node`. Public source download is bounded and checked against exact archive SHA256; no SDK/model APIs. Exact metrics in `receipts/qasper-evidence-retrieval-20261208.json`. No independent portfolio semantic acceptance or production integration claim.

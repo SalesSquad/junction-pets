@@ -185,10 +185,11 @@ export async function runErrand(deps: ButlerDeps, errand: string, documentText: 
     }
   } else if (errand.trim() === SYNTHETIC_ERRAND) {
     evidence = SYNTHETIC_EVIDENCE;
-    emit({ at: now(), step: "Search", detail: "Exa key not configured: replaying the fictional sample (example.org-style sources).", provenance: "SYNTHETIC", status: "warn" });
+    emit({ at: now(), step: "Search", detail: "Replaying the fictional sample offline (synthetic sources only).", provenance: "SYNTHETIC", status: "warn" });
   } else {
-    emit({ at: now(), step: "Search", detail: "Exa is not configured on the relay. Add EXA_API_KEY, or run the synthetic demo.", provenance: "OFFLINE_DETERMINISTIC", status: "error" });
-    run.stoppedReason = "No search provider configured.";
+    const unreachable = deps.health.relayStatus === "unavailable";
+    emit({ at: now(), step: "Search", detail: unreachable ? "The local relay is unavailable. Restore its connection or try the offline synthetic demo." : "No search provider is configured on the reachable relay. Try the offline synthetic demo.", provenance: "OFFLINE_DETERMINISTIC", status: "error" });
+    run.stoppedReason = unreachable ? "Local relay unavailable." : "No search provider configured.";
     return run;
   }
 

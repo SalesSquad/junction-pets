@@ -85,9 +85,32 @@ node --input-type=module -e 'import {readFileSync} from "node:fs"; import {extra
 node --test tests/pet-context-dev.test.mjs
 ```
 
-Next bounded task for `junction-dev-context-dev`: independently compare two
-fictional worksheets by field ID, value and source digest, keeping missing or
-ambiguous evidence visible. Any actual source retrieval, new target policy,
-provider integration or recurring monitor needs its own scoped implementation,
-host authorization and source-bound receipt. This helper is source-development
-proof, not executable code shipped by the skills-only plugin generator.
+## Paired worksheet comparison (source-only continuation)
+
+`compareSnapshotFields(beforeJson, afterJson)` calls the original extractor
+twice. Both primitive JSON strings must yield non-rejected worksheets with
+the same exact allowed URL and canonical requested field IDs, the same
+supplied as-of clock and strictly increasing supplied observed times.
+Uncomparable pairs return no source or field rows, no snapshot-change claim,
+and one static reason. No partial comparison follows a rejected extraction.
+
+For each field, known literal values equal -> `unchanged`; known literal
+values differ -> `literal-changed`; either unknown -> `unknown`, preserving
+both original field rows, reasons and exact spans. `snapshotChanged` compares
+the supplied text digests, independently of field differences: a decorative
+banner changes the digest but need not change any field. A literal change is
+not semantic significance, actual live change or fact verification. Unknown
+fields give `needs-review`; otherwise the result is `compared`. Every result
+retains the original no-fetch/no-provider/no-fact/no-authorization flags and
+`semanticChangeVerified:false`.
+
+The existing Exa peer's `rankSuppliedResults` local exercise ranks independent
+fictional `.example` observations. Context uses the reserved `.invalid` source
+scope. A peer rank cannot corroborate or replace these worksheet spans;
+do not translate identifiers or assert a correlation. Outside this finite
+developer exercise, request a source-specific, authorized peer proposal and
+retain unresolved evidence. No peer was invoked by the local comparison.
+
+No new provider integration, target policy, monitoring, model training or
+semantic claim. The developer helper is not executable code shipped by the
+skills-only plugin generator.

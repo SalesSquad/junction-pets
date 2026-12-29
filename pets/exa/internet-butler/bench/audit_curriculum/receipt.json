@@ -1,0 +1,100 @@
+{
+  "assessment": "fixture_only",
+  "baseline_sha256": "47e30f62dd1a8341e43703b6b1ccece451ce3e5c8fb17b7013642650bacb45e2",
+  "butlerBaseline": "686bcd0e86ef98c7c6b58c1fdf6bff1cb3a3f60e",
+  "candidate_sha256": "5ce46449ebc795bd04c0ae8dc2711ed5e77eee4ea9fdfa2c21efb47ff03c2092",
+  "critical_failures": [
+    "C07#1",
+    "E03#1"
+  ],
+  "distinct_tasks": 24,
+  "foundryBaseline": "e37b1f24c6a68954a92d95f3a5222c10a7d284e5",
+  "limits": {
+    "mechanistic_rationale_verified": false,
+    "only_disposition_scored": true,
+    "releaseAuthority": false
+  },
+  "losses": 4,
+  "model_file_sha256": "c546be57472923256688c498bea51057ca1962cfbfa595b39150795956cf01e7",
+  "outcomeStats": {
+    "baseline": {
+      "abstentions": 0,
+      "allCorrectGroups": 0,
+      "correct": 8,
+      "falseFindings": 0,
+      "missingEvidenceCorrect": 1,
+      "total": 24,
+      "totalGroups": 12,
+      "trueFindings": 0
+    },
+    "candidate": {
+      "abstentions": 0,
+      "allCorrectGroups": 1,
+      "correct": 13,
+      "falseFindings": 7,
+      "missingEvidenceCorrect": 1,
+      "total": 24,
+      "totalGroups": 12,
+      "trueFindings": 7
+    },
+    "lexical": {
+      "abstentions": 0,
+      "allCorrectGroups": 0,
+      "correct": 10,
+      "falseFindings": 10,
+      "missingEvidenceCorrect": 0,
+      "total": 24,
+      "totalGroups": 12,
+      "trueFindings": 6
+    }
+  },
+  "planned_pairs": 24,
+  "prediction_file_sha256": "2e1ef84f805faefcb19150573c662e7c0c6ba615b0fa23f9e78af5cecfff7d18",
+  "promotion_authorized": false,
+  "qualified": false,
+  "schema": "agent-foundry.benchmark-report/v1",
+  "sealedDatasetPolicy": "Blind cases and grader keys are kept outside the training checkout; this cohort is retired from future promotion evaluation.",
+  "source_kind": "synthetic",
+  "suite_sha256": "e761e312f0cb1f7a21e05d4f8acd08a59442435a2795362f2684d3d45a7a9373",
+  "ties": 11,
+  "training": {
+    "devSelection": "minimum dev NLL, deterministic seed tiebreak",
+    "fits": [
+      {
+        "bestDevNll": 0.9639095723979452,
+        "optimizerUpdates": 48,
+        "seed": 20261207
+      },
+      {
+        "bestDevNll": 1.1321800363211922,
+        "optimizerUpdates": 48,
+        "seed": 20261208
+      },
+      {
+        "bestDevNll": 1.112820488864933,
+        "optimizerUpdates": 48,
+        "seed": 20261209
+      },
+      {
+        "bestDevNll": 1.12106433190755,
+        "optimizerUpdates": 48,
+        "seed": 20261210
+      },
+      {
+        "bestDevNll": 1.1224206801247978,
+        "optimizerUpdates": 48,
+        "seed": 20261211
+      },
+      {
+        "bestDevNll": 1.1272279280205582,
+        "optimizerUpdates": 48,
+        "seed": 20261212
+      }
+    ],
+    "trainViews": 120,
+    "uniqueDev": 9,
+    "uniqueTrain": 20
+  },
+  "unknown_pairs": 0,
+  "wins": 9
+}

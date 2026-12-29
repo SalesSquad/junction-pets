@@ -1,0 +1,102 @@
+{
+  "schema": "butler.source-binding-public-canary/v1",
+  "productionEligible": false,
+  "observations": {
+    "repositories": 20,
+    "root_file_anchors": 688,
+    "cross_partition_blobs_excluded": 2,
+    "rows": {
+      "train": 318,
+      "dev": 108,
+      "test": 159
+    },
+    "repositories_by_split": {
+      "train": 11,
+      "dev": 3,
+      "test": 6
+    },
+    "family_counts": {
+      "train": 3,
+      "dev": 1,
+      "test": 2
+    }
+  },
+  "qualification": {
+    "linux_fixture_tests": 10,
+    "macos_fixture_tests": 10,
+    "fits_per_run": 12,
+    "reproduction_runs": 2,
+    "updates_per_run": 180,
+    "workers": 4
+  },
+  "model_metrics": {
+    "prior_warm": {
+      "cases": 159,
+      "correct": 54,
+      "known_cases": 106,
+      "known_correct": 53,
+      "unknown_cases": 53,
+      "unknown_correct": 1,
+      "unsupported_claims": 52,
+      "ties": 0,
+      "nll": 1.2641272242758428
+    },
+    "prior_scratch": {
+      "cases": 159,
+      "correct": 54,
+      "known_cases": 106,
+      "known_correct": 54,
+      "unknown_cases": 53,
+      "unknown_correct": 0,
+      "unsupported_claims": 53,
+      "ties": 0,
+      "nll": 1.6334640656576795
+    },
+    "fit_warm": {
+      "cases": 159,
+      "correct": 60,
+      "known_cases": 106,
+      "known_correct": 55,
+      "unknown_cases": 53,
+      "unknown_correct": 5,
+      "unsupported_claims": 48,
+      "ties": 0,
+      "nll": 1.1072140775443933
+    },
+    "fit_scratch": {
+      "cases": 159,
+      "correct": 56,
+      "known_cases": 106,
+      "known_correct": 56,
+      "unknown_cases": 53,
+      "unknown_correct": 0,
+      "unsupported_claims": 53,
+      "ties": 0,
+      "nll": 1.3750402809423554
+    },
+    "fit_fresh": {
+      "cases": 159,
+      "correct": 59,
+      "known_cases": 106,
+      "known_correct": 30,
+      "unknown_cases": 53,
+      "unknown_correct": 29,
+      "unsupported_claims": 24,
+      "ties": 0,
+      "nll": 1.0947022023539177
+    }
+  },
+  "exact_reference": {
+    "correct": 159,
+    "cases": 159
+  },
+  "exact_index": {
+    "cases": 159,
+    "correct": 159,
+    "unknown_cases": 53,
+    "unsupported_claims": 0,
+    "index_build_seconds": 0.0010412500123493373,
+    "lookup_seconds_total": 0.00022787495981901884
+  },
+  "scope": "Authenticated Git metadata, constructed tuple labels. Family and exact blob isolation only within this fit; previous checkpoint exposure is not excluded. No model promotion, no actual file bodies, no live Knowledge OS publication or production verification. Actual input, model pins and private receipts are retained privately, not in this public repository."
+}

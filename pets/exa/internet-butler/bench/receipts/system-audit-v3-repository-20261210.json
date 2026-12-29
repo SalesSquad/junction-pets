@@ -1,0 +1,61 @@
+{
+  "schema": "butler.system-audit-v3-repository-qualification/v1",
+  "base": "b7dba0bda0a1b6b620b9b316b93a9d1b613d4458",
+  "executor": {
+    "kind": "isolated Chat Linux",
+    "node": "22.16.0",
+    "typescript": "5.8.3 host",
+    "declaredToolchainQualified": false
+  },
+  "sourceBlobs": {
+    "src/research/repositoryStructure.mjs": "d295bc4c86c7e32849310b64534cc5501a683eb9",
+    "scripts/investigate.mjs": "b4bccabb183f5affb9b867f406cc9fd25c2c2be3",
+    "test/repository-structure.test.mjs": "4fde50e289807b4ea6c643ad71615a46dfd76316"
+  },
+  "tests": {
+    "command": "node --test test/*.test.mjs",
+    "scope": "nine focused copied test files, not whole product",
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "logSha256": "92ab8497457b753865a1d40d8fe6486994956e7db0113ab158ede97768eddea3"
+  },
+  "actualSourceInventory": {
+    "repository": "SalesSquad/junction-pets",
+    "revision": "b7dba0bda0a1b6b620b9b316b93a9d1b613d4458",
+    "treeSha": "a9e02bfc9c831c67d073980036f242fd634aaa79",
+    "prefix": "pets/exa/internet-butler/src/research",
+    "inventoryFiles": 15,
+    "eligibleFiles": 15,
+    "parsedFiles": 9,
+    "suppliedFiles": 9,
+    "symbols": 453,
+    "dependencies": 16,
+    "dependencyStates": {
+      "node_builtin_reference": 9,
+      "exact_inventory_path": 7
+    },
+    "allDeclaredJsTsParsed": false,
+    "missing": [
+      "evidenceWithdrawal.mjs",
+      "localSourceAudit.mjs",
+      "publicCaptureBrief.mjs",
+      "publicFieldProposals.mjs",
+      "researchComparison.mjs",
+      "scopedSourceAudit.mjs"
+    ],
+    "reportedFacetMask": 0,
+    "frontier": 6,
+    "sourceTruthVerified": false,
+    "summarySha256": "97372addef836370cb5fd2d11b67c4951e1e043372b6b4569d38c8e4d2fb641c"
+  },
+  "limitations": [
+    "Current Conductor UpCloud plugin search empty; Nexus toolchain catalog available but archive unavailable through visible Library route; existing Node/TS lane reused.",
+    "No target execution, live providers, real product relay, browser, production deployment, Rust AST or full module resolution; no new model training or direct portfolio runtime integration.",
+    "Tree metadata observed through pinned GitHub tree; source parser does not attest manifest membership. Six of 15 listed contents not present in isolated scratch."
+  ],
+  "providerCalls": 0,
+  "externalActions": 0,
+  "productionQualified": false
+}

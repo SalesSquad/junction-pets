@@ -6,6 +6,7 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 const stamp = value => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value)) && Date.parse(value) <= Date.now() + 300_000;
 const unsafe = /[\u0000-\u001f\u007f]|(?:^|[\s"'(])(?:\/(?:Users|home|private|tmp|Volumes|Library|var|root)\/|(?:\.{1,2}|~)[/\\]|[A-Za-z]:\\|file:)|\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{16,}|Bearer\s+[A-Za-z0-9._~-]{16,})|-----BEGIN [A-Z ]*PRIVATE KEY-----/i;
 const safeText = (value, limit) => typeof value === 'string' && value.length <= limit && !unsafe.test(value);
+const evidenceText = (value, limit) => safeText(value, limit) && value.trim().length > 0;
 const response = (value, status = 200) => Response.json(value, {status, headers: {'Cache-Control': 'private, no-store'}});
 
 function descriptors(value, projectId) {
@@ -38,13 +39,15 @@ function projectProjection(value, projectId) {
     }),
   };
 }
-function searchProjection(value, selector) {
+function searchProjection(value, selector, descriptor) {
   if (!object(value) || value.projectId !== selector.projectId || value.module !== selector.module || value.digest !== selector.digest ||
-      !Array.isArray(value.items) || value.items.length > selector.limit || !Number.isInteger(value.total) || value.total < value.items.length ||
-      typeof value.truncated !== 'boolean' || !['partial', 'complete_for_declared_source'].includes(value.coverage)) throw new Error('Mismatched search projection');
+      !Array.isArray(value.items) || value.items.length > selector.limit || !Number.isSafeInteger(value.total) || value.total < value.items.length ||
+      typeof value.truncated !== 'boolean' || (value.total > value.items.length && !value.truncated) || value.coverage !== descriptor.coverage) throw new Error('Mismatched search projection');
+  const ids = new Set();
   const items = value.items.map(item => {
-    if (!object(item) || !safeText(item.id, 160) || !safeText(item.title, 180) || !safeText(item.summary, 600) ||
-        !safeText(item.sourceRef, 1200) || !safeText(item.sourceRevision, 160) || !stamp(item.observedAt)) throw new Error('Invalid search record');
+    if (!object(item) || !evidenceText(item.id, 160) || !evidenceText(item.title, 180) || !safeText(item.summary, 600) ||
+        !evidenceText(item.sourceRef, 1200) || !evidenceText(item.sourceRevision, 160) || !stamp(item.observedAt) || ids.has(item.id)) throw new Error('Invalid search record');
+    ids.add(item.id);
     return {id: item.id, title: item.title, summary: item.summary, sourceRef: item.sourceRef, sourceRevision: item.sourceRevision, observedAt: item.observedAt};
   });
   return {projectId: value.projectId, module: value.module, digest: value.digest, coverage: value.coverage, items, total: value.total, truncated: value.truncated, trust: 'Source-attributed metadata; not runtime or access authority.'};
@@ -99,9 +102,10 @@ export function createKnowledgeAppHandler(dependencies = {}) {
       try {
         const scope = {actorId: session.actorId, projectId: selector.projectId};
         const manifest = descriptors(await dependencies.listDatasets(scope), selector.projectId);
-        if (!manifest.some(item => item.module === selector.module && item.digest === selector.digest)) return response({error: 'Snapshot is not declared for this project and module.'}, 409);
+        const descriptor = manifest.find(item => item.module === selector.module && item.digest === selector.digest);
+        if (!descriptor) return response({error: 'Snapshot is not declared for this project and module.'}, 409);
         const result = await dependencies.searchDataset({...selector, actorId: session.actorId});
-        return response(searchProjection(result, selector));
+        return response(searchProjection(result, selector, descriptor));
       } catch {return response({error: 'Snapshot reader unavailable; previous results are not refreshed.'}, 503);}
     }
     return response({error: 'Route not found.'}, 404);

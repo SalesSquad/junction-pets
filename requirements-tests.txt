@@ -1,0 +1,13 @@
+# What the Python tests of this repository import. The "python" step of .dot/check.json installs this file together
+# with services/council/requirements-dev.txt, which brings pytest. PyTorch, OpenCV and private packages are left out
+# on purpose: AGENTS.md, "The automatic check", names the tests that need them.
+Pillow==11.3.0
+jsonschema==4.26.0
+mujoco==4.2.0
+numpy==2.5.5
+pyarrow==26.0.1
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+skops==0.16.0
+threadpoolctl==3.8.0

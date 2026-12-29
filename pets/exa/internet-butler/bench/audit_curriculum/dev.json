@@ -1,0 +1,56 @@
+[
+  [
+    "d01",
+    "localization-capture",
+    "A store rejects purchase and sets French UI help, then unrelated Dutch translation callback writes over it while locale is still French. Both callbacks are observable.",
+    "finding"
+  ],
+  [
+    "d02",
+    "localization-capture",
+    "A checkout binds localization response to current locale epoch. After switch, delayed obsolete locale can no longer replace the help text. No broader language guarantees.",
+    "clear"
+  ],
+  [
+    "d03",
+    "archive-release",
+    "Does the archive cover cloud restore? Native tool validates local archive entries; there is no archived provider restore request or hosted recipient.",
+    "gap"
+  ],
+  [
+    "d04",
+    "buffer-saturation",
+    "A reader says aggregate accepted, but at capacity it silently omits later pages and leaves the completeness bit true. Page count confirms omissions.",
+    "finding"
+  ],
+  [
+    "d05",
+    "buffer-saturation",
+    "A reader flags incomplete after capacity and exposes observed page count only; no downstream absence inferred for omitted pages.",
+    "clear"
+  ],
+  [
+    "d06",
+    "render-certification",
+    "The evidence is pipeline build logs only. Operator asks whether the approved SVG outputs the same rendered pixels on all clients. No render was recorded.",
+    "gap"
+  ],
+  [
+    "d07",
+    "sample-independence",
+    "A checker compares a function against a second call of that same function and says verified by independent oracle; never uses the stated closed-form solution.",
+    "finding"
+  ],
+  [
+    "d08",
+    "sample-independence",
+    "A function agrees with an independently computed exact result on the named fixture, and reported coverage is explicitly limited to that fixture.",
+    "clear"
+  ],
+  [
+    "d09",
+    "reload-iife",
+    "Audit asks whether boot recovery matches on an actual device. A mocked service passes after one restart with no device, signing or native path observed.",
+    "gap"
+  ]
+]

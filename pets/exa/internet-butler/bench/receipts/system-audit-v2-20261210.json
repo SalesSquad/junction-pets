@@ -1,0 +1,139 @@
+{
+  "schema": "butler.system-audit-v2-qualification/v1",
+  "base": "620427af6b50743bad45d13b013952dcbae7b5b7",
+  "executor": {
+    "kind": "isolated Chat Linux",
+    "node": "22.16.0",
+    "typescript": "5.8.3",
+    "declaredToolchainQualified": false
+  },
+  "sourceBlobs": {
+    "src/research/auditCoverage.mjs": "3f0aa7aa5ff3d445d6f245fbd5283b64b610009a",
+    "src/research/sourceStructure.mjs": "bb96f92b4bed2915bc539d00c1d1aed8023b25ab",
+    "scripts/investigate.mjs": "36bb48b0c6ae240ec8533b94b328c5722867497a",
+    "test/audit-coverage.test.mjs": "9c1b89fbf93abac5dec5bcd113b6ccb5c798d929",
+    "test/source-structure.test.mjs": "701ee9effafe148cb2a66e8e071a00d085a881ea",
+    "bench/audit-policy-learning.mjs": "a0c289e4272ee532de38e24d075aadceded41d40",
+    "docs/SYSTEM-AUDIT.md": "7b34c0f697faf24d70bfadfea9f63802d9da2401"
+  },
+  "commands": [
+    {
+      "command": "node --test test/system-audit.test.mjs test/audit-coverage.test.mjs test/source-structure.test.mjs",
+      "exitCode": 0,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "b44a0641f452f6db54d23239bd2a6bd87b2e2799c8249d48aa8dcf14795cad8d",
+      "exhaustiveGraphOracleComparisons": 20480
+    },
+    {
+      "command": "node scripts/investigate.mjs --git-inventory=fixtures/reporter-tree.json --audit-target=https://github.com/thepartly/playwright-console-reporter --data-scope=public",
+      "exitCode": 2,
+      "reason": "expected incomplete review",
+      "captureSha256": "9f91acd9e7b982f58f8089a344c56ff866c31c65b4351fedff520decc84e9eae",
+      "outputSha256": "e876990ce150861bbfb72d3790dce25b246d463e33f5c48436f6624ecd54faf2",
+      "trackedFiles": 11,
+      "reportedReviewed": 0,
+      "tree": "9b1f4992f6a7e562e037d32c9f495535bf9fb7e9"
+    },
+    {
+      "command": "node scripts/investigate.mjs --audit-source=fixtures/console-reporter.ts --source-identity=fixtures/reporter-source-identity.json --data-scope=public",
+      "exitCode": 0,
+      "symbols": 38,
+      "dependencies": 1,
+      "outputSha256": "bc55074ed4d292b425dbc1125e17b9e9a3907eb73d577be799ec4aa1e1823c7a",
+      "identity": {
+        "schema": "butler.source-identity/v1",
+        "repository": "thepartly/playwright-console-reporter",
+        "revision": "b21b133fddcea3b10866b30fb581d2fb8518f3af",
+        "path": "src/index.ts",
+        "blobSha": "88e5d30b87e701897169747a7a78e30019b51adb",
+        "sha256": "d9d61aadb91c59f495938573c3ae289dfbf3ae915f6d0dfdde30ca5220ada47b"
+      }
+    },
+    {
+      "command": "node bench/audit-policy-learning.mjs",
+      "exitCode": 0,
+      "outputSha256": "72da8cdc36bcfe55440f5adbd2cb3128f6fb0ac143a1e0dcea7d2058f437a388",
+      "result": {
+        "schema": "butler.synthetic-policy-learning/v1",
+        "trainingCases": 2000,
+        "holdoutCases": 1000,
+        "trainingPairUpdates": 70332,
+        "holdoutShift": "four-facet training to six-facet test; disjoint generator seeds; synthetic assumptions",
+        "learned": {
+          "cases": 1000,
+          "utilityOptimal": 804,
+          "meanRegret": 0.027245243999999988
+        },
+        "greedy": {
+          "cases": 1000,
+          "utilityOptimal": 368,
+          "meanRegret": 0.06476754000000005
+        },
+        "exact": {
+          "cases": 1000,
+          "utilityOptimal": 1000,
+          "meanRegret": 0
+        },
+        "weights": [
+          0,
+          1.4705554237344598,
+          4.972386101322099,
+          0.08326303400733921,
+          2.6460280899670074,
+          -1.3475291043411877,
+          1.3932530290082283,
+          -4.428711192721198,
+          5.029589098664851,
+          0,
+          0
+        ],
+        "promoted": false,
+        "productionModelTrained": false,
+        "providerCalls": 0
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "metadata_false_review",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "mutation": "no_reverse_invalidation",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "mutation": "ignore_source_pin",
+      "exitCode": 1,
+      "detected": true
+    }
+  ],
+  "browser": {
+    "launch": "success",
+    "fixtureNavigation": "ERR_BLOCKED_BY_ADMINISTRATOR",
+    "functionalCasesExecuted": 0,
+    "liveTargetTested": false
+  },
+  "priorKnowledge": {
+    "receipt": "https://github.com/SalesSquad/agents/blob/f434f0beb2479830a9c20484b6facfbeda34f937/knowledge/items/20261210-partly-total-intelligence-v4.json",
+    "inventory": "https://github.com/SalesSquad/agents/blob/2a01fe5c722ba10fb7092401c3d865b72ff1c655/knowledge/evidence/20261210-partly-public-git-tree-inventory.json",
+    "inventoryBlob": "fd8fa702ed91f55e33e94c8742a960f724788e27",
+    "repositories": 17,
+    "files": 3024,
+    "sourceFileSuffixes": 969,
+    "note": "Historical inventory re-read through GitHub connector, not fully imported into sandbox."
+  },
+  "limitations": [
+    "Conductor UpCloud plugin not discovered; Nexus portable catalog read but archive absent in visible Library results.",
+    "No Mac fallback. No full npm suite or repository-declared TypeScript compiler qualification.",
+    "No automated external source discovery, live public-provider or target browser test, production deployment, real model training or direct Factory/Knowledge OS integration.",
+    "Open PR #418 owns overlapping CHECKPOINT.md; existing checkpoint preserved, V2 evidence in existing bench/receipts."
+  ],
+  "providerCalls": 0,
+  "externalActionExecuted": false,
+  "productionQualified": false
+}

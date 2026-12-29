@@ -83,6 +83,28 @@ test("Then · Now · Next: the cap on the event date, today, and the rules in be
   assert.ok(r.receipts.every((x) => x.purpose === "then-now-clause"));
 });
 
+test("a failed or malformed change feed is never described as no announced change", async () => {
+  for (const bad of [() => new Response("unavailable", { status: 503 }),
+                     () => new Response(JSON.stringify({ error: "failed" })),
+                     () => new Response("<html>error</html>")]) {
+    const f = async (url: string) => url.includes("federalregister.gov") ? bad() : fakeFetch(url);
+    const r = await thenNowNext({ question: "Bumped from an oversold US domestic flight, 3 hours late", eventDate: "2027-01-01", today: "2026-11-14", ref: { source: "ecfr", title: 14, part: "250", section: "250.5" } }, { judge, fetch: f as never });
+    assert.equal(r.changeCoverage, "unavailable");
+    assert.match(r.note ?? "", /unavailable; future changes are unknown/i);
+    assert.doesNotMatch(r.note ?? "", /No announced change/);
+  }
+  const empty = async (url: string) => url.includes("federalregister.gov") ? new Response(JSON.stringify({ results: [] })) : fakeFetch(url);
+  const r = await thenNowNext({ question: "Bumped from an oversold US domestic flight, 3 hours late", eventDate: "2027-01-01", today: "2026-11-14", ref: { source: "ecfr", title: 14, part: "250", section: "250.5" } }, { judge, fetch: empty as never });
+  assert.equal(r.changeCoverage, "bounded_checked");
+  assert.match(r.note ?? "", /does not prove that none exists/);
+});
+
+test("UK changes refuses error HTML and HTTP failure, rather than producing an empty successful list", async () => {
+  for (const response of [new Response("<html>error</html>"), new Response("<feed></feed>", { status: 503 })]) {
+    await assert.rejects(amendmentsAfter({ source: "ukleg", path: "uksi/2015/621/regulation/4" }, "2023-06-15", "2026-11-14", (async () => response) as never), /unavailable|malformed/);
+  }
+});
+
 test("the warrant pins the official version; the receiver re-checks it, and a tampered quote fails", async () => {
   const r = await thenNowNext({ question: "Bumped from an oversold US domestic flight on 2021-06-10, 3 hours late", eventDate: "2021-06-10", today: "2026-11-14" }, { judge, fetch: fakeFetch as never });
   const key = await generateDeviceKey();

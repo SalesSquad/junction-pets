@@ -1,0 +1,168 @@
+{
+  "archiveSha256": {
+    "qasper-train-dev-v0.3.tgz": "a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a",
+    "qasper-test-and-evaluator-v0.3.tgz": "72a52a41193e2838b8074f80ac074b94f956b84886c36a61c58a7df4171bdd72"
+  },
+  "cohort": {
+    "train": {
+      "paperIds": 888,
+      "eligiblePaperIds": 0,
+      "overlapExcluded": 0,
+      "ambiguousOrMissingEvidence": 0,
+      "unsafeExcluded": 0,
+      "annotatorCountBelowTwo": 0,
+      "questions": 0,
+      "allNegative": 0,
+      "evaluatedFamilies": 0
+    },
+    "dev": {
+      "paperIds": 281,
+      "eligiblePaperIds": 38,
+      "overlapExcluded": 0,
+      "ambiguousOrMissingEvidence": 32,
+      "unsafeExcluded": 4,
+      "annotatorCountBelowTwo": 29,
+      "questions": 76,
+      "allNegative": 3,
+      "evaluatedFamilies": 36
+    },
+    "test": {
+      "paperIds": 416,
+      "eligiblePaperIds": 46,
+      "overlapExcluded": 0,
+      "ambiguousOrMissingEvidence": 38,
+      "unsafeExcluded": 11,
+      "annotatorCountBelowTwo": 0,
+      "questions": 116,
+      "allNegative": 7,
+      "evaluatedFamilies": 44
+    }
+  },
+  "diagnostic": {
+    "runtime": "v24.22.3",
+    "thresholdSelection": "dev only; maximum positive acceptance with <=10% dev negatives falsely accepted; conservative tie rank",
+    "results": {
+      "bm25": {
+        "threshold": 0.3,
+        "dev": {
+          "positive": 73,
+          "negative": 3,
+          "hit1": 20,
+          "hit5": 45,
+          "mrr": 0.43492056038781934,
+          "acceptedPositive": 18,
+          "falseAcceptedNegative": 0,
+          "acceptedIncorrectTop1": 11,
+          "acceptedFamilies": 15,
+          "incorrectAcceptedFamilies": 9
+        },
+        "test": {
+          "positive": 109,
+          "negative": 7,
+          "hit1": 34,
+          "hit5": 73,
+          "mrr": 0.4743072535744292,
+          "acceptedPositive": 25,
+          "falseAcceptedNegative": 3,
+          "acceptedIncorrectTop1": 16,
+          "acceptedFamilies": 19,
+          "incorrectAcceptedFamilies": 13
+        },
+        "unfilteredTest": {
+          "positive": 109,
+          "negative": 7,
+          "hit1": 34,
+          "hit5": 73,
+          "mrr": 0.4743072535744292,
+          "acceptedPositive": 109,
+          "falseAcceptedNegative": 7,
+          "acceptedIncorrectTop1": 75,
+          "acceptedFamilies": 44,
+          "incorrectAcceptedFamilies": 38
+        }
+      },
+      "char": {
+        "threshold": 0.2,
+        "dev": {
+          "positive": 73,
+          "negative": 3,
+          "hit1": 12,
+          "hit5": 49,
+          "mrr": 0.3726839317250276,
+          "acceptedPositive": 14,
+          "falseAcceptedNegative": 0,
+          "acceptedIncorrectTop1": 9,
+          "acceptedFamilies": 12,
+          "incorrectAcceptedFamilies": 8
+        },
+        "test": {
+          "positive": 109,
+          "negative": 7,
+          "hit1": 38,
+          "hit5": 72,
+          "mrr": 0.495670545084292,
+          "acceptedPositive": 22,
+          "falseAcceptedNegative": 2,
+          "acceptedIncorrectTop1": 8,
+          "acceptedFamilies": 20,
+          "incorrectAcceptedFamilies": 9
+        },
+        "unfilteredTest": {
+          "positive": 109,
+          "negative": 7,
+          "hit1": 38,
+          "hit5": 72,
+          "mrr": 0.495670545084292,
+          "acceptedPositive": 109,
+          "falseAcceptedNegative": 7,
+          "acceptedIncorrectTop1": 71,
+          "acceptedFamilies": 44,
+          "incorrectAcceptedFamilies": 39
+        }
+      },
+      "rrf": {
+        "threshold": 0.2,
+        "dev": {
+          "positive": 73,
+          "negative": 3,
+          "hit1": 14,
+          "hit5": 52,
+          "mrr": 0.39558377376539094,
+          "acceptedPositive": 8,
+          "falseAcceptedNegative": 0,
+          "acceptedIncorrectTop1": 3,
+          "acceptedFamilies": 8,
+          "incorrectAcceptedFamilies": 3
+        },
+        "test": {
+          "positive": 109,
+          "negative": 7,
+          "hit1": 33,
+          "hit5": 75,
+          "mrr": 0.47641117926408927,
+          "acceptedPositive": 16,
+          "falseAcceptedNegative": 2,
+          "acceptedIncorrectTop1": 7,
+          "acceptedFamilies": 16,
+          "incorrectAcceptedFamilies": 8
+        },
+        "unfilteredTest": {
+          "positive": 109,
+          "negative": 7,
+          "hit1": 33,
+          "hit5": 75,
+          "mrr": 0.47641117926408927,
+          "acceptedPositive": 109,
+          "falseAcceptedNegative": 7,
+          "acceptedIncorrectTop1": 76,
+          "acceptedFamilies": 44,
+          "incorrectAcceptedFamilies": 39
+        }
+      }
+    },
+    "training": false,
+    "productionEligible": false
+  },
+  "training": false,
+  "productionEligible": false
+}

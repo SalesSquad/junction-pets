@@ -45,6 +45,8 @@ export function createEgress(council: Council, fetchImpl: typeof fetch = (...a) 
 }
 
 export interface RelayHealth {
+  /** Reachability/configuration read, not provider inference liveness. */
+  relayStatus?: "checking" | "reachable" | "unavailable";
   exa: boolean;
   exaMode?: "api" | "mcp-keyless";
   typesafe: boolean;
@@ -54,11 +56,21 @@ export interface RelayHealth {
 }
 
 export async function relayHealth(fetchImpl: typeof fetch = (...a) => fetch(...a)): Promise<RelayHealth> {
+  const unavailable: RelayHealth = { exa: false, typesafe: false, relayStatus: "unavailable" };
   try {
-    const res = await fetchImpl("/api/health");
-    if (!res.ok) return { exa: false, typesafe: false };
-    return (await res.json()) as RelayHealth;
+    const res = await fetchImpl("/api/health", { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    if (!res.ok) return unavailable;
+    const body: unknown = await res.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) return unavailable;
+    const h = body as Record<string, unknown>;
+    if (typeof h.exa !== "boolean" || typeof h.typesafe !== "boolean") return unavailable;
+    return {
+      relayStatus: "reachable", exa: h.exa, typesafe: h.typesafe,
+      ...(h.exa && (h.exaMode === "api" || h.exaMode === "mcp-keyless") ? { exaMode: h.exaMode } : {}),
+      ...(h.typesafe && typeof h.model === "string" && h.model.length <= 128 ? { model: h.model } : {}),
+      ...(h.writer === true ? { writer: true } : {}),
+    };
   } catch {
-    return { exa: false, typesafe: false };
+    return unavailable;
   }
 }

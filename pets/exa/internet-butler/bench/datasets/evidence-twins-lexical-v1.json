@@ -1,0 +1,64 @@
+{
+  "schema": "butler.evidence-twins-lexical-diagnostic/v1",
+  "datasetSha256": "6e947c29e00ad207a1ad4229bc8b83eb324d7134a91ee96a49db00b79eb556b3",
+  "noFit": true,
+  "productionEligible": false,
+  "results": [
+    {
+      "split": "development",
+      "language": "en",
+      "positive": 12,
+      "hitAt1": 10,
+      "hitAt2": 11,
+      "mrr": 0.875,
+      "positiveNoRank": 1,
+      "negative": 12,
+      "negativeRanked": 11
+    },
+    {
+      "split": "development",
+      "language": "fi",
+      "positive": 12,
+      "hitAt1": 3,
+      "hitAt2": 3,
+      "mrr": 0.25,
+      "positiveNoRank": 8,
+      "negative": 12,
+      "negativeRanked": 3
+    },
+    {
+      "split": "development",
+      "pairs": 12,
+      "presentTop1Agreement": 5,
+      "missingTop1Agreement": 4
+    },
+    {
+      "split": "test",
+      "language": "en",
+      "positive": 12,
+      "hitAt1": 11,
+      "hitAt2": 12,
+      "mrr": 0.958333,
+      "positiveNoRank": 0,
+      "negative": 12,
+      "negativeRanked": 10
+    },
+    {
+      "split": "test",
+      "language": "fi",
+      "positive": 12,
+      "hitAt1": 2,
+      "hitAt2": 2,
+      "mrr": 0.166667,
+      "positiveNoRank": 9,
+      "negative": 12,
+      "negativeRanked": 1
+    },
+    {
+      "split": "test",
+      "pairs": 12,
+      "presentTop1Agreement": 2,
+      "missingTop1Agreement": 2
+    }
+  ]
+}

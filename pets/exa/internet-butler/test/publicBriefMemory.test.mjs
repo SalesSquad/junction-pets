@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtemp,rm,stat} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {createHash} from "node:crypto";
+import {spawnSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+import {DatabaseSync} from "node:sqlite";
+import {canonicalJson} from "../src/lib/council.ts";
+import {reviewPublicCaptures} from "../src/research/publicCaptureBrief.mjs";
+import {createPublicBriefMemory} from "../src/memory/publicBriefMemory.mjs";
+const digest=x=>createHash("sha256").update(canonicalJson(x)).digest("hex");
+const seal=body=>({...body,captureDigest:digest(body)});
+const captureInput={query:"ceramic catalog",limit:2,fetchCaptures:[],searchCaptures:[seal({schema:"butler.public-search-capture/v1",provider:"exa-keyless",scope:"public",query:"ceramic catalog",
+ sources:[{url:"https://example.org/catalog",title:"Catalog",highlights:["The fictional seller lists blue ceramic bowls."]}],authority:"discovery-only",trainingEligible:false,publicationEligible:false})]};
+const request=async()=>({captureInput,expectedBriefDigest:(await reviewPublicCaptures(captureInput)).briefDigest,note:"Synthetic review: investigate ceramic inventory",retention:"reviewed-public-metadata-and-owner-note"});
+test("existing private research DB persists only explicit notes and source pins, idempotent across restart",async t=>{
+ const dir=await mkdtemp(join(tmpdir(),"butler-note-"));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const path=join(dir,"research.sqlite"),input=await request();let mem=createPublicBriefMemory({path,clock:()=>1000});
+ const first=await mem.retain(input);assert.equal(first.outcome,"committed");assert.equal(first.record.retainedAt,1000);
+ assert.equal(first.record.providerExcerptFieldRetained,false);assert.equal(first.record.noteAuthority,"caller-asserted-reviewed-note");
+ assert.equal(first.record.sourceRefs[0].url,"https://example.org/catalog");
+ const {recordDigest,...body}=first.record;assert.equal(recordDigest,digest(body));
+ assert.ok(!JSON.stringify(first.record).includes("The fictional seller lists blue ceramic bowls."));
+ assert.equal((await stat(path)).mode&0o777,0o600);
+ mem.close();mem=createPublicBriefMemory({path,clock:()=>2000});
+ const duplicate=await mem.retain(input);assert.equal(duplicate.outcome,"duplicate");assert.deepEqual(duplicate.record,first.record);
+ const recalled=mem.recall({query:"ceramic",limit:5});assert.deepEqual(recalled.records,[first.record]);assert.equal(recalled.providerCalls,0);assert.equal(recalled.modelCalls,0);assert.equal(recalled.sourceCurrentStateVerified,false);
+ assert.equal(mem.recall({query:"unknownword",limit:5}).records.length,0);
+ await assert.rejects(mem.retain({...input,expectedBriefDigest:"0".repeat(64)}));
+ await assert.rejects(mem.retain({...input,retention:"automatic"}));
+ mem.close();
+ const db=new DatabaseSync(path);db.prepare("UPDATE research_public_briefs SET data=? WHERE id=?").run(JSON.stringify({...first.record,note:"changed"}),first.record.id);db.close();
+ mem=createPublicBriefMemory({path});assert.throws(()=>mem.recall({query:"ceramic",limit:5}));mem.close();
+});
+test("opt-in local stdio note write and recall, default tool not enabled",async t=>{
+ const dir=await mkdtemp(join(tmpdir(),"butler-note-mcp-"));t.after(()=>rm(dir,{recursive:true,force:true}));const path=join(dir,"research.sqlite"),input=await request();
+ const cli=fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url));
+ const req=(id,method,params)=>({jsonrpc:"2.0",id,method,params});
+ const messages=[req(1,"initialize",{protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"test",version:"1"}}),{jsonrpc:"2.0",method:"notifications/initialized"},
+ req(2,"tools/list",{}),req(3,"tools/call",{name:"butler_remember",arguments:input}),req(4,"tools/call",{name:"butler_recall",arguments:{query:"ceramic",limit:1}})];
+ const run=opts=>spawnSync(process.execPath,[cli,...opts],{input:messages.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",env:{PATH:process.env.PATH??""}});
+ const def=run([]);assert.equal(def.status,0,def.stderr);
+ let replies=def.stdout.trim().split("\n").map(JSON.parse);assert.ok(!replies[1].result.tools.some(x=>x.name==="butler_remember"));assert.equal(replies[2].error.code,-32602);
+ const live=run(["--research-db",path]);assert.equal(live.status,0,live.stderr);replies=live.stdout.trim().split("\n").map(JSON.parse);
+ assert.equal(replies[1].result.tools.find(x=>x.name==="butler_remember").annotations.readOnlyHint,false);
+ assert.equal(JSON.parse(replies[2].result.content[0].text).outcome,"committed");
+ assert.equal(JSON.parse(replies[3].result.content[0].text).records[0].note,input.note);
+});

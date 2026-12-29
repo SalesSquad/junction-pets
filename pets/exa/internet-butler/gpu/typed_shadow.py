@@ -73,11 +73,66 @@ def decode(q,raw,cal):
         diagnostic["score"]=sum(i*p for i,p in enumerate(ps[:-1]))/(1-unk) if unk<1 else None
         diagnostic["scoreConditionalOnAnswerable"]=True
     return diagnostic
+class _NativeComparison:
+    """Owner-local AXIOM text+numeric shadow. Original diagnostics remain authoritative.
+
+    Host-only configuration, no caller-supplied path or command. Copy the exact
+    binary into a private directory; never persist request data or emit errors
+    containing source material. Native output cannot authorize answers.
+    """
+    MODEL_SHA="2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f"
+    MAX_BYTES=16*1024*1024
+    def __init__(self,path,pin,model_sha,p):
+        from pathlib import Path
+        import struct
+        import numpy as np
+        if model_sha!=self.MODEL_SHA or not re.fullmatch(r"[0-9a-f]{64}",pin):raise ValueError("unqualified native comparison")
+        with Path(path).open("rb") as stream:binary=stream.read(self.MAX_BYTES+1)
+        if not binary or len(binary)>self.MAX_BYTES or hashlib.sha256(binary).hexdigest()!=pin:raise ValueError("native binary identity")
+        self.binary=binary;self.binary_sha256=pin
+        raw=lambda x:np.asarray(x,dtype=">f4").tobytes()
+        self.embedding=b"AXBUTL01"+raw(p["E"])
+        n,h=p["W"].shape
+        self.head=b"AXDENSE1"+bytes([4,1])+struct.pack(">3I",n,h,1)+raw(p["W"])+raw(p["b"])+raw(p["v"])+raw([0.])
+    def compare(self,source,qs,scores,calibration):
+        from pathlib import Path
+        import struct,subprocess,tempfile
+        def u(n):return struct.pack(">I",n)
+        def enc(s):
+            b=s.encode("utf-8");return u(len(b))+b
+        wire=b"AXBTXT01"+u(len(qs))+b"".join(enc(source)+enc(q["question"])+u(len(q["options"]))+b"".join(enc(o) for o in q["options"]) for q in qs)
+        count=sum(len(q["options"]) for q in qs)
+        if len(wire)>self.MAX_BYTES:raise ValueError("native comparison budget")
+        with tempfile.TemporaryDirectory(prefix="butler-axiom-shadow-") as name:
+            root=Path(name);exe,emb,head,inp,out=[root/x for x in ("runner","embedding","head","input","output")]
+            exe.write_bytes(self.binary);exe.chmod(0o700);emb.write_bytes(self.embedding);head.write_bytes(self.head);inp.write_bytes(wire)
+            subprocess.run([str(exe),"--text",str(emb),str(head),str(inp),str(out)],cwd=root,env={"LANG":"C"},check=True,timeout=10,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            with out.open("rb") as stream:raw=stream.read(count*4+1)
+        if len(raw)!=count*4:raise ValueError("native score shape")
+        values=struct.unpack(">"+"f"*count,raw);offset=0;worst=0.;matches=0
+        for q,original in zip(qs,scores):
+            n=len(original);z=values[offset:offset+n];offset+=n
+            if not all(math.isfinite(x) for x in z):raise ValueError("native nonfinite")
+            worst=max(worst,max(abs(float(x)-y) for x,y in zip(original,z)))
+            old=decode(q,list(original),calibration.get(q["kind"],{}));new=decode(q,list(z),calibration.get(q["kind"],{}))
+            # Exact decision/abstention boundaries, not approximate confidence admission.
+            if old["wouldAbstain"]==new["wouldAbstain"] and old["abstentionReason"]==new["abstentionReason"] and max(range(n),key=lambda i:original[i])==max(range(n),key=lambda i:z[i]):matches+=1
+        return {"status":"compared" if matches==len(qs) and worst<=1e-4 else "held", "groups":len(qs),"matchingDecisions":matches,"maxScoreDelta":worst,"binarySha256":self.binary_sha256,"served":"original"}
+
 class EncoderBackend:
-    def __init__(self,path,sha256):
+    def __init__(self,path,sha256,*,native_binary=None,native_sha256=None):
         from typed_encoder import load_model
         self.p,self.meta=load_model(path,expected_sha256=sha256)
         self.id="own-shared-chunk-attention/v2";self.sha256=sha256;self.calibration=self.meta["calibration"]
+        self.native=None
+        # Optional owner-only configuration is evaluated at backend construction.
+        # Default requests keep the original score path and response exactly.
+        import os
+        native_binary=native_binary if native_binary is not None else os.environ.get("BUTLER_AXIOM_NATIVE_BINARY")
+        native_sha256=native_sha256 if native_sha256 is not None else os.environ.get("BUTLER_AXIOM_NATIVE_BINARY_SHA256")
+        if native_binary is not None or native_sha256 is not None:
+            if not native_binary or not native_sha256:raise ValueError("complete native identity required")
+            self.native=_NativeComparison(native_binary,native_sha256,sha256,self.p)
     def score_batch(self,source,qs):
         from typed_encoder import prepare_source, VEC, lexical, WIDTH
         import numpy as np
@@ -92,7 +147,11 @@ class EncoderBackend:
         n=0;out=[]
         for q in qs:
             k=len(q["options"]);out.append(z[n:n+k]);n+=k
-        return out,{"sourceEncodes":1,"optionScores":len(options)}
+        counts={"sourceEncodes":1,"optionScores":len(options)}
+        if self.native is not None:
+            try:counts["axiomShadow"]=self.native.compare(source,qs,out,self.calibration)
+            except Exception:counts["axiomShadow"]={"status":"refused","served":"original","binarySha256":self.native.binary_sha256}
+        return out,counts
 def analyze(req,backends):
     source,qs=validate_request(req);t=time.perf_counter();reports=[]
     for backend in backends:

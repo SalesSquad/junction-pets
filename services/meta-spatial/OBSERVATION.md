@@ -138,3 +138,84 @@ with CSRF. The last runs one existing browser journey including the new
 observation round, when an approved Playwright/Chromium executor is available.
 Do not reinterpret a browser startup failure as product behavior or bypass OS
 restrictions. No new workflow, CI matrix or scheduler is installed here.
+
+## Resume SAM/DINO gate
+
+`resume-sam-dino.mjs` adds the missing DINO similarity gate on the existing observation contract: SAM track crop plus a prior reference crop go to an injected comparator (server-side DINOv3 weights, receipted 2026-12-13; synthetic evidence must use the labelled mock fixture). High similarity only proposes the question "Is this the same object as earlier?" for explicit user confirmation; low similarity abstains. Binding, 30-second freshness and revoke are checked before and after comparison. It never auto-confirms identity, mints `subjectId`, or authorises task completion. UI wiring waits for indoor-image qualification of the sat493m weights.
+
+```sh
+node --test services/meta-spatial/resume-sam-dino.test.mjs
+```
+
+## Lens L0 — real server inference (SAM3 + DINOv3)
+
+`server-inference/` wires the SAM3 + DINOv3 weights held on CI03 into
+meta-spatial through the transformers route proven on 2026-12-13: one
+call takes an image and text prompts and returns validated SAM3 tracks
+and a DINOv3 embedding/similarity from the real checkpoints (SHA-pinned
+inside the worker). This is SAM 3, not the SAM 3.1 multiplex checkpoint
+pinned above — that checkpoint is not held, so L0 results carry their
+true model identity and are not fed into the SAM 3.1 bundle contract.
+Propose-only semantics are unchanged. See
+`server-inference/README.md`.
+
+## Separate owner-local MLX SAM 3.1 candidate
+
+The converted MLX candidate has its own exact model/source/checkpoint/version
+identity. It is not the official upstream worker and never crosses the public
+`meta.sam31.observation` JSON contract. The optional trusted host entrypoint
+`runLocalMlxSam31TaskObservation` in
+`services/nemotron-vl/task-observation.mjs` admits a bounded synthetic-scene
+benchmark directory with `receipt.json`, `frame-prefix.json`, and the declared
+PNG frames/masks. The receipt kind is `meta.sam31.mlx-benchmark`. It rechecks
+source and model pins, causal prefix, supplied file bytes, mask dimensions and
+binary pixel counts, exact bounding boxes, true crop digests, and qualification
+metrics. Prompt-union and session-local video track IDs are only hypotheses;
+empty masks make no track and oracle IoU is not confidence.
+
+It requires an independent trusted host `authorize(query)` lookup for the
+exact preserved receipt/prefix/frame digests and current capture/task scope,
+before and after interpretation. This callback must verify original producer
+execution for MODEL and never echo caller claims. Historical benchmark frames
+cannot be relabelled fresh. No public endpoint, remote binding, hosted fallback,
+permission grant, model download, camera capture or child/private data is added.
+The host supplies an explicitly admitted loopback transport; the original
+advisory interpreter, anti-replay gate, unchanged task controls and no-identity
+rule are reused. The returned receipt identifies the MLX candidate separately.
+
+```sh
+node --test services/meta-spatial/mlx-observation-receiver.test.mjs \
+  services/nemotron-vl/task-observation.test.mjs
+```
+
+This qualification reads real synthetic fixture PNG bytes and calls the existing
+advisory planner through an injected loopback HTTP transport; it is not native
+MLX or actual downstream model inference. Native benchmarking and actual current
+capture admission are separate requirements; there is no production activation.
+
+## Narrow synthetic lexical residual
+
+The developer-only `syntheticObservationTransport` no longer substitutes the
+first track when a task label is unknown. Its small source-owned map recognizes
+only singular English/Finnish/Swedish forms of the existing packing fixture's
+camera, microphone and charger; other labels match a complete observed word
+sequence. Unknown context, multiple candidates, duplicate tracks, ambiguity,
+negation and incompatible crop focus abstain. Lexical class never verifies the
+physical object or ownership. This is not a generic translator, SAM prompt
+rewriter or production VLM behavior change. Provider modes are unchanged.
+
+`observation-lexical-fixture.json` freezes 12 development and 48 source-authored
+natural-language holdout rows with separate template families before candidate
+implementation. The old direct transport was measured through the actual
+advisory receiver; a conservative literal token comparator shares the new
+context/ambiguity fences, isolating the incremental value of known singular
+forms. Tests exercise both routes through the existing local-profile interpreter
+with synthetic transport and actual crop bytes, plus foreign/revoked capture.
+These are synthetic packing class suggestions, not SAM segmentation quality,
+physical identity or actual provider calls.
+
+```sh
+node --test services/meta-spatial/observation-lexical.test.mjs \
+ services/nemotron-vl/task-observation.test.mjs \
+ services/meta-spatial/mlx-observation-receiver.test.mjs
+```

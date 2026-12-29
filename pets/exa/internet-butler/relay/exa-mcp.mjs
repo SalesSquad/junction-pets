@@ -55,6 +55,9 @@ export async function exaMcpSearch({ query, objective, numResults }) {
       if (attempt === 1) throw httpError(502, `Exa MCP error: ${json.error.message}`);
       continue;
     }
+    if (json.result?.isError === true || !Array.isArray(json.result?.content)) {
+      throw httpError(502, "Exa MCP tool returned no successful result");
+    }
     const text = (json.result?.content ?? []).map((c) => c.text ?? "").join("\n");
     return parseMcpResults(text);
   }
@@ -73,6 +76,9 @@ export async function exaMcpFetch({ urls, maxCharacters = 400_000 }) {
       session = null;
       if (attempt === 1) throw httpError(502, `Exa MCP error: ${json.error.message}`);
       continue;
+    }
+    if (json.result?.isError === true || !Array.isArray(json.result?.content)) {
+      throw httpError(502, "Exa MCP tool returned no successful result");
     }
     return (json.result?.content ?? []).map((c) => c.text ?? "").join("\n");
   }

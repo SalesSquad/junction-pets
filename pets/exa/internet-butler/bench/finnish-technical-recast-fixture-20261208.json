@@ -1,0 +1,134 @@
+{
+  "schema": "butler.finnish-technical-recast-evaluation/v1",
+  "candidateFrozenAt": "aaf1f5192aca33281ef9aa538d58c9325c770509",
+  "baselineRevision": "02362a0fbe8088c693b63caa6c48425b4523f261",
+  "sourcePolicy": "Five independent official Python documentation pages not used in exposed Notes36, creative22 or public Cargo/LibreOffice/OpenSearch benchmark. Direct bounded public source only; no vendor search, model, crawler, training or default activation.",
+  "sources": [
+    {
+      "id": "pathlib",
+      "family": "filesystem-paths",
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "anchor": "PurePath.suffix"
+    },
+    {
+      "id": "csv",
+      "family": "tabular-data",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "anchor": "delimiter"
+    },
+    {
+      "id": "decimal",
+      "family": "decimal-arithmetic",
+      "url": "https://docs.python.org/3/library/decimal.html",
+      "anchor": "rounding"
+    },
+    {
+      "id": "statistics",
+      "family": "descriptive-statistics",
+      "url": "https://docs.python.org/3/library/statistics.html",
+      "anchor": "median"
+    },
+    {
+      "id": "datetime",
+      "family": "date-time",
+      "url": "https://docs.python.org/3/library/datetime.html",
+      "anchor": "timezone"
+    }
+  ],
+  "cases": [
+    {
+      "id": "path-fi1",
+      "locale": "fi",
+      "query": "Miten tiedoston polku ja pääte käsitellään?",
+      "source": "pathlib"
+    },
+    {
+      "id": "path-fi2",
+      "locale": "fi",
+      "query": "Hakemistossa tiedosto ja polku",
+      "source": "pathlib"
+    },
+    {
+      "id": "csv-fi1",
+      "locale": "fi",
+      "query": "Rivin erotin ja merkkijono",
+      "source": "csv"
+    },
+    {
+      "id": "csv-fi2",
+      "locale": "fi",
+      "query": "Taulukon sarake ja otsikko",
+      "source": "csv"
+    },
+    {
+      "id": "decimal-fi1",
+      "locale": "fi",
+      "query": "Desimaalien tarkkuus ja pyöristys",
+      "source": "decimal"
+    },
+    {
+      "id": "decimal-fi2",
+      "locale": "fi",
+      "query": "Desimaali ja pyöristys",
+      "source": "decimal"
+    },
+    {
+      "id": "stats-fi1",
+      "locale": "fi",
+      "query": "Keskiarvo ja mediaani",
+      "source": "statistics"
+    },
+    {
+      "id": "stats-fi2",
+      "locale": "fi",
+      "query": "Varianssi ja hajonta",
+      "source": "statistics"
+    },
+    {
+      "id": "time-fi1",
+      "locale": "fi",
+      "query": "Aikaleima päivämäärä ja aikavyöhyke",
+      "source": "datetime"
+    },
+    {
+      "id": "time-fi2",
+      "locale": "fi",
+      "query": "Päivämäärän aikavyöhyke ja muoto",
+      "source": "datetime"
+    },
+    {
+      "id": "path-en",
+      "locale": "en",
+      "query": "Python pathlib PurePath.suffix",
+      "source": "pathlib"
+    },
+    {
+      "id": "csv-en",
+      "locale": "en",
+      "query": "Python csv delimiter and reader",
+      "source": "csv"
+    },
+    {
+      "id": "unknown-files",
+      "locale": "fi",
+      "query": "Kuinka monta tiedostoa ja hakemistoa meillä nyt on?",
+      "source": null,
+      "unknownReason": "No caller filesystem observation."
+    },
+    {
+      "id": "unknown-data",
+      "locale": "fi",
+      "query": "Mikä on meidän aineiston keskiarvo ja mediaani?",
+      "source": null,
+      "unknownReason": "No caller dataset observation."
+    },
+    {
+      "id": "unknown-context",
+      "locale": "fi",
+      "query": "Mikä tarkkuus ja pyöristys on meidän laskennassa nyt?",
+      "source": null,
+      "unknownReason": "No caller runtime observation."
+    }
+  ],
+  "labelPolicy": "Predeclared primary source for source navigation only; not accepted semantic answer. All runtime unknown decisions remain unchanged from incumbent. Small authored module-coverage fixture, no training admission."
+}

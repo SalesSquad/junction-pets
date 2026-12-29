@@ -1,6 +1,8 @@
 """Authenticated FastAPI adapter with mandatory host-atomic replay reservation."""
 from __future__ import annotations
 
+from json import dumps
+from threading import Thread
 from typing import Literal, Protocol
 from uuid import UUID
 
@@ -11,7 +13,27 @@ from pydantic import BaseModel, ConfigDict
 
 from .bridge import handoffs_from_v1
 from .core import Caller, InvalidRun, PolicyDenied, new_run_state
+from .hub_client import notify_hub, route_nemotron
 from .replay import ReplayConflict, ReplayStore, deterministic_run_id, envelope_sha256, valid_reservation
+
+
+def _hub_after_transition(kind: str, payload: dict) -> None:
+    """Fail-open post-transition notify. Never raises and never changes Council results."""
+    try:
+        notify_hub(
+            dumps({"kind": kind, **payload}, separators=(",", ":")),
+            {"kind": "event", "correlation_id": str(payload.get("id") or payload.get("run_id") or "")[:80]},
+        )
+    except Exception:
+        return
+    try:
+        # Advisory only: ignored by the HTTP response and never used as a grant.
+        Thread(
+            target=lambda: route_nemotron({"prompt": f"council {kind} {payload.get('status', '')}"[:500]}),
+            daemon=True,
+        ).start()
+    except Exception:
+        return
 
 
 class Authenticator(Protocol):
@@ -136,6 +158,7 @@ def create_app(graph, authenticator: Authenticator, replay_store: ReplayStore | 
             raise HTTPException(403, "Chibi host execution denied") from None
         except Exception:
             raise HTTPException(503, "Chibi Council execution unavailable") from None
+        _hub_after_transition("council.run", {"id": result["id"], "status": result.get("status")})
         return result
 
     @app.get("/runs/{run_id}")
@@ -158,6 +181,8 @@ def create_app(graph, authenticator: Authenticator, replay_store: ReplayStore | 
             raise HTTPException(403, "Review rejected") from None
         except Exception:
             raise HTTPException(503, "Chibi Council review unavailable") from None
-        return {"id": str(run_id), **_project(graph.get_state(_thread(run_id)))}
+        reviewed = {"id": str(run_id), **_project(graph.get_state(_thread(run_id)))}
+        _hub_after_transition("council.review", {"id": reviewed["id"], "status": reviewed.get("status")})
+        return reviewed
 
     return app

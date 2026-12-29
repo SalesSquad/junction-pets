@@ -56,3 +56,25 @@ counts: no host was invoked or measured in this experiment.
 This code intentionally does not wire into the public Meta agent kernel or
 private Chibi runtime. Current source ownership is `services/meta-spatial/ml/**`;
 cross-service bindings belong to the shared integrator.
+
+## Synthetic temporal mask-association experiment
+
+`temporal_association.py` reuses the existing deterministic logistic optimizer
+on separately generated geometric mask sequences, including absence, lookalikes,
+occlusion and shifted/reversal motion. It uses exact mask IoU, translated-mask
+IoU, motion residual, area and synthetic appearance, then calibrates a threshold
+and an ambiguity margin on distinct temporal families. Three deterministic
+baselines receive the same input features and calibration search. The strongest
+calibration baseline and learned model are frozen before shifted holdout; a lost
+comparison retains the incumbent. No physical object identity, capture data,
+actual SAM/MLX training or downstream model invocation is inferred.
+
+```sh
+python3 -m unittest -v test_candidate_model.py test_temporal_association.py
+python3 temporal_association.py --output /tmp/temporal-association-report.json
+```
+
+The report records separate family IDs/seeds and digests, before/after weights,
+calibrated abstention, wrong/absent links and heldout results. All outputs stay
+advisory and offline, regardless of synthetic improvement. A real receiving
+route and independent native model/product qualification remain separate.
