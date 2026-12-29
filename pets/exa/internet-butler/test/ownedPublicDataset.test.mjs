@@ -8,6 +8,7 @@ import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256Hex} from "../src/lib/council.ts";
 import {makeOwnedPublicCorpus,createOwnedPublicSearch} from "../src/research/ownedPublicCorpus.mjs";
+import {projectPublicFieldDataset} from "../src/research/publicFieldProposals.mjs";
 const hash=x=>createHash("sha256").update(x).digest("hex");
 const source=async(url,title,excerpt)=>{
  const body={schema:"butler.public-source-excerpt/v1",scope:"public",url,title,excerpt,publishedDate:"2026-12-29"};
@@ -102,5 +103,75 @@ test("real owned stdio MCP offers dataset only with pinned corpus and rejects in
   const normal=run([],base);assert.equal(normal.status,0,normal.stderr);
   assert.ok(!JSON.parse(normal.stdout.trim().split("\n").at(-1)).result.tools.some(x=>x.name==="butler_owned_public_dataset"));
   assert.notEqual(run(["--owned-corpus",path,"--owned-corpus-sha256","0".repeat(64)],base).status,0);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+
+// 80 identical 20-token chunks identify one selected excerpt but 80 distinct
+// original-offset witnesses. Large row/cell combinations must not expand the
+// complete oversized bundle before refusing. No live sources are used.
+async function repeatedWitnessFixture(){
+ const phrase=["rust",...Array.from({length:19},(_,i)=>"word"+i)].join(" ");
+ const body={schema:"butler.public-source-excerpt/v1",scope:"public",url:"https://example.org/repeated",
+  title:"Repeated rust",excerpt:Array(80).fill(phrase).join(" "),publishedDate:null};
+ const src={...body,captureDigest:await sha256Hex(canonicalJson(body))},corpus=await makeOwnedPublicCorpus([src]),
+  service=await createOwnedPublicSearch(corpus),query={scope:"public",query:"rust",limit:1},
+  research=await service.researchBrief(query);
+ const row=research.brief.rows[0];assert.equal(row.pins.length,80);
+ const sel={url:row.url,excerptSha256:row.excerptSha256,start:0,end:4};
+ const columns=Array.from({length:10},(_,i)=>({key:"col"+i,type:"text"}));
+ const plan=(nr,max,repeats=1)=>({columns,rows:Array.from({length:nr},(_,i)=>({key:"row"+i,cells:columns.map((c,j)=>({column:c.key,selections:i*10+j<max?Array(repeats).fill(sel):[]}))}))});
+ const sourceBinding={corpusDigest:corpus.corpusDigest,briefDigest:research.brief.briefDigest,
+  searchCaptureDigest:research.searchCapture.captureDigest,fetchCaptureDigest:research.fetchCapture.captureDigest};
+ const captureInput={query:query.query,searchCaptures:[],fetchCaptures:[],publicSources:research.fetchCapture.publicSources,limit:query.limit};
+ const args=p=>({...query,expectedCorpusDigest:corpus.corpusDigest,expectedBriefDigest:research.brief.briefDigest,plan:p});
+ return {service,corpus,plan,args,sourceBinding,captureInput};
+}
+test("near-limit canonical dataset bundle remains exact; repeated selections do not consume additional witness budget",async()=>{
+ const {service,plan,args}=await repeatedWitnessFixture();
+ const near=await service.publicDataset(args(plan(2,19)));
+ assert.equal(Buffer.byteLength(canonicalJson(near)),1995366);
+ assert.equal(near.bundleDigest,"30040729c50ff8fb372428b1cf1f19c71802620327974950a5e403fb45c9c935");
+ assert.equal(near.datasetDigest,"7acb43a6cd4d699fdb12c966aea1791837ca4ff0fc1edc0ef6be6bea312039f0");
+ assert.deepEqual(await service.publicDataset(args(plan(2,19,8))),near);
+ // This one exceeds the final escaped size despite its witness lower bound
+ // fitting, so the existing complete-bundle check remains necessary.
+ await assert.rejects(service.publicDataset(args(plan(2,20))),/exceeds export budget/);
+});
+test("bundle witness lower bound refuses the actual oversized expansion while standalone semantics stay unchanged",async()=>{
+ const {service,plan,args,sourceBinding,captureInput}=await repeatedWitnessFixture(),p=plan(12,120);
+ const input={captureInput,plan:p,sourceBinding};
+ // The existing standalone dataset contract is not the transport envelope.
+ const original=await projectPublicFieldDataset(input);
+ let witnesses=0,witnessBytes=0;
+ for(const row of original.rows)for(const cell of row.cells)for(const choice of cell.choices)for(const w of choice.evidence){
+  witnesses++;witnessBytes+=Buffer.byteLength(canonicalJson(w),"utf8");
+ }
+ assert.equal(witnesses,9600);assert.equal(witnessBytes,4527360);
+ // Every emitted witness appears in JSON AND evidence CSV, so this is a
+ // necessary lower bound derived from the existing 2 MiB escaped bundle cap.
+ await assert.rejects(projectPublicFieldDataset(input,{witnessByteLimit:1024*1024}),/exceeds export budget/);
+ await assert.rejects(service.publicDataset(args(p)),/exceeds export budget/);
+});
+
+test("actual owned MCP oversize refusal leaves the same pinned receiver usable",async()=>{
+ const {corpus,plan,args}=await repeatedWitnessFixture(),dir=mkdtempSync(join(tmpdir(),"owned-dataset-budget-mcp-"));
+ try{
+  const path=join(dir,"corpus.json"),bytes=JSON.stringify(corpus);writeFileSync(path,bytes);
+  const script=fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url));
+  const rpc=(id,method,params)=>({jsonrpc:"2.0",id,method,params});
+  const call=(id,a)=>rpc(id,"tools/call",{name:"butler_owned_public_dataset",arguments:a});
+  const frames=[rpc(1,"initialize",{protocolVersion:"2025-03-26"}),{jsonrpc:"2.0",method:"notifications/initialized"},
+   call(2,args(plan(12,120))),call(3,args(plan(1,1)))];
+  const run=spawnSync(process.execPath,[script,"--owned-corpus",path,"--owned-corpus-sha256",hash(bytes)],{
+   input:frames.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",timeout:10000,
+   maxBuffer:4*1024*1024,env:{...process.env,EXA_API_KEY:"must-not-use",EXA_MCP_URL:"https://invalid.invalid"}});
+  assert.equal(run.status,0,run.stderr);
+  const replies=Object.fromEntries(run.stdout.trim().split("\n").map(x=>JSON.parse(x)).map(x=>[x.id,x]));
+  assert.equal(replies[2].result.isError,true);
+  assert.equal(replies[3].result.isError,false);
+  const b=JSON.parse(replies[3].result.content[0].text);
+  assert.equal(b.networkCalls,0);assert.equal(b.providerCalls,0);
+  assert.deepEqual(datasetOf(b).counts,{captured:1,unknown:9,conflict:0});
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
