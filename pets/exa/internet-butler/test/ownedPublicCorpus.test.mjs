@@ -139,3 +139,36 @@ test("real stdio MCP reuses owned search/fetch names without Exa fallback",async
   assert.notEqual(mixed.status,0);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test("real stdio MCP composed journey preserves the four-call typed field result with two calls",async()=>{
+ const dir=mkdtempSync(join(tmpdir(),"owned-mcp-matched-"));
+ try{
+  const path=join(dir,"corpus.json"),corpus=await makeOwnedPublicCorpus(await fixture()),bytes=JSON.stringify(corpus);writeFileSync(path,bytes);
+  const script=fileURLToPath(new URL("../scripts/butler-mcp.mjs",import.meta.url));
+  const args=[script,"--owned-corpus",path,"--owned-corpus-sha256",hash(bytes)];
+  const query={scope:"public",query:"Rust vector",limit:3};
+  const owned=await createOwnedPublicSearch(corpus),reference=await owned.researchBrief(query);
+  const captureInput={query:query.query,limit:query.limit,searchCaptures:[],fetchCaptures:[],publicSources:reference.fetchCapture.publicSources};
+  const row=reference.brief.rows[0],literal="Rust vector",start=row.exactProviderExcerpt.indexOf(literal);assert.ok(start>=0);
+  const fieldInput={captureInput,fields:[{key:"literal",type:"text",selections:[{url:row.url,excerptSha256:row.excerptSha256,start,end:start+literal.length}]},{key:"unsupported",type:"text",selections:[]}]};
+  const invoke=calls=>{
+   const frames=[{jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2025-03-26"}},{jsonrpc:"2.0",method:"notifications/initialized"},...calls.map(([name,params],i)=>({jsonrpc:"2.0",id:i+2,method:"tools/call",params:{name,arguments:params}}))];
+   const run=spawnSync(process.execPath,args,{input:frames.map(x=>JSON.stringify(x)).join("\n")+"\n",encoding:"utf8",timeout:10000,env:{...process.env,EXA_MCP_URL:"https://invalid.invalid",EXA_API_KEY:"must-not-use"}});
+   assert.equal(run.status,0,run.stderr);
+   const responses=run.stdout.trim().split("\n").map(x=>JSON.parse(x)).filter(x=>x.id>=2);
+   assert.equal(responses.length,calls.length);
+   return responses.map((x,i)=>{assert.equal(x.id,i+2);assert.equal(x.result.isError,false);return JSON.parse(x.result.content[0].text);});
+  };
+  const full=invoke([["butler_search",query],["butler_fetch_sources",{scope:"public",urls:reference.searchCapture.sources.map(x=>x.url)}],["butler_public_brief",captureInput],["butler_public_fields",fieldInput]]);
+  const composed=invoke([["butler_owned_research_brief",query],["butler_public_fields",fieldInput]]);
+  assert.equal(full.length,4);assert.equal(composed.length,2);
+  assert.deepEqual(composed[0].searchCapture,full[0]);
+  assert.deepEqual(composed[0].fetchCapture,full[1]);
+  assert.deepEqual(composed[0].brief,full[2]);
+  assert.deepEqual(composed[1],full[3]);
+  assert.deepEqual(composed[1].counts,{captured:1,unknown:1,conflict:0});
+  assert.equal(composed[1].fields.find(x=>x.key==="literal").choices[0].value,literal);
+  for(const name of ["networkCalls","providerCalls","modelCalls"])assert.equal(composed[0][name],0,name);
+  assert.equal(composed[1].providerCalls,0);assert.equal(composed[1].modelCalls,0);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
