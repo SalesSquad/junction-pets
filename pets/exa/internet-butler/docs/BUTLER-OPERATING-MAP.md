@@ -32,3 +32,5 @@ rehearsal is documented separately; use an admitted test tenant, authorized
 editor and independent observer for hosted qualification. Use original Notes
 intake with the exact Work and reader for Knowledge OS, and verify HQ's
 existing producer by readback before claiming visibility to other agents.
+
+See the [Bolt E4B isolated route smoke](BOLT-SHADOW.md) for the model evaluation boundary.
