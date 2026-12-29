@@ -46,6 +46,32 @@ tools and exact source pins remain unchanged. No network, provider, model,
 external action, semantic support, publisher authentication, training or
 publication authority follows.
 
+For an explicit multiple-record export, the same pinned MCP also offers
+`butler_owned_public_dataset`. Pass the same public query and limit (1–3),
+the independently retained `expectedCorpusDigest` and
+`expectedBriefDigest` from the exact selected research brief, and a plan:
+`columns:[{key,type}]` (text, integer or boolean; at most 10),
+`rows:[{key,cells:[{column,selections:[{url,excerptSha256,start,end}]}]}]`
+(at most 12 caller-labeled rows and eight selections per cell). Selections
+are literal UTF-16 ranges against the reviewed exact excerpt. Omitted
+cells and empty selection arrays are unknown; multiple distinct selected
+typed values remain conflict choices. Row labels do not establish entities.
+The tool replays the same pinned search/fetch/brief, refuses mismatched pins,
+unselected URLs, invalid literals and no-match input instead of inventing
+records, and delegates all typed choices/witnesses to the incumbent
+`butler_public_fields` reviewer.
+
+The `butler.public-field-dataset-bundle/v1` returns canonical
+`dataset.json` and formula-inert `evidence.csv` with exact file lengths,
+SHA-256 digests and complete citation witnesses (including source and literal
+digests and offsets). Both are in-memory read-only results; export of
+additional unselected corpus text is not part of this tool. JSON remains
+authoritative because spreadsheet formula protection can prefix displayed
+text cells. The complete escaped bundle is limited to 2 MiB. No entity
+inference, external acquisition, persistence, real-world completeness,
+publisher authenticity, semantic support, model/provider use, training or
+publication follows.
+
 The radar only ranks new/changed retained excerpt captures, using the existing
 BM25. It reports at most five matches per rule, total candidate count and
 selection truncation. Rules are explicit, bounded and do not generate queries.

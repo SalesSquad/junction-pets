@@ -79,3 +79,55 @@ export async function reviewPublicFieldProposals(input){
   trainingEligible:false,publicationEligible:false,externalActionExecuted:false,providerCalls:0,modelCalls:0,counts,fields};
  return {...body,proposalDigest:await sha256Hex(canonicalJson(body))};
 }
+
+
+/** Explicit caller-labeled rows over already selected public excerpts.
+ * Cell typing and exact source witnesses remain the single-row review's job.
+ * The owned receiver independently binds the corpus/search/fetch pins.
+ */
+export async function projectPublicFieldDataset(input){
+ need(exact(input,"captureInput,plan,sourceBinding")&&
+  exact(input.captureInput,"query,searchCaptures,fetchCaptures,publicSources,limit")&&
+  Array.isArray(input.captureInput.searchCaptures)&&input.captureInput.searchCaptures.length===0&&
+  Array.isArray(input.captureInput.fetchCaptures)&&input.captureInput.fetchCaptures.length===0&&
+  Array.isArray(input.captureInput.publicSources)&&input.captureInput.publicSources.length>=1&&input.captureInput.publicSources.length<=3&&
+  Number.isInteger(input.captureInput.limit)&&input.captureInput.limit>=1&&input.captureInput.limit<=3&&
+  exact(input.sourceBinding,"corpusDigest,briefDigest,searchCaptureDigest,fetchCaptureDigest")&&Object.values(input.sourceBinding).every(hash));
+ const {plan,sourceBinding,captureInput}=input;
+ need(exact(plan,"columns,rows")&&Array.isArray(plan.columns)&&plan.columns.length>=1&&plan.columns.length<=10&&
+  Array.isArray(plan.rows)&&plan.rows.length>=1&&plan.rows.length<=12);
+ const columns=new Map(),rowKeys=new Set();
+ for(const c of plan.columns){
+  need(exact(c,"key,type")&&typeof c.key==="string"&&/^[a-z][a-z0-9_]{0,63}$/.test(c.key)&&types.has(c.type)&&!columns.has(c.key));
+  columns.set(c.key,c.type);
+ }
+ // Validate every row and cell before reviewing any selected literal.
+ const prepared=[];
+ for(const row of plan.rows){
+  need(exact(row,"key,cells")&&typeof row.key==="string"&&row.key.isWellFormed()&&row.key.trim()&&row.key.length<=120&&!/[\u0000-\u001f\u007f]/u.test(row.key)&&
+   !rowKeys.has(row.key)&&Array.isArray(row.cells)&&row.cells.length<=columns.size);
+  rowKeys.add(row.key);
+  const cells=new Map();
+  for(const cell of row.cells){
+   need(exact(cell,"column,selections")&&columns.has(cell.column)&&!cells.has(cell.column)&&
+    Array.isArray(cell.selections)&&cell.selections.length<=8);
+   cells.set(cell.column,cell.selections);
+  }
+  prepared.push({key:row.key,fields:[...columns].map(([key,type])=>({key,type,selections:cells.get(key)??[]}))});
+ }
+ const rows=[],counts={captured:0,unknown:0,conflict:0};
+ for(const row of prepared.sort((a,b)=>cmp(a.key,b.key))){
+  const result=await reviewPublicFieldProposals({captureInput,fields:row.fields});
+  need(result.providerIndependent===true&&result.briefDigest===sourceBinding.briefDigest);
+  for(const status of Object.keys(counts))counts[status]+=result.counts[status];
+  rows.push({key:row.key,cells:result.fields.map(({key,...cell})=>({column:key,...cell}))});
+ }
+ const body={schema:"butler.public-field-dataset/v1",scope:"explicit_selected_public_literals_only",authority:"discovery-only",providerIndependent:true,
+  sourceBinding:{...sourceBinding},query:captureInput.query,
+  columns:[...columns].sort(([a],[b])=>cmp(a,b)).map(([key,type])=>({key,type})),rows,counts,
+  sourceCaptureDigests:captureInput.publicSources.map(x=>x.captureDigest).sort(cmp),
+  captureIntegrityChecked:true,publisherBytesAuthenticated:false,semanticSupportEstablished:false,entityMatchEstablished:false,
+  rowIdentityEstablished:false,realWorldCompletenessEstablished:false,humanReviewRequired:true,trainingEligible:false,
+  publicationEligible:false,externalActionExecuted:false,networkCalls:0,providerCalls:0,modelCalls:0};
+ return {...body,datasetDigest:await sha256Hex(canonicalJson(body))};
+}
