@@ -89,8 +89,8 @@ Reuse the existing [Chibi evidence gate](https://github.com/SalesSquad/chibi/pul
 [paired workflow receipts](https://github.com/SalesSquad/chibi/pull/312) and
 [Prometheus comparison contract](https://github.com/SalesSquad/chibi/blob/6d748634e9dd97f44d6b54820fe12e1ff4daf419/research/prometheus-ii/continuation/cost-sensitive-workflows/CONTRACT.md).
 The earlier TinyFish/Exa four-case cohort and this pilot's two real repos are
-development examples only. This file is a protocol, not committed test cases,
-blind labels or an executed benchmark.
+development examples only. This defines the protocol and its executable synthetic fixture generator. No
+blind labels, fresh evaluator seed, product arms or competitor results are committed.
 
 | 20 cases each | Expected evaluation focus |
 | --- | --- |
@@ -126,9 +126,43 @@ abstentions, p50/p95 including timeouts and all-in cost per verified success
 (including failures and index cost). Unknown charges cannot be zeroed.
 
 Proposed launch gate: at least 108/120 verified, 16/20 per stratum, 54/60
-actionable correctness, zero critical false completion, unauthorized effect
+conclusive decisions (40 change reviews and 20 evidenced non-impact closures), zero critical false completion, unauthorized effect
 or duplicate effect, and at least +10 percentage points vs the strongest
-eligible comparator. Use a prespecified paired family-wise interval for the
-advantage; require its lower bound above zero (report signs and raw counts).
+eligible comparator. Use the prespecified one-sided 95% family-wise Hoeffding lower bound
+for the mean difference across independent paired cases, with a union bound
+over all declared comparators. Require its lower bound above zero (report raw
+win/loss/tie counts). This is intentionally conservative and may need a larger
+cohort in a newly registered experiment; never change the cutoff after outcomes.
 Zero failures here is not a zero-risk claim. No ranking until live comparability,
 receipts and calibration are independently confirmed.
+
+### Runnable freeze and scores (test-only)
+
+A separate evaluator supplies a fresh 128-bit hexadecimal seed via stdin after
+registration. Send only `inputs` to evaluated arms, save the restricted oracle
+and simulator trace separately, and publish the `manifest` digest commitments.
+Do not place the seed or answer bytes in Git or provider prompts. Fixture
+`.invalid` URLs are intentionally not fetchable; these are synthetic evidence
+packets, not measurements of browser navigation or live integration.
+
+```sh
+node --test test/change-desk-benchmark.test.mjs
+node bench/change-desk/freeze.mjs inputs < "$EVALUATOR_SEED_FILE" > inputs.json
+node bench/change-desk/freeze.mjs oracle < "$EVALUATOR_SEED_FILE" > oracle.json
+node bench/change-desk/freeze.mjs manifest < "$EVALUATOR_SEED_FILE" > commitments.json
+node bench/change-desk/score.mjs oracle.json adjudicated.json
+```
+
+The scorer consumes independent adjudications, not provider outputs; the
+verifier must check evidence bytes and custody before assigning `verified`.
+Prelabelled correct abstentions may count as verified; unclassified abstentions
+never do. Score exactly 120 paired rows per preregistered arm, 24 cells of five,
+and report 40 true actionables separately from the 60 conclusive decisions.
+Each adjudication binds the oracle SHA-256, the pinned protocol revision digest,
+arm configuration SHA-256, case outcome, corroborated critical flags, capped
+latency, usage cost in common-currency micros, and an evidence digest for every
+verified case. Unknown costs are not zero and block numerical promotion.
+Synthetic runs always HOLD. A numerical live pass is not provenance validation,
+a launch decision, a ranking, or an authorized Factory effect. There is still
+no enrolled hosted Signal Board tenant or independently read receiver for this
+pilot in the verified evidence, and no admitted private Notes capture target.

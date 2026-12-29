@@ -847,3 +847,14 @@ The shared parser has a bounded browser preview and the existing stdio consumer.
 Sandbox acceptance is the focused Node suite. Native Chromium registration,
 private UpCloud activation and readback from two actual enrolled agents remain
 separate evidence; source landing never changes their permissions.
+
+## 29 Dec 2026 — Change Desk comparison qualification tooling
+
+The source-held [Change Desk evaluation](BUTLER-CHANGE-DESK.md) now defines
+a deterministic 120-case synthetic pack, separate oracle/simulator envelope,
+and fail-closed paired scoring. The affected suite covers tampered fixtures,
+incomplete arms, critical effects, unknown costs, and non-promotion of
+synthetic scores. It does not record any hosted Factory acceptance, external
+provider runs, or a Knowledge OS reader receipt. Next: register an independent
+evaluator and matched authorized arms, then run the separately qualified live
+receiver and reader paths only with their existing owners.
