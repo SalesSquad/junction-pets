@@ -74,3 +74,42 @@ test("source-bound fetch selection replays original fetch span and independent d
  assert.equal(r.fields[0].choices[0].value,27);
  const p=r.fields[0].choices[0].evidence[0];assert.equal(p.sourceType,"provider-fetch-excerpt");assert.equal(raw.slice(p.start,p.end),"27");assert.equal(p.literalSha256,digest("27"));
 });
+
+// Owned snapshot extraction: exercise the existing owned search/fetch producer, not a provider fixture pretending to be owned.
+test("owned source fields flow from the pinned corpus with exact literals and zero provider calls",async()=>{
+ const {makeOwnedPublicCorpus,createOwnedPublicSearch}=await import("../src/research/ownedPublicCorpus.mjs");
+ const source=(url,title,excerpt)=>seal({schema:"butler.public-source-excerpt/v1",scope:"public",url,title,excerpt,publishedDate:"2026-12-29"});
+ const corpus=await makeOwnedPublicCorpus([source(a,"A",ta),source(b,"B",tb)]);
+ const owned=await createOwnedPublicSearch(corpus);
+ const found=await owned.search({scope:"public",query:"ceramic catalog",limit:2});
+ const fetched=await owned.fetchSources({scope:"public",urls:found.sources.map(x=>x.url)});
+ const captureInput={query:"ceramic catalog",searchCaptures:[],fetchCaptures:[],publicSources:fetched.publicSources,limit:2};
+ const brief=await reviewPublicCaptures(captureInput);
+ const select=(url,literal)=>{const row=brief.rows.find(x=>x.url===url);const start=row.exactProviderExcerpt.indexOf(literal);assert.ok(start>=0);return {url,excerptSha256:row.excerptSha256,start,end:start+literal.length};};
+ const fields=[{key:"cups",type:"integer",selections:[select(a,"12"),select(b,"15")]},{key:"available",type:"boolean",selections:[select(a,"true")]},{key:"unknown",type:"text",selections:[]}];
+ const r=await reviewPublicFieldProposals({captureInput,fields});
+ assert.equal(r.providerIndependent,true);assert.equal(r.scope,"explicit_selected_public_literals_only");
+ assert.deepEqual(r.counts,{captured:1,unknown:1,conflict:1});
+ assert.deepEqual(r.fields.find(x=>x.key==="cups").choices.map(x=>x.value),[12,15]);
+ assert.equal(r.providerCalls,0);assert.equal(r.modelCalls,0);assert.equal(r.publisherBytesAuthenticated,false);assert.equal(r.semanticSupportEstablished,false);assert.equal(r.trainingEligible,false);assert.equal(r.publicationEligible,false);
+ for(const field of r.fields)for(const choice of field.choices)for(const p of choice.evidence){
+  const original=fetched.publicSources.find(x=>x.captureDigest===p.captureDigest);
+  assert.equal(p.sourceType,"public-source-excerpt");assert.equal(original.url,p.url);
+  assert.equal(original.excerpt.slice(p.start,p.end),p.exactProviderLiteral);
+  assert.equal(digest(p.exactProviderLiteral),p.literalSha256);
+ }
+ const {proposalDigest,...body}=r;assert.equal(proposalDigest,digest(canonicalJson(body)));
+ const mixed={...captureInput,searchCaptures:[search("ceramic catalog",[{url:a,title:"A",highlights:[ta]}])]};
+ const mixedBrief=await reviewPublicCaptures(mixed);const mixedRow=mixedBrief.rows.find(x=>x.url===a),start=mixedRow.exactProviderExcerpt.indexOf("12");
+ const mixedResult=await reviewPublicFieldProposals({captureInput:mixed,fields:[{key:"cups",type:"integer",selections:[{url:a,excerptSha256:mixedRow.excerptSha256,start,end:start+2}]}]});
+ assert.equal(mixedResult.providerIndependent,false);
+ assert.deepEqual(new Set(mixedResult.fields[0].choices[0].evidence.map(x=>x.sourceType)),new Set(["public-source-excerpt","provider-search-highlight"]));
+ const stale=structuredClone(captureInput);stale.publicSources[0].excerpt+=" changed";
+ await assert.rejects(reviewPublicFieldProposals({captureInput:stale,fields}));
+ const changed={...fields[0],selections:[{...fields[0].selections[0],excerptSha256:"0".repeat(64)}]};
+ await assert.rejects(reviewPublicFieldProposals({captureInput,fields:[changed]}));
+ const foreign={...fields[0],selections:[{...fields[0].selections[0],url:c}]};
+ await assert.rejects(reviewPublicFieldProposals({captureInput,fields:[foreign]}));
+ const filtered={...captureInput,filters:{excludeDomains:["example.org"]}};
+ await assert.rejects(reviewPublicFieldProposals({captureInput:filtered,fields}));
+});

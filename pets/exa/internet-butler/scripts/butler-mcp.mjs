@@ -99,6 +99,7 @@ if(owned){
  add("butler_search","Search the pinned owner-admitted public excerpt snapshot with existing local BM25. No Exa, network, or live-web claim.",searchSchema,owned.search);
  add("butler_fetch_sources","Read source-attributed excerpts from this session's discovered snapshot URLs. Pass publicSources directly to butler_public_brief with empty searchCaptures/fetchCaptures.",fetchSchema,owned.fetchSources);
  add("butler_fetch","Read previously discovered admitted public excerpts; no live fetch or network.",fetchSchema,owned.fetchSources);
+ add("butler_owned_research_brief","One read-only research brief from the pinned owned corpus: query, select at most three excerpts and apply the existing public brief review. No provider, network, model, truth or publication authority.",schema({scope:{const:"public"},query:{type:"string",minLength:1,maxLength:512},limit:{type:"integer",minimum:1,maximum:3}},["scope","query","limit"]),owned.researchBrief);
 }
 if(live){
  add("butler_fetch_sources","Read one to three previously discovered public URLs into separately attributed captures for butler_public_brief. Inspect per-source failures; never combine excerpts across URLs.",schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:str}},["scope","urls"]),a=>fetchPublicSources(a,{observed:seen,fetchOne:publicSearch.exaMcpFetch}));
