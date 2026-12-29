@@ -20,7 +20,7 @@ const obj={type:"object"},str={type:"string"},bool={type:"boolean"};
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
 const permit=(ok)=>{if(!ok)throw Error("invalid tool arguments");};
 const urlOK=value=>typeof value==='string'&&candidateUrl(value)===value;
-const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"owned-corpus":{type:"string"},"owned-corpus-sha256":{type:"string"},"owned-snapshot":{type:"string"},"owned-snapshot-sha256":{type:"string"},"owned-previous-snapshot":{type:"string"},"owned-previous-snapshot-sha256":{type:"string"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"original-test-receipt":{type:"boolean"},"product-experiments":{type:"boolean"}},allowPositionals:false}).values;
+const args=parseArgs({options:{"notes-root":{type:"string"},"public-search":{type:"boolean"},"owned-corpus":{type:"string"},"owned-corpus-sha256":{type:"string"},"owned-snapshot":{type:"string"},"owned-snapshot-sha256":{type:"string"},"owned-previous-snapshot":{type:"string"},"owned-previous-snapshot-sha256":{type:"string"},"research-db":{type:"string"},"local-source-audit":{type:"boolean"},"scoped-source-audit":{type:"boolean"},"source-test-evidence":{type:"boolean"},"original-test-receipt":{type:"boolean"},"product-experiments":{type:"boolean"},"owned-change-targets":{type:"string"},"owned-change-targets-sha256":{type:"string"}},allowPositionals:false}).values;
 const runtime=args["notes-root"]?createPortfolioRuntime(args["notes-root"]):null;
 const noteMemory=args["research-db"]?(await import("../src/memory/publicBriefMemory.mjs")).createPublicBriefMemory({path:args["research-db"]}):null;
 const live=args["public-search"]===true;
@@ -35,6 +35,9 @@ const current=portfolio?await portfolio.readOwnedPortfolioSnapshot(currentPath,c
 const prior=priorPath!==undefined?await portfolio.readOwnedPortfolioSnapshot(priorPath,priorPin):null;
 if(prior&&(canonicalJson(prior.plan)!==canonicalJson(current.plan)||prior.technical.some((x,i)=>x.branch!==current.technical[i].branch)))throw Error("incompatible pinned portfolio snapshot scopes");
 const owned=ownedPath!==undefined||current?await (async()=>{const {readOwnedPublicCorpus,createOwnedPublicSearch}=await import("../src/research/ownedPublicCorpus.mjs");return createOwnedPublicSearch(current?current.corpus:await readOwnedPublicCorpus(ownedPath,ownedPin));})():null;
+const changePath=args["owned-change-targets"],changePin=args["owned-change-targets-sha256"];
+if(!pairing(changePath,changePin)||(changePath!==undefined&&!owned))throw Error("change desk requires explicit owned source and target pins");
+const changeDesk=changePath===undefined?null:await (await import("../src/research/ownedChangeDesk.mjs")).createChangeDesk(owned,changePath,changePin);
 if(live&&(process.env.EXA_API_KEY||process.env.EXA_MCP_URL))throw Error("public-search requires the existing keyless fixed provider");
 const seen=new Set();
 const publicSearch=live?await import("../relay/exa-mcp.mjs"):null;
@@ -105,6 +108,12 @@ if(owned){
    row:{type:"string",maxLength:120},column:{type:"string",maxLength:64},
    urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:{type:"string",maxLength:2048}}},["row","column","urls"])}},
   ["scope","query","limit","expectedCorpusDigest","expectedBriefDigest","plan"]),owned.publicDataset);
+}
+if(changeDesk){
+ const hash={type:"string",pattern:"^[a-f0-9]{64}$"};
+ add("butler_review_owned_change","Check official captured Cargo release evidence against pinned repository toolchain declarations. Produce an advisory Signal draft and a replayable receipt, never execute a change.",schema({
+  scope:{const:"public"},rule:{const:"cargo-build-profile-1-101"},expectedCorpusDigest:hash,expectedReceiptDigest:hash},
+ ["scope","rule","expectedCorpusDigest"]),changeDesk.review);
 }
 if(live){
  add("butler_fetch_sources","Read one to three previously discovered public URLs into separately attributed captures for butler_public_brief. Inspect per-source failures; never combine excerpts across URLs.",schema({scope:{const:"public"},urls:{type:"array",minItems:1,maxItems:3,uniqueItems:true,items:str}},["scope","urls"]),a=>fetchPublicSources(a,{observed:seen,fetchOne:publicSearch.exaMcpFetch}));

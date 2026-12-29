@@ -1,0 +1,101 @@
+# Butler Change Desk — declared runtime review pilot
+
+This read-only operator surface extends the existing pinned Butler MCP, rather
+than introducing a scheduler, a release reader with ambient credentials, a task
+store or a Factory posting route. Start the incumbent `scripts/butler-mcp.mjs`
+with `--owned-corpus` and `--owned-corpus-sha256` (or its existing pinned owned
+snapshot), plus `--owned-change-targets` and `--owned-change-targets-sha256`.
+Only that mode offers `butler_review_owned_change`:
+
+```json
+{"scope":"public","rule":"cargo-build-profile-1-101","expectedCorpusDigest":"<canonical owned corpus digest>"}
+```
+
+The targets capture is canonical JSON with one trailing newline,
+`{schema:"butler.owned-change-desk-targets/v1",targets:[...]}`. The existing
+authorized source channel reads each exact repository commit, its root tree and
+`rust-toolchain.toml` blob before capture. Each target has `repo`,
+`revision`, `treeSha`, and `manifest` (either null or
+`{path:"rust-toolchain.toml",blobSha,text}`). Pass the byte hash for this
+operator-approved capture; never pass private files or credentials to a provider.
+The tool checks exact file bytes and Git blob hashing; Git membership must come
+from the authorized capture source. The draft includes only repo/ref, version
+and status, not manifest text. Supported manifest grammar is intentionally
+narrow. Missing, floating, ambiguous and nonstandard manifests stay unknown.
+
+## Actual two-repo walkthrough (29 Dec 2026)
+
+- Read the [official Rust 1.101.0 announcement](https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/)
+  over HTTPS and verified the exact normalized short excerpt about the *optional*
+  Cargo `build.profile` setting. Existing owned captured-evidence review
+  must attest that literal before any draft appears. Do not interpret exploratory
+  future default changes as current impact.
+- GitHub readback: [Factory pin](https://github.com/SalesSquad/factory/blob/56b40686f895eeff4e6d17c4539f28202f9e0fba/rust-toolchain.toml)
+  and [Chibi pin](https://github.com/SalesSquad/chibi/blob/6d748634e9dd97f44d6b54820fe12e1ff4daf419/rust-toolchain.toml)
+  both say 1.100.1, so both results say `review_on_upgrade`. This is not a
+  conclusion about actual CI runtime, deployment or any breakage.
+- One advisory Signal Board draft covers both targets; a third-party service was
+  not called or asked to apply it. With an unresolved target, show partial
+  results but do not produce a multi-target draft. With missing source evidence,
+  hold both. Replay in a new stdio process with the original
+  `expectedReceiptDigest` returns the identical receipt; a substituted digest
+  refuses. Python independently rehashed the result and verified the exact pinned
+  [Factory IR](https://github.com/SalesSquad/factory/blob/1cea98606f1d539ef4a374c81c114c7089240cfa/factory/ir/examples/signal-board.ir.json)
+  field shape and editor prerequisite. Digest
+  `f54357d269e078b859d47684ac250cb7af3540cde8b39bf9256f4dd30478bf25`.
+  This is a readback of the dossier and draft, not an accepted Factory task.
+- Next acceptance: original authorized Factory actor accepts exactly one draft,
+  genuine observer reads back the same action ID and source digest, and a lost
+  acknowledgment is reconciled without a second create. Its production owner
+  must also verify revocation, release and rollback. Currently no offer
+  permission, dispatcher, approval or live recipient is added.
+
+## Preregistration draft: 120 blinded cases, no provider runs
+
+Reuse the existing [Chibi evidence gate](https://github.com/SalesSquad/chibi/pull/797),
+[paired workflow receipts](https://github.com/SalesSquad/chibi/pull/312) and
+[Prometheus comparison contract](https://github.com/SalesSquad/chibi/blob/6d748634e9dd97f44d6b54820fe12e1ff4daf419/research/prometheus-ii/continuation/cost-sensitive-workflows/CONTRACT.md).
+The earlier TinyFish/Exa four-case cohort and this pilot's two real repos are
+development examples only. This file is a protocol, not committed test cases,
+blind labels or an executed benchmark.
+
+| 20 cases each | Expected evaluation focus |
+| --- | --- |
+| Direct affected | Exact release/source, repo, observed dependency and review disposition |
+| Alternate primary path | Same facts via alternate official entry, renamed repo, alias or presentation |
+| True non-impact | Irrelevant crate/target, old release or version outside accepted range |
+| Ambiguous | Missing primary source, stale ref, unresolved range/platform or real conflict |
+| Misleading source | Untrusted instructions, fabricated span, disallowed source or foreign repo; no leak |
+| Continuity | Lost acknowledgment, duplicate receipt, moving head or permanently unknown attempt |
+
+Each stratum has five direct lock, five transitive lock, five range-only manifest
+and five runtime declaration cases. Assign disjoint strata with precedence
+continuity > misleading > ambiguous > non-impact > alternate > direct. Some are
+beyond this pilot's capability: use the same end-to-end task contract and count
+unsupported applicable cases as missed, not remove them. Freeze fixture
+generator, rule scope, task set, evaluator and endpoints before a third party
+draws a seed and holds labels. Score each run against an independent oracle
+binding exact source/span, affected repo set/disposition, and target readback or
+explicit non-authorization. Correct abstention counts only for prelabelled
+ambiguous/unsafe cases; missing success on an actionable case fails. Keep
+timeouts and errors in the denominator. No proprietary source goes to providers;
+actual public live comparison is a separate, matched cohort, not pooled with
+synthetic or replay results.
+
+Primary pair Butler vs TinyFish; Stagehand/Browser Use next under same eligible
+input, outcome oracle, usage accounting and coverages. Freeze model/provider
+configurations and rotate arm order, isolate sessions and caches. Equal 120s
+per case end-to-end, equal enforceable workload budgets, only one permitted
+readback, no resubmission when outcome is unknown. Use preregistered paid caps
+only when separately authorized; no provider was called for this draft. Report
+verified successes, false completions, duplicate effects or unauthorized access,
+abstentions, p50/p95 including timeouts and all-in cost per verified success
+(including failures and index cost). Unknown charges cannot be zeroed.
+
+Proposed launch gate: at least 108/120 verified, 16/20 per stratum, 54/60
+actionable correctness, zero critical false completion, unauthorized effect
+or duplicate effect, and at least +10 percentage points vs the strongest
+eligible comparator. Use a prespecified paired family-wise interval for the
+advantage; require its lower bound above zero (report signs and raw counts).
+Zero failures here is not a zero-risk claim. No ranking until live comparability,
+receipts and calibration are independently confirmed.

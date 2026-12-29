@@ -1,6 +1,19 @@
 # Butler consolidated research checkpoint — 5 December 2026
 
 
+## 29 December: Change Desk two-repository source receipt
+
+[Runbook, observation and preregistration draft](BUTLER-CHANGE-DESK.md), exact
+starting main `c085d2b4215239679e4bb5ada21f9ef6d6bc89d6`. Official Cargo
+announcement supports optional settings, not a shipped default change. Factory
+and Chibi pins both 1.100.1; review on upgrade, not a runtime finding.
+Real stdio reviewer and independent second-process readback match the dossier
+`f54357d269e078b859d47684ac250cb7af3540cde8b39bf9256f4dd30478bf25`. Separate
+Python rehash and source-pinned Factory IR shape pass. Still no Factory receipt,
+hosted promotion or live vendor comparison. No changes to credentials, grants,
+external actions, scheduler or protected default tool surface.
+
+
 ## 29 December: TinyFish Replicate Diff and declared literal coverage
 
 [Documented comparison, acceptance and reusable delivery split](TINYFISH-BUTLER-DIFF.md).
