@@ -1,0 +1,3 @@
+# Sim-only settled placement
+
+Non-deployment diagnostic; no hardware commands. Copy scripts beside the owning hand-force-lab Python helpers (or add that directory to PYTHONPATH), install its requirements, provision the pinned Menagerie model with its original setup_model.py, build `rustc --edition 2021 --crate-type cdylib lift_guard.rs -o liblift_guard.so`, then run `MUJOCO_GL=disable python3 gate_wave.py new.json`. The executable uses the existing hand model and glove simulator. Compare matched original fixed control and a conservative release rule; no RL training. 8 matched cases (2/8 incumbent, 1/8 challenger); missing support prevented release in the negative case. This is negative evidence; do not activate or replace the incumbent. No private data is included.
