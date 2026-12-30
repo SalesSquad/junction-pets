@@ -1,0 +1,108 @@
+{
+  "activation": false,
+  "checkpointSha256": "a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba",
+  "dataset": {
+    "archiveSha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b",
+    "documentClusters": {
+      "cal": 23,
+      "dev": 23,
+      "test": 83,
+      "train": 321
+    },
+    "documents": {
+      "cal": 23,
+      "dev": 23,
+      "test": 86,
+      "train": 423
+    },
+    "excluded": {
+      "dev": 15,
+      "test": 37
+    },
+    "licenseFilesSha256": {
+      "LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "TERMS": "b86e5b9bd7d2c49fd0d60e1d0842b7f64746abc8b206451acbe9080027cc49c8"
+    },
+    "nearDuplicateCosine": 0.9
+  },
+  "method": "secondary exploratory run, exactly one retrieved or annotated span and no gold signal for unknown",
+  "paired": {
+    "clusterBootstrap95": [
+      -0.006839945280437756,
+      0.010141987829614604
+    ],
+    "clusters": 83,
+    "delta": 0.0013679890560875513
+  },
+  "results": {
+    "annotator": {
+      "accepted": 697,
+      "accuracy": 0.7558139534883721,
+      "accuracyOnKnownOnly": 0.6806411837237978,
+      "balancedAccuracy": 0.7216333250488849,
+      "brierHalfSum": 0.17375509988655002,
+      "confusion": [
+        [
+          460,
+          35,
+          168
+        ],
+        [
+          12,
+          92,
+          44
+        ],
+        [
+          47,
+          51,
+          553
+        ]
+      ],
+      "coverage": 0.47674418604651164,
+      "ece": 0.061359316273687965,
+      "falseDecisiveOnUnknown": 98,
+      "falseUnknown": 0.26140567200986436,
+      "knownCoverage": 0.7385943279901356,
+      "n": 1462,
+      "nll": 0.603283703327179,
+      "selectiveAccuracy": 0.7919655667144907,
+      "selectiveRiskUpper95IID": 0.23494032591510045,
+      "unknownRecall": 0.8494623655913979
+    },
+    "retrieved": {
+      "accepted": 702,
+      "accuracy": 0.7544459644322845,
+      "accuracyOnKnownOnly": 0.6781750924784217,
+      "balancedAccuracy": 0.713629846457171,
+      "brierHalfSum": 0.17227009877722346,
+      "confusion": [
+        [
+          462,
+          38,
+          163
+        ],
+        [
+          16,
+          88,
+          44
+        ],
+        [
+          47,
+          51,
+          553
+        ]
+      ],
+      "coverage": 0.4801641586867305,
+      "ece": 0.05874052497006639,
+      "falseDecisiveOnUnknown": 98,
+      "falseUnknown": 0.25524044389642414,
+      "knownCoverage": 0.7447595561035758,
+      "n": 1462,
+      "nll": 0.5999826788902283,
+      "selectiveAccuracy": 0.7834757834757835,
+      "selectiveRiskUpper95IID": 0.24367090721633852,
+      "unknownRecall": 0.8494623655913979
+    }
+  },
+  "schema": "butler.single-span-oracle-diagnostic/v1"
+}

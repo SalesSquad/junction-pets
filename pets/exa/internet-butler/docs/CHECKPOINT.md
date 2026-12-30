@@ -858,3 +858,17 @@ synthetic scores. It does not record any hosted Factory acceptance, external
 provider runs, or a Knowledge OS reader receipt. Next: register an independent
 evaluator and matched authorized arms, then run the separately qualified live
 receiver and reader paths only with their existing owners.
+
+## Historical #418 research-only source reconciliation
+
+The following original entrypoint is retained for the historical draft. The independent qualification protocol and its hold remain in force; this is not a new current serving entrypoint.
+
+### Jev and owned decisions: consolidated research entrypoint
+
+[Paired replay, source map and next qualification](PORTFOLIO-COHORT-QUALIFICATION.md#one-decision-research-spine-replay-jev-and-the-owned-encoder).
+Run the existing typed, compiled and local-shadow path on the same captured
+input and compare without granting authority. Keeps the existing structured
+JSON authority boundary, source-admitted retrieval and separate promotion
+checks. See [the run receipt](../bench/receipts/program-paired-integration-20261205.json)
+for local checks and limits. No live Jev parity, model promotion or deployment.
+

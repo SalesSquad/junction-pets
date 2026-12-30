@@ -1,0 +1,632 @@
+{
+  "activation": false,
+  "agreement": {
+    "calibration": {
+      "answered": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "falseDecisiveOnUnknown": 0,
+      "knownCoverage": 0.0,
+      "precision": null
+    },
+    "gatedTest": {
+      "answered": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "falseDecisiveOnUnknown": 0,
+      "knownCoverage": 0.0,
+      "precision": null
+    },
+    "models": 3,
+    "qualification": "diagnostic IID screen, not proof on independent document families",
+    "threshold": 1.01,
+    "ungatedTest": {
+      "answered": 156,
+      "correct": 141,
+      "coverage": 0.106703146374829,
+      "falseDecisiveOnUnknown": 12,
+      "knownCoverage": 0.17755856966707767,
+      "precision": 0.9038461538461539
+    }
+  },
+  "citation": "https://aclanthology.org/2021.findings-emnlp.164/",
+  "dataset": {
+    "archiveSha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b",
+    "documentClusters": {
+      "cal": 23,
+      "dev": 23,
+      "test": 83,
+      "train": 321
+    },
+    "documents": {
+      "cal": 23,
+      "dev": 23,
+      "test": 86,
+      "train": 423
+    },
+    "excluded": {
+      "dev": 15,
+      "test": 37
+    },
+    "licenseFilesSha256": {
+      "LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "TERMS": "b86e5b9bd7d2c49fd0d60e1d0842b7f64746abc8b206451acbe9080027cc49c8"
+    },
+    "nearDuplicateCosine": 0.9
+  },
+  "decisionTrainingRows": 7191,
+  "elapsedSeconds": 137.113,
+  "knownQueries": 811,
+  "learnedCharSpanExamples": {
+    "negative": 120042,
+    "positive": 8341
+  },
+  "limitations": [
+    "Annotated context is a diagnostic counterfactual, not a deployable service.",
+    "Retrieved and annotated see the same passage budget; fixed hypotheses, historical public English NDAs.",
+    "Decision cutoff calibrated on retrieved dev partition only; no new blinded reviewer or frontier cloud arm.",
+    "MiniLM (when present) is a local reference using a 256-token limit, not a hosted frontier model."
+  ],
+  "modelPins": {
+    "butler_transfer": "a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba",
+    "minilm_nli": {
+      "config.json": "8b0e41caff7567c0f53e6983f35591c3dec59507c9173ab125c5823394fb57f3",
+      "model.onnx": "44391a5241a62e0083c1a8899a71e69a092b95aea5ba89e14062925468eceac7",
+      "tokenizer.json": "82139106e603ee4e1d5bc99d056ccbed5a92bc24848b1b5a7137c26e00d0dbf6"
+    }
+  },
+  "queries": 1462,
+  "results": {
+    "butler_transfer": {
+      "annotator": {
+        "raw": {
+          "accepted": 884,
+          "accuracy": 0.7496580027359782,
+          "balancedAccuracy": 0.7372774697252876,
+          "brierHalfSum": 0.16816890614815086,
+          "confusion": [
+            [
+              528,
+              45,
+              90
+            ],
+            [
+              20,
+              104,
+              24
+            ],
+            [
+              117,
+              70,
+              464
+            ]
+          ],
+          "coverage": 0.6046511627906976,
+          "ece": 0.0300036970266076,
+          "falseDecisiveOnUnknown": 187,
+          "falseUnknown": 0.1405672009864365,
+          "knownCoverage": 0.8594327990135635,
+          "n": 1462,
+          "nll": 0.5677378177642822,
+          "selectiveAccuracy": 0.7149321266968326,
+          "selectiveRiskUpper95IID": 0.3111181247410401,
+          "unknownRecall": 0.7127496159754224
+        },
+        "selective": {
+          "accepted": 0,
+          "accuracy": 0.7496580027359782,
+          "balancedAccuracy": 0.7372774697252876,
+          "brierHalfSum": 0.16816890614815086,
+          "confusion": [
+            [
+              528,
+              45,
+              90
+            ],
+            [
+              20,
+              104,
+              24
+            ],
+            [
+              117,
+              70,
+              464
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.0300036970266076,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.1405672009864365,
+          "knownCoverage": 0.0,
+          "n": 1462,
+          "nll": 0.5677378177642822,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.7127496159754224
+        }
+      },
+      "pairedAnnotatorMinusRetrieved": {
+        "clusterBootstrap95": [
+          -0.004901960784313725,
+          0.0006920415224913495
+        ],
+        "clusters": 83,
+        "delta": -0.002051983584131327
+      },
+      "retrieved": {
+        "raw": {
+          "accepted": 888,
+          "accuracy": 0.7517099863201094,
+          "balancedAccuracy": 0.7370362783076255,
+          "brierHalfSum": 0.16764289108343922,
+          "confusion": [
+            [
+              532,
+              45,
+              86
+            ],
+            [
+              21,
+              103,
+              24
+            ],
+            [
+              117,
+              70,
+              464
+            ]
+          ],
+          "coverage": 0.6073871409028728,
+          "ece": 0.034408667202524244,
+          "falseDecisiveOnUnknown": 187,
+          "falseUnknown": 0.13563501849568435,
+          "knownCoverage": 0.8643649815043156,
+          "n": 1462,
+          "nll": 0.5653413534164429,
+          "selectiveAccuracy": 0.7150900900900901,
+          "selectiveRiskUpper95IID": 0.3108952817340857,
+          "unknownRecall": 0.7127496159754224
+        },
+        "selective": {
+          "accepted": 0,
+          "accuracy": 0.7517099863201094,
+          "balancedAccuracy": 0.7370362783076255,
+          "brierHalfSum": 0.16764289108343922,
+          "confusion": [
+            [
+              532,
+              45,
+              86
+            ],
+            [
+              21,
+              103,
+              24
+            ],
+            [
+              117,
+              70,
+              464
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.034408667202524244,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.13563501849568435,
+          "knownCoverage": 0.0,
+          "n": 1462,
+          "nll": 0.5653413534164429,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.7127496159754224
+        }
+      },
+      "retrievedCalibration": {
+        "observed": {
+          "accepted": 0,
+          "accuracy": 0.7749360613810742,
+          "balancedAccuracy": 0.7670393807915031,
+          "brierHalfSum": 0.16353166483277815,
+          "confusion": [
+            [
+              164,
+              11,
+              23
+            ],
+            [
+              4,
+              29,
+              5
+            ],
+            [
+              27,
+              18,
+              110
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.03929716973658411,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.11864406779661017,
+          "knownCoverage": 0.0,
+          "n": 391,
+          "nll": 0.5717738270759583,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.7096774193548387
+        },
+        "temperature": 1,
+        "threshold": 1.01
+      }
+    },
+    "minilm_nli": {
+      "annotator": {
+        "raw": {
+          "accepted": 524,
+          "accuracy": 0.45075239398084815,
+          "balancedAccuracy": 0.4703699936147754,
+          "brierHalfSum": 0.3246329664945039,
+          "confusion": [
+            [
+              114,
+              146,
+              403
+            ],
+            [
+              4,
+              77,
+              67
+            ],
+            [
+              16,
+              167,
+              468
+            ]
+          ],
+          "coverage": 0.35841313269493846,
+          "ece": 0.04933702309708916,
+          "falseDecisiveOnUnknown": 183,
+          "falseUnknown": 0.5795314426633785,
+          "knownCoverage": 0.4204685573366215,
+          "n": 1462,
+          "nll": 1.0720475912094116,
+          "selectiveAccuracy": 0.36450381679389315,
+          "selectiveRiskUpper95IID": 0.6704011376335004,
+          "unknownRecall": 0.7188940092165899
+        },
+        "selective": {
+          "accepted": 0,
+          "accuracy": 0.45075239398084815,
+          "balancedAccuracy": 0.4703699936147754,
+          "brierHalfSum": 0.3246329664945039,
+          "confusion": [
+            [
+              114,
+              146,
+              403
+            ],
+            [
+              4,
+              77,
+              67
+            ],
+            [
+              16,
+              167,
+              468
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.04933702309708916,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.5795314426633785,
+          "knownCoverage": 0.0,
+          "n": 1462,
+          "nll": 1.0720475912094116,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.7188940092165899
+        }
+      },
+      "pairedAnnotatorMinusRetrieved": {
+        "clusterBootstrap95": [
+          -0.004732927653820149,
+          0.01660899653979239
+        ],
+        "clusters": 83,
+        "delta": 0.006155950752393981
+      },
+      "retrieved": {
+        "raw": {
+          "accepted": 540,
+          "accuracy": 0.44459644322845415,
+          "balancedAccuracy": 0.4587544829480314,
+          "brierHalfSum": 0.3251498031685171,
+          "confusion": [
+            [
+              119,
+              153,
+              391
+            ],
+            [
+              2,
+              73,
+              73
+            ],
+            [
+              20,
+              173,
+              458
+            ]
+          ],
+          "coverage": 0.3693570451436389,
+          "ece": 0.04648398270603734,
+          "falseDecisiveOnUnknown": 193,
+          "falseUnknown": 0.5721331689272503,
+          "knownCoverage": 0.4278668310727497,
+          "n": 1462,
+          "nll": 1.0736873149871826,
+          "selectiveAccuracy": 0.35555555555555557,
+          "selectiveRiskUpper95IID": 0.6786042024963297,
+          "unknownRecall": 0.7035330261136713
+        },
+        "selective": {
+          "accepted": 0,
+          "accuracy": 0.44459644322845415,
+          "balancedAccuracy": 0.4587544829480314,
+          "brierHalfSum": 0.3251498031685171,
+          "confusion": [
+            [
+              119,
+              153,
+              391
+            ],
+            [
+              2,
+              73,
+              73
+            ],
+            [
+              20,
+              173,
+              458
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.04648398270603734,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.5721331689272503,
+          "knownCoverage": 0.0,
+          "n": 1462,
+          "nll": 1.0736873149871826,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.7035330261136713
+        }
+      },
+      "retrievedCalibration": {
+        "observed": {
+          "accepted": 0,
+          "accuracy": 0.40664961636828645,
+          "balancedAccuracy": 0.4712598537725872,
+          "brierHalfSum": 0.33024782390192126,
+          "confusion": [
+            [
+              35,
+              49,
+              114
+            ],
+            [
+              1,
+              22,
+              15
+            ],
+            [
+              13,
+              40,
+              102
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.023096296107372672,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.5466101694915254,
+          "knownCoverage": 0.0,
+          "n": 391,
+          "nll": 1.0892174243927002,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.6580645161290323
+        },
+        "temperature": 6,
+        "threshold": 1.01
+      }
+    },
+    "sparse_char": {
+      "annotator": {
+        "raw": {
+          "accepted": 878,
+          "accuracy": 0.7106703146374829,
+          "balancedAccuracy": 0.6436108053755113,
+          "brierHalfSum": 0.2029639837639706,
+          "confusion": [
+            [
+              538,
+              18,
+              107
+            ],
+            [
+              38,
+              67,
+              43
+            ],
+            [
+              173,
+              44,
+              434
+            ]
+          ],
+          "coverage": 0.600547195622435,
+          "ece": 0.04477296728413918,
+          "falseDecisiveOnUnknown": 217,
+          "falseUnknown": 0.18495684340320592,
+          "knownCoverage": 0.815043156596794,
+          "n": 1462,
+          "nll": 0.6857123262375976,
+          "selectiveAccuracy": 0.6890660592255126,
+          "selectiveRiskUpper95IID": 0.33764463666776096,
+          "unknownRecall": 0.6666666666666666
+        },
+        "selective": {
+          "accepted": 0,
+          "accuracy": 0.7106703146374829,
+          "balancedAccuracy": 0.6436108053755113,
+          "brierHalfSum": 0.2029639837639706,
+          "confusion": [
+            [
+              538,
+              18,
+              107
+            ],
+            [
+              38,
+              67,
+              43
+            ],
+            [
+              173,
+              44,
+              434
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.04477296728413918,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.18495684340320592,
+          "knownCoverage": 0.0,
+          "n": 1462,
+          "nll": 0.6857123262375976,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.6666666666666666
+        }
+      },
+      "pairedAnnotatorMinusRetrieved": {
+        "clusterBootstrap95": [
+          -0.0006839945280437756,
+          0.006839945280437756
+        ],
+        "clusters": 83,
+        "delta": 0.0027359781121751026
+      },
+      "retrieved": {
+        "raw": {
+          "accepted": 873,
+          "accuracy": 0.7079343365253078,
+          "balancedAccuracy": 0.6398502574973163,
+          "brierHalfSum": 0.20312437555077378,
+          "confusion": [
+            [
+              535,
+              18,
+              110
+            ],
+            [
+              37,
+              66,
+              45
+            ],
+            [
+              173,
+              44,
+              434
+            ]
+          ],
+          "coverage": 0.5971272229822161,
+          "ece": 0.04115348195292744,
+          "falseDecisiveOnUnknown": 217,
+          "falseUnknown": 0.19112207151664612,
+          "knownCoverage": 0.8088779284833539,
+          "n": 1462,
+          "nll": 0.6869793723461443,
+          "selectiveAccuracy": 0.6884306987399771,
+          "selectiveRiskUpper95IID": 0.3383720283241221,
+          "unknownRecall": 0.6666666666666666
+        },
+        "selective": {
+          "accepted": 0,
+          "accuracy": 0.7079343365253078,
+          "balancedAccuracy": 0.6398502574973163,
+          "brierHalfSum": 0.20312437555077378,
+          "confusion": [
+            [
+              535,
+              18,
+              110
+            ],
+            [
+              37,
+              66,
+              45
+            ],
+            [
+              173,
+              44,
+              434
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.04115348195292744,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.19112207151664612,
+          "knownCoverage": 0.0,
+          "n": 1462,
+          "nll": 0.6869793723461443,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.6666666666666666
+        }
+      },
+      "retrievedCalibration": {
+        "observed": {
+          "accepted": 0,
+          "accuracy": 0.6930946291560103,
+          "balancedAccuracy": 0.6366786140979689,
+          "brierHalfSum": 0.19883374324561467,
+          "confusion": [
+            [
+              154,
+              7,
+              37
+            ],
+            [
+              10,
+              19,
+              9
+            ],
+            [
+              43,
+              14,
+              98
+            ]
+          ],
+          "coverage": 0.0,
+          "ece": 0.03871927525405235,
+          "falseDecisiveOnUnknown": 0,
+          "falseUnknown": 0.19491525423728814,
+          "knownCoverage": 0.0,
+          "n": 391,
+          "nll": 0.6611746975392263,
+          "selectiveAccuracy": null,
+          "selectiveRiskUpper95IID": null,
+          "unknownRecall": 0.632258064516129
+        },
+        "temperature": 1,
+        "threshold": 1.01
+      }
+    }
+  },
+  "schema": "butler.contractnli-paired-oracle-decision/v1",
+  "source": "https://stanfordnlp.github.io/contract-nli/"
+}

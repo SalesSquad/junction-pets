@@ -1,0 +1,408 @@
+{
+  "activation": false,
+  "citation": "https://aclanthology.org/2021.findings-emnlp.164/",
+  "dataset": {
+    "archiveSha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b",
+    "documentClusters": {
+      "cal": 23,
+      "dev": 23,
+      "test": 83,
+      "train": 321
+    },
+    "documents": {
+      "cal": 23,
+      "dev": 23,
+      "test": 86,
+      "train": 423
+    },
+    "excluded": {
+      "dev": 15,
+      "test": 37
+    },
+    "licenseFilesSha256": {
+      "LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "TERMS": "b86e5b9bd7d2c49fd0d60e1d0842b7f64746abc8b206451acbe9080027cc49c8"
+    },
+    "nearDuplicateCosine": 0.9
+  },
+  "decisions": {
+    "hypothesis_prior": {
+      "calibration": {
+        "temperature": 1,
+        "threshold": 1.01
+      },
+      "raw": {
+        "accepted": 946,
+        "accuracy": 0.6593707250341997,
+        "balancedAccuracy": 0.627979481869425,
+        "brierHalfSum": 0.22695179359017423,
+        "confusion": [
+          [
+            522,
+            28,
+            113
+          ],
+          [
+            27,
+            80,
+            41
+          ],
+          [
+            225,
+            64,
+            362
+          ]
+        ],
+        "coverage": 0.6470588235294118,
+        "ece": 0.03534613976609319,
+        "falseUnknown": 0.18988902589395806,
+        "knownDecisionAndTop1GoldRate": 0.6276202219482121,
+        "macroF1": 0.6156359143435904,
+        "n": 1462,
+        "nll": 0.7194295775236305,
+        "selectiveAccuracy": 0.6363636363636364,
+        "selectiveRiskUpper95IID": 0.39018105346922183,
+        "unknownRecall": 0.5560675883256528
+      },
+      "selected": {
+        "accepted": 0,
+        "accuracy": 0.6593707250341997,
+        "balancedAccuracy": 0.627979481869425,
+        "brierHalfSum": 0.22695179359017423,
+        "confusion": [
+          [
+            522,
+            28,
+            113
+          ],
+          [
+            27,
+            80,
+            41
+          ],
+          [
+            225,
+            64,
+            362
+          ]
+        ],
+        "coverage": 0.0,
+        "ece": 0.03534613976609319,
+        "falseUnknown": 0.18988902589395806,
+        "n": 1462,
+        "nll": 0.7194295775236305,
+        "selectiveAccuracy": null,
+        "selectiveRiskUpper95IID": null,
+        "unknownRecall": 0.5560675883256528
+      }
+    },
+    "scratch/word": {
+      "calibration": {
+        "temperature": 1,
+        "threshold": 1.01
+      },
+      "raw": {
+        "accepted": 864,
+        "accuracy": 0.7523939808481532,
+        "balancedAccuracy": 0.7235894849746843,
+        "brierHalfSum": 0.17273019754578187,
+        "confusion": [
+          [
+            536,
+            26,
+            101
+          ],
+          [
+            25,
+            95,
+            28
+          ],
+          [
+            126,
+            56,
+            469
+          ]
+        ],
+        "coverage": 0.5909712722298222,
+        "ece": 0.028810589180599325,
+        "falseUnknown": 0.15906288532675708,
+        "knownDecisionAndTop1GoldRate": 0.6535141800246609,
+        "macroF1": 0.7098967531099903,
+        "n": 1462,
+        "nll": 0.5796474814414978,
+        "selectiveAccuracy": 0.7303240740740741,
+        "selectiveRiskUpper95IID": 0.2956503807707016,
+        "unknownRecall": 0.7204301075268817
+      },
+      "selected": {
+        "accepted": 0,
+        "accuracy": 0.7523939808481532,
+        "balancedAccuracy": 0.7235894849746843,
+        "brierHalfSum": 0.17273019754578187,
+        "confusion": [
+          [
+            536,
+            26,
+            101
+          ],
+          [
+            25,
+            95,
+            28
+          ],
+          [
+            126,
+            56,
+            469
+          ]
+        ],
+        "coverage": 0.0,
+        "ece": 0.028810589180599325,
+        "falseUnknown": 0.15906288532675708,
+        "n": 1462,
+        "nll": 0.5796474814414978,
+        "selectiveAccuracy": null,
+        "selectiveRiskUpper95IID": null,
+        "unknownRecall": 0.7204301075268817
+      }
+    },
+    "transfer/word": {
+      "calibration": {
+        "temperature": 1,
+        "threshold": 1.01
+      },
+      "raw": {
+        "accepted": 881,
+        "accuracy": 0.7476060191518468,
+        "balancedAccuracy": 0.7252351815919177,
+        "brierHalfSum": 0.16923487192423356,
+        "confusion": [
+          [
+            535,
+            38,
+            90
+          ],
+          [
+            19,
+            98,
+            31
+          ],
+          [
+            122,
+            69,
+            460
+          ]
+        ],
+        "coverage": 0.6025991792065664,
+        "ece": 0.03099854155946853,
+        "falseUnknown": 0.14919852034525277,
+        "knownDecisionAndTop1GoldRate": 0.6621454993834772,
+        "macroF1": 0.7003659495889756,
+        "n": 1462,
+        "nll": 0.5702518820762634,
+        "selectiveAccuracy": 0.7185017026106697,
+        "selectiveRiskUpper95IID": 0.30750871158125426,
+        "unknownRecall": 0.706605222734255
+      },
+      "selected": {
+        "accepted": 0,
+        "accuracy": 0.7476060191518468,
+        "balancedAccuracy": 0.7252351815919177,
+        "brierHalfSum": 0.16923487192423356,
+        "confusion": [
+          [
+            535,
+            38,
+            90
+          ],
+          [
+            19,
+            98,
+            31
+          ],
+          [
+            122,
+            69,
+            460
+          ]
+        ],
+        "coverage": 0.0,
+        "ece": 0.03099854155946853,
+        "falseUnknown": 0.14919852034525277,
+        "n": 1462,
+        "nll": 0.5702518820762634,
+        "selectiveAccuracy": null,
+        "selectiveRiskUpper95IID": null,
+        "unknownRecall": 0.706605222734255
+      }
+    },
+    "transfer/word_char": {
+      "calibration": {
+        "temperature": 1,
+        "threshold": 1.01
+      },
+      "raw": {
+        "accepted": 888,
+        "accuracy": 0.7517099863201094,
+        "balancedAccuracy": 0.7370362783076255,
+        "brierHalfSum": 0.16764289108343922,
+        "confusion": [
+          [
+            532,
+            45,
+            86
+          ],
+          [
+            21,
+            103,
+            24
+          ],
+          [
+            117,
+            70,
+            464
+          ]
+        ],
+        "coverage": 0.6073871409028728,
+        "ece": 0.034408667202524244,
+        "falseUnknown": 0.13563501849568435,
+        "knownDecisionAndTop1GoldRate": 0.7053020961775586,
+        "macroF1": 0.7061973667834266,
+        "n": 1462,
+        "nll": 0.5653413534164429,
+        "selectiveAccuracy": 0.7150900900900901,
+        "selectiveRiskUpper95IID": 0.3108952817340857,
+        "unknownRecall": 0.7127496159754224
+      },
+      "selected": {
+        "accepted": 0,
+        "accuracy": 0.7517099863201094,
+        "balancedAccuracy": 0.7370362783076255,
+        "brierHalfSum": 0.16764289108343922,
+        "confusion": [
+          [
+            532,
+            45,
+            86
+          ],
+          [
+            21,
+            103,
+            24
+          ],
+          [
+            117,
+            70,
+            464
+          ]
+        ],
+        "coverage": 0.0,
+        "ece": 0.034408667202524244,
+        "falseUnknown": 0.13563501849568435,
+        "n": 1462,
+        "nll": 0.5653413534164429,
+        "selectiveAccuracy": null,
+        "selectiveRiskUpper95IID": null,
+        "unknownRecall": 0.7127496159754224
+      }
+    }
+  },
+  "elapsedSeconds": 32.312,
+  "learning": {
+    "charExamples": {
+      "negative": 120042,
+      "positive": 8341
+    },
+    "charRankers": 17,
+    "wordRankers": 17
+  },
+  "limitations": [
+    "English NDAs and 17 known hypotheses, not a new held-out release corpus.",
+    "Top-1 span relevance and document decision are separate. No runtime citation or product qualification.",
+    "Local internal comparators, not hosted frontier models or SWE-bench agents."
+  ],
+  "modelPins": {
+    "scratch": "f4e8d139bffe4ed9a19ed4079328388c5131d6f21c25eeb73d8bac82c5c77591",
+    "transfer": "a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba"
+  },
+  "pairedDecision": {
+    "clusterBootstrap95": [
+      -0.00925845735427065,
+      0.01671361726508785
+    ],
+    "clusters": 83,
+    "delta": 0.004103967168262654
+  },
+  "pairedRetrieval": {
+    "clusterBootstrap95": [
+      0.020870785422743253,
+      0.07430258789069027
+    ],
+    "clusterMeanDelta": 0.04624052319835452,
+    "clusters": 83
+  },
+  "retrievalDev": {
+    "lexical": {
+      "hitAt1": 0.2882882882882883,
+      "hitAt8": 0.7657657657657657,
+      "knownQueries": 222,
+      "queries": 391,
+      "recallAt8": 0.56011726011726,
+      "sourceSpanOffsetMismatches": 0
+    },
+    "word": {
+      "hitAt1": 0.7747747747747747,
+      "hitAt8": 0.9774774774774775,
+      "knownQueries": 222,
+      "queries": 391,
+      "recallAt8": 0.8943497068497068,
+      "sourceSpanOffsetMismatches": 0
+    },
+    "word_char": {
+      "hitAt1": 0.8333333333333334,
+      "hitAt8": 0.9774774774774775,
+      "knownQueries": 222,
+      "queries": 391,
+      "recallAt8": 0.8939546689546689,
+      "sourceSpanOffsetMismatches": 0
+    },
+    "word_char_query": {
+      "hitAt1": 0.8243243243243243,
+      "hitAt8": 0.9774774774774775,
+      "knownQueries": 222,
+      "queries": 391,
+      "recallAt8": 0.8898255398255398,
+      "sourceSpanOffsetMismatches": 0
+    }
+  },
+  "retrievalTest": {
+    "lexical": {
+      "hitAt1": 0.3205918618988903,
+      "hitAt8": 0.7842170160295932,
+      "knownQueries": 811,
+      "queries": 1462,
+      "recallAt8": 0.5913892314015619,
+      "sourceSpanOffsetMismatches": 0
+    },
+    "word": {
+      "hitAt1": 0.8298397040690506,
+      "hitAt8": 0.9876695437731196,
+      "knownQueries": 811,
+      "queries": 1462,
+      "recallAt8": 0.9109604055350048,
+      "sourceSpanOffsetMismatches": 0
+    },
+    "word_char": {
+      "hitAt1": 0.8791615289765722,
+      "hitAt8": 0.9889025893958077,
+      "knownQueries": 811,
+      "queries": 1462,
+      "recallAt8": 0.9244916133325505,
+      "sourceSpanOffsetMismatches": 0
+    }
+  },
+  "schema": "butler.contractnli-retrieval-transfer/v1",
+  "selected": "word_char",
+  "selection": "dev hit@1, then dev macro recall@8; independent cal for threshold; historical public test reused for paired comparison",
+  "source": "https://stanfordnlp.github.io/contract-nli/"
+}

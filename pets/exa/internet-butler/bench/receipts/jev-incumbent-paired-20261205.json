@@ -1,0 +1,43 @@
+{
+  "schema": "butler.historical-jev-paired-replay/v1",
+  "inputs": {
+    "cassette": "672e3470420aaf3bed23a5c90206cdb8ce622ad9186dc05a714bca7c38b5d142",
+    "programs": "7a82fe0d9e98ca60182daafe94c25a52edc271c815b09adfa3b256e1e72bdecf",
+    "labelsAndScores": "b130fb11939392ecf4cdec9f4d297617656dbf048efdddee670e7c28ce2a73b2"
+  },
+  "pins": {
+    "provider": "typesafe-jev",
+    "hostedModel": "jev-1.14.0",
+    "localModelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f"
+  },
+  "threshold": 0.8,
+  "programs": 14,
+  "historicalBinaryRows": 1927,
+  "paired": 1604,
+  "excludedAmbiguous": 323,
+  "distinctExactExcerpts": 841,
+  "jev": {
+    "answered": 1197,
+    "correct": 1146,
+    "falseYes": 11,
+    "falseNo": 40,
+    "review": 407,
+    "precision": 0.9573934837092731,
+    "coverage": 0.7462593516209476
+  },
+  "local": {
+    "answered": 0,
+    "correct": 0,
+    "falseYes": 0,
+    "falseNo": 0,
+    "review": 1604,
+    "precision": null,
+    "coverage": 0
+  },
+  "hostedCalls": 0,
+  "noReleaseAuthority": true,
+  "localLoopbackMs": {
+    "p50": 2.717999999999847,
+    "p95": 4.289700999999695
+  }
+}

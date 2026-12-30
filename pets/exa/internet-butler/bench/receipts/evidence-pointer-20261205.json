@@ -1,0 +1,224 @@
+{
+  "decisions": {
+    "existing_structured_verifier": {
+      "bad_citations": 0,
+      "correct": 1800,
+      "decisive_on_unknown": 0,
+      "rows": 1800,
+      "verified_decisive": 720
+    },
+    "frozen_full_text": {
+      "by_scenario": {
+        "conflict": {
+          "correct": 279,
+          "decisive_on_unknown": 81,
+          "rows": 360,
+          "unknown": 360
+        },
+        "failed": {
+          "correct": 8,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "missing": {
+          "correct": 252,
+          "decisive_on_unknown": 108,
+          "rows": 360,
+          "unknown": 360
+        },
+        "passed": {
+          "correct": 37,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "pending": {
+          "correct": 280,
+          "decisive_on_unknown": 80,
+          "rows": 360,
+          "unknown": 360
+        }
+      },
+      "total": {
+        "correct": 856,
+        "decisive_on_unknown": 269,
+        "rows": 1800,
+        "unknown": 1080
+      }
+    },
+    "trained_full_text": {
+      "by_scenario": {
+        "conflict": {
+          "correct": 203,
+          "decisive_on_unknown": 157,
+          "rows": 360,
+          "unknown": 360
+        },
+        "failed": {
+          "correct": 90,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "missing": {
+          "correct": 359,
+          "decisive_on_unknown": 1,
+          "rows": 360,
+          "unknown": 360
+        },
+        "passed": {
+          "correct": 181,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "pending": {
+          "correct": 330,
+          "decisive_on_unknown": 30,
+          "rows": 360,
+          "unknown": 360
+        }
+      },
+      "total": {
+        "correct": 1163,
+        "decisive_on_unknown": 188,
+        "rows": 1800,
+        "unknown": 1080
+      }
+    },
+    "trained_with_learned_pointer": {
+      "by_scenario": {
+        "conflict": {
+          "correct": 357,
+          "decisive_on_unknown": 3,
+          "rows": 360,
+          "unknown": 360
+        },
+        "failed": {
+          "correct": 123,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "missing": {
+          "correct": 350,
+          "decisive_on_unknown": 10,
+          "rows": 360,
+          "unknown": 360
+        },
+        "passed": {
+          "correct": 127,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "pending": {
+          "correct": 360,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 360
+        }
+      },
+      "total": {
+        "correct": 1317,
+        "decisive_on_unknown": 13,
+        "rows": 1800,
+        "unknown": 1080
+      }
+    },
+    "trained_with_oracle_scope": {
+      "by_scenario": {
+        "conflict": {
+          "correct": 360,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 360
+        },
+        "failed": {
+          "correct": 123,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "missing": {
+          "correct": 360,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 360
+        },
+        "passed": {
+          "correct": 127,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 0
+        },
+        "pending": {
+          "correct": 360,
+          "decisive_on_unknown": 0,
+          "rows": 360,
+          "unknown": 360
+        }
+      },
+      "total": {
+        "correct": 1330,
+        "decisive_on_unknown": 0,
+        "rows": 1800,
+        "unknown": 1080
+      }
+    }
+  },
+  "encoder_sha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "fixture_sha256": "86a14ec0de709e8d2538049b7e2ce8f82cb81bd956e39a57151951de296c3cb6",
+  "frozen_pointer": {
+    "conflict_single_selected": 360,
+    "retained_all_matching": 1080,
+    "rows": 1800,
+    "single_selected": 1800,
+    "top1_hit": 1440,
+    "wrong_selected": 360
+  },
+  "hosted_calls": 0,
+  "learned_pointer": {
+    "conflict_single_selected": 3,
+    "retained_all_matching": 966,
+    "rows": 1800,
+    "single_selected": 748,
+    "top1_hit": 1389,
+    "wrong_selected": 16
+  },
+  "production_qualified": false,
+  "rows": {
+    "dev": 600,
+    "test": 1800,
+    "train": 1200
+  },
+  "schema": "butler.evidence-pointer/v1",
+  "training": {
+    "focused": {
+      "updates": 57,
+      "validation_nll": [
+        0.7655552212714543,
+        0.3737322072379264,
+        0.10768987671142322
+      ]
+    },
+    "full": {
+      "updates": 57,
+      "validation_nll": [
+        0.9592864590811827,
+        0.8872074392123946,
+        0.8341887811684552
+      ]
+    },
+    "pointer": {
+      "updates": 57,
+      "validation_nll": [
+        0.11554551963386835,
+        0.02145957792996954,
+        0.01124862311550848
+      ]
+    }
+  },
+  "validation_margin": 0.4
+}
