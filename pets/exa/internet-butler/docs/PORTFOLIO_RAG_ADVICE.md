@@ -148,3 +148,46 @@ or 90% semantic qualification.
 ## Recipient verification join
 
 Explicit independently supplied model probabilities and citations can be passed to the existing recipient verifier via `decision_proposals`, `decision_model_sha256`, and optional reviewed calibration. RAG source gaps are carried into independent reconstruction; a span-ordering score is never converted into a model decision probability. With no reviewed calibration, even a hypothetical 100% proposal is refused. This is a local opt-in seam, not a deployed semantic model or activation.
+
+
+## Actual local encoder → recipient verification, 2026-12-16
+
+Explicit `shadow_model_path` and `shadow_model_sha256` opt in to the existing
+local typed encoder on exact, already verified citation spans. Neither the
+incumbent RAG advice nor the external-proposal path changes by default.
+The local shadow cannot inherit external proposals or reviewed calibration.
+The recipient recomputes the original claim and complete citation scope and
+retains threshold 1.01. Missing, stale, conflicting and unsupported source
+claims do not load or invoke the model. Equal source bytes and citation sets
+share a batch within the same request. Model failure does not alter source
+advice. No new provider, store, registry, release or authority.
+
+Actual restored Nano weights and original encoder: 148 exposed diagnostic
+cases, 592 logits, zero argmax disagreements against the existing independent
+JS implementation; max logit delta 1.0770878704491338e-6. Original model
+correctness: dev 9/30, historical test 22/70, fresh synthetic fixture 7/48.
+All withheld. Not a new model-quality or native parity qualification.
+
+Actual historical Factory/Taimi source bytes, synthetic navigation/Work
+envelope: five unique claims over three work phases, 15/15 exact owner
+verdicts unchanged, nine model predictions all unknown (0/9 match known
+exact verdicts), six held without inference. All 15 decisions withheld.
+These are not live Work executions or new independent human labels.
+Retain the deterministic route as incumbent; do not promote Nano for this
+workload. The semantic E5 candidate, Vaisto/Cortex routing and live
+cross-owner integrations remain open.
+
+```sh
+cd gpu
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v test_portfolio_local_shadow.LocalShadowTests test_portfolio_rag_advice test_portfolio_decision_verifier test_portfolio_v4
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -O -m unittest -v test_portfolio_local_shadow.LocalShadowTests test_portfolio_rag_advice test_portfolio_decision_verifier test_portfolio_v4
+cd ..
+node --experimental-strip-types --test test/localShadow.test.mjs bench/test_core_candidate.mjs
+node bench/replay_core_original.mjs | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python bench/replay_core_original.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python bench/replay_portfolio_local_shadow.py --factory-doc "$PINNED_FACTORY_JSON" --taimi-doc "$PINNED_TAIMI_JSON"
+```
+
+Actual Linux runs: 35/35 normal and 35/35 optimized Python, 12/12 Node.
+See [qualification receipt](../bench/receipts/portfolio-local-shadow-20261216.json).
+Keep the existing source-hint and scoped-negative-knowledge consumers unchanged;
+no live publication or current-state inference follows from this draft.

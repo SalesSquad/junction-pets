@@ -1,0 +1,24 @@
+{
+  "schema": "butler.core-node-regression/v1",
+  "date": "2026-12-16",
+  "execution": "Chat Linux sandbox",
+  "node": "22.16.0",
+  "command": "node --test test_core_candidate.mjs",
+  "testedBlobs": {
+    "core_candidate.mjs": "8d1b01da9b9e57a4ce9065237a1242c3eb805080",
+    "core_reference_scores.mjs": "a4af50f0081a6bbe24b9af89a9e85aa8f404fcec",
+    "test_core_candidate.mjs": "efe8e624525d1d112bf78747c834d3b99323e4bc"
+  },
+  "tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "logSha256": "0ee7b77e9f21314a6e1d7f8b507f9f82c57468925ecf0ec7b64d19f8c9f2e919",
+  "readback": true,
+  "limitations": [
+    "Only focused Node tests on exact source and synthetic tensors; full repository suite not run.",
+    "Actual frozen-weight comparison executed in V8 reference, not the Node CLI or native Rust.",
+    "Training archives and independent adjudicated test cohort not recovered; no training or activation."
+  ],
+  "productionEligible": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "butler.evidence-shift-native-replay/v1",
+  "date": "2026-12-16",
+  "sourceRef": "8f59edae05716e8fe3311f6c0fa8eb217cbdd844",
+  "nativeSourceRef": "ff530b76e175c1fe5b8294b3920a5b0e93603940",
+  "runnerBlob": "79d04a6025aa761fcc4ed1b28e06bea1038e8e92",
+  "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "datasetSha256": "6917d075dcc38bc67a489a9e5b31f3d80d3115342251a19de0e510d8b4aca373",
+  "binarySha256": "6ab0abb53b27d98fed265f4371a001cf964927ba801e033a5f16d099b303028c",
+  "worker": "conductor-rust-ci-01",
+  "rustc": "1.100.1",
+  "node": "18.19.1",
+  "exit": 0,
+  "trainingAdmitted": false,
+  "productionEligible": false,
+  "independentGoldCount": 0,
+  "activation": false,
+  "results": {
+    "dev": {
+      "cases": 30,
+      "correct": 9,
+      "withheld": 30,
+      "pairs": 6,
+      "pairAllCorrect": 0,
+      "rawKnownErrorsOnUnknownConflict": 1,
+      "correctByVariant": {
+        "current": 0,
+        "prior": 0,
+        "withdrawal": 6,
+        "changed": 3,
+        "conflict": 0
+      },
+      "scoreSha256": "e5f648a76d96cba49de901859b843477e21cc46634c80bc284758b1cee50d5bc",
+      "batchRepeats": 20,
+      "exactBatchSingleParity": true,
+      "permutationMaxDelta": 0,
+      "batchP50Ms": 8.420585036277771,
+      "batchP95Ms": 10.549908995628357,
+      "sequentialProcessMs": 63.85295104980469
+    },
+    "test": {
+      "cases": 70,
+      "correct": 22,
+      "withheld": 70,
+      "pairs": 14,
+      "pairAllCorrect": 0,
+      "rawKnownErrorsOnUnknownConflict": 6,
+      "correctByVariant": {
+        "current": 0,
+        "prior": 4,
+        "withdrawal": 12,
+        "changed": 6,
+        "conflict": 0
+      },
+      "scoreSha256": "4d096428187e148b82d458d3953dcb14c590562ab0a0da9bf5fa9da0323ffe21",
+      "batchRepeats": 20,
+      "exactBatchSingleParity": true,
+      "permutationMaxDelta": 0,
+      "batchP50Ms": 18.04329001903534,
+      "batchP95Ms": 22.790519952774048,
+      "sequentialProcessMs": 176.1895650625229
+    }
+  },
+  "limitations": [
+    "Observed native AXIOM text+numeric inference, exact scores stable between group permutations and batches; not original Python numerical parity.",
+    "Timings include process startup, sequential total one pass vs batch median across 20 runs; not a controlled throughput benchmark.",
+    "Same exposed EvidenceShift cases and no independent semantic gold; not production qualification."
+  ]
+}

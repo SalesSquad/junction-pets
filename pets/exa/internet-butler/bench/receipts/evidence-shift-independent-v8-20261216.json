@@ -1,0 +1,77 @@
+{
+  "schema": "butler.evidence-shift-independent-v8-diagnostic/v1",
+  "date": "2026-12-16",
+  "sourceRef": "413c32ef78068f64f9046b558931b7d8cf3ba281",
+  "modelSha256": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+  "datasetSha256": "6917d075dcc38bc67a489a9e5b31f3d80d3115342251a19de0e510d8b4aca373",
+  "modelBlob": "7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4",
+  "datasetBlob": "8b860c7e80e4ae026e8c8bc9cc43aa9b27a6eee5",
+  "parameterCount": 137888,
+  "execution": "Actual pinned weights, independent in-session V8 implementation of hashed features, attention and head; not Python/Rust parity certified; evaluator source not retained, original runtime replay required.",
+  "results": {
+    "dev": {
+      "cases": 30,
+      "correct": 9,
+      "withheld": 30,
+      "rawKnownErrorsOnUnknownConflict": 1,
+      "pairs": 6,
+      "pairAllCorrect": 0,
+      "correctByVariant": {
+        "current": 0,
+        "prior": 0,
+        "withdrawal": 6,
+        "changed": 3,
+        "conflict": 0
+      }
+    },
+    "test": {
+      "cases": 70,
+      "correct": 22,
+      "withheld": 70,
+      "rawKnownErrorsOnUnknownConflict": 6,
+      "pairs": 14,
+      "pairAllCorrect": 0,
+      "correctByVariant": {
+        "current": 0,
+        "prior": 4,
+        "withdrawal": 12,
+        "changed": 6,
+        "conflict": 0
+      }
+    }
+  },
+  "calibration": {
+    "temperature": 1.5,
+    "threshold": 1.01,
+    "coverage": 0
+  },
+  "rust": {
+    "repo": "SalesSquad/axiom-neural",
+    "sha": "ff530b76e175c1fe5b8294b3920a5b0e93603940",
+    "runnerBlob": "63330d3ad0bfd774e65cde377cffcc2056c138f0",
+    "worker": "conductor-rust-ci-01",
+    "rustc": "1.100.1",
+    "command": "cargo test --locked --offline -p axiom-execution butler -j 4",
+    "passed": 4,
+    "failed": 0,
+    "sourceTransferExit": 0,
+    "remoteExit": 0,
+    "scratchCleanup": "removed",
+    "note": "Rust text frontend unit tests; not actual checkpoint native parity."
+  },
+  "sharedClient": {
+    "sourceBlob": "4816c679f659085ffaea351d7e372a5d360584ec",
+    "candidateCommit": "f8df7a47065d30c9d81c128e32aa654ebf630c10",
+    "pureFunctionValid": 918,
+    "invalidRejected": 2754,
+    "invalidAcceptedByOriginal": 2754,
+    "execution": "V8 exact function body with TypeScript syntax erased; not full Node test suite"
+  },
+  "limitations": [
+    "Fleet-index SSH timeout exit 255; no restart or reroute of denied operations.",
+    "Node HTTP replay and full repository tests not run.",
+    "No new training, independent holdout or production authorization."
+  ],
+  "trainingAdmitted": false,
+  "productionEligible": false
+}

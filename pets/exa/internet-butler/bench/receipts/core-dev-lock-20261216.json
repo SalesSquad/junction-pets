@@ -1,0 +1,327 @@
+{
+  "schema": "butler.core-dev-lock/v1",
+  "sourceRef": "04d6bf12ddd54d064b0fd34dc677371134d8dffb",
+  "selection": {
+    "winner": "nano",
+    "improvesNano": false,
+    "selection": "dev correct, complete groups, fewer raw known errors, fixed arm order",
+    "threshold": 1.01,
+    "productionEligible": false
+  },
+  "arms": [
+    "nano",
+    "scratch",
+    "transfer",
+    "nano-transfer",
+    "nano-scratch"
+  ],
+  "sourceBlobs": {
+    "bench/core_candidate.mjs": "8d1b01da9b9e57a4ce9065237a1242c3eb805080",
+    "bench/core_reference_scores.mjs": "a4af50f0081a6bbe24b9af89a9e85aa8f404fcec",
+    "bench/evidence_shift_shadow_core.mjs": "058af1374c2598e81f5309a832b1ce52dd93eeb9",
+    "bench/datasets/evidence-shift-v1.json": "8b860c7e80e4ae026e8c8bc9cc43aa9b27a6eee5",
+    "bench/models/typed-encoder-v2.json": "7d13e16cf1dd313b55c5f7cb07ad693cb3c316b4",
+    "bench/models/contractnli-scratch.json": "d8f435bd72fc5c0101a0c87dc4ab31c38254cc92",
+    "bench/models/contractnli-transfer.json": "22dba0cfa60739a347e5c7c3d9e68b02e20c2454"
+  },
+  "modelSha256": {
+    "nano": "2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f",
+    "scratch": "f4e8d139bffe4ed9a19ed4079328388c5131d6f21c25eeb73d8bac82c5c77591",
+    "transfer": "a34f1fd47b0032af3e09902e7a2cf7d91f3dcc26ee2074bd59aad7a5b2285dba"
+  },
+  "datasetSha256": "6917d075dcc38bc67a489a9e5b31f3d80d3115342251a19de0e510d8b4aca373",
+  "digestEvidence": "GitHub exact blob identity checked; SHA256 values from owner source receipts, not freshly calculated in this isolate",
+  "split": "dev",
+  "familyDisjoint": true,
+  "familyCounts": [
+    6,
+    2,
+    3
+  ],
+  "reports": {
+    "nano": {
+      "cases": 30,
+      "correct": 9,
+      "errors": 0,
+      "withheld": 30,
+      "knownFalseAccepts": 0,
+      "rawKnownErrorsOnUnknownConflict": 1,
+      "selected": 0,
+      "selectedCorrect": 0,
+      "byVariant": {
+        "current": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "prior": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "withdrawal": {
+          "cases": 6,
+          "correct": 6,
+          "withheld": 6
+        },
+        "changed": {
+          "cases": 6,
+          "correct": 3,
+          "withheld": 6
+        },
+        "conflict": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        }
+      },
+      "byFamily": {
+        "taimi-native": {
+          "cases": 20,
+          "correct": 5,
+          "withheld": 20
+        },
+        "savi": {
+          "cases": 10,
+          "correct": 4,
+          "withheld": 10
+        }
+      },
+      "pairAllCorrect": 0,
+      "pairs": 6,
+      "modelQualified": false,
+      "productionEligible": false,
+      "rawAccuracy": 0.3,
+      "hypotheticalCoverage": 0,
+      "hypotheticalSelectiveAccuracy": null
+    },
+    "scratch": {
+      "cases": 30,
+      "correct": 6,
+      "errors": 0,
+      "withheld": 30,
+      "knownFalseAccepts": 0,
+      "rawKnownErrorsOnUnknownConflict": 0,
+      "selected": 0,
+      "selectedCorrect": 0,
+      "byVariant": {
+        "current": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "prior": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "withdrawal": {
+          "cases": 6,
+          "correct": 6,
+          "withheld": 6
+        },
+        "changed": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "conflict": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        }
+      },
+      "byFamily": {
+        "taimi-native": {
+          "cases": 20,
+          "correct": 4,
+          "withheld": 20
+        },
+        "savi": {
+          "cases": 10,
+          "correct": 2,
+          "withheld": 10
+        }
+      },
+      "pairAllCorrect": 0,
+      "pairs": 6,
+      "modelQualified": false,
+      "productionEligible": false,
+      "rawAccuracy": 0.2,
+      "hypotheticalCoverage": 0,
+      "hypotheticalSelectiveAccuracy": null
+    },
+    "transfer": {
+      "cases": 30,
+      "correct": 6,
+      "errors": 0,
+      "withheld": 30,
+      "knownFalseAccepts": 0,
+      "rawKnownErrorsOnUnknownConflict": 0,
+      "selected": 0,
+      "selectedCorrect": 0,
+      "byVariant": {
+        "current": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "prior": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "withdrawal": {
+          "cases": 6,
+          "correct": 6,
+          "withheld": 6
+        },
+        "changed": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "conflict": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        }
+      },
+      "byFamily": {
+        "taimi-native": {
+          "cases": 20,
+          "correct": 4,
+          "withheld": 20
+        },
+        "savi": {
+          "cases": 10,
+          "correct": 2,
+          "withheld": 10
+        }
+      },
+      "pairAllCorrect": 0,
+      "pairs": 6,
+      "modelQualified": false,
+      "productionEligible": false,
+      "rawAccuracy": 0.2,
+      "hypotheticalCoverage": 0,
+      "hypotheticalSelectiveAccuracy": null
+    },
+    "nano-transfer": {
+      "cases": 30,
+      "correct": 6,
+      "errors": 0,
+      "withheld": 30,
+      "knownFalseAccepts": 0,
+      "rawKnownErrorsOnUnknownConflict": 0,
+      "selected": 0,
+      "selectedCorrect": 0,
+      "byVariant": {
+        "current": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "prior": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "withdrawal": {
+          "cases": 6,
+          "correct": 6,
+          "withheld": 6
+        },
+        "changed": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "conflict": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        }
+      },
+      "byFamily": {
+        "taimi-native": {
+          "cases": 20,
+          "correct": 4,
+          "withheld": 20
+        },
+        "savi": {
+          "cases": 10,
+          "correct": 2,
+          "withheld": 10
+        }
+      },
+      "pairAllCorrect": 0,
+      "pairs": 6,
+      "modelQualified": false,
+      "productionEligible": false,
+      "rawAccuracy": 0.2,
+      "hypotheticalCoverage": 0,
+      "hypotheticalSelectiveAccuracy": null
+    },
+    "nano-scratch": {
+      "cases": 30,
+      "correct": 6,
+      "errors": 0,
+      "withheld": 30,
+      "knownFalseAccepts": 0,
+      "rawKnownErrorsOnUnknownConflict": 0,
+      "selected": 0,
+      "selectedCorrect": 0,
+      "byVariant": {
+        "current": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "prior": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "withdrawal": {
+          "cases": 6,
+          "correct": 6,
+          "withheld": 6
+        },
+        "changed": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        },
+        "conflict": {
+          "cases": 6,
+          "correct": 0,
+          "withheld": 6
+        }
+      },
+      "byFamily": {
+        "taimi-native": {
+          "cases": 20,
+          "correct": 4,
+          "withheld": 20
+        },
+        "savi": {
+          "cases": 10,
+          "correct": 2,
+          "withheld": 10
+        }
+      },
+      "pairAllCorrect": 0,
+      "pairs": 6,
+      "modelQualified": false,
+      "productionEligible": false,
+      "rawAccuracy": 0.2,
+      "hypotheticalCoverage": 0,
+      "hypotheticalSelectiveAccuracy": null
+    }
+  },
+  "execution": "actual checkpoint independent V8 reference; no native score parity claim, Nano dev count matches prior actual Rust",
+  "testEvaluated": false,
+  "trainingAdmitted": false,
+  "productionEligible": false
+}

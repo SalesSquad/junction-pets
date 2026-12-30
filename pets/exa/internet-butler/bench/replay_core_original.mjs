@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {compileCases} from './evidence_shift_shadow_core.mjs';
+import {readWeights,scores} from './core_reference_scores.mjs';
+const read=(p,sha)=>{let b=readFileSync(new URL(p,import.meta.url));if(createHash('sha256').update(b).digest('hex')!==sha)throw Error('pin '+p);return JSON.parse(b)};
+const data=read('./datasets/evidence-shift-v1.json','6917d075dcc38bc67a489a9e5b31f3d80d3115342251a19de0e510d8b4aca373');
+const weights=readWeights(read('./models/typed-encoder-v2.json','2eac219320106a3eeeeaf8baf5601a42348270e0d457a4aa04dc2eb498c7409f'));
+const fixtureBytes=readFileSync(new URL('./datasets/core-fresh-synthetic-20261216.json',import.meta.url));
+if(createHash('sha1').update('blob '+fixtureBytes.length+'\0').update(fixtureBytes).digest('hex')!=='0fd54a5b508891e4b558007eee270b669bef4715')throw Error('fixture pin');
+const fixture=JSON.parse(fixtureBytes);
+const options={supported:'The observed values consistently establish the asserted exact value.',refuted:'The observed values consistently establish a different exact value.',conflict:'The observed values contain both the asserted value and a different value.'};
+const fresh=fixture.families.flatMap(f=>[['supported',f.yes],['refuted',f.no],['unknown',f.unknown],['conflict',f.yes+' '+f.no]].map(([gold,source])=>({id:f.family+':'+gold,family:'synthetic:'+f.family,pair:f.family,variant:gold,gold,source,question:{name:'verdict',kind:'choice',instructions:'Does the supplied evidence establish the following assertion: '+f.claim+' Use only the supplied evidence. Missing evidence is insufficient. Conflicting evidence must not be resolved by guessing.',options}})));
+for(const [split,cases] of [['dev',compileCases(data,'dev')],['test',compileCases(data,'test')],['freshSynthetic',fresh]])for(const c of cases)console.log(JSON.stringify({split,...c,reference:scores(c.source,c.question,weights)}));

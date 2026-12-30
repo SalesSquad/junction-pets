@@ -1,0 +1,233 @@
+{
+  "schema": "butler.e5-core-experiment-receipt/v1",
+  "date": "2026-12-16",
+  "baseSha": "2c8998d3a36b4a6dd74ce47e921b23e95a76c503",
+  "testedSourceCommit": "42df4012c48c9d4db4487aba211662725d623289",
+  "source": {
+    "experiment": {
+      "blob": "d17a28ed92f4218824226262e1d9c58199ba0f7e",
+      "sha256": "6d373a27eab1cf2c4451f82ec2ee180662612b2b4abb79ebfc614fdb6c143f01"
+    },
+    "tests": {
+      "blob": "d1ca2ebdbb12906f95d7ce346ddaf381342a1293",
+      "sha256": "af6334859c8f1338e7d33ce927bfb3cdec63dc94f6886fd118b6e82be931e4b7"
+    }
+  },
+  "donors": {
+    "agents": {
+      "revision": "83474e3531d10567b836121408d5fb1c00de4247",
+      "path": "runtimes/upcloud-knowledge/offline_e5_onnx.py",
+      "blob": "e25bfa616e74946af8d5a10331183dd67c3a269d"
+    },
+    "typedEncoder": {
+      "blob": "bccd40a5f53658076e9aecfdad8da89f935fa8f3"
+    },
+    "axiom": {
+      "revision": "ff530b76e175c1fe5b8294b3920a5b0e93603940",
+      "historicalReceipt": "research/onnx-e5-qualification-20261214/receipt.json",
+      "fullNativeE5Qualified": false
+    }
+  },
+  "e5": {
+    "model": "intfloat/multilingual-e5-small",
+    "publisherRevision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "modelCard": "https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "license": "MIT per pinned publisher model card; no standalone LICENSE in historical receipt",
+    "dimensions": 384,
+    "files": {
+      "model.onnx": {
+        "bytes": 470268510,
+        "sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665"
+      },
+      "tokenizer.json": {
+        "bytes": 17082730,
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      }
+    },
+    "historicalCloudVerification": "2026-12-14 CI05/CI06, not current byte readback",
+    "currentArtifactBytesVerified": false,
+    "currentInferences": 0
+  },
+  "execution": {
+    "environment": "Chat Linux sandbox",
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "scipy": "1.17.0",
+    "paidCalls": 0,
+    "tests": [
+      {
+        "command": "python -m unittest -v test_core_e5_experiment.py",
+        "passed": 9,
+        "failed": 0,
+        "logSha256": "2ef5d218a63095f1fe7cc6544d5e4d43273c606c8608ae69e765345f3423f691"
+      },
+      {
+        "command": "python -O -m unittest -v test_core_e5_experiment.py",
+        "passed": 9,
+        "failed": 0,
+        "logSha256": "a0ffcfb1699440522de1eadf1b8cf83e982988be3a46703df88f171af2f5a4db"
+      }
+    ],
+    "syntheticNumericControl": {
+      "trainingCases": 48,
+      "developmentCases": 24,
+      "testCases": 32,
+      "familyCounts": [
+        12,
+        6,
+        8
+      ],
+      "devCorrectByArm": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "selectedArm": [
+        0.1,
+        0.5
+      ],
+      "lockSha256": "c7b333bf4e2759e6284ea928aff75cc8f5f214f0a63c74853a08f8b1ee5af1d9",
+      "testCorrect": 32,
+      "byClass": {
+        "supported": "8/8",
+        "refuted": "8/8",
+        "conflict": "8/8",
+        "unknown": "8/8"
+      },
+      "withheld": 32,
+      "accepted": 0,
+      "rawFalseSupport": 0,
+      "rawKnownOnUnknownConflict": 0,
+      "rawErrors": 0,
+      "reportSha256": "c83537a87d88094d075a5f1770794fe38d8a059687cfb0c145d64af263c683bf",
+      "limitation": "Artificial normalized class-coded vectors with noisy separable directions. Actual logistic fit and locked numeric replay, not an E5 text, semantic or independent dataset result."
+    }
+  },
+  "oldComparatorReplay": {
+    "execution": "V8 exact GitHub blob readback of stored FP32 weights and existing core_reference_scores/core_candidate, 236 checkpoint evaluations, four entire summary reports identical to prior receipt",
+    "historical": {
+      "nano": {
+        "correct": 22,
+        "cases": 70,
+        "withheld": 70,
+        "rawKnownOnUnknownConflict": 6,
+        "rawFalseSupport": 0,
+        "byClass": {
+          "supported": [
+            0,
+            23
+          ],
+          "refuted": [
+            7,
+            16
+          ],
+          "conflict": [
+            0,
+            14
+          ],
+          "unknown": [
+            15,
+            17
+          ]
+        }
+      },
+      "scratch": {
+        "correct": 17,
+        "cases": 70,
+        "withheld": 70,
+        "rawKnownOnUnknownConflict": 0,
+        "rawFalseSupport": 0,
+        "byClass": {
+          "supported": [
+            0,
+            23
+          ],
+          "refuted": [
+            0,
+            16
+          ],
+          "conflict": [
+            0,
+            14
+          ],
+          "unknown": [
+            17,
+            17
+          ]
+        }
+      }
+    },
+    "freshSynthetic": {
+      "nano": {
+        "correct": 7,
+        "cases": 48,
+        "withheld": 48,
+        "rawKnownOnUnknownConflict": 9,
+        "rawFalseSupport": 0,
+        "byClass": {
+          "supported": [
+            0,
+            12
+          ],
+          "refuted": [
+            3,
+            12
+          ],
+          "conflict": [
+            0,
+            12
+          ],
+          "unknown": [
+            4,
+            12
+          ]
+        }
+      },
+      "scratch": {
+        "correct": 13,
+        "cases": 48,
+        "withheld": 48,
+        "rawKnownOnUnknownConflict": 0,
+        "rawFalseSupport": 0,
+        "byClass": {
+          "supported": [
+            0,
+            12
+          ],
+          "refuted": [
+            0,
+            12
+          ],
+          "conflict": [
+            1,
+            12
+          ],
+          "unknown": [
+            12,
+            12
+          ]
+        }
+      }
+    },
+    "knownFalseAccepts": 0,
+    "limitations": "Previously exposed datasets; not independent gold, not new E5 comparison, not native/Python numeric parity."
+  },
+  "blockers": [
+    "Current local filesystem search found no E5 model/tokenizer; onnxruntime, tokenizers and transformers missing.",
+    "Publisher HEAD request in sandbox failed DNS: curl exit 6, could not resolve huggingface.co.",
+    "Direct Conductor UpCloud tools not exposed in current inventory; owner-private recovery plugin metadata found, not an executable route. Prior operator invocation was blocked; no bypass or retry.",
+    "Original training archives and separately rights-approved independent semantic train/dev/test with passage labels and reviewer evidence not recovered. Existing EvidenceShift and fresh synthetic fixtures remain unadmitted for training.",
+    "Full real E5 CLI fit/test not run; independent semantic quality, native Rust parity and full repository suite not established."
+  ],
+  "decisions": [
+    "Use existing offline ONNX donor rather than duplicate E5 runtime; Python only as ML experiment, not service.",
+    "Use a 3-class per-passage logistic head, four fixed C/threshold arms, conflict requires distinct supporting and refuting passage predictions. Every case remains withheld.",
+    "No dataset or authority asserted by this receipt; digest-pinned owner review declarations are input prerequisites, not authenticated reviewer identities."
+  ],
+  "independentGoldVerified": false,
+  "trainingAdmitted": false,
+  "productionEligible": false,
+  "activation": false
+}
