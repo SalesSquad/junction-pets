@@ -182,3 +182,21 @@ snapshot chronology nor a real-world change is established. This is not a
 monitor delivery, automatic task, new registry, or hosted receipt.
 
 See the [Butler operating map](BUTLER-OPERATING-MAP.md) for connected owners and adjacent verified work.
+
+## Typed isolated receiver evidence
+
+The existing owner-local rehearsal now checks the full persisted Signal fields,
+original non-replay receipt, replay receipt and independent outbox identity.
+It refuses optimized Python because its other acceptance checks use assertions.
+It emits `butler.factory-isolated-receiver-evidence/v1` with digests of the
+exact dossier, command, receipts, readback and event. An optional fifth value
+(after the original four arguments) gives the independently observed Factory
+source SHA. Missing source is expressly unknown. The source pin and binary
+hash do not prove build provenance or deployment. The typed receipt remains
+local-only and grants neither execution nor production authority. It is not a
+SAMPO verified-computation receipt.
+
+```sh
+python3 -B bench/factory_change_desk_receipt_test.py
+python3 -B bench/factory-change-desk-rehearsal.py <binary> <binary-sha256> <dossier.json> <dossier-sha256> <factory-source-sha>
+```
