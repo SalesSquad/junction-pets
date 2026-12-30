@@ -2,13 +2,21 @@
 import contextlib, hashlib, http.client, json, os, re, secrets, socket, subprocess, sys
 import sqlite3, tempfile, time
 from pathlib import Path
+from factory_change_desk_receipt import prepare, receiver_receipt
+
+# The original harness uses assert for its negative and integrity gates.
+if not __debug__:
+    sys.exit('optimized Python disables required acceptance checks')
 
 def canonical(x):
     return json.dumps(x, sort_keys=True, ensure_ascii=False, separators=(",",":")).encode()
 def sha(x): return hashlib.sha256(x).hexdigest()
 
-if len(sys.argv)!=5:
-    sys.exit("usage: factory-rehearsal.py <owner-local binary> <binary sha256> <Butler dossier.json> <dossier digest>")
+if len(sys.argv) not in (5,6):
+    sys.exit("usage: factory-rehearsal.py <owner-local binary> <binary sha256> <Butler dossier.json> <dossier digest> [independently pinned Factory source SHA]")
+factory_source=sys.argv[5] if len(sys.argv)==6 else None
+if factory_source is not None and (not re.fullmatch(r"[a-f0-9]{40}",factory_source) or factory_source=="0"*40):
+    sys.exit("invalid Factory source pin")
 binary=Path(sys.argv[1]).resolve(strict=True)
 binary_digest=sys.argv[2]
 assert binary.is_file() and re.fullmatch(r"[a-f0-9]{64}",binary_digest)
@@ -21,14 +29,7 @@ receipt=doc["receiptDigest"]
 assert receipt==sys.argv[4]
 assert re.fullmatch(r"[a-f0-9]{64}",receipt)
 assert sha(canonical({k:v for k,v in doc.items() if k!="receiptDigest"}))==receipt
-assert doc["status"]=="review_required" and doc["scope"]=="declared_toolchain_only"
-assert doc["runtimeVerified"] is False and doc["consumerReceived"] is False
-draft=doc["draft"]
-assert draft["requiresEditorAuthorization"] is True and draft["automaticDelivery"] is False
-command=dict(draft["command"])
-assert command["type"]=="signal.create" and re.fullmatch(r"[a-f0-9]{64}",command["id"])
-command["detail"]+="\nButler dossier SHA-256: "+receipt
-assert len(command["detail"])<=4000
+command=prepare(doc,receipt)
 editor,viewer,renewed=secrets.token_hex(32),secrets.token_hex(32),secrets.token_hex(32)
 checks=[]
 
@@ -112,7 +113,7 @@ with tempfile.TemporaryDirectory(prefix="butler-factory-rehearsal-") as director
             if value["revision"]==1:break
             time.sleep(.025)
         check("commit survives client response loss",value["revision"]==1 and len(items(value))==1)
-        check("viewer reads exact draft ID and dossier digest",items(value)[0]["id"]==command["id"] and receipt in items(value)[0]["detail"])
+        check("viewer reads exact draft ID and dossier digest",all(items(value)[0].get(k)==command[k] for k in ("id","title","detail","source","urgency")))
         original.kill()
         check("original Factory process stopped abruptly",original.wait(timeout=5)<0)
     with server(renewed):
@@ -122,12 +123,14 @@ with tempfile.TemporaryDirectory(prefix="butler-factory-rehearsal-") as director
         check("original exact intent returns original committed receipt",status==200 and readback["request_id"]==command["id"] and readback["committed_revision"]==1 and readback["replayed"] is True)
         altered=dict(envelope,command=dict(command,detail=command["detail"]+"\nchanged"))
         check("same request ID with changed bytes conflicts",request("POST","/api/command",renewed,altered)[0]==409)
-        check("no extra signal and no revision advance",state()["revision"]==1 and len(items(state()))==1)
+        final=state()
+        check("no extra signal and no revision advance",final["revision"]==1 and len(items(final))==1)
     with contextlib.closing(sqlite3.connect((work/"isolated.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
         rr=db.execute("select actor,request_id,response_json from receipts").fetchall()
         ev=db.execute("select revision,event_kind,entity_id,request_id from outbox").fetchall()
         check("separate SQLite reader sees exactly one committed receipt and event",
               len(rr)==1 and rr[0][1]==command["id"] and json.loads(rr[0][2])["committed_revision"]==1 and
               ev==[(1,"signal.create",command["id"],command["id"])])
-    print(json.dumps({"checks":len(checks),"mode":"owner-local HTTP + SQLite","dossierSha256":receipt,"signalId":command["id"],"factoryReceipt":readback,"factoryBinarySha256":binary_digest,
+        typed=receiver_receipt(doc,receipt,binary_digest,readback,json.loads(rr[0][2]),final["revision"],items(final)[0],ev[0],factory_source)
+    print(json.dumps({"typedReceiverEvidence":typed,"checks":len(checks),"mode":"owner-local HTTP + SQLite","dossierSha256":receipt,"signalId":command["id"],"factoryReceipt":readback,"factoryBinarySha256":binary_digest,
                       "receiverAcceptedInIsolatedRun":True,"productionVerified":False},sort_keys=True))
