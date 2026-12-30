@@ -1,1 +1,11 @@
-{"$schema": "https://docs.renovatebot.com/renovate-schema.json", "extends": ["github>SalesSquad/renovate-config"]}
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>SalesSquad/renovate-config"],
+  "packageRules": [
+    {
+      "description": "uv compiles this file from requirements.in, with hashes. An update of one pin cannot be installed: change requirements.in and compile again.",
+      "matchFileNames": ["tools/craci-repo-audit/requirements.txt"],
+      "enabled": false
+    }
+  ]
+}
