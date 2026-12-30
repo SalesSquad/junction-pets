@@ -8,7 +8,7 @@ upstream licenses are **not** replaced by the starter's MIT license.
 | Direct package | Pinned version | Upstream license | Primary source |
 | --- | --- | --- | --- |
 | `eve` | `1.21.0` | Apache-2.0 | [Vercel Eve LICENSE](https://github.com/vercel/eve/blob/main/LICENSE), [NOTICE](https://github.com/vercel/eve/blob/main/NOTICE) |
-| `ai` | `7.1.15` | Apache-2.0 | [Vercel AI SDK LICENSE](https://github.com/vercel/ai/blob/main/LICENSE) |
+| `ai` | `7.1.16` | Apache-2.0 | [Vercel AI SDK LICENSE](https://github.com/vercel/ai/blob/main/LICENSE) |
 | `@vercel/otel` | `2.3.0` | MIT | [Vercel OTEL package](https://www.npmjs.com/package/@vercel/otel) |
 | `@opentelemetry/core` | `2.12.2` | Apache-2.0 | [OpenTelemetry JS LICENSE](https://github.com/open-telemetry/opentelemetry-js/blob/main/LICENSE) |
 | `@opentelemetry/resources` | `2.12.2` | Apache-2.0 | [OpenTelemetry JS LICENSE](https://github.com/open-telemetry/opentelemetry-js/blob/main/LICENSE) |
